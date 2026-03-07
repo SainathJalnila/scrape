@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { scrapeJobs, startScrapeJob, ScrapeOptions } from '@/lib/scraper-core';
 import { randomUUID } from 'crypto';
 
+// [SENIOR FIX]: Force Node.js runtime and prevent static optimization
+// This ensures Vercel correctly routes POST/GET requests and doesn't return 405.
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json();

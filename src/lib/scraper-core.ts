@@ -23,6 +23,7 @@ export interface ScrapeOptions {
 export interface ScrapeProgress {
     total: number;
     saved: number;
+    duplicates: number;
     current: string;
     status: 'running' | 'done' | 'error';
     error?: string;
@@ -103,28 +104,81 @@ async function scrollGoogleMapsSidebar(page: Page, limit: number) {
     }
 }
 
-/**
- * Robustly saves business data using sourceUrl as a unique key (Upsert).
- * Also implements a batch pause every 50 records.
- */
+function generateFingerprint(name: string, phone: string | null): string | null {
+    if (!name) return null;
+    // Normalize Name: lowercase, alphanumeric only, remove common business suffixes
+    const normalizedName = name.toLowerCase()
+        .replace(/[^a-z0-9]/g, '')
+        .replace(/\b(inc|ltd|corp|co|limited|corporation|llc|plc)\b/g, '');
+    // Normalize Phone: digits only
+    const normalizedPhone = phone ? phone.replace(/\D/g, '') : '';
+    // Fingerprint is the unique combination of identity markers
+    return `${normalizedName}_${normalizedPhone}`;
+}
+
 async function saveBusiness(jobId: string, data: any, category: string, location: string, source: string) {
-    const uniqueKey = data.sourceUrl || `custom-${Date.now()}-${Math.random()}`;
-    const result = await prisma.business.upsert({
-        where: { sourceUrl: uniqueKey },
-        update: { ...data, category, location, source },
-        create: { ...data, category, location, source, sourceUrl: uniqueKey },
-    });
+    const fingerprint = generateFingerprint(data.name, data.phone);
+    const sourceUrl = data.sourceUrl || `custom-${Date.now()}`;
 
-    scrapeJobs[jobId].saved++;
+    try {
+        // PRO LEVEL: Identity-based UPSERT using Raw SQL
+        // This merges data from different sources into one record if the fingerprint matches.
+        // OMITTING "id" to allow autoincrement
+        const result = await (prisma as any).$queryRawUnsafe(`
+            INSERT INTO "Business" (
+                "name", "address", "phone", "website", "rating", "reviewCount", 
+                "sourceUrl", "category", "location", "source", "fingerprint", "createdAt"
+            )
+            VALUES (
+                $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, NOW()
+            )
+            ON CONFLICT ("fingerprint") DO UPDATE SET
+                "name" = EXCLUDED."name",
+                "address" = EXCLUDED."address",
+                "phone" = EXCLUDED."phone",
+                "website" = COALESCE("Business"."website", EXCLUDED."website"),
+                "rating" = EXCLUDED."rating",
+                "reviewCount" = EXCLUDED."reviewCount",
+                "sourceUrl" = EXCLUDED."sourceUrl",
+                "category" = EXCLUDED."category",
+                "location" = EXCLUDED."location",
+                "source" = EXCLUDED."source"
+            RETURNING (xmax = 0) AS inserted
+        `,
+            data.name, data.address, data.phone, data.website, data.rating,
+            data.reviewCount, sourceUrl, category, location, source, fingerprint);
 
+        const isNew = result?.[0]?.inserted;
+        if (isNew) {
+            scrapeJobs[jobId].saved++;
+        } else {
+            scrapeJobs[jobId].duplicates++;
+            scrapeJobs[jobId].current = `Merged Duplicate: ${data.name}`;
+        }
+
+    } catch (err: any) {
+        console.error(`[Job ${jobId}] Save failed for ${data.name}:`, err.message);
+        // Fallback to standard upsert if Raw SQL fails
+        try {
+            const res = await prisma.business.upsert({
+                where: { fingerprint: fingerprint || sourceUrl } as any,
+                update: { ...data, category, location, source, fingerprint },
+                create: { ...data, category, location, source, sourceUrl: sourceUrl, fingerprint },
+            });
+            scrapeJobs[jobId].saved++;
+            return true;
+        } catch (e) {
+            console.error(`[Job ${jobId}] Fallback save failed:`, (e as Error).message);
+            return false;
+        }
+    }
+    return true;
     // Batch pause: Every 50 records, wait 5 seconds
     if (scrapeJobs[jobId].saved > 0 && scrapeJobs[jobId].saved % 50 === 0) {
         console.log(`[Job ${jobId}] Saved 50 records. Pausing for 5 seconds...`);
         scrapeJobs[jobId].current = `Batch complete (50). Pausing...`;
         await new Promise(r => setTimeout(r, 5000));
     }
-
-    return result;
 }
 
 export async function startScrapeJob(
@@ -132,7 +186,7 @@ export async function startScrapeJob(
     opts: ScrapeOptions
 ): Promise<void> {
     const { category, location, limit, source } = opts;
-    scrapeJobs[jobId] = { total: limit, saved: 0, current: 'Initializing...', status: 'running' };
+    scrapeJobs[jobId] = { total: limit, saved: 0, duplicates: 0, current: 'Initializing...', status: 'running' };
 
     // Pro Scaling: Category Expansion
     // If limit > 200 and we have expansions for this category, use them to bypass search depth caps.
@@ -193,8 +247,8 @@ export async function startScrapeJob(
                 const subLimit = Math.ceil((limit - scrapedCount) / (subCategories.length - subCategories.indexOf(currentCat)));
                 await scrollGoogleMapsSidebar(page, subLimit);
 
-                // Get all result link handles
-                const resultLinks = await page.$$('a.hfpxzc');
+                // Get initial result link handles to determine count
+                let resultLinks = await page.$$('a.hfpxzc');
                 console.log(`[Job ${jobId}] Found ${resultLinks.length} result links for ${currentCat}.`);
 
                 for (let i = 0; i < resultLinks.length; i++) {
@@ -204,11 +258,19 @@ export async function startScrapeJob(
                     if (scrapedCount > 0 && scrapedCount % 250 === 0) {
                         console.log(`[Job ${jobId}] Browser Rotation triggered at ${scrapedCount} records.`);
                         page = await launchBrowser();
-                        await page.goto(url, { waitUntil: 'domcontentloaded' }); // Re-navigate to current search URL
+                        await page.goto(url, { waitUntil: 'domcontentloaded' });
+                        await scrollGoogleMapsSidebar(page, subLimit);
                     }
 
                     try {
-                        const link = resultLinks[i];
+                        // RE-FETCH handles to avoid "Stale Element Reference" (detached from DOM)
+                        const freshLinks = await page.$$('a.hfpxzc');
+                        const link = freshLinks[i];
+                        if (!link) {
+                            console.warn(`[Job ${jobId}] Result ${i} no longer exists. Skipping.`);
+                            continue;
+                        }
+
                         const name = await link.getAttribute('aria-label') || 'Unknown';
                         scrapeJobs[jobId].current = `[${currentCat}] Opening: ${name}...`;
 
@@ -216,11 +278,16 @@ export async function startScrapeJob(
                         await link.scrollIntoViewIfNeeded();
                         await link.click({ delay: 100 });
 
-                        // Wait for side panel details
-                        await page.waitForSelector('h1.DUwDvf', { timeout: 5000 });
+                        // Wait for side panel details - check for title or something unique
+                        try {
+                            await page.waitForSelector('h1.DUwDvf', { timeout: 8000 });
+                        } catch (e) {
+                            console.warn(`[Job ${jobId}] Side panel didn't open for ${name}. Skipping.`);
+                            continue;
+                        }
 
                         // Small delay for dynamic elements like phone/address
-                        await new Promise(r => setTimeout(r, 1000 + Math.random() * 500));
+                        await new Promise(r => setTimeout(r, 1200 + Math.random() * 800));
 
                         const details = await page.evaluate(() => {
                             const getProp = (id: string) => {
@@ -248,10 +315,12 @@ export async function startScrapeJob(
                         });
 
                         if (details.name) {
-                            await saveBusiness(jobId, details, currentCat, location, 'google-maps');
-                            scrapedCount++;
-                            categoryScrapedCount++;
-                            scrapeJobs[jobId].current = `[${currentCat}] Saved: ${details.name}`;
+                            const success = await saveBusiness(jobId, details, currentCat, location, 'google-maps');
+                            if (success) {
+                                scrapedCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
+                                categoryScrapedCount++;
+                                scrapeJobs[jobId].current = `[${currentCat}] Result: ${details.name}`;
+                            }
                         }
                     } catch (err: any) {
                         console.warn(`[Job ${jobId}] Skipping result ${i + 1} for ${currentCat} due to error:`, err.message);
@@ -363,10 +432,12 @@ export async function startScrapeJob(
                             });
 
                             if (bizData.name && bizData.name !== 'Unknown') {
-                                await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com');
-                                scrapedCount++;
-                                categoryScrapedCount++;
-                                scrapeJobs[jobId].current = `[${currentCat}] Saved: ${bizData.name}`;
+                                const success = await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com');
+                                if (success) {
+                                    scrapedCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
+                                    categoryScrapedCount++;
+                                    scrapeJobs[jobId].current = `[${currentCat}] Result: ${bizData.name}`;
+                                }
                             }
 
                             await new Promise(r => setTimeout(r, 3000 + Math.random() * 2000));
@@ -471,15 +542,18 @@ export async function startScrapeJob(
 
                     if (listings.length === 0) break;
 
-                    for (const item of listings.slice(0, limit - scrapedCount)) {
+                    for (const item of listings) {
                         try {
-                            await saveBusiness(jobId, item, currentCat, location, source);
-                            scrapedCount++;
-                            categoryScrapedCount++;
-                            scrapeJobs[jobId].current = `[${currentCat}] Saved: ${item.name || 'Unknown'}`;
+                            const success = await saveBusiness(jobId, item, currentCat, location, source);
+                            if (success) {
+                                scrapedCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
+                                categoryScrapedCount++;
+                                scrapeJobs[jobId].current = `[${currentCat}] Result: ${item.name || 'Unknown'}`;
+                            }
                         } catch (e) {
                             console.warn(`[Job ${jobId}] Error saving YP item for ${currentCat}:`, (e as Error).message);
                         }
+                        if (scrapedCount >= limit) break;
                     }
 
                     if (scrapedCount >= limit) break;
@@ -490,7 +564,8 @@ export async function startScrapeJob(
         }
 
         scrapeJobs[jobId].status = 'done';
-        scrapeJobs[jobId].current = `Finished! Saved ${scrapedCount} records.`;
+        const finalCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
+        scrapeJobs[jobId].current = `Finished! Processed ${finalCount} records (${scrapeJobs[jobId].saved} New, ${scrapeJobs[jobId].duplicates} Merged).`;
     } catch (err: any) {
         console.error(`[Job ${jobId}] Fatal Error:`, err);
         scrapeJobs[jobId].status = 'error';

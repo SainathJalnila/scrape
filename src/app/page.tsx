@@ -40,6 +40,7 @@ interface ApiResponse {
 interface JobProgress {
   total: number;
   saved: number;
+  duplicates: number;
   current: string;
   status: 'running' | 'done' | 'error';
   error?: string;
@@ -158,7 +159,7 @@ export default function HomePage() {
   const handleScrape = async () => {
     if (!category.trim() || !location.trim()) return;
     setScraping(true);
-    setJobProgress({ total: parseInt(limit), saved: 0, current: 'Initializing browser...', status: 'running' });
+    setJobProgress({ total: parseInt(limit), saved: 0, duplicates: 0, current: 'Initializing browser...', status: 'running' });
     try {
       const res = await fetch('/api/scrape', {
         method: 'POST',
@@ -171,11 +172,11 @@ export default function HomePage() {
         startPolling(json.jobId);
       } else {
         setScraping(false);
-        setJobProgress({ total: 0, saved: 0, current: json.error || 'Unknown error', status: 'error' });
+        setJobProgress({ total: 0, saved: 0, duplicates: 0, current: json.error || 'Unknown error', status: 'error' });
       }
     } catch (e: any) {
       setScraping(false);
-      setJobProgress({ total: 0, saved: 0, current: e.message, status: 'error' });
+      setJobProgress({ total: 0, saved: 0, duplicates: 0, current: e.message, status: 'error' });
     }
   };
 
@@ -407,8 +408,11 @@ export default function HomePage() {
                   }}>
                     {jobProgress.current}
                   </span>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-light)' }}>
-                    {jobProgress.saved} / {jobProgress.total}
+                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-light)', display: 'flex', gap: 12 }}>
+                    {jobProgress.duplicates > 0 && (
+                      <span style={{ color: '#fbbf24' }}>Merged: {jobProgress.duplicates}</span>
+                    )}
+                    <span>{jobProgress.saved} / {jobProgress.total}</span>
                   </span>
                 </div>
                 <div className="progress-bar">
@@ -461,24 +465,33 @@ export default function HomePage() {
                 onChange={e => { setSearch(e.target.value); setPage(1); }}
               />
             </div>
-            <select
-              className="input-field"
-              style={{ width: 160, padding: '8px 36px 8px 12px', fontSize: 13 }}
-              value={filterCategory}
-              onChange={e => { setFilterCategory(e.target.value); setPage(1); }}
-            >
-              <option value="">All Categories</option>
-              {data?.meta?.filters?.categories?.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <select
-              className="input-field"
-              style={{ width: 160, padding: '8px 36px 8px 12px', fontSize: 13 }}
-              value={filterLocation}
-              onChange={e => { setFilterLocation(e.target.value); setPage(1); }}
-            >
-              <option value="">All Locations</option>
-              {data?.meta?.filters?.locations?.map(l => <option key={l} value={l}>{l}</option>)}
-            </select>
+            <div className="filter-group">
+              <label>Category</label>
+              <select
+                className="select-input"
+                value={filterCategory}
+                onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }}
+              >
+                <option value="">All Categories</option>
+                {data && data.meta && data.meta.filters && data.meta.filters.categories.map(c => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="filter-group">
+              <label>Location</label>
+              <select
+                className="select-input"
+                value={filterLocation}
+                onChange={(e) => { setFilterLocation(e.target.value); setPage(1); }}
+              >
+                <option value="">All Locations</option>
+                {data && data.meta && data.meta.filters && data.meta.filters.locations.map(l => (
+                  <option key={l} value={l}>{l}</option>
+                ))}
+              </select>
+            </div>
             <select
               className="input-field"
               style={{ width: 140, padding: '8px 36px 8px 12px', fontSize: 13 }}
@@ -577,10 +590,10 @@ export default function HomePage() {
           </div>
 
           {/* Pagination */}
-          {data && data.meta.totalPages > 1 && (
+          {data?.meta?.totalPages > 1 && (
             <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, data.meta.total)} of {data.meta.total.toLocaleString()} results
+                Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, data?.meta?.total || 0)} of {(data?.meta?.total || 0).toLocaleString()} results
               </span>
               <div style={{ display: 'flex', gap: 8 }}>
                 <button
@@ -592,8 +605,8 @@ export default function HomePage() {
                   ← Prev
                 </button>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  {Array.from({ length: Math.min(5, data.meta.totalPages) }, (_, i) => {
-                    const p = Math.max(1, Math.min(data.meta.totalPages - 4, page - 2)) + i;
+                  {Array.from({ length: Math.min(5, data?.meta?.totalPages || 0) }, (_, i) => {
+                    const p = Math.max(1, Math.min((data?.meta?.totalPages || 1) - 4, page - 2)) + i;
                     return (
                       <button
                         key={p}
