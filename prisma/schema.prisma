@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Business {
+  id          Int      @id @default(autoincrement())
+  name        String
+  phone       String?
+  address     String?
+  city        String?
+  state       String?
+  zip         String?
+  country     String?
+  website     String?
+  email       String?
+  rating      Float?
+  reviewCount Int?
+  category    String?
+  location    String?
+  source      String?  // e.g. "yellowpages.com" or "yellowpages.in"
+  sourceUrl   String?  @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@index([category])
+  @@index([location])
+  @@index([source])
+  @@index([city])
+}
