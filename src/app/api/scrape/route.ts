@@ -14,14 +14,14 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        if (!['yellowpages.com', 'yellowpages.in', 'google-maps'].includes(source)) {
+        if (!['yellowpages.com', 'yellowpages.in', 'google-maps', 'yelp.com'].includes(source)) {
             return NextResponse.json(
-                { error: 'source must be yellowpages.com, yellowpages.in, or google-maps' },
+                { error: 'source must be yellowpages.com, yellowpages.in, google-maps, or yelp.com' },
                 { status: 400 }
             );
         }
 
-        const parsedLimit = Math.min(Math.max(parseInt(String(limit)), 1), 500);
+        const parsedLimit = Math.min(Math.max(parseInt(String(limit)), 1), 5000);
         const jobId = randomUUID();
 
         const opts: ScrapeOptions = {

@@ -27,7 +27,7 @@ model Business {
   category    String?
   location    String?
   source      String?  // e.g. "yellowpages.com" or "yellowpages.in"
-  sourceUrl   String?
+  sourceUrl   String?  @unique
   description String?
   createdAt   DateTime @default(now())
 

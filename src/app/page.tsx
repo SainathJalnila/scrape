@@ -179,20 +179,76 @@ export default function HomePage() {
     }
   };
 
-  // ---- Export CSV ----
-  const exportCSV = () => {
-    if (!data?.businesses?.length) return;
-    const cols = ['id', 'name', 'phone', 'address', 'city', 'state', 'zip', 'website', 'rating', 'category', 'location', 'source'];
-    const header = cols.join(',');
-    const rows = data.businesses.map(b =>
-      cols.map(c => JSON.stringify((b as any)[c] ?? '')).join(',')
-    );
-    const csv = [header, ...rows].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `businesses-${Date.now()}.csv`; a.click();
-    URL.revokeObjectURL(url);
+  // ---- Export Excel ----
+  const exportExcel = async () => {
+    setLoading(true);
+    try {
+      const XLSX = await import('xlsx');
+      let allBusinesses: Business[] = [];
+      let currentPage = 1;
+      let totalPages = 1;
+
+      // Fetch all pages in batches of 100
+      do {
+        const params = new URLSearchParams({
+          page: String(currentPage),
+          limit: '100',
+        });
+        if (filterCategory) params.set('category', filterCategory);
+        if (filterLocation) params.set('location', filterLocation);
+        if (filterSource) params.set('source', filterSource);
+        if (search) params.set('search', search);
+
+        const res = await fetch(`/api/businesses?${params}`);
+        const json: ApiResponse = await res.json();
+        allBusinesses = [...allBusinesses, ...json.businesses];
+        totalPages = json.meta.totalPages;
+        currentPage++;
+      } while (currentPage <= totalPages);
+
+      if (allBusinesses.length === 0) {
+        alert("No data to export");
+        return;
+      }
+
+      const worksheet = XLSX.utils.json_to_sheet(allBusinesses.map(b => ({
+        ID: b.id,
+        Name: b.name,
+        Phone: b.phone || '',
+        Address: b.address || '',
+        City: b.city || '',
+        State: b.state || '',
+        Zip: b.zip || '',
+        Website: b.website || '',
+        Rating: b.rating || '',
+        Reviews: b.reviewCount || 0,
+        Category: b.category || '',
+        Location: b.location || '',
+        Source: b.source || '',
+        "Date Added": new Date(b.createdAt).toLocaleDateString()
+      })));
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Businesses');
+
+      // Auto-size columns
+      const max_width = allBusinesses.reduce((w, r) => Math.max(w, r.name.length), 10);
+      worksheet['!cols'] = [{ wch: max_width + 5 }];
+
+      const wbout = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+      const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `businesses-export-${Date.now()}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Export failed:", e);
+      alert("Export failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const progressPct = jobProgress ? Math.min(100, Math.round((jobProgress.saved / Math.max(jobProgress.total, 1)) * 100)) : 0;
@@ -294,7 +350,14 @@ export default function HomePage() {
                   <option value="100">100 records</option>
                   <option value="200">200 records</option>
                   <option value="500">500 records</option>
+                  <option value="5000">5000 records</option>
                 </select>
+                {parseInt(limit) > 200 && (
+                  <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6, color: 'var(--accent-light)', fontSize: 11, fontWeight: 600 }}>
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', animation: 'pulse 2s infinite' }} />
+                    Pro Scaling Active (Grid Search & Rotation)
+                  </div>
+                )}
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 6 }}>
@@ -309,6 +372,7 @@ export default function HomePage() {
                   <option value="yellowpages.com">yellowpages.com (USA)</option>
                   <option value="yellowpages.in">yellowpages.in (India)</option>
                   <option value="google-maps">google.com (Google Maps)</option>
+                  <option value="yelp.com">yelp.com (Global)</option>
                 </select>
               </div>
             </div>
@@ -428,9 +492,9 @@ export default function HomePage() {
               <IconRefresh className={loading ? 'spin' : undefined} />
               Refresh
             </button>
-            <button className="btn-secondary" style={{ padding: '8px 14px', fontSize: 12 }} onClick={exportCSV}>
+            <button className="btn-secondary" style={{ padding: '8px 14px', fontSize: 12 }} onClick={exportExcel}>
               <IconDownload />
-              Export CSV
+              Export Excel
             </button>
           </div>
 
