@@ -142,7 +142,7 @@ export default function HomePage() {
     if (pollInterval.current) clearInterval(pollInterval.current);
     pollInterval.current = setInterval(async () => {
       try {
-        const res = await fetch(`/api/scrape?jobId=${id}`);
+        const res = await fetch(`/api/scrape/status?jobId=${id}`);
         if (!res.ok) {
           // On Vercel, a 404 means the memory was cleared or the job finished and instance rotated.
           if (res.status === 404) {
@@ -171,7 +171,7 @@ export default function HomePage() {
     setScraping(true);
     setJobProgress({ total: parseInt(limit), saved: 0, duplicates: 0, current: 'Initializing browser...', status: 'running' });
     try {
-      const res = await fetch('/api/scrape', {
+      const res = await fetch('/api/scrape/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category: category.trim(), location: location.trim(), limit: parseInt(limit), source }),
