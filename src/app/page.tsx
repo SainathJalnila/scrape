@@ -30,6 +30,7 @@ interface ApiResponse {
   businesses: Business[];
   meta: {
     total: number;
+    merged: number;
     page: number;
     limit: number;
     totalPages: number;
@@ -142,6 +143,15 @@ export default function HomePage() {
     pollInterval.current = setInterval(async () => {
       try {
         const res = await fetch(`/api/scrape?jobId=${id}`);
+        if (!res.ok) {
+          // On Vercel, a 404 means the memory was cleared or the job finished and instance rotated.
+          if (res.status === 404) {
+            setJobProgress(prev => prev ? { ...prev, status: 'error', current: 'Job status lost (Memory cleared on Vercel)' } : null);
+            clearInterval(pollInterval.current!);
+            setScraping(false);
+          }
+          return;
+        }
         const progress: JobProgress = await res.json();
         setJobProgress(progress);
         if (progress.status === 'done' || progress.status === 'error') {
@@ -166,6 +176,18 @@ export default function HomePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category: category.trim(), location: location.trim(), limit: parseInt(limit), source }),
       });
+
+      if (!res.ok) {
+        let errorMsg = 'Failed to start scrape';
+        try {
+          const errData = await res.json();
+          errorMsg = errData.error || errorMsg;
+        } catch (e) {
+          errorMsg = `Server error: ${res.status} ${res.statusText}. Check Vercel Root Directory settings.`;
+        }
+        throw new Error(errorMsg);
+      }
+
       const json = await res.json();
       if (json.jobId) {
         setJobId(json.jobId);
@@ -252,6 +274,16 @@ export default function HomePage() {
     }
   };
 
+  // ---- Logout ----
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/login';
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   const progressPct = jobProgress ? Math.min(100, Math.round((jobProgress.saved / Math.max(jobProgress.total, 1)) * 100)) : 0;
 
   return (
@@ -278,12 +310,39 @@ export default function HomePage() {
               <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Yellow Pages Intelligence</div>
             </div>
           </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-secondary)', fontSize: 13 }}>
               <IconDatabase />
               <span style={{ color: 'var(--accent-light)', fontWeight: 600, fontSize: 16 }}>{totalSaved.toLocaleString()}</span>
               <span>records</span>
             </div>
+            <button
+              onClick={handleLogout}
+              style={{
+                background: 'rgba(239, 68, 68, 0.1)',
+                border: '1px solid rgba(239, 68, 68, 0.2)',
+                color: '#ef4444',
+                padding: '6px 14px',
+                borderRadius: 8,
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6
+              }}
+              onMouseOver={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.2)'}
+              onMouseOut={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)'}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              Logout
+            </button>
           </div>
         </div>
       </header>
@@ -431,9 +490,10 @@ export default function HomePage() {
         </div>
 
         {/* Stats Row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16, marginBottom: 32 }}>
           {[
             { label: 'Total Records', value: data?.meta?.total?.toLocaleString() ?? '0', color: '#6366f1' },
+            { label: 'Merged', value: data?.meta?.merged?.toLocaleString() ?? '0', color: '#fbbf24' },
             { label: 'Categories', value: data?.meta?.filters?.categories?.length?.toString() ?? '0', color: '#a78bfa' },
             { label: 'Locations', value: data?.meta?.filters?.locations?.length?.toString() ?? '0', color: '#38bdf8' },
             { label: 'Sources', value: data?.meta?.filters?.sources?.length?.toString() ?? '0', color: '#10b981' },
