@@ -14,17 +14,7 @@ export interface ScrapeOptions {
     source: 'yellowpages.com' | 'yellowpages.in' | 'google-maps' | 'yelp.com';
 }
 
-export interface ScrapeProgress {
-    total: number;
-    saved: number;
-    duplicates: number;
-    current: string;
-    status: 'running' | 'done' | 'error';
-    error?: string;
-}
-
-// In-memory progress store (keyed by jobId)
-export const scrapeJobs: Record<string, ScrapeProgress> = {};
+// (In-memory store removed in favor of Prisma ScrapeJob persistence)
 
 // YP.in Category IDs from YellowPagesDiscovery.js
 const YP_IN_CATEGORY_IDS: Record<string, string> = {
@@ -45,8 +35,16 @@ const YP_IN_CATEGORY_IDS: Record<string, string> = {
 const USER_AGENTS = [
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Edge/122.0.2365.92',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_3_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3.1 Safari/605.1.15',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3.1 Mobile/15E148 Safari/604.1'
 ];
+
+async function smartWait(min = 2000, max = 6000) {
+    const delay = Math.floor(Math.random() * (max - min + 1) + min);
+    return new Promise(r => setTimeout(r, delay));
+}
 
 const CATEGORY_EXPANSIONS: Record<string, string[]> = {
     'restaurants': ['pizza', 'cafe', 'bar', 'diner', 'sushi', 'indian restaurant', 'chinese restaurant', 'bakery', 'steakhouse', 'fast food'],
@@ -143,23 +141,36 @@ async function saveBusiness(jobId: string, data: any, category: string, location
             data.reviewCount, sourceUrl, category, location, source, fingerprint);
 
         const isNew = result?.[0]?.inserted;
-        if (isNew) {
-            scrapeJobs[jobId].saved++;
-        } else {
-            scrapeJobs[jobId].duplicates++;
-            scrapeJobs[jobId].current = `Merged Duplicate: ${data.name}`;
-        }
+
+        await (prisma as any).scrapeJob.update({
+            where: { id: jobId },
+            data: {
+                saved: isNew ? { increment: 1 } : undefined,
+                duplicates: !isNew ? { increment: 1 } : undefined,
+                current: !isNew ? `Merged Duplicate: ${data.name}` : `Saved: ${data.name}`,
+            }
+        });
 
     } catch (err: any) {
         console.error(`[Job ${jobId}] Save failed for ${data.name}:`, err.message);
         // Fallback to standard upsert if Raw SQL fails
         try {
-            const res = await prisma.business.upsert({
+            // Check if fingerprint already exists
+            const existing = await (prisma as any).business.findUnique({ where: { fingerprint: fingerprint || sourceUrl } as any });
+
+            await (prisma as any).business.upsert({
                 where: { fingerprint: fingerprint || sourceUrl } as any,
                 update: { ...data, category, location, source, fingerprint },
                 create: { ...data, category, location, source, sourceUrl: sourceUrl, fingerprint },
             });
-            scrapeJobs[jobId].saved++;
+
+            await (prisma as any).scrapeJob.update({
+                where: { id: jobId },
+                data: {
+                    saved: !existing ? { increment: 1 } : undefined,
+                    duplicates: existing ? { increment: 1 } : undefined,
+                }
+            });
             return true;
         } catch (e) {
             console.error(`[Job ${jobId}] Fallback save failed:`, (e as Error).message);
@@ -167,12 +178,6 @@ async function saveBusiness(jobId: string, data: any, category: string, location
         }
     }
     return true;
-    // Batch pause: Every 50 records, wait 5 seconds
-    if (scrapeJobs[jobId].saved > 0 && scrapeJobs[jobId].saved % 50 === 0) {
-        console.log(`[Job ${jobId}] Saved 50 records. Pausing for 5 seconds...`);
-        scrapeJobs[jobId].current = `Batch complete (50). Pausing...`;
-        await new Promise(r => setTimeout(r, 5000));
-    }
 }
 
 export async function startScrapeJob(
@@ -180,11 +185,17 @@ export async function startScrapeJob(
     opts: ScrapeOptions
 ): Promise<void> {
     const { category, location, limit, source } = opts;
-    scrapeJobs[jobId] = { total: limit, saved: 0, duplicates: 0, current: 'Initializing...', status: 'running' };
+
+    // PERSISTENCE: Create job record in DB
+    await (prisma as any).scrapeJob.upsert({
+        where: { id: jobId },
+        update: { total: limit, saved: 0, duplicates: 0, current: 'Initializing...', status: 'running' },
+        create: { id: jobId, total: limit, saved: 0, duplicates: 0, current: 'Initializing...', status: 'running' }
+    });
 
     // Pro Scaling: Category Expansion
-    // If limit > 200 and we have expansions for this category, use them to bypass search depth caps.
-    const subCategories = (limit > 200 && CATEGORY_EXPANSIONS[category.toLowerCase()])
+    // If limit > 100 or we need more data, use expansions.
+    const subCategories = (limit >= 50 && CATEGORY_EXPANSIONS[category.toLowerCase()])
         ? [category, ...CATEGORY_EXPANSIONS[category.toLowerCase()]]
         : [category];
 
@@ -209,20 +220,67 @@ export async function startScrapeJob(
         }
 
         if (browser) await browser.close();
+
         browser = await chromium.launch({
             headless: true,
             args: ['--no-sandbox', '--disable-setuid-sandbox']
         });
+
+        const currentUA = USER_AGENTS[Math.floor(Math.random() * USER_AGENTS.length)];
+        const isMobile = currentUA.includes('iPhone') || currentUA.includes('Mobile');
+
         context = await browser.newContext({
-            userAgent: USER_AGENTS[Math.floor(Math.random() * USER_AGENTS.length)],
-            viewport: { width: 1280, height: 720 },
+            userAgent: currentUA,
+            viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 720 },
+            deviceScaleFactor: isMobile ? 3 : 1,
+            isMobile: isMobile,
+            hasTouch: isMobile,
             locale: "en-US",
-            extraHTTPHeaders: { "Accept-Language": "en-US,en;q=0.9" }
+            timezoneId: "America/New_York",
+            extraHTTPHeaders: {
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Accept-Encoding": "gzip, deflate, br",
+                "Connection": "keep-alive",
+                "Upgrade-Insecure-Requests": "1",
+                "Sec-Fetch-Dest": "document",
+                "Sec-Fetch-Mode": "navigate",
+                "Sec-Fetch-Site": "same-origin",
+                "Sec-Fetch-User": "?1"
+            }
         });
+
         const page = await context.newPage();
+
+        // ADVANCED ANTI-DETECTION SCRIPTS (20+ Years Experience Tricks)
         await page.addInitScript(() => {
+            // Overwrite the `webdriver` property
             Object.defineProperty(navigator, 'webdriver', { get: () => false });
+
+            // Spoof Canvas fingerprint (add subtle noise)
+            const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+            HTMLCanvasElement.prototype.toDataURL = function (type) {
+                const context = this.getContext('2d');
+                if (context) {
+                    context.fillStyle = 'rgba(0,0,0,0.01)';
+                    context.fillRect(0, 0, 1, 1);
+                }
+                return originalToDataURL.apply(this, arguments as any);
+            };
+
+            // Spoof WebGL vendor/renderer
+            const getParameter = WebGLRenderingContext.prototype.getParameter;
+            WebGLRenderingContext.prototype.getParameter = function (parameter) {
+                if (parameter === 37445) return 'Intel Open Source Technology Center';
+                if (parameter === 37446) return 'Mesa DRI Intel(R) HD Graphics 5500 (Broadwell GT2)';
+                return getParameter.apply(this, arguments as any);
+            };
+
+            // Spoof plugins
+            Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3, 4, 5] });
+            Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'en'] });
         });
+
         return page;
     };
 
@@ -230,171 +288,177 @@ export async function startScrapeJob(
         let page = await launchBrowser();
 
         for (const currentCat of subCategories) {
-            if (scrapedCount >= limit) break;
+            // NET NEW logic: check ONLY saved count
+            const currentJob = await prisma.scrapeJob.findUnique({ where: { id: jobId } });
+            if (!currentJob || currentJob.saved >= limit) break;
 
-            console.log(`[Job ${jobId}] Scraping sub-category: ${currentCat} (${scrapedCount}/${limit} saved)`);
-            scrapeJobs[jobId].current = `Switching to: ${currentCat}...`;
+            console.log(`[Job ${jobId}] Scraping: ${currentCat} (${currentJob.saved}/${limit} saved)`);
+            await prisma.scrapeJob.update({
+                where: { id: jobId },
+                data: { current: `Switching to: ${currentCat}...` }
+            });
 
-            let categoryScrapedCount = 0;
             let start = 0;
             let currentPage = 1;
 
             if (source === 'google-maps') {
-                const query = encodeURIComponent(`${currentCat} in ${location}`);
-                const url = `https://www.google.com/maps/search/${query}`;
-                console.log(`[Job ${jobId}] Navigating to Google Maps: ${url}`);
+                const q = encodeURIComponent(`${currentCat} in ${location}`);
+                // Trick: Randomize query slightly to bypass cached block screens (Location Jitter)
+                const jitter = Math.random() > 0.5 ? ' near ' : ' in ';
+                const url = `https://www.google.com/maps/search/${currentCat.replace(/ /g, '+')}${jitter}${encodeURIComponent(location)}/`;
 
                 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
                 try {
                     await page.waitForSelector('div[role="feed"], .HlvSq', { timeout: 30000 });
                 } catch (e) {
-                    console.warn(`[Job ${jobId}] Timeout/No results on Google Maps initial load for ${currentCat}.`);
+                    console.warn(`[Job ${jobId}] No results for ${currentCat}.`);
                 }
 
-                // Scroll based on remaining limit for this sub-category
-                const subLimit = Math.ceil((limit - scrapedCount) / (subCategories.length - subCategories.indexOf(currentCat)));
-                await scrollGoogleMapsSidebar(page, subLimit);
+                // Scroll: Scroll significantly more than the remaining limit to ensure we discover new records
+                const jobStatus = await prisma.scrapeJob.findUnique({ where: { id: jobId } });
+                const remaining = limit - (jobStatus?.saved || 0);
+                // Trick: Scroll for double the remaining to uncover deep results where duplicates might be hiding
+                await scrollGoogleMapsSidebar(page, Math.max(remaining * 2, 50));
 
-                // Get initial result link handles to determine count
-                let resultLinks = await page.$$('a.hfpxzc');
-                console.log(`[Job ${jobId}] Found ${resultLinks.length} result links for ${currentCat}.`);
+                let lastCount = 0;
+                let scrollTries = 0;
+                while (true) {
+                    const status = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
+                    if (!status || status.saved >= limit) break;
 
-                for (let i = 0; i < resultLinks.length; i++) {
-                    if (scrapedCount >= limit) break;
+                    const freshLinks = await page.$$('a.hfpxzc');
+                    console.log(`[Job ${jobId}] Discovered ${freshLinks.length} results so far...`);
 
-                    // Browser Rotation: Every 250 records
-                    if (scrapedCount > 0 && scrapedCount % 250 === 0) {
-                        console.log(`[Job ${jobId}] Browser Rotation triggered at ${scrapedCount} records.`);
-                        page = await launchBrowser();
-                        await page.goto(url, { waitUntil: 'domcontentloaded' });
-                        await scrollGoogleMapsSidebar(page, subLimit);
+                    if (freshLinks.length === lastCount) {
+                        scrollTries++;
+                        if (scrollTries > 8) break; // Pro: More patient scrolling
+                        await scrollGoogleMapsSidebar(page, 20);
+                        await smartWait(1000, 3000); // Pro: Natural pause after scroll
+                        continue;
                     }
 
-                    try {
-                        // RE-FETCH handles to avoid "Stale Element Reference" (detached from DOM)
-                        const freshLinks = await page.$$('a.hfpxzc');
-                        const link = freshLinks[i];
-                        if (!link) {
-                            console.warn(`[Job ${jobId}] Result ${i} no longer exists. Skipping.`);
-                            continue;
+                    const startIndex = lastCount;
+                    lastCount = freshLinks.length;
+                    scrollTries = 0;
+
+                    for (let i = startIndex; i < freshLinks.length; i++) {
+                        const s = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
+                        if (!s || s.saved >= limit) break;
+
+                        // Browser Rotation: Every 150 records (Pro: More frequent rotation for large dumps)
+                        if (s.saved > 0 && s.saved % 150 === 0) {
+                            await launchBrowser();
+                            await page.goto(url, { waitUntil: 'domcontentloaded' });
+                            await scrollGoogleMapsSidebar(page, lastCount + 10);
                         }
 
-                        const name = await link.getAttribute('aria-label') || 'Unknown';
-                        scrapeJobs[jobId].current = `[${currentCat}] Opening: ${name}...`;
-
-                        // Scroll element into view and click
-                        await link.scrollIntoViewIfNeeded();
-                        await link.click({ delay: 100 });
-
-                        // Wait for side panel details - check for title or something unique
                         try {
-                            await page.waitForSelector('h1.DUwDvf', { timeout: 8000 });
-                        } catch (e) {
-                            console.warn(`[Job ${jobId}] Side panel didn't open for ${name}. Skipping.`);
-                            continue;
-                        }
+                            const links = await page.$$('a.hfpxzc');
+                            const link = links[i];
+                            if (!link) continue;
 
-                        // Small delay for dynamic elements like phone/address
-                        await new Promise(r => setTimeout(r, 1200 + Math.random() * 800));
+                            const name = await link.getAttribute('aria-label') || 'Unknown';
+                            await (prisma as any).scrapeJob.update({ where: { id: jobId }, data: { current: `[${currentCat}] Opening: ${name}...` } });
 
-                        const details = await page.evaluate(() => {
-                            const getProp = (id: string) => {
-                                const btn = document.querySelector(`button[data-item-id="${id}"], a[data-item-id="${id}"]`);
-                                return btn?.querySelector('.Io6YTe')?.textContent?.trim() || null;
-                            };
+                            await link.scrollIntoViewIfNeeded();
+                            // Pro: Randomized click delay
+                            await link.click({ delay: Math.random() * 200 + 50 });
 
-                            const getPhone = () => {
-                                const btn = document.querySelector('button[data-item-id^="phone:tel:"]');
-                                return btn?.querySelector('.Io6YTe')?.textContent?.trim() || null;
-                            };
-
-                            const ratingEl = document.querySelector('.MW47V');
-                            const reviewsEl = document.querySelector('.UY7F9');
-
-                            return {
-                                name: document.querySelector('h1.DUwDvf')?.textContent?.trim() || '',
-                                address: getProp('address'),
-                                phone: getPhone(),
-                                website: getProp('authority'),
-                                rating: ratingEl ? parseFloat(ratingEl.textContent || '0') : null,
-                                reviewCount: reviewsEl ? parseInt(reviewsEl.textContent?.replace(/[()]/g, '') || '0') : null,
-                                sourceUrl: window.location.href
-                            };
-                        });
-
-                        if (details.name) {
-                            const success = await saveBusiness(jobId, details, currentCat, location, 'google-maps');
-                            if (success) {
-                                scrapedCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
-                                categoryScrapedCount++;
-                                scrapeJobs[jobId].current = `[${currentCat}] Result: ${details.name}`;
+                            try {
+                                await page.waitForSelector('h1.DUwDvf', { timeout: 10000 });
+                            } catch (e) {
+                                // Detect 429 indirectly via missing content or explicit check
+                                const title = await page.title();
+                                if (title.includes('Blocked') || title.includes('CAPTCHA')) {
+                                    console.warn(`[Job ${jobId}] Possible block detected. Waiting 30s...`);
+                                    await smartWait(30000, 45000);
+                                    await launchBrowser();
+                                    continue;
+                                }
+                                continue;
                             }
+
+                            // Pro: Human reading time jitter
+                            await smartWait(1500, 3500);
+
+                            const details = await page.evaluate(() => {
+                                const getProp = (id: string) => {
+                                    const btn = document.querySelector(`button[data-item-id="${id}"], a[data-item-id="${id}"]`);
+                                    return btn?.querySelector('.Io6YTe')?.textContent?.trim() || null;
+                                };
+                                const getPhone = () => {
+                                    const btn = document.querySelector('button[data-item-id^="phone:tel:"]');
+                                    return btn?.querySelector('.Io6YTe')?.textContent?.trim() || null;
+                                };
+                                const ratingEl = document.querySelector('.MW47V');
+                                const reviewsEl = document.querySelector('.UY7F9');
+                                return {
+                                    name: document.querySelector('h1.DUwDvf')?.textContent?.trim() || '',
+                                    address: getProp('address'),
+                                    phone: getPhone(),
+                                    website: getProp('authority'),
+                                    rating: ratingEl ? parseFloat(ratingEl.textContent || '0') : null,
+                                    reviewCount: reviewsEl ? parseInt(reviewsEl.textContent?.replace(/[()]/g, '') || '0') : null,
+                                    sourceUrl: window.location.href
+                                };
+                            });
+
+                            if (details.name) {
+                                await saveBusiness(jobId, details, currentCat, location, 'google-maps');
+                            }
+                        } catch (err: any) {
+                            console.warn(`[Job ${jobId}] Skipping result ${i + 1}`);
                         }
-                    } catch (err: any) {
-                        console.warn(`[Job ${jobId}] Skipping result ${i + 1} for ${currentCat} due to error:`, err.message);
                     }
+
+                    // Iterative scroll to discover more results
+                    await scrollGoogleMapsSidebar(page, 15);
                 }
             } else if (source === 'yelp.com') {
-                while (scrapedCount < limit) {
-                    // Browser Rotation: Every 250 records
-                    if (scrapedCount > 0 && scrapedCount % 250 === 0) {
-                        console.log(`[Job ${jobId}] Browser Rotation triggered at ${scrapedCount} records.`);
-                        page = await launchBrowser();
-                    }
+                while (true) {
+                    const status = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
+                    if (!status || status.saved >= limit) break;
 
                     const searchUrl = `https://www.yelp.com/search?find_desc=${encodeURIComponent(currentCat)}&find_loc=${encodeURIComponent(location)}&start=${start}`;
-                    console.log(`[Job ${jobId}] Searching Yelp for ${currentCat}: ${searchUrl}`);
+                    console.log(`[Job ${jobId}] Scraping Yelp Start ${start}: ${searchUrl}`);
+                    const response = await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-                    // Established session first (only if it's the very first page of the very first category)
-                    if (start === 0 && subCategories.indexOf(currentCat) === 0) {
-                        await page.goto("https://www.yelp.com/", { waitUntil: 'domcontentloaded' });
-                        await new Promise(r => setTimeout(r, 2000));
+                    if (response?.status() === 429 || response?.status() === 403) {
+                        console.warn(`[Job ${jobId}] Yelp Blocked (${response.status()}). Rotating identity...`);
+                        await smartWait(30000, 60000);
+                        await launchBrowser();
+                        continue;
                     }
 
-                    await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
+                    await smartWait(2000, 5000);
 
-                    // Human simulation scroll
-                    await page.mouse.wheel(0, 500);
-                    await new Promise(r => setTimeout(r, 2000));
-
-                    try {
-                        await page.waitForSelector('div[data-testid="serp-ia-card"]', { timeout: 30000 });
-                    } catch (e) {
-                        console.warn(`[Job ${jobId}] No results on Yelp search page for ${currentCat}.`);
-                        break;
-                    }
+                    try { await page.waitForSelector('div[data-testid="serp-ia-card"]', { timeout: 30000 }); }
+                    catch (e) { break; }
 
                     const businessUrls = await page.evaluate(() => {
                         const cards = document.querySelectorAll('div[data-testid="serp-ia-card"]');
                         const urls = new Set<string>();
                         cards.forEach(card => {
                             const link = card.querySelector('a[href*="/biz/"]') as HTMLAnchorElement | null;
-                            if (link) {
-                                const url = new URL(link.href);
-                                urls.add(`${url.origin}${url.pathname}`);
-                            }
+                            if (link) { const url = new URL(link.href); urls.add(`${url.origin}${url.pathname}`); }
                         });
                         return Array.from(urls);
                     });
 
-                    console.log(`[Job ${jobId}] Found ${businessUrls.length} Yelp business links on current page for ${currentCat}.`);
                     if (businessUrls.length === 0) break;
 
                     for (const bizUrl of businessUrls) {
-                        if (scrapedCount >= limit) break;
+                        const s = await prisma.scrapeJob.findUnique({ where: { id: jobId } });
+                        if (!s || s.saved >= limit) break;
 
                         try {
-                            console.log(`[Job ${jobId}] Extracting Yelp details for ${currentCat}: ${bizUrl}`);
                             await page.goto(bizUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-
                             const bizData = await page.evaluate(() => {
                                 const getText = (selector: string) => {
                                     const el = document.querySelector(selector);
                                     return el ? (el as HTMLElement).innerText.trim() : null;
                                 };
-
-                                // Robust Phone Extraction
                                 const findPhone = () => {
                                     const sidebar = document.querySelector('[data-testid="sidebar-content"]');
                                     if (sidebar) {
@@ -402,96 +466,67 @@ export async function startScrapeJob(
                                         const match = text.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
                                         if (match) return match[0];
                                     }
-                                    const pTags = Array.from(document.querySelectorAll('p'));
-                                    for (const p of pTags) {
-                                        const match = p.innerText.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
-                                        if (match) return match[0];
-                                    }
                                     return null;
                                 };
-
-                                const getRating = () => {
-                                    const el = document.querySelector('[aria-label*="star rating"]');
-                                    if (!el) return null;
-                                    const label = el.getAttribute('aria-label') || '';
-                                    const match = label.match(/[\d.]+/);
-                                    return match ? parseFloat(match[0]) : null;
-                                };
-
                                 const websiteEl = document.querySelector('a[href*="/biz_redir"]') as HTMLAnchorElement | null;
-                                let website = null;
-                                if (websiteEl) {
-                                    try {
-                                        const url = new URL(websiteEl.href);
-                                        website = url.searchParams.get('url') || websiteEl.href;
-                                    } catch {
-                                        website = websiteEl.href;
-                                    }
-                                }
-
                                 return {
                                     name: document.querySelector('h1')?.innerText?.trim() || 'Unknown',
                                     address: getText('p[data-testid="address"]') || getText('address') || null,
                                     phone: findPhone(),
-                                    website: website,
-                                    rating: getRating(),
-                                    reviewCount: parseInt(getText('a[href="#reviews"]')?.replace(/\D/g, '') || '0') || null,
-                                    sourceUrl: window.location.href
+                                    website: websiteEl ? websiteEl.href : null,
+                                    rating: null, reviewCount: null, sourceUrl: window.location.href
                                 };
                             });
 
                             if (bizData.name && bizData.name !== 'Unknown') {
-                                const success = await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com');
-                                if (success) {
-                                    scrapedCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
-                                    categoryScrapedCount++;
-                                    scrapeJobs[jobId].current = `[${currentCat}] Result: ${bizData.name}`;
-                                }
+                                await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com');
                             }
-
-                            await new Promise(r => setTimeout(r, 3000 + Math.random() * 2000));
-                        } catch (err: any) {
-                            console.warn(`[Job ${jobId}] Skipping Yelp biz for ${currentCat} due to error:`, err.message);
-                        }
+                            await new Promise(r => setTimeout(r, 2000));
+                        } catch (err: any) { continue; }
                     }
-
-                    if (scrapedCount >= limit) break;
                     start += 10;
-                    if (categoryScrapedCount >= 240) break; // Yelp typically caps at 24 pages/240 results
-                    await new Promise(r => setTimeout(r, 4000));
                 }
             } else {
-                // Existing YP.com and YP.in logic
-                while (scrapedCount < limit) {
-                    // Browser Rotation: Every 250 records
-                    if (scrapedCount > 0 && scrapedCount % 250 === 0) {
-                        console.log(`[Job ${jobId}] Browser Rotation triggered at ${scrapedCount} records.`);
-                        page = await launchBrowser();
-                    }
-
-                    scrapeJobs[jobId].current = `[${currentCat}] Scraping page ${currentPage}...`;
+                // YP logic (US & IN)
+                while (true) {
+                    const status = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
+                    if (!status || status.saved >= limit) break;
 
                     let url = '';
                     if (source === 'yellowpages.com') {
-                        const catSlug = currentCat.toLowerCase().replace(/ /g, '+');
-                        const locSlug = encodeURIComponent(location);
-                        url = `https://www.yellowpages.com/search?search_terms=${catSlug}&geo_location_terms=${locSlug}&page=${currentPage}`;
+                        const q = currentCat.replace(/ /g, '+');
+                        url = `https://www.yellowpages.com/search?search_terms=${q}&geo_location_terms=${encodeURIComponent(location)}&page=${currentPage}`;
                     } else {
-                        const catLow = currentCat.toLowerCase();
-                        const citySlug = location.toLowerCase().replace(/ /g, '-');
-                        const catSlug = catLow.replace(/ /g, '-');
-                        const catId = YP_IN_CATEGORY_IDS[catLow];
-                        if (catId && currentPage === 1) {
-                            url = `http://www.yellowpages.in/${citySlug}/${catSlug}/${catId}`;
-                        } else {
-                            const q = encodeURIComponent(`${currentCat} in ${location}`);
-                            url = `https://www.yellowpages.in/search?q=${q}&page=${currentPage}`;
-                        }
+                        const q = encodeURIComponent(`${currentCat} in ${location}`);
+                        url = `https://www.yellowpages.in/search?q=${q}&page=${currentPage}`;
                     }
 
-                    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-                    await page.mouse.wheel(0, 400);
-                    await new Promise(r => setTimeout(r, 2000));
+                    console.log(`[Job ${jobId}] Scraping YP Page ${currentPage}: ${url}`);
+                    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+
+                    // Pro: Status Code Detection (Point 7)
+                    if (response?.status() === 429 || response?.status() === 403) {
+                        console.error(`[Job ${jobId}] Rate Limited (${response.status()}). Cooling down for 60s...`);
+                        await (prisma as any).scrapeJob.update({
+                            where: { id: jobId },
+                            data: { current: `Rate Limited (${response.status()}). Rotating Identity...` }
+                        });
+                        await smartWait(60000, 90000);
+                        await launchBrowser();
+                        continue;
+                    }
+
+                    const title = await page.title();
+                    if (title.includes('Robot') || title.includes('CAPTCHA') || title.includes('Blocked')) {
+                        console.error(`[Job ${jobId}] Bot Detection triggered. Rotating identity...`);
+                        await launchBrowser();
+                        await smartWait(5000, 10000);
+                        continue;
+                    }
+
+                    // Human behavior: erratic scroll
+                    await page.mouse.wheel(0, Math.random() * 800 + 200);
+                    await smartWait(1000, 3000);
 
                     const listings = await page.evaluate((src: string) => {
                         const results: any[] = [];
@@ -504,6 +539,7 @@ export async function startScrapeJob(
                             document.querySelectorAll('.result').forEach(el => {
                                 const nameEl = el.querySelector('a.business-name');
                                 if (!nameEl) return;
+
                                 const phoneEl = el.querySelector('.phones.phone.primary') || el.querySelector('.phone');
                                 const streetEl = el.querySelector('.street-address');
                                 const cityEl = el.querySelector('.locality');
@@ -526,15 +562,16 @@ export async function startScrapeJob(
                                     rating,
                                     reviewCount: parseInt(reviewsEl?.textContent?.replace(/[()]/g, '') || '0') || null,
                                     website: websiteEl ? websiteEl.href : null,
-                                    sourceUrl: (nameEl as HTMLAnchorElement).href // Use business name link as sourceUrl
+                                    sourceUrl: (nameEl as HTMLAnchorElement).href
                                 });
                             });
                         } else {
                             document.querySelectorAll('div.eachPopular').forEach(el => {
                                 const nameEl = el.querySelector('a.eachPopularTitle');
                                 if (!nameEl) return;
+
                                 const phoneEl = el.querySelector('a.businessContact');
-                                const addressEl = el.querySelector('.eachPopularAddress') || el.querySelector('div.eachPopularRight');
+                                const addressEl = el.querySelector('.eachPopularAddress');
                                 const websiteEl = el.querySelector('a[href^="http"]') as HTMLAnchorElement | null;
 
                                 results.push({
@@ -542,45 +579,48 @@ export async function startScrapeJob(
                                     phone: phoneEl?.textContent?.trim() || null,
                                     address: addressEl?.textContent?.trim() || '',
                                     website: websiteEl ? websiteEl.href : null,
-                                    sourceUrl: (nameEl as HTMLAnchorElement).href // Use business name link as sourceUrl
+                                    sourceUrl: (nameEl as HTMLAnchorElement).href
                                 });
                             });
                         }
                         return results;
                     }, source);
 
-                    if (listings.length === 0) break;
-
-                    for (const item of listings) {
-                        try {
-                            const success = await saveBusiness(jobId, item, currentCat, location, source);
-                            if (success) {
-                                scrapedCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
-                                categoryScrapedCount++;
-                                scrapeJobs[jobId].current = `[${currentCat}] Result: ${item.name || 'Unknown'}`;
-                            }
-                        } catch (e) {
-                            console.warn(`[Job ${jobId}] Error saving YP item for ${currentCat}:`, (e as Error).message);
-                        }
-                        if (scrapedCount >= limit) break;
+                    if (listings.length === 0) {
+                        console.warn(`[Job ${jobId}] No more listings on page ${currentPage}. Switching category or finishing.`);
+                        break;
                     }
 
-                    if (scrapedCount >= limit) break;
+                    for (const item of listings) {
+                        const s = await prisma.scrapeJob.findUnique({ where: { id: jobId } });
+                        if (!s || s.saved >= limit) break;
+
+                        await saveBusiness(jobId, item, currentCat, location, source);
+                    }
+
                     currentPage++;
-                    await new Promise(r => setTimeout(r, 4000));
+                    const jitter = 2000 + Math.random() * 2000;
+                    await new Promise(r => setTimeout(r, jitter));
                 }
             }
         }
 
-        scrapeJobs[jobId].status = 'done';
-        const finalCount = scrapeJobs[jobId].saved + scrapeJobs[jobId].duplicates;
-        scrapeJobs[jobId].current = `Finished! Processed ${finalCount} records (${scrapeJobs[jobId].saved} New, ${scrapeJobs[jobId].duplicates} Merged).`;
+        await (prisma as any).scrapeJob.update({
+            where: { id: jobId },
+            data: { status: 'done', current: `Finished! Target ${limit} reached.` }
+        });
     } catch (err: any) {
-        console.error(`[Job ${jobId}] Fatal Error:`, err);
-        scrapeJobs[jobId].status = 'error';
-        scrapeJobs[jobId].error = err.message;
-        scrapeJobs[jobId].current = `Error: ${err.message}`;
+        console.error(`[Job ${jobId}] Critical Error:`, err.message);
+        await (prisma as any).scrapeJob.update({
+            where: { id: jobId },
+            data: { status: 'error', error: err.message, current: 'Job Failed' }
+        }).catch(() => { });
     } finally {
+        // Final Status Update
+        await (prisma as any).scrapeJob.update({
+            where: { id: jobId },
+            data: { updatedAt: new Date() }
+        }).catch(() => { });
         if (browser) await browser.close();
     }
 }

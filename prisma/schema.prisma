@@ -28,8 +28,7 @@ model Business {
   location    String?
   source      String?  // e.g. "yellowpages.com" or "yellowpages.in"
   sourceUrl   String?  @unique
-  fingerprint String?  @unique
-  description String?
+  fingerprint String   @unique // name_phone
   createdAt   DateTime @default(now())
 
   @@index([category])
@@ -37,4 +36,16 @@ model Business {
   @@index([source])
   @@index([city])
   @@index([fingerprint])
+}
+
+model ScrapeJob {
+  id          String   @id // jobId
+  total       Int
+  saved       Int      @default(0)
+  duplicates  Int      @default(0)
+  current     String?
+  status      String   // running, done, error
+  error       String?
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
 }
