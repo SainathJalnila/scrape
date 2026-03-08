@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { decrypt, AUTH_COOKIE_NAME } from "@/lib/auth";
 
 // 1. Define which routes are protected
-const protectedRoutes = ["/", "/api/scrape", "/api/businesses"];
+const protectedRoutes = ["/", "/api/scrape/start", "/api/scrape/status", "/api/businesses"];
 const publicRoutes = ["/login", "/api/auth/login"];
 
 export default async function middleware(req: NextRequest) {
