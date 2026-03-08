@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
     'playwright-core',
     'playwright-extra',
     'puppeteer-extra-plugin-user-preferences',
-    'puppeteer-extra-plugin'
+    'puppeteer-extra-plugin',
+    'merge-deep',
+    'clone-deep',
+    'is-plain-object'
   ],
   experimental: {
     serverActions: {

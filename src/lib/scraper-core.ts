@@ -3,15 +3,9 @@
 // Added: Duplicate prevention (upsert-on-sourceUrl) and Batch Pause (every 50 records).
 
 import { prisma } from './prisma';
-import { chromium as pwChromium, Page } from 'playwright';
-import { addExtra } from 'playwright-extra';
-const StealthPlugin = require('puppeteer-extra-plugin-stealth');
-const UserPreferencesPlugin = require('puppeteer-extra-plugin-user-preferences');
+import type { Page } from 'playwright';
 
-// Apply stealth plugin using explicit addExtra and dependency registration
-const chromium = addExtra(pwChromium);
-chromium.use(UserPreferencesPlugin());
-chromium.use(StealthPlugin());
+let chromium: any = null;
 
 export interface ScrapeOptions {
     category: string;
@@ -63,7 +57,7 @@ const CATEGORY_EXPANSIONS: Record<string, string[]> = {
     'home services': ['cleaning service', 'landscaping', 'pest control', 'roofing', 'hvac repair', 'painting', 'moving company'],
 };
 
-async function scrollGoogleMapsSidebar(page: Page, limit: number) {
+async function scrollGoogleMapsSidebar(page: any, limit: number) {
     console.log(`[Google Maps] Scrolling sidebar to find approx ${limit} results...`);
     const sidebarSelector = 'div[role="feed"]';
 
@@ -75,7 +69,7 @@ async function scrollGoogleMapsSidebar(page: Page, limit: number) {
         let noChangeCount = 0;
 
         while (foundCount < limit && noChangeCount < 5) {
-            foundCount = await page.evaluate((sel) => {
+            foundCount = await page.evaluate((sel: string) => {
                 return document.querySelectorAll(`${sel} > div:not([style*="display: none"]) a.hfpxzc`).length;
             }, sidebarSelector);
 
@@ -87,7 +81,7 @@ async function scrollGoogleMapsSidebar(page: Page, limit: number) {
             prevCount = foundCount;
 
             // Scroll down
-            await page.evaluate((sel) => {
+            await page.evaluate((sel: string) => {
                 const sidebar = document.querySelector(sel);
                 if (sidebar) sidebar.scrollTop = sidebar.scrollHeight;
             }, sidebarSelector);
@@ -199,6 +193,21 @@ export async function startScrapeJob(
     let scrapedCount = 0;
 
     const launchBrowser = async () => {
+        if (!chromium) {
+            console.log('[Scraper] Lazy loading Playwright and Stealth plugins...');
+            const { chromium: pwChromium } = await import('playwright');
+            const { addExtra } = await import('playwright-extra');
+            const StealthModule = await import('puppeteer-extra-plugin-stealth');
+            const Stealth = StealthModule.default || StealthModule;
+
+            const UserPrefsModule = await import('puppeteer-extra-plugin-user-preferences');
+            const UserPreferences = UserPrefsModule.default || UserPrefsModule;
+
+            chromium = addExtra(pwChromium);
+            chromium.use(Stealth());
+            chromium.use(UserPreferences());
+        }
+
         if (browser) await browser.close();
         browser = await chromium.launch({
             headless: true,
