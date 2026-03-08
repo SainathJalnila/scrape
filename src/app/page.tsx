@@ -590,7 +590,7 @@ export default function HomePage() {
           </div>
 
           {/* Pagination */}
-          {data?.meta?.totalPages > 1 && (
+          {(data?.meta?.totalPages || 0) > 1 && (
             <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, data?.meta?.total || 0)} of {(data?.meta?.total || 0).toLocaleString()} results
@@ -627,8 +627,8 @@ export default function HomePage() {
                 <button
                   className="btn-secondary"
                   style={{ padding: '6px 12px', fontSize: 12 }}
-                  onClick={() => setPage(p => Math.min(data.meta.totalPages, p + 1))}
-                  disabled={page === data.meta.totalPages}
+                  onClick={() => setPage(p => Math.min(data?.meta?.totalPages || 0, p + 1))}
+                  disabled={page === (data?.meta?.totalPages || 0)}
                 >
                   Next →
                 </button>
