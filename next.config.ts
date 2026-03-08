@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     'clone-deep',
     'is-plain-object'
   ],
+  output: 'standalone',
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',
