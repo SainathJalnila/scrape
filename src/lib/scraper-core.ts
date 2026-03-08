@@ -142,7 +142,7 @@ async function saveBusiness(jobId: string, data: any, category: string, location
 
         const isNew = result?.[0]?.inserted;
 
-        await prisma.scrapeJob.update({
+        await (prisma as any).scrapeJob.update({
             where: { id: jobId },
             data: {
                 saved: isNew ? { increment: 1 } : undefined,
@@ -156,15 +156,15 @@ async function saveBusiness(jobId: string, data: any, category: string, location
         // Fallback to standard upsert if Raw SQL fails
         try {
             // Check if fingerprint already exists
-            const existing = await prisma.business.findUnique({ where: { fingerprint: fingerprint || sourceUrl } as any });
+            const existing = await (prisma as any).business.findUnique({ where: { fingerprint: fingerprint || sourceUrl } as any });
 
-            await prisma.business.upsert({
+            await (prisma as any).business.upsert({
                 where: { fingerprint: fingerprint || sourceUrl } as any,
                 update: { ...data, category, location, source, fingerprint },
                 create: { ...data, category, location, source, sourceUrl: sourceUrl, fingerprint },
             });
 
-            await prisma.scrapeJob.update({
+            await (prisma as any).scrapeJob.update({
                 where: { id: jobId },
                 data: {
                     saved: !existing ? { increment: 1 } : undefined,
@@ -187,7 +187,7 @@ export async function startScrapeJob(
     const { category, location, limit, source } = opts;
 
     // PERSISTENCE: Create job record in DB
-    await prisma.scrapeJob.upsert({
+    await (prisma as any).scrapeJob.upsert({
         where: { id: jobId },
         update: { total: limit, saved: 0, duplicates: 0, current: 'Initializing...', status: 'running' },
         create: { id: jobId, total: limit, saved: 0, duplicates: 0, current: 'Initializing...', status: 'running' }
@@ -605,17 +605,22 @@ export async function startScrapeJob(
             }
         }
 
-        await prisma.scrapeJob.update({
+        await (prisma as any).scrapeJob.update({
             where: { id: jobId },
-            data: { status: 'done', current: 'Finished!' }
+            data: { status: 'done', current: `Finished! Target ${limit} reached.` }
         });
     } catch (err: any) {
-        console.error(`[Job ${jobId}] Fatal Error:`, err);
-        await prisma.scrapeJob.update({
+        console.error(`[Job ${jobId}] Critical Error:`, err.message);
+        await (prisma as any).scrapeJob.update({
             where: { id: jobId },
-            data: { status: 'error', error: err.message, current: `Error: ${err.message}` }
-        });
+            data: { status: 'error', error: err.message, current: 'Job Failed' }
+        }).catch(() => { });
     } finally {
+        // Final Status Update
+        await (prisma as any).scrapeJob.update({
+            where: { id: jobId },
+            data: { updatedAt: new Date() }
+        }).catch(() => { });
         if (browser) await browser.close();
     }
 }
