@@ -28,6 +28,7 @@ model Business {
   location    String?
   source      String?  // e.g. "yellowpages.com" or "yellowpages.in"
   sourceUrl   String?  @unique
+  fingerprint String?  @unique
   description String?
   createdAt   DateTime @default(now())
 
@@ -35,4 +36,5 @@ model Business {
   @@index([location])
   @@index([source])
   @@index([city])
+  @@index([fingerprint])
 }
