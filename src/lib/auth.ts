@@ -46,7 +46,7 @@ export async function login(formData: FormData) {
             cookieStore.set(AUTH_COOKIE_NAME, session, {
                 expires,
                 httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
+                secure: false, // Changed from true to allow HTTP access via IP
                 sameSite: 'lax',
                 path: '/'
             });
@@ -58,7 +58,12 @@ export async function login(formData: FormData) {
             const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
             const session = await encrypt({ email, expires });
             const cookieStore = await cookies();
-            cookieStore.set(AUTH_COOKIE_NAME, session, { expires, httpOnly: true, path: '/' });
+            cookieStore.set(AUTH_COOKIE_NAME, session, {
+                expires,
+                httpOnly: true,
+                secure: false, // Changed from true to allow HTTP access via IP
+                path: '/'
+            });
             return true;
         }
     }
@@ -90,7 +95,7 @@ export async function updateSession(request: NextRequest) {
         value: await encrypt(parsed),
         httpOnly: true,
         expires: parsed.expires,
-        secure: process.env.NODE_ENV === 'production',
+        secure: false, // Changed from true to allow HTTP access via IP
         sameSite: 'lax',
         path: '/'
     });
