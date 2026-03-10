@@ -5,7 +5,7 @@ import { prisma } from "./prisma";
 import * as bcrypt from "bcryptjs";
 
 const SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "fallback_secret_for_dev_only_change_in_prod"
+    process.env.AUTH_SECRET || process.env.JWT_SECRET || "fallback_secret_for_dev_only_change_in_prod"
 );
 
 export const AUTH_COOKIE_NAME = "authToken";
