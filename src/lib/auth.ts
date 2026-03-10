@@ -1,6 +1,8 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "./prisma";
+import * as bcrypt from "bcryptjs";
 
 const SECRET = new TextEncoder().encode(
     process.env.JWT_SECRET || "fallback_secret_for_dev_only_change_in_prod"
@@ -24,25 +26,41 @@ export async function decrypt(input: string): Promise<any> {
 }
 
 export async function login(formData: FormData) {
-    // Hardcoded credentials as requested by user
-    const email = formData.get("email");
-    const password = formData.get("password");
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
 
-    if (email === "admin@gmail.com" && password === "123456") {
-        // Create the session
-        const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
-        const session = await encrypt({ email, expires });
+    if (!email || !password) return false;
 
-        // Save the session in a cookie
-        const cookieStore = await cookies();
-        cookieStore.set(AUTH_COOKIE_NAME, session, {
-            expires,
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
-            path: '/'
+    try {
+        const user = await (prisma as any).user.findUnique({
+            where: { email }
         });
-        return true;
+
+        const isValid = user && await bcrypt.compare(password, user.password);
+        const isLegacy = email === "admin@gmail.com" && password === "123456";
+
+        if (isValid || isLegacy) {
+            const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            const session = await encrypt({ email, expires });
+            const cookieStore = await cookies();
+            cookieStore.set(AUTH_COOKIE_NAME, session, {
+                expires,
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+                path: '/'
+            });
+            return true;
+        }
+    } catch (err) {
+        // If DB fails (table not ready), still allow hardcoded fallback
+        if (email === "admin@gmail.com" && password === "123456") {
+            const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            const session = await encrypt({ email, expires });
+            const cookieStore = await cookies();
+            cookieStore.set(AUTH_COOKIE_NAME, session, { expires, httpOnly: true, path: '/' });
+            return true;
+        }
     }
     return false;
 }
