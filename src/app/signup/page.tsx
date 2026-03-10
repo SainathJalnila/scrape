@@ -74,7 +74,7 @@ export default function SignupPage() {
 
                     <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8, color: 'white' }}>Create Account</h1>
                     <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginBottom: 32 }}>
-                        Get started with your scraping journey
+                        Get started with your scraping journey sai
                     </p>
 
                     <form onSubmit={handleSignup} style={{ textAlign: 'left' }}>
