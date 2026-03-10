@@ -24,14 +24,17 @@ export default async function middleware(req: NextRequest) {
 
     // 3. Redirect to /login if the user is not authenticated
     if (isProtectedRoute && !session) {
+        console.log("Middleware: No session, redirecting to /login", { path });
         return NextResponse.redirect(new URL("/login", req.nextUrl));
     }
 
     // 4. Redirect to / if the user is authenticated and trying to access login
     if (isPublicRoute && session && !req.nextUrl.pathname.startsWith("/api/auth")) {
+        console.log("Middleware: Session exists, redirecting to /", { path });
         return NextResponse.redirect(new URL("/", req.nextUrl));
     }
 
+    console.log("Middleware: Proceeding to", { path, hasSession: !!session });
     return NextResponse.next();
 }
 

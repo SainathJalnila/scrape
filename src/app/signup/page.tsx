@@ -34,10 +34,12 @@ export default function SignupPage() {
                 router.push('/');
                 router.refresh();
             } else {
+                console.log(res);
                 const data = await res.json();
                 setError(data.error || 'Signup failed');
             }
         } catch (err) {
+
             setError('An error occurred. Please try again.');
         } finally {
             setLoading(false);
