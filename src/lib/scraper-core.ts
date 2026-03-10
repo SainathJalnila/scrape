@@ -366,16 +366,18 @@ export async function startScrapeJob(
                             await link.click({ delay: Math.random() * 200 + 50 });
 
                             try {
-                                await page.waitForSelector('h1.DUwDvf', { timeout: 10000 });
+                                await page.waitForSelector('h1.DUwDvf, .fontTitleLarge', { timeout: 10000 });
                             } catch (e) {
                                 // Detect 429 indirectly via missing content or explicit check
                                 const title = await page.title();
                                 if (title.includes('Blocked') || title.includes('CAPTCHA')) {
                                     console.warn(`[Job ${jobId}] Possible block detected. Waiting 30s...`);
+                                    await (prisma as any).scrapeJob.update({ where: { id: jobId }, data: { current: 'Blocked (429). Cooling down...' } });
                                     await smartWait(30000, 45000);
                                     await launchBrowser();
                                     continue;
                                 }
+                                await (prisma as any).scrapeJob.update({ where: { id: jobId }, data: { current: `Skipped (No detail): ${name}` } });
                                 continue;
                             }
 
@@ -383,19 +385,26 @@ export async function startScrapeJob(
                             await smartWait(1500, 3500);
 
                             const details = await page.evaluate(() => {
-                                const getProp = (id: string) => {
-                                    const btn = document.querySelector(`button[data-item-id="${id}"], a[data-item-id="${id}"]`);
-                                    return btn?.querySelector('.Io6YTe')?.textContent?.trim() || null;
+                                const getProp = (id: string | string[]) => {
+                                    const ids = Array.isArray(id) ? id : [id];
+                                    for (const i of ids) {
+                                        const btn = document.querySelector(`button[data-item-id="${i}"], a[data-item-id="${i}"], [data-item-id="${i}"]`);
+                                        const text = btn?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim();
+                                        if (text) return text;
+                                    }
+                                    return null;
                                 };
                                 const getPhone = () => {
-                                    const btn = document.querySelector('button[data-item-id^="phone:tel:"]');
-                                    return btn?.querySelector('.Io6YTe')?.textContent?.trim() || null;
+                                    const btn = document.querySelector('button[data-item-id^="phone:tel:"], a[data-item-id^="phone:tel:"]');
+                                    return btn?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim() || null;
                                 };
-                                const ratingEl = document.querySelector('.MW47V');
-                                const reviewsEl = document.querySelector('.UY7F9');
+                                const titleEl = document.querySelector('h1.DUwDvf, .fontTitleLarge');
+                                const ratingEl = document.querySelector('.MW47V, .fontBodyMedium span[aria-label*="stars"]');
+                                const reviewsEl = document.querySelector('.UY7F9, [aria-label*="reviews"]');
+
                                 return {
-                                    name: document.querySelector('h1.DUwDvf')?.textContent?.trim() || '',
-                                    address: getProp('address'),
+                                    name: titleEl?.textContent?.trim() || '',
+                                    address: getProp(['address', 'oloc']),
                                     phone: getPhone(),
                                     website: getProp('authority'),
                                     rating: ratingEl ? parseFloat(ratingEl.textContent || '0') : null,
@@ -406,6 +415,8 @@ export async function startScrapeJob(
 
                             if (details.name) {
                                 await saveBusiness(jobId, details, currentCat, location, 'google-maps');
+                            } else {
+                                await (prisma as any).scrapeJob.update({ where: { id: jobId }, data: { current: `Failed extraction: ${name}` } });
                             }
                         } catch (err: any) {
                             console.warn(`[Job ${jobId}] Skipping result ${i + 1}`);
