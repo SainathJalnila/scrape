@@ -462,106 +462,160 @@ async function startScrapeJob(
                     }
                 }
 
-                // HIGH PERFORMANCE: Parallel extraction worker pool for Google Maps
-                const processedIds = new Set<string>();
+
+                // CORE APPROACH: Collect URLs from sidebar, navigate directly to each
+                // This avoids ALL stale-element, DOM-reorder, and click-navigation bugs.
+                const processedUrls = new Set<string>();
                 let resultBatch: any[] = [];
-                const BATCH_SIZE = 5;
+                const BATCH_SIZE = 10;
+                let noProgressCount = 0;
 
                 while (true) {
                     const status = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
                     if (!status || status.saved >= limit || status.status === 'cancelled') break;
 
-                    // Stable extraction: identify items by data-result-id
-                    const items = await page.evaluate(() => {
-                        const links = document.querySelectorAll('a.hfpxzc');
-                        return Array.from(links).map(link => {
-                            const parent = link.closest('[data-result-id]');
-                            return {
-                                id: parent?.getAttribute('data-result-id') || link.getAttribute('href'),
-                                name: link.getAttribute('aria-label') || 'Unknown',
-                                index: Array.from(document.querySelectorAll('a.hfpxzc')).indexOf(link as HTMLAnchorElement)
-                            };
-                        });
-                    });
-
-                    // Find items not yet processed
-                    const unprocessed = items.filter((item: { id: string; name: string; index: number }) => !processedIds.has(item.id));
-
-                    if (unprocessed.length === 0) {
-                        // All visible items done — scroll to load more
-                        const prevCount = items.length;
-                        await scrollGoogleMapsSidebar(page, processedIds.size + 20, jobId);
-                        const newCount = await page.$$eval('a.hfpxzc', (els: any[]) => els.length);
-                        if (newCount <= prevCount) {
-                            console.log(`[Job ${jobId}] No more new results after scroll. Moving on.`);
-                            break;
-                        }
-                        continue; // Re-evaluate with newly loaded items
+                    // Step 1: Make sure we're back on the search results page
+                    const isOnResults = await page.$('a.hfpxzc').catch(() => null);
+                    if (!isOnResults) {
+                        // Navigate back to the search if we drifted to a detail page
+                        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+                        await page.waitForSelector('a.hfpxzc', { timeout: 15000 }).catch(() => {});
                     }
 
-                    for (const item of unprocessed) {
+                    // Step 2: Collect all visible business URLs from the sidebar
+                    const allUrls: { href: string; name: string }[] = await page.evaluate(() => {
+                        const links = document.querySelectorAll('a.hfpxzc');
+                        return Array.from(links).map(link => ({
+                            href: (link as HTMLAnchorElement).href,
+                            name: link.getAttribute('aria-label') || 'Unknown'
+                        })).filter(item => item.href && item.href.includes('google.com/maps'));
+                    });
+
+                    // Step 3: Filter to only new URLs we haven't processed yet
+                    const newUrls = allUrls.filter(item => !processedUrls.has(item.href));
+
+                    if (newUrls.length === 0) {
+                        // All visible results processed — try scrolling to load more
+                        const prevCount = allUrls.length;
+                        console.log(`[Job ${jobId}] All ${prevCount} visible results collected. Scrolling...`);
+                        await scrollGoogleMapsSidebar(page, processedUrls.size + 20, jobId);
+                        await new Promise(r => setTimeout(r, 1500));
+                        const newCount = await page.$$eval('a.hfpxzc', (els: any[]) => els.length);
+                        if (newCount <= prevCount) {
+                            noProgressCount++;
+                            if (noProgressCount >= 3) {
+                                console.log(`[Job ${jobId}] Scroll exhausted. No more results.`);
+                                break;
+                            }
+                        } else {
+                            noProgressCount = 0;
+                        }
+                        continue;
+                    }
+
+                    noProgressCount = 0;
+
+                    // Step 4: Navigate to each URL directly and extract data
+                    for (const item of newUrls) {
                         const s = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
                         if (!s || s.saved + resultBatch.length >= limit || s.status === 'cancelled') break;
 
-                        // Always mark as processed to avoid spin-looping
-                        processedIds.add(item.id as string);
+                        // Mark URL as processed BEFORE attempting (prevents spin-loop on failure)
+                        processedUrls.add(item.href);
 
                         try {
-                            const link = (await page.$$('a.hfpxzc'))[item.index];
-                            if (!link) continue;
-
                             await (prisma as any).scrapeJob.update({
                                 where: { id: jobId },
-                                data: { current: `[${currentCat}] Opening: ${item.name}...` }
+                                data: { current: `[${currentCat}] Visiting: ${item.name}...` }
                             });
 
-                            await link.click({ delay: Math.random() * 100 + 50 });
-                            await page.waitForSelector('h1.DUwDvf, [role="main"] h1', { timeout: 10000 }).catch(() => { });
+                            // Navigate directly to the business URL — no clicking, no DOM race conditions
+                            await page.goto(item.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
+
+                            // Wait for the business title to confirm full load
+                            const titleVisible = await page.waitForSelector('h1.DUwDvf, [role="main"] h1', { timeout: 12000 })
+                                .catch(() => null);
+
+                            if (!titleVisible) {
+                                console.warn(`[Job ${jobId}] Title not found for ${item.name}, skipping.`);
+                                continue;
+                            }
+
+                            // Small wait for dynamic content to settle
+                            await new Promise(r => setTimeout(r, 800));
 
                             const details = await page.evaluate(() => {
-                                const getProp = (id: string | string[]) => {
-                                    const ids = Array.isArray(id) ? id : [id];
-                                    for (const i of ids) {
-                                        const btn = document.querySelector(`button[data-item-id="${i}"], a[data-item-id="${i}"], [data-item-id="${i}"]`);
-                                        const text = btn?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim();
+                                const getProp = (ids: string | string[]) => {
+                                    const idList = Array.isArray(ids) ? ids : [ids];
+                                    for (const id of idList) {
+                                        const el = document.querySelector(
+                                            `button[data-item-id="${id}"], a[data-item-id="${id}"], [data-item-id="${id}"]`
+                                        );
+                                        const text = el?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim()
+                                            || (el as HTMLElement)?.innerText?.trim();
                                         if (text) return text;
                                     }
                                     return null;
                                 };
+
                                 const titleEl = document.querySelector('h1.DUwDvf, [role="main"] h1, h1');
+
+                                // Phone: try multiple selectors
+                                const phoneEl =
+                                    document.querySelector('button[data-item-id^="phone:tel:"]') as HTMLElement ||
+                                    document.querySelector('[data-tooltip="Copy phone number"]') as HTMLElement;
+                                const phone = phoneEl?.innerText?.trim()?.replace(/\n/g, ' ') || null;
+
+                                // Rating
+                                const ratingEl = document.querySelector('div.F7nice span[aria-hidden="true"], .MW47V, .ce_rL');
+                                const rating = ratingEl ? parseFloat(ratingEl.textContent || '0') : null;
+
+                                // Review count
+                                const reviewEl = document.querySelector('.UY7F9, button[jsaction*="review"] span');
+                                const reviewCount = reviewEl ? parseInt(reviewEl.textContent?.replace(/\D/g, '') || '0') : null;
+
                                 return {
                                     name: titleEl?.textContent?.trim() || '',
                                     address: getProp(['address', 'oloc']),
-                                    phone: (document.querySelector('button[data-item-id^="phone:tel:"]') as HTMLElement)?.innerText?.trim()?.replace(/\n/g, ' '),
+                                    phone,
                                     website: getProp('authority'),
-                                    rating: parseFloat(document.querySelector('.MW47V')?.textContent || '0'),
-                                    reviewCount: parseInt(document.querySelector('.UY7F9')?.textContent?.replace(/\D/g, '') || '0'),
-                                    sourceUrl: window.location.href
+                                    rating,
+                                    reviewCount,
+                                    sourceUrl: window.location.href.split('?')[0] // strip query params for stable URL
                                 };
                             });
 
-                            // FALLBACK: If detail pane name is generic, use the stable list name
+                            // Use the sidebar name as fallback if detail page shows generic text
                             if (!details.name || details.name.toLowerCase() === 'results') {
                                 details.name = item.name;
                             }
 
-                            if (details.name && details.name.toLowerCase() !== 'results') {
+                            if (details.name && details.name.toLowerCase() !== 'results' && details.name !== 'Unknown') {
+                                console.log(`[Job ${jobId}] ✓ Extracted: "${details.name}" | Phone: ${details.phone || 'N/A'}`);
                                 resultBatch.push(details);
 
                                 if (resultBatch.length >= BATCH_SIZE) {
                                     await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps');
                                     resultBatch = [];
                                 }
+                            } else {
+                                console.warn(`[Job ${jobId}] ✗ Skipped (no valid name): ${item.href}`);
                             }
-                        } catch (err) {
-                            console.warn(`[Job ${jobId}] Failed to process item: ${item.name}`);
+                        } catch (err: any) {
+                            console.error(`[Job ${jobId}] ✗ Error visiting "${item.name}": ${err.message}`);
                         }
                     }
+
+                    // After processing a batch of items, go back to the search results list
+                    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+                    await page.waitForSelector('a.hfpxzc', { timeout: 15000 }).catch(() => {});
                 }
 
-                // Final flush
+                // GUARANTEED FLUSH: Always flush remaining batch before moving to next category
                 if (resultBatch.length > 0) {
+                    console.log(`[Job ${jobId}] Final flush: ${resultBatch.length} remaining records.`);
                     await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps');
+                    resultBatch = [];
                 }
             } else if (source === 'yelp.com') {
                 while (true) {
