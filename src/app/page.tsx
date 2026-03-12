@@ -382,7 +382,7 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+            <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Service / Category
@@ -410,7 +410,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
+            <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Max Records
@@ -520,7 +520,7 @@ export default function HomePage() {
         </div>
 
         {/* Stats Row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
+        <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
           {[
             { label: 'Total Records', value: data?.meta?.total?.toLocaleString() ?? '0', color: '#6366f1' },
             { label: 'Categories', value: data?.meta?.filters?.categories?.length?.toString() ?? '0', color: '#a78bfa' },
@@ -537,7 +537,7 @@ export default function HomePage() {
         {/* Filters + Table */}
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden' }}>
           {/* Filter Bar */}
-          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className="filter-bar" style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-secondary)', marginRight: 4 }}>
               <IconFilter />
               <span style={{ fontSize: 12, fontWeight: 500 }}>Filters</span>
@@ -639,7 +639,11 @@ export default function HomePage() {
                           {b.name}
                         </div>
                       </td>
-                      <td style={{ color: 'var(--accent-light)', whiteSpace: 'nowrap' }}>{b.phone || '—'}</td>
+                      <td>
+                        {b.phone ? (
+                          <a href={`tel:${b.phone}`} className="phone-link">{b.phone}</a>
+                        ) : '—'}
+                      </td>
                       <td style={{ color: 'var(--text-secondary)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {b.address || '—'}
                       </td>
@@ -666,7 +670,12 @@ export default function HomePage() {
                       </td>
                       <td>
                         {b.website ? (
-                          <a href={b.website} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-light)', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12 }}>
+                          <a
+                            href={b.website.startsWith('http') ? b.website : `https://${b.website}`}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            style={{ color: 'var(--accent-light)', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12 }}
+                          >
                             <IconGlobe /> Visit
                           </a>
                         ) : '—'}
@@ -681,7 +690,7 @@ export default function HomePage() {
           {/* Pagination */}
           {(data?.meta?.totalPages || 0) > 1 && (
             <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+              <span className="pagination-info" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, data?.meta?.total || 0)} of {(data?.meta?.total || 0).toLocaleString()} results
               </span>
               <div style={{ display: 'flex', gap: 8 }}>
