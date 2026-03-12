@@ -41,9 +41,8 @@ interface ApiResponse {
 interface JobProgress {
   total: number;
   saved: number;
-  duplicates: number;
   current: string;
-  status: 'running' | 'done' | 'error';
+  status: 'running' | 'done' | 'error' | 'cancelled';
   error?: string;
 }
 
@@ -144,9 +143,8 @@ export default function HomePage() {
       try {
         const res = await fetch(`/api/scrape/status?jobId=${id}`);
         if (!res.ok) {
-          // On Vercel, a 404 means the memory was cleared or the job finished and instance rotated.
           if (res.status === 404) {
-            setJobProgress(prev => prev ? { ...prev, status: 'error', current: 'Job status lost (Memory cleared on Vercel)' } : null);
+            setJobProgress(prev => prev ? { ...prev, status: 'error', current: 'Job status lost' } : null);
             clearInterval(pollInterval.current!);
             setScraping(false);
           }
@@ -154,7 +152,7 @@ export default function HomePage() {
         }
         const progress: JobProgress = await res.json();
         setJobProgress(progress);
-        if (progress.status === 'done' || progress.status === 'error') {
+        if (progress.status === 'done' || progress.status === 'error' || progress.status === 'cancelled') {
           clearInterval(pollInterval.current!);
           setScraping(false);
           fetchBusinesses();
@@ -169,7 +167,7 @@ export default function HomePage() {
   const handleScrape = async () => {
     if (!category.trim() || !location.trim()) return;
     setScraping(true);
-    setJobProgress({ total: parseInt(limit), saved: 0, duplicates: 0, current: 'Initializing browser...', status: 'running' });
+    setJobProgress({ total: parseInt(limit), saved: 0, current: 'Initializing browser...', status: 'running' });
     try {
       const res = await fetch('/api/scrape/start', {
         method: 'POST',
@@ -183,7 +181,7 @@ export default function HomePage() {
           const errData = await res.json();
           errorMsg = errData.error || errorMsg;
         } catch (e) {
-          errorMsg = `Server error: ${res.status} ${res.statusText}. Check Vercel Root Directory settings.`;
+          errorMsg = `Server error: ${res.status}`;
         }
         throw new Error(errorMsg);
       }
@@ -194,11 +192,25 @@ export default function HomePage() {
         startPolling(json.jobId);
       } else {
         setScraping(false);
-        setJobProgress({ total: 0, saved: 0, duplicates: 0, current: json.error || 'Unknown error', status: 'error' });
+        setJobProgress({ total: 0, saved: 0, current: json.error || 'Unknown error', status: 'error' });
       }
     } catch (e: any) {
       setScraping(false);
-      setJobProgress({ total: 0, saved: 0, duplicates: 0, current: e.message, status: 'error' });
+      setJobProgress({ total: 0, saved: 0, current: e.message, status: 'error' });
+    }
+  };
+
+  const handleStop = async () => {
+    if (!jobId) return;
+    try {
+      await fetch('/api/scrape/stop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jobId }),
+      });
+      setJobProgress(prev => prev ? { ...prev, current: 'Stopping job...', status: 'cancelled' } : null);
+    } catch (e) {
+      console.error("Stop failed:", e);
     }
   };
 
@@ -370,7 +382,7 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+            <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Service / Category
@@ -398,7 +410,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
+            <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Max Records
@@ -437,24 +449,43 @@ export default function HomePage() {
               </div>
             </div>
 
-            <button
-              className="btn-primary"
-              style={{ width: '100%', padding: '14px 20px', fontSize: 15 }}
-              onClick={handleScrape}
-              disabled={scraping || !category.trim() || !location.trim()}
-            >
-              {scraping ? (
-                <>
-                  <IconRefresh className="spin" />
-                  Scraping...
-                </>
-              ) : (
-                <>
-                  <IconZap />
-                  Start Scraping
-                </>
+            <div style={{ display: 'flex', gap: 12 }}>
+              <button
+                className="btn-primary"
+                style={{ flex: 1, padding: '14px 20px', fontSize: 15 }}
+                onClick={handleScrape}
+                disabled={scraping || !category.trim() || !location.trim()}
+              >
+                {scraping ? (
+                  <>
+                    <IconRefresh className="spin" />
+                    Scraping...
+                  </>
+                ) : (
+                  <>
+                    <IconZap />
+                    Start Scraping
+                  </>
+                )}
+              </button>
+
+              {scraping && (
+                <button
+                  className="btn-secondary"
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.1)',
+                    border: '1px solid rgba(239, 68, 68, 0.2)',
+                    color: '#ef4444',
+                    padding: '14px 24px',
+                    fontSize: 15,
+                    fontWeight: 700
+                  }}
+                  onClick={handleStop}
+                >
+                  Stop
+                </button>
               )}
-            </button>
+            </div>
 
             {/* Progress */}
             {jobProgress && (
@@ -462,15 +493,13 @@ export default function HomePage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                   <span style={{
                     fontSize: 12, color: jobProgress.status === 'error' ? 'var(--error)' :
-                      jobProgress.status === 'done' ? 'var(--success)' : 'var(--text-secondary)',
+                      jobProgress.status === 'done' ? 'var(--success)' :
+                        jobProgress.status === 'cancelled' ? '#ef4444' : 'var(--text-secondary)',
                     maxWidth: '70%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>
                     {jobProgress.current}
                   </span>
                   <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-light)', display: 'flex', gap: 12 }}>
-                    {jobProgress.duplicates > 0 && (
-                      <span style={{ color: '#fbbf24' }}>Merged: {jobProgress.duplicates}</span>
-                    )}
                     <span>{jobProgress.saved} / {jobProgress.total}</span>
                   </span>
                 </div>
@@ -480,7 +509,8 @@ export default function HomePage() {
                     style={{
                       width: `${progressPct}%`,
                       background: jobProgress.status === 'error' ? 'var(--error)' :
-                        jobProgress.status === 'done' ? 'var(--success)' : undefined,
+                        jobProgress.status === 'done' ? 'var(--success)' :
+                          jobProgress.status === 'cancelled' ? '#ef4444' : undefined,
                     }}
                   />
                 </div>
@@ -490,10 +520,9 @@ export default function HomePage() {
         </div>
 
         {/* Stats Row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16, marginBottom: 32 }}>
+        <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 32 }}>
           {[
             { label: 'Total Records', value: data?.meta?.total?.toLocaleString() ?? '0', color: '#6366f1' },
-            { label: 'Merged', value: data?.meta?.merged?.toLocaleString() ?? '0', color: '#fbbf24' },
             { label: 'Categories', value: data?.meta?.filters?.categories?.length?.toString() ?? '0', color: '#a78bfa' },
             { label: 'Locations', value: data?.meta?.filters?.locations?.length?.toString() ?? '0', color: '#38bdf8' },
             { label: 'Sources', value: data?.meta?.filters?.sources?.length?.toString() ?? '0', color: '#10b981' },
@@ -508,7 +537,7 @@ export default function HomePage() {
         {/* Filters + Table */}
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden' }}>
           {/* Filter Bar */}
-          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className="filter-bar" style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-secondary)', marginRight: 4 }}>
               <IconFilter />
               <span style={{ fontSize: 12, fontWeight: 500 }}>Filters</span>
@@ -610,7 +639,11 @@ export default function HomePage() {
                           {b.name}
                         </div>
                       </td>
-                      <td style={{ color: 'var(--accent-light)', whiteSpace: 'nowrap' }}>{b.phone || '—'}</td>
+                      <td>
+                        {b.phone ? (
+                          <a href={`tel:${b.phone}`} className="phone-link">{b.phone}</a>
+                        ) : '—'}
+                      </td>
                       <td style={{ color: 'var(--text-secondary)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {b.address || '—'}
                       </td>
@@ -637,7 +670,12 @@ export default function HomePage() {
                       </td>
                       <td>
                         {b.website ? (
-                          <a href={b.website} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-light)', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12 }}>
+                          <a
+                            href={b.website.startsWith('http') ? b.website : `https://${b.website}`}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            style={{ color: 'var(--accent-light)', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12 }}
+                          >
                             <IconGlobe /> Visit
                           </a>
                         ) : '—'}
@@ -652,7 +690,7 @@ export default function HomePage() {
           {/* Pagination */}
           {(data?.meta?.totalPages || 0) > 1 && (
             <div style={{ padding: '16px 20px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+              <span className="pagination-info" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, data?.meta?.total || 0)} of {(data?.meta?.total || 0).toLocaleString()} results
               </span>
               <div style={{ display: 'flex', gap: 8 }}>
