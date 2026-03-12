@@ -62,7 +62,6 @@ export async function GET(request: NextRequest) {
             businesses,
             meta: {
                 total,
-                merged: 0, // Placeholder: Historical merged count is not tracked in the current DB schema per-job only.
                 page,
                 limit,
                 totalPages: Math.ceil(total / limit),
