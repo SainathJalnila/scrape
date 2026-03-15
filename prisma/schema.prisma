@@ -9,8 +9,11 @@ datasource db {
 }
 
 model Business {
-  id          Int      @id @default(autoincrement())
+  id          Int               @id @default(autoincrement())
+  userId      Int
+  jobId       String?
   name        String
+  slug        String?
   phone       String?
   address     String?
   city        String?
@@ -24,19 +27,45 @@ model Business {
   category    String?
   location    String?
   source      String?
-  sourceUrl   String?  @unique
-  createdAt   DateTime @default(now())
-  fingerprint String   @unique
+  sourceUrl   String?
+  createdAt   DateTime          @default(now())
+  fingerprint String
+  reviews     BusinessReview[]
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, slug])
+  @@unique([userId, sourceUrl])
+  @@unique([userId, fingerprint])
+  @@index([userId])
   @@index([category])
   @@index([location])
   @@index([source])
   @@index([city])
-  @@index([fingerprint])
+  @@index([slug])
+  @@index([jobId])
+}
+
+model BusinessReview {
+  id           Int      @id @default(autoincrement())
+  userId       Int?
+  businessId   Int
+  reviewerName String?
+  rating       Float?
+  reviewText   String?
+  reviewDate   String?
+  profileLink  String?
+  source       String?
+  createdAt    DateTime @default(now())
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([businessId])
+  @@index([userId])
 }
 
 model ScrapeJob {
   id         String   @id
+  userId     Int
   total      Int
   saved      Int      @default(0)
   duplicates Int      @default(0)
@@ -45,11 +74,17 @@ model ScrapeJob {
   error      String?
   updatedAt  DateTime @updatedAt
   createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
+  id        Int              @id @default(autoincrement())
+  email     String           @unique
   password  String
-  createdAt DateTime @default(now())
+  createdAt DateTime         @default(now())
+  businesses Business[]
+  jobs       ScrapeJob[]
+  reviews    BusinessReview[]
 }

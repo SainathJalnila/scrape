@@ -1,79 +1,70 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/auth';
 
 export async function GET(request: NextRequest) {
     try {
+        const session = await getSession();
+        if (!session || !session.id) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+        const userId = session.id;
+
         const { searchParams } = new URL(request.url);
-
-        const category = searchParams.get('category') || '';
-        const location = searchParams.get('location') || '';
-        const source = searchParams.get('source') || '';
-        const city = searchParams.get('city') || '';
-        const state = searchParams.get('state') || '';
-        const search = searchParams.get('search') || '';
+        const category = searchParams.get('category');
+        const location = searchParams.get('location');
+        const source = searchParams.get('source');
+        const jobId = searchParams.get('jobId');
+        const search = searchParams.get('search');
         const page = parseInt(searchParams.get('page') || '1');
-        const limit = Math.min(parseInt(searchParams.get('limit') || '50'), 200);
-        const skip = (page - 1) * limit;
+        const pageSize = 50;
 
-        // Build dynamic WHERE clause
-        const where: any = {};
+        let where: any = { userId };
 
-        if (category) {
-            where.category = { contains: category, mode: 'insensitive' };
-        }
-        if (location) {
-            where.location = { contains: location, mode: 'insensitive' };
-        }
-        if (source) {
-            where.source = source;
-        }
-        if (city) {
-            where.city = { contains: city, mode: 'insensitive' };
-        }
-        if (state) {
-            where.state = { contains: state, mode: 'insensitive' };
-        }
+        if (category) where.category = category;
+        if (location) where.location = location;
+        if (source) where.source = source;
+        if (jobId) where.jobId = jobId;
         if (search) {
             where.OR = [
                 { name: { contains: search, mode: 'insensitive' } },
+                { city: { contains: search, mode: 'insensitive' } },
                 { address: { contains: search, mode: 'insensitive' } },
-                { description: { contains: search, mode: 'insensitive' } },
             ];
         }
 
-        const [businesses, total] = await Promise.all([
+        const [businesses, total, jobs] = await Promise.all([
             prisma.business.findMany({
                 where,
-                skip,
-                take: limit,
+                skip: (page - 1) * pageSize,
+                take: pageSize,
                 orderBy: { createdAt: 'desc' },
             }),
             prisma.business.count({ where }),
+            (prisma as any).scrapeJob.findMany({
+                where: { userId },
+                select: { id: true, createdAt: true },
+                orderBy: { createdAt: 'desc' }
+            })
         ]);
 
-        // Get unique filter values for frontend dropdowns
-        const [categories, locations, sources] = await Promise.all([
-            prisma.business.findMany({ select: { category: true }, distinct: ['category'], where: { category: { not: null } } }),
-            prisma.business.findMany({ select: { location: true }, distinct: ['location'], where: { location: { not: null } } }),
-            prisma.business.findMany({ select: { source: true }, distinct: ['source'], where: { source: { not: null } } }),
-        ]);
+        const jobStats = (jobs as any[]).map(j => ({
+            jobId: j.id,
+            createdAt: j.createdAt
+        }));
 
         return NextResponse.json({
             businesses,
+            jobStats,
             meta: {
                 total,
                 page,
-                limit,
-                totalPages: Math.ceil(total / limit),
-                filters: {
-                    categories: categories.map((c) => c.category).filter(Boolean),
-                    locations: locations.map((l) => l.location).filter(Boolean),
-                    sources: sources.map((s) => s.source).filter(Boolean),
-                },
+                pageSize,
+                totalPages: Math.ceil(total / pageSize),
             },
         });
     } catch (error: any) {
-        console.error('[GET /api/businesses] Error:', error);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error('[API] Error fetching businesses:', error);
+        return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 });
     }
 }

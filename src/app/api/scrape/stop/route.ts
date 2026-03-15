@@ -1,16 +1,26 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/auth';
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
     try {
+        const session = await getSession();
+        if (!session || !session.id) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+        const userId = session.id;
+
         const { jobId } = await req.json();
 
         if (!jobId) {
             return NextResponse.json({ error: 'Job ID is required' }, { status: 400 });
         }
 
-        const job = await (prisma as any).scrapeJob.findUnique({
-            where: { id: jobId }
+        const job = await (prisma as any).scrapeJob.findFirst({
+            where: { 
+                id: jobId,
+                userId: userId
+            }
         });
 
         if (!job) {
@@ -22,7 +32,10 @@ export async function POST(req: Request) {
         }
 
         await (prisma as any).scrapeJob.update({
-            where: { id: jobId },
+            where: { 
+                id: jobId,
+                userId: userId
+            },
             data: {
                 status: 'cancelled',
                 current: 'Stop requested by user. Finishing up...'

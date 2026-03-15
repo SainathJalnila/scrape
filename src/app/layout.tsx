@@ -5,9 +5,9 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'YP Scraper | Yellow Pages Business Intelligence',
-  description: 'Scrape Yellow Pages for business data and save to a searchable database. Filter by category, location, city, and more.',
-  keywords: 'yellow pages scraper, business data, lead generation, web scraping',
+  title: 'Extractly | Enterprise Business Intelligence',
+  description: 'Advanced data harvesting and business intelligence platform. Scrape, analyze, and export multi-source data with cinematic efficiency.',
+  keywords: 'business intelligence, data scraper, lead generation, web scraping, extractly',
 };
 
 export default function RootLayout({
