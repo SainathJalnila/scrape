@@ -8,6 +8,7 @@ let chromium: any = null;
 
 // ---- Types ----
 interface ScrapeOptions {
+    userId: number;             // Multi-tenancy: scope all data to this user
     category: string;
     location: string;
     limit: number;
@@ -419,6 +420,7 @@ async function saveBusinessBatch(
     category: string,
     location: string,
     source: string,
+    userId: number,
     opts: Pick<ScrapeOptions, 'requireWebsite'> = {}
 ): Promise<Array<{ id: number; isNew: boolean }>> {
     if (batch.length === 0) return [];
@@ -428,6 +430,7 @@ async function saveBusinessBatch(
     try {
         const businessesToSave = batch.map(data => ({
             ...data,
+            userId,
             slug: data.slug || generateSlug(data.name, data.location || location),
             fingerprint: generateFingerprint(data.name, data.phone, data.address),
             category,
@@ -448,7 +451,10 @@ async function saveBusinessBatch(
 
             try {
                 const existingRecord = await prisma.business.findFirst({
-                    where: { sourceUrl: biz.sourceUrl },
+                    where: { 
+                        sourceUrl: biz.sourceUrl,
+                        userId: userId
+                    },
                     select: { id: true },
                 });
                 const isNew = !existingRecord;
@@ -456,14 +462,24 @@ async function saveBusinessBatch(
                 // Generate a unique slug if it might collide
                 let slug = biz.slug;
                 if (isNew) {
-                    const slugExists = await prisma.business.findFirst({ where: { slug } });
+                    const slugExists = await prisma.business.findFirst({ 
+                        where: { 
+                            slug,
+                            userId: userId
+                        } 
+                    });
                     if (slugExists) {
                         slug = generateSlug(biz.name, location);  // regenerate with fresh hash
                     }
                 }
 
                 const result = await (prisma as any).business.upsert({
-                    where: { sourceUrl: biz.sourceUrl },
+                    where: { 
+                        userId_sourceUrl: {
+                            userId: userId,
+                            sourceUrl: biz.sourceUrl
+                        }
+                    },
                     update: {
                         rating: biz.rating,
                         reviewCount: biz.reviewCount,
@@ -484,11 +500,17 @@ async function saveBusinessBatch(
                 if (upsertErr.code === 'P2002') {
                     try {
                         const existing = await prisma.business.findFirst({
-                            where: { fingerprint: biz.fingerprint },
+                            where: { 
+                                fingerprint: biz.fingerprint,
+                                userId: userId
+                            },
                             select: { id: true },
                         });
                         await prisma.business.updateMany({
-                            where: { fingerprint: biz.fingerprint },
+                            where: { 
+                                fingerprint: biz.fingerprint,
+                                userId: userId
+                            },
                             data: {
                                 rating: biz.rating,
                                 reviewCount: biz.reviewCount,
@@ -523,20 +545,21 @@ async function saveBusiness(
     category: string,
     location: string,
     source: string,
+    userId: number,
     opts: Pick<ScrapeOptions, 'requireWebsite'> = {}
 ) {
-    return saveBusinessBatch(jobId, [data], category, location, source, opts);
+    return saveBusinessBatch(jobId, [data], category, location, source, userId, opts);
 }
 
 // ---- Browser Launch ----
 
 async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void> {
-    const { category, location, limit, source, requireWebsite = false, scrapeReviews = false } = opts;
+    const { userId, category, location, limit, source, requireWebsite = false, scrapeReviews = false } = opts;
 
     await (prisma as any).scrapeJob.upsert({
         where: { id: jobId },
-        update: { total: limit, saved: 0, current: 'Initializing...', status: 'running' },
-        create: { id: jobId, total: limit, saved: 0, current: 'Initializing...', status: 'running' },
+        update: { total: limit, saved: 0, current: 'Initializing...', status: 'running', userId },
+        create: { id: jobId, total: limit, saved: 0, current: 'Initializing...', status: 'running', userId },
     });
 
     const subCategories = (limit >= 50 && CATEGORY_EXPANSIONS[category.toLowerCase()])
@@ -677,7 +700,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 };
                             });
                             if (details.name && details.name !== 'Unknown') {
-                                const saved = await saveBusiness(jobId, details, currentCat, location, 'google-maps', { requireWebsite });
+                                const saved = await saveBusiness(jobId, details, currentCat, location, 'google-maps', userId, { requireWebsite });
                                 if (scrapeReviews && saved.length > 0) {
                                     const reviews = await scrapeGoogleMapsReviews(page, jobId);
                                     if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, 'google-maps');
@@ -804,7 +827,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 resultBatch.push(details);
 
                                 if (resultBatch.length >= BATCH_SIZE) {
-                                    const batchSaved = await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', { requireWebsite });
+                                    const batchSaved = await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite });
                                     // Review scraping for each saved business
                                     if (scrapeReviews) {
                                         for (const saved of batchSaved) {
@@ -821,7 +844,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                             // If review scraping is on, do it now before navigating away
                             if (scrapeReviews && details.name && details.name !== 'Unknown') {
-                                const saved = await saveBusinessBatch(jobId, [details], currentCat, location, 'google-maps', { requireWebsite });
+                                const saved = await saveBusinessBatch(jobId, [details], currentCat, location, 'google-maps', userId, { requireWebsite });
                                 if (saved.length > 0 && saved[0].isNew) {
                                     const reviews = await scrapeGoogleMapsReviews(page, jobId);
                                     if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, 'google-maps');
@@ -841,7 +864,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                 // Flush remaining batch
                 if (resultBatch.length > 0) {
                     console.log(`[Job ${jobId}] Final flush: ${resultBatch.length} remaining records.`);
-                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', { requireWebsite });
+                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite });
                     resultBatch = [];
                 }
 
@@ -935,7 +958,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                             if (bizData.name && bizData.name !== 'Unknown') {
                                 console.log(`[Job ${jobId}] ✓ Yelp: "${bizData.name}" | Website: ${bizData.website || 'N/A'}`);
-                                const saved = await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com', { requireWebsite });
+                                const saved = await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com', userId, { requireWebsite });
 
                                 if (scrapeReviews && saved.length > 0 && saved[0].isNew) {
                                     const reviews = await scrapeYelpReviews(page, jobId);
@@ -1087,7 +1110,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         if (!s || s.saved >= limit || s.status === 'cancelled') break;
 
                         console.log(`[Job ${jobId}] ✓ YP: "${listing.name}" | Website: ${listing.website || 'N/A'}`);
-                        const saved = await saveBusiness(jobId, listing, currentCat, location, source, { requireWebsite });
+                        const saved = await saveBusiness(jobId, listing, currentCat, location, source, userId, { requireWebsite });
 
                         // Review scraping for YP: need to navigate to the detail page
                         if (scrapeReviews && saved.length > 0 && saved[0].isNew && listing.sourceUrl) {

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,8 +9,17 @@ export async function GET(
     { params }: { params: { slug: string } }
 ) {
     try {
-        const business = await (prisma as any).business.findUnique({
-            where: { slug: params.slug },
+        const session = await getSession();
+        if (!session || !session.id) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+        const userId = session.id;
+
+        const business = await (prisma as any).business.findFirst({
+            where: { 
+                slug: params.slug,
+                userId: userId
+            },
             include: {
                 reviews: {
                     orderBy: { createdAt: 'desc' },

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/auth';
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,8 +15,17 @@ export async function GET(request: NextRequest) {
     }
 
     try {
-        const job = await (prisma as any).scrapeJob.findUnique({
-            where: { id: jobId }
+        const session = await getSession();
+        if (!session || !session.id) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+        const userId = session.id;
+
+        const job = await (prisma as any).scrapeJob.findFirst({
+            where: { 
+                id: jobId,
+                userId: userId
+            }
         });
 
         if (!job) {

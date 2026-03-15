@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import * as bcrypt from "bcryptjs";
-import { encrypt, AUTH_COOKIE_NAME } from "@/lib/auth";
+import { encrypt, decrypt, AUTH_COOKIE_NAME } from "@/lib/auth-utils";
 import { cookies } from "next/headers";
 
 export async function POST(request: Request) {

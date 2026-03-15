@@ -1,0 +1,104 @@
+2026-03-15T10:19:56.967360Z  INFO tailwindcss_oxide::scanner: Provided sources:
+2026-03-15T10:19:56.968073Z  INFO tailwindcss_oxide::scanner: Source: PublicSourceEntry { base: "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web", pattern: "**/*", negated: false }
+2026-03-15T10:19:56.969182Z  INFO tailwindcss_oxide::scanner: Optimized sources:
+2026-03-15T10:19:56.969227Z  INFO tailwindcss_oxide::scanner: Source: Auto { base: "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web" }
+2026-03-15T10:19:56.973837Z  INFO discover_sources: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:56.973904Z  INFO discover_sources:walk_synchronous: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.002782Z  INFO discover_sources:walk_synchronous: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.003643Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\import\\execute\\route.ts"
+2026-03-15T10:19:57.003755Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\check-slugs.js"
+2026-03-15T10:19:57.003778Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\connection_test.txt"
+2026-03-15T10:19:57.003849Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\scrape\\start\\route.ts"
+2026-03-15T10:19:57.003996Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\scrape\\status\\route.ts"
+2026-03-15T10:19:57.004094Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\eslint.config.mjs"
+2026-03-15T10:19:57.004103Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\test-yp-advanced.js"
+2026-03-15T10:19:57.004132Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\scrape\\stop\\route.ts"
+2026-03-15T10:19:57.004141Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\prisma_output.txt"
+2026-03-15T10:19:57.004307Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\business\\[slug]\\page.tsx"
+2026-03-15T10:19:57.004371Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\cleanup.js"
+2026-03-15T10:19:57.004652Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\migrate_result.txt"
+2026-03-15T10:19:57.004786Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\separator.tsx"
+2026-03-15T10:19:57.004922Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\public\\vercel.svg"
+2026-03-15T10:19:57.005047Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\cleanup.ts"
+2026-03-15T10:19:57.005063Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\layout.tsx"
+2026-03-15T10:19:57.005248Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\loading.tsx"
+2026-03-15T10:19:57.005257Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\migrate_result_v2.txt"
+2026-03-15T10:19:57.005411Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\login\\page.tsx"
+2026-03-15T10:19:57.005413Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\next.config.ts"
+2026-03-15T10:19:57.005569Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\package.json"
+2026-03-15T10:19:57.005603Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\page.tsx"
+2026-03-15T10:19:57.005720Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\postcss.config.mjs"
+2026-03-15T10:19:57.005825Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\signup\\page.tsx"
+2026-03-15T10:19:57.006444Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\public\\file.svg"
+2026-03-15T10:19:57.006480Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\prisma\\debug.prisma"
+2026-03-15T10:19:57.006697Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\public\\window.svg"
+2026-03-15T10:19:57.006698Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\tabs.tsx"
+2026-03-15T10:19:57.006681Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\forms\\login-form.tsx"
+2026-03-15T10:19:57.006755Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\prisma\\schema.prisma"
+2026-03-15T10:19:57.006914Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\db-diagnostic.js"
+2026-03-15T10:19:57.006829Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\public\\globe.svg"
+2026-03-15T10:19:57.006855Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\test-yp.js"
+2026-03-15T10:19:57.007036Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\auth-utils.ts"
+2026-03-15T10:19:57.007071Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\checkbox.tsx"
+2026-03-15T10:19:57.007088Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\button.tsx"
+2026-03-15T10:19:57.007210Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\auth.ts"
+2026-03-15T10:19:57.007224Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\input.tsx"
+2026-03-15T10:19:57.007248Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\card.tsx"
+2026-03-15T10:19:57.007359Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\label.tsx"
+2026-03-15T10:19:57.007379Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\import-utils.ts"
+2026-03-15T10:19:57.007413Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\test-ypin.js"
+2026-03-15T10:19:57.007400Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\debug-404.js"
+2026-03-15T10:19:57.007412Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\middleware.ts"
+2026-03-15T10:19:57.007535Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\prisma.ts"
+2026-03-15T10:19:57.007548Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\public\\next.svg"
+2026-03-15T10:19:57.007586Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\auth\\login\\route.ts"
+2026-03-15T10:19:57.007709Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\nova-background.tsx"
+2026-03-15T10:19:57.007769Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\scraper-core.ts"
+2026-03-15T10:19:57.007771Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\components\\ui\\login-signup.tsx"
+2026-03-15T10:19:57.007783Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\auth\\logout\\route.ts"
+2026-03-15T10:19:57.007989Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\tsconfig.json"
+2026-03-15T10:19:57.008006Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\utils.ts"
+2026-03-15T10:19:57.008078Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\auth\\signup\\route.ts"
+2026-03-15T10:19:57.008173Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\lib\\validations\\auth.ts"
+2026-03-15T10:19:57.008261Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\businesses\\bulk\\route.ts"
+2026-03-15T10:19:57.008321Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\businesses\\route.ts"
+2026-03-15T10:19:57.008471Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\businesses\\[slug]\\route.ts"
+2026-03-15T10:19:57.008559Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\types\\modules.d.ts"
+2026-03-15T10:19:57.008620Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\api\\import\\analyze\\route.ts"
+2026-03-15T10:19:57.008704Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\vercel.json"
+2026-03-15T10:19:57.008804Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\sync_log_alt.txt"
+2026-03-15T10:19:57.008833Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\test.txt"
+2026-03-15T10:19:57.008924Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\check-columns.js"
+2026-03-15T10:19:57.009028Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\debug-id.js"
+2026-03-15T10:19:57.009033Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\final-fix.js"
+2026-03-15T10:19:57.009065Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\check-final-index.js"
+2026-03-15T10:19:57.009364Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\verify_result.txt"
+2026-03-15T10:19:57.009467Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\fix-index.js"
+2026-03-15T10:19:57.009485Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\scripts\\seed-user.js"
+2026-03-15T10:19:57.009597Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\sync_log.txt"
+2026-03-15T10:19:57.009680Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\sync_final_log.txt"
+2026-03-15T10:19:57.010912Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\README.md"
+2026-03-15T10:19:57.011015Z  INFO tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\sync_final_log_2.txt"
+2026-03-15T10:19:57.013806Z  INFO discover_sources: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.013992Z  INFO extract_candidates: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.014050Z  INFO extract_candidates:parse_all_blobs: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.014084Z  INFO extract_candidates:parse_all_blobs:extract: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.019968Z  INFO extract_candidates:parse_all_blobs:extract: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.020037Z  INFO extract_candidates:parse_all_blobs: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.020063Z  INFO extract_candidates:read_all_files: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.020078Z  INFO extract_candidates:read_all_files: tailwindcss_oxide::scanner: Reading 1 file(s)
+2026-03-15T10:19:57.020313Z  INFO extract_candidates:read_all_files: tailwindcss_oxide::scanner: Reading "C:\\Users\\Admin\\Documents\\yelp scarpfer\\scraper-web\\src\\app\\globals.css"
+2026-03-15T10:19:57.020344Z  INFO extract_candidates:read_all_files: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.020366Z  INFO extract_candidates:extract_css_variables: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.020387Z  INFO extract_candidates:extract_css_variables:extract: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.020523Z  INFO extract_candidates:extract_css_variables:extract: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.020545Z  INFO extract_candidates:extract_css_variables: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.021308Z  INFO extract_candidates: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.023403Z  INFO get_files: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.023426Z  INFO get_files:discover_sources: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.023434Z  INFO get_files:discover_sources: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.023640Z  INFO get_files: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.024315Z  INFO get_globs: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.024337Z  INFO get_globs:discover_sources: tailwindcss_oxide::scanner: enter
+2026-03-15T10:19:57.024350Z  INFO get_globs:discover_sources: tailwindcss_oxide::scanner: exit
+2026-03-15T10:19:57.043216Z  INFO get_globs: tailwindcss_oxide::scanner: exit

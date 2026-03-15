@@ -1,29 +1,8 @@
-import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "./prisma";
 import * as bcrypt from "bcryptjs";
-
-const SECRET = new TextEncoder().encode(
-    process.env.AUTH_SECRET || process.env.JWT_SECRET || "fallback_secret_for_dev_only_change_in_prod"
-);
-
-export const AUTH_COOKIE_NAME = "authToken";
-
-export async function encrypt(payload: any) {
-    return await new SignJWT(payload)
-        .setProtectedHeader({ alg: "HS256" })
-        .setIssuedAt()
-        .setExpirationTime("24h")
-        .sign(SECRET);
-}
-
-export async function decrypt(input: string): Promise<any> {
-    const { payload } = await jwtVerify(input, SECRET, {
-        algorithms: ["HS256"],
-    });
-    return payload;
-}
+import { encrypt, decrypt, AUTH_COOKIE_NAME } from "./auth-utils";
 
 export async function login(formData: FormData) {
     const email = formData.get("email") as string;
@@ -86,10 +65,14 @@ export async function logout() {
 }
 
 export async function getSession() {
-    const cookieStore = await cookies();
-    const session = cookieStore.get(AUTH_COOKIE_NAME)?.value;
-    if (!session) return null;
-    return await decrypt(session);
+    try {
+        const cookieStore = await cookies();
+        const session = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+        if (!session) return null;
+        return await decrypt(session);
+    } catch (e) {
+        return null;
+    }
 }
 
 export async function updateSession(request: NextRequest) {

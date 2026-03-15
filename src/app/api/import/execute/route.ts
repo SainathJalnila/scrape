@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/auth';
 import * as XLSX from 'xlsx';
 import { 
   normalizePhone, 
@@ -11,6 +12,12 @@ import {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getSession();
+    if (!session || !session.id) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    const userId = session.id;
+
     const formData = await request.formData();
     const file = formData.get('file') as File;
     const mappingStr = formData.get('mapping') as string;
@@ -77,6 +84,7 @@ export async function POST(request: NextRequest) {
           }
 
           candidates.push({
+            userId,
             name,
             phone,
             address,
@@ -104,7 +112,10 @@ export async function POST(request: NextRequest) {
       if (candidates.length > 0) {
         // Find existing fingerprints in DB for this batch
         const existing = await prisma.business.findMany({
-          where: { fingerprint: { in: fingerprints } },
+          where: { 
+            fingerprint: { in: fingerprints },
+            userId: userId
+          },
           select: { fingerprint: true }
         });
         

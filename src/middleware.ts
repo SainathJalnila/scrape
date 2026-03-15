@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { decrypt, AUTH_COOKIE_NAME } from "@/lib/auth";
+import { decrypt, AUTH_COOKIE_NAME } from "@/lib/auth-utils";
 
 // 1. Define which routes are protected
 const protectedRoutes = ["/", "/api/scrape/start", "/api/scrape/status", "/api/businesses"];
@@ -17,7 +17,7 @@ export default async function middleware(req: NextRequest) {
     if (cookie) {
         try {
             session = await decrypt(cookie);
-        } catch (e) {
+        } catch {
             // Token invalid or expired
         }
     }

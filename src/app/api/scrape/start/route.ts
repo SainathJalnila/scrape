@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getSession } from '@/lib/auth';
 import { startScrapeJob, ScrapeOptions } from '@/lib/scraper-core';
 import { randomUUID } from 'crypto';
 
@@ -8,6 +9,12 @@ export const dynamic = "force-dynamic";
 export async function POST(request: NextRequest) {
     console.log('[API] POST /api/scrape/start hit');
     try {
+        const session = await getSession();
+        if (!session || !session.id) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+        const userId = session.id;
+
         const body = await request.json();
         const {
             category,
@@ -24,6 +31,7 @@ export async function POST(request: NextRequest) {
 
         const jobId = randomUUID();
         const opts: ScrapeOptions = {
+            userId,
             category,
             location,
             limit: Math.min(parseInt(String(limit)), 5000),
