@@ -6,9 +6,10 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(
     _req: NextRequest,
-    { params }: { params: { slug: string } }
+    { params }: { params: Promise<{ slug: string }> }
 ) {
     try {
+        const { slug } = await params;
         const session = await getSession();
         if (!session || !session.id) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -17,7 +18,7 @@ export async function GET(
 
         const business = await (prisma as any).business.findFirst({
             where: { 
-                slug: params.slug,
+                slug: slug,
                 userId: userId
             },
             include: {
