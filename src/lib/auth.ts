@@ -40,8 +40,18 @@ export async function login(formData: FormData) {
         const isLegacy = email === "admin@gmail.com" && password === "123456";
 
         if (isValid || isLegacy) {
+            // Find or fallback userId
+            let userId = user?.id;
+            if (!userId && isLegacy) {
+                // If legacy login and user doesn't exist in DB yet, 
+                // we might need to create it or use a default.
+                // For now, let's try to find an existing admin or just use 1 if table is empty.
+                const adminUser = await (prisma as any).user.findFirst({ where: { email: "admin@gmail.com" } });
+                userId = adminUser?.id || 1;
+            }
+
             const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-            const session = await encrypt({ email, expires });
+            const session = await encrypt({ email, id: userId, expires });
             const cookieStore = await cookies();
             cookieStore.set(AUTH_COOKIE_NAME, session, {
                 expires,
@@ -56,7 +66,7 @@ export async function login(formData: FormData) {
         // If DB fails (table not ready), still allow hardcoded fallback
         if (email === "admin@gmail.com" && password === "123456") {
             const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-            const session = await encrypt({ email, expires });
+            const session = await encrypt({ email, id: 1, expires }); // Default ID for emergency fallback
             const cookieStore = await cookies();
             cookieStore.set(AUTH_COOKIE_NAME, session, {
                 expires,
