@@ -20,7 +20,8 @@ import {
   LogOut,
   Plus,
   ArrowRight,
-  Loader2
+  Loader2,
+  MessageSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NovaBackground } from "@/components/ui/nova-background";
@@ -118,6 +119,17 @@ const IconTable = () => (
     <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="3" y1="15" x2="21" y2="15" /><line x1="9" y1="3" x2="9" y2="21" /><line x1="15" y1="3" x2="15" y2="21" />
   </svg>
 );
+
+function normalizeWhatsAppPhone(phone: string): string {
+  if (!phone) return '';
+  return phone.replace(/\D/g, ''); // Remove all non-numeric characters
+}
+
+function generateWhatsAppUrl(phone: string, businessName: string): string {
+  const normalizedPhone = normalizeWhatsAppPhone(phone);
+  const message = `Hello ${businessName}, I found your business online and wanted to connect.`;
+  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
+}
 
 export default function HomePage() {
   // ---- Scrape Form State ----
@@ -500,6 +512,10 @@ export default function HomePage() {
           -webkit-backdrop-filter: blur(12px);
           border: 1px solid rgba(39, 39, 42, 0.8);
         }
+        select option {
+          background-color: #09090b;
+          color: #fafafa;
+        }
       `}</style>
 
       {/* Subtle vignette */}
@@ -772,25 +788,25 @@ export default function HomePage() {
 
         <Card className="glass-container border-zinc-800 shadow-2xl overflow-hidden mb-12">
           <CardHeader className="p-0 border-b border-zinc-800 bg-zinc-900/40 backdrop-blur-sm">
-            <div className="p-4 md:p-6 flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2 text-zinc-500 mr-2">
+            <div className="p-4 md:p-6 flex flex-col xl:flex-row items-start xl:items-center gap-4">
+              <div className="flex items-center gap-2 text-zinc-500 min-w-max">
                 <Filter className="h-4 w-4" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Data Matrix Filters</span>
               </div>
 
-              <div className="relative flex-1 min-w-[240px]">
+              <div className="relative w-full xl:w-auto flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-600" />
                 <Input
-                  className="pl-10 h-10 border-zinc-800 bg-zinc-950/50 rounded-lg text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-500 transition-all duration-300"
+                  className="pl-10 h-10 w-full border-zinc-800 bg-zinc-950/50 rounded-lg text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-500 transition-all duration-300"
                   placeholder="Query intelligence repository..."
                   value={search}
                   onChange={e => { setSearch(e.target.value); setPage(1); }}
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center w-full xl:w-auto gap-3">
                 <select
-                  className="h-10 px-3 rounded-lg border border-zinc-800 bg-zinc-950/50 text-xs font-medium text-zinc-400 focus:border-zinc-500 outline-none transition-all duration-300 min-w-[140px]"
+                  className="h-10 px-3 flex-1 sm:flex-none rounded-lg border border-zinc-800 bg-zinc-950/50 text-xs font-medium text-zinc-400 focus:border-zinc-500 outline-none transition-all duration-300"
                   value={filterCategory}
                   onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }}
                 >
@@ -801,7 +817,7 @@ export default function HomePage() {
                 </select>
 
                 <select
-                  className="h-10 px-3 rounded-lg border border-zinc-800 bg-zinc-950/50 text-xs font-medium text-zinc-400 focus:border-zinc-500 outline-none transition-all duration-300 min-w-[140px]"
+                  className="h-10 px-3 flex-1 sm:flex-none rounded-lg border border-zinc-800 bg-zinc-950/50 text-xs font-medium text-zinc-400 focus:border-zinc-500 outline-none transition-all duration-300"
                   value={filterLocation}
                   onChange={(e) => { setFilterLocation(e.target.value); setPage(1); }}
                 >
@@ -812,7 +828,7 @@ export default function HomePage() {
                 </select>
 
                 <select
-                  className="h-10 px-3 rounded-lg border border-zinc-800 bg-zinc-950/50 text-xs font-medium text-zinc-400 focus:border-zinc-500 outline-none transition-all duration-300 min-w-[180px]"
+                  className="h-10 px-3 flex-1 sm:flex-none rounded-lg border border-zinc-800 bg-zinc-950/50 text-xs font-medium text-zinc-400 focus:border-zinc-500 outline-none transition-all duration-300"
                   value={filterJobId}
                   onChange={(e) => { setFilterJobId(e.target.value); setPage(1); }}
                 >
@@ -824,11 +840,11 @@ export default function HomePage() {
                   ))}
                 </select>
 
-                <div className="flex gap-2 ml-auto">
+                <div className="flex flex-wrap gap-2 w-full sm:w-auto xl:ml-auto">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-10 rounded-lg border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900"
+                    className="h-10 flex-1 sm:flex-none rounded-lg border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900"
                     onClick={fetchBusinesses}
                     disabled={loading}
                   >
@@ -838,7 +854,7 @@ export default function HomePage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-10 rounded-lg border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900"
+                    className="h-10 flex-1 sm:flex-none rounded-lg border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900"
                     onClick={exportExcel}
                   >
                     <Download className="h-4 w-4 mr-2" />
@@ -846,7 +862,7 @@ export default function HomePage() {
                   </Button>
                   <Button
                     size="sm"
-                    className="h-10 rounded-lg bg-zinc-50 text-zinc-950 hover:bg-zinc-200 font-bold"
+                    className="h-10 w-full sm:w-auto rounded-lg bg-zinc-50 text-zinc-950 hover:bg-zinc-200 font-bold"
                     onClick={() => setShowImportModal(true)}
                   >
                     <Plus className="h-4 w-4 mr-2" />
@@ -906,7 +922,7 @@ export default function HomePage() {
                 </div>
               ) : (
                 <>
-                  <table className="w-full text-left border-collapse">
+                  <table className="w-full min-w-[1000px] text-left border-collapse">
                     <thead>
                       <tr className="border-b border-zinc-800 bg-zinc-950/20">
                         <th className="p-4 w-12">
@@ -939,16 +955,16 @@ export default function HomePage() {
                             />
                           </td>
                           <td className="p-4">
-                            <div className="space-y-1">
+                            <div className="space-y-1 w-[200px] sm:w-[300px] md:w-auto">
                               {b.slug ? (
                                 <Link
                                   href={`/business/${b.slug}`}
-                                  className="text-sm font-bold text-zinc-100 hover:text-white transition-colors block leading-tight"
+                                  className="text-sm font-bold text-zinc-100 hover:text-white transition-colors block leading-tight break-words"
                                 >
                                   {b.name}
                                 </Link>
                               ) : (
-                                <span className="text-sm font-bold text-zinc-100 block leading-tight">{b.name}</span>
+                                <span className="text-sm font-bold text-zinc-100 block leading-tight break-words">{b.name}</span>
                               )}
                               <div className="flex items-center gap-2">
                                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-500 font-bold uppercase tracking-tighter">ID: {b.id}</span>
@@ -961,11 +977,22 @@ export default function HomePage() {
                             </div>
                           </td>
                           <td className="p-4">
-                            <div className="space-y-1">
+                            <div className="space-y-2">
                               {b.phone ? (
-                                <a href={`tel:${b.phone}`} className="text-xs text-zinc-400 hover:text-zinc-200 block font-medium">
-                                  {b.phone}
-                                </a>
+                                <div className="space-y-2">
+                                  <a href={`tel:${b.phone}`} className="text-xs text-zinc-400 hover:text-zinc-200 block font-medium">
+                                    {b.phone}
+                                  </a>
+                                  <a 
+                                    href={generateWhatsAppUrl(b.phone, b.name)} 
+                                    target="_blank" 
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366]/20 border border-[#25D366]/20 transition-colors text-[10px] uppercase font-bold tracking-widest"
+                                  >
+                                    <MessageSquare className="h-3 w-3" />
+                                    WhatsApp
+                                  </a>
+                                </div>
                               ) : (
                                 <span className="text-xs text-zinc-600 block">—</span>
                               )}

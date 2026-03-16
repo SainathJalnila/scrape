@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
             ];
         }
 
-        const [businesses, total, jobs] = await Promise.all([
+        const [businesses, total, jobs, categoryData, locationData, sourceData] = await Promise.all([
             prisma.business.findMany({
                 where,
                 skip: (page - 1) * pageSize,
@@ -45,13 +45,20 @@ export async function GET(request: NextRequest) {
                 where: { userId },
                 select: { id: true, createdAt: true },
                 orderBy: { createdAt: 'desc' }
-            })
+            }),
+            prisma.business.findMany({ where: { userId }, distinct: ['category'], select: { category: true } }),
+            prisma.business.findMany({ where: { userId }, distinct: ['location'], select: { location: true } }),
+            prisma.business.findMany({ where: { userId }, distinct: ['source'], select: { source: true } })
         ]);
 
         const jobStats = (jobs as any[]).map(j => ({
             jobId: j.id,
             createdAt: j.createdAt
         }));
+
+        const categories = categoryData.map(c => c.category).filter(Boolean);
+        const locations = locationData.map(l => l.location).filter(Boolean);
+        const sources = sourceData.map(s => s.source).filter(Boolean);
 
         return NextResponse.json({
             businesses,
@@ -61,6 +68,11 @@ export async function GET(request: NextRequest) {
                 page,
                 pageSize,
                 totalPages: Math.ceil(total / pageSize),
+                filters: {
+                    categories,
+                    locations,
+                    sources
+                }
             },
         });
     } catch (error: any) {
