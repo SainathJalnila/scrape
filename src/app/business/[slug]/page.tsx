@@ -2,18 +2,18 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
-import { 
-  Globe, 
-  Phone, 
-  MapPin, 
-  Search, 
-  Database, 
-  Zap, 
-  Star, 
-  ArrowLeft,
-  MessageSquare,
-  Building2,
-  ExternalLink
+import {
+    Globe,
+    Phone,
+    MapPin,
+    Search,
+    Database,
+    Zap,
+    Star,
+    ArrowLeft,
+    MessageSquare,
+    Building2,
+    ExternalLink
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NovaBackground } from "@/components/ui/nova-background";
@@ -53,7 +53,7 @@ interface Business {
 async function getBusiness(slug: string): Promise<Business | null> {
     if (!slug) return null;
     const normalizedSlug = slug.toLowerCase().replace(/\s+/g, '-').replace(/-+/g, '-').trim();
-    
+
     try {
         let business = await (prisma as any).business.findUnique({
             where: { slug: normalizedSlug },
@@ -67,7 +67,7 @@ async function getBusiness(slug: string): Promise<Business | null> {
 
         if (!business) {
             business = await (prisma as any).business.findFirst({
-                where: { 
+                where: {
                     OR: [
                         { slug: { equals: slug, mode: 'insensitive' } },
                         { slug: { equals: normalizedSlug, mode: 'insensitive' } }
@@ -99,13 +99,13 @@ function StarRating({ rating, size = 18 }: { rating: number; size?: number }) {
     return (
         <div className="flex items-center gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
-                <Star 
-                  key={i} 
-                  size={size}
-                  className={cn(
-                    "transition-colors",
-                    i < Math.round(rating) ? "fill-amber-400 text-amber-400" : "text-zinc-800"
-                  )}
+                <Star
+                    key={i}
+                    size={size}
+                    className={cn(
+                        "transition-colors",
+                        i < Math.round(rating) ? "fill-amber-400 text-amber-400" : "text-zinc-800"
+                    )}
                 />
             ))}
             <span className="ml-2 font-black text-amber-500 tracking-tighter">{rating.toFixed(1)}</span>
@@ -120,15 +120,26 @@ function SourceBadge({ source }: { source: string | null }) {
 
     return (
         <span className={cn(
-           "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border transition-all duration-300",
-           isYelp ? "bg-red-500/10 text-red-500 border-red-500/20" :
-           isGoogle ? "bg-blue-500/10 text-blue-500 border-blue-500/20" :
-           isYellow ? "bg-amber-500/10 text-amber-500 border-amber-500/20" :
-           "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+            "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border transition-all duration-300",
+            isYelp ? "bg-red-500/10 text-red-500 border-red-500/20" :
+                isGoogle ? "bg-blue-500/10 text-blue-500 border-blue-500/20" :
+                    isYellow ? "bg-amber-500/10 text-amber-500 border-amber-500/20" :
+                        "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
         )}>
             {source || 'External Node'}
         </span>
     );
+}
+
+function normalizeWhatsAppPhone(phone: string): string {
+    if (!phone) return '';
+    return phone.replace(/\D/g, ''); // Remove all non-numeric characters
+}
+
+function generateWhatsAppUrl(phone: string, businessName: string): string {
+    const normalizedPhone = normalizeWhatsAppPhone(phone);
+    const message = `Hello ${businessName}, I found your business online and wanted to connect.`;
+    return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -170,7 +181,8 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
             />
-            <style dangerouslySetInnerHTML={{ __html: `
+            <style dangerouslySetInnerHTML={{
+                __html: `
                 .glass-container {
                     background: rgba(9, 9, 11, 0.6);
                     backdrop-filter: blur(20px);
@@ -208,57 +220,66 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
 
             {/* Header */}
             <header className="sticky top-0 z-[50] border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-xl">
-                <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-                    <Link href="/" className="group flex items-center gap-4 hover:opacity-80 transition-all">
-                        <div className="h-10 w-10 rounded-xl bg-zinc-100 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.1)] group-hover:scale-110 transition-transform">
-                            <Zap className="h-5 w-5 text-zinc-950 fill-zinc-950" />
+                <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
+                    <Link href="/" className="group flex items-center gap-3 md:gap-4 hover:opacity-80 transition-all">
+                        <div className="h-8 w-8 md:h-10 md:w-10 rounded-xl bg-zinc-100 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.1)] group-hover:scale-110 transition-transform">
+                            <Zap className="h-4 w-4 md:h-5 md:w-5 text-zinc-950 fill-zinc-950" />
                         </div>
                         <div className="flex flex-col">
-                            <span className="text-sm font-black tracking-[0.3em] text-zinc-100 uppercase italic leading-none">Extractly</span>
-                            <span className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase mt-1">Intelligence Grid</span>
+                            <span className="text-xs md:text-sm font-black tracking-[0.3em] text-zinc-100 uppercase italic leading-none">Extractly</span>
+                            <span className="text-[8px] md:text-[10px] font-bold tracking-widest text-zinc-500 uppercase mt-1">Intelligence Grid</span>
                         </div>
                     </Link>
                     <Link href="/">
-                        <Button variant="ghost" className="text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 transition-colors gap-2">
-                           <ArrowLeft className="h-4 w-4" />
-                           Return to Core
+                        <Button variant="ghost" className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 transition-colors gap-2 px-2 md:px-4">
+                            <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
+                            <span className="hidden sm:inline">Return to Core</span>
                         </Button>
                     </Link>
                 </div>
             </header>
 
-            <main className="relative z-10 max-w-5xl mx-auto px-6 py-12 space-y-8">
+            <main className="relative z-10  mx-auto px-4 md:px-6 py-6 md:py-12 space-y-6 md:space-y-8">
                 {/* Business Information Card */}
                 <Card className="glass-container overflow-hidden border-zinc-800/50 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                    <div className="p-8 md:p-12 space-y-8">
-                        <div className="flex flex-col md:flex-row justify-between items-start gap-8">
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-3">
+                    <div className="p-6 md:p-12 space-y-6 md:space-y-8">
+                        <div className="flex flex-col lg:flex-row justify-between items-start gap-6 md:gap-8">
+                            <div className="space-y-4 flex-1 w-full min-w-0">
+                                <div className="flex flex-wrap items-center gap-3">
                                     <SourceBadge source={biz.source} />
                                     <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest border border-zinc-800 px-2 py-0.5 rounded">ID: #{biz.id}</span>
                                 </div>
-                                <h1 className="text-4xl md:text-5xl font-black text-white italic tracking-tighter leading-none">
+                                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white italic tracking-tighter leading-tight break-words">
                                     {biz.name}
                                 </h1>
-                                <div className="flex items-center gap-6">
-                                    {biz.rating && <StarRating rating={biz.rating} size={24} />}
+                                <div className="flex flex-wrap items-center gap-4 md:gap-6">
+                                    {biz.rating && <StarRating rating={biz.rating} size={20} />}
                                     {biz.reviewCount !== null && (
                                         <div className="flex items-center gap-2 text-zinc-500">
                                             <MessageSquare className="h-4 w-4" />
-                                            <span className="text-xs font-bold uppercase tracking-widest">{biz.reviewCount} Intelligence Reports</span>
+                                            <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest">{biz.reviewCount} Reports</span>
                                         </div>
                                     )}
                                 </div>
                             </div>
-                            
-                            {websiteHref && (
-                                <Link href={websiteHref} target="_blank">
-                                    <Button className="h-14 px-8 rounded-2xl bg-zinc-100 text-zinc-950 hover:bg-zinc-300 font-bold uppercase tracking-widest text-xs flex gap-3 shadow-[0_10px_30px_rgba(255,255,255,0.1)]">
-                                        Visit Neural Link
-                                        <ExternalLink className="h-4 w-4" />
-                                    </Button>
-                                </Link>
-                            )}
+                            <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
+                                {biz.phone && (
+                                    <Link href={generateWhatsAppUrl(biz.phone, biz.name)} target="_blank" className="w-full sm:w-auto">
+                                        <Button className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-[#25D366] text-white hover:bg-[#20bd5a] font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(37,211,102,0.15)] border-0 transition-colors">
+                                            <MessageSquare className="h-4 w-4" />
+                                            Chat on WhatsApp
+                                        </Button>
+                                    </Link>
+                                )}
+                                {websiteHref && (
+                                    <Link href={websiteHref} target="_blank" className="w-full sm:w-auto">
+                                        <Button className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-zinc-100 text-zinc-950 hover:bg-zinc-300 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(255,255,255,0.1)]">
+                                            WebSite
+                                            <ExternalLink className="h-4 w-4" />
+                                        </Button>
+                                    </Link>
+                                )}
+                            </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-8 border-t border-zinc-800/50">
@@ -302,13 +323,13 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
 
                     {biz.reviews.length === 0 ? (
                         <Card className="glass-container p-20 text-center border-zinc-800/50">
-                             <div className="max-w-xs mx-auto space-y-4">
+                            <div className="max-w-xs mx-auto space-y-4">
                                 <div className="h-16 w-16 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-6">
                                     <MessageSquare className="h-8 w-8 text-zinc-700" />
                                 </div>
                                 <h3 className="text-lg font-bold text-zinc-200 italic">No Intelligence Collected</h3>
                                 <p className="text-xs text-zinc-500 uppercase tracking-widest leading-relaxed">Activate review harvesting in the primary dashboard to populate this data node.</p>
-                             </div>
+                            </div>
                         </Card>
                     ) : (
                         <div className="grid gap-4">
