@@ -20,6 +20,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: '10mb',
     },
   },
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.googleusercontent.com' },
+      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
+      { protocol: 'https', hostname: '**.yelp.com' },
+      { protocol: 'https', hostname: 's3-media*.fl.yelp.com' },
+      { protocol: 'https', hostname: '**.yellowpages.com' },
+      { protocol: 'https', hostname: '**.yp.com' },
+    ],
+  },
 };
 
 export default nextConfig;

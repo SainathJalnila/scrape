@@ -28,6 +28,7 @@ model Business {
   location    String?
   source      String?
   sourceUrl   String?
+  images      String[]          @default([])
   createdAt   DateTime          @default(now())
   fingerprint String
   reviews     BusinessReview[]
@@ -55,6 +56,7 @@ model BusinessReview {
   reviewDate   String?
   profileLink  String?
   source       String?
+  images       String[] @default([])
   createdAt    DateTime @default(now())
   business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
   user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
