@@ -23,6 +23,7 @@ interface RawReview {
     reviewText: string | null;
     reviewDate: string | null;
     profileLink: string | null;
+    images?: string[];
 }
 
 // ---- YP.in Category IDs ----
@@ -154,6 +155,96 @@ const CATEGORY_EXPANSIONS: Record<string, string[]> = {
     'home services': ['cleaning service', 'landscaping', 'pest control', 'roofing', 'hvac repair', 'painting', 'moving company'],
 };
 
+// ---- Image Scraping ----
+
+/**
+ * Scrape Google Maps business images from the photo gallery.
+ * Returns up to 20 image URLs.
+ */
+async function scrapeGoogleMapsImages(page: any, jobId: string): Promise<string[]> {
+    const images: string[] = [];
+    try {
+        // Extract images directly from the current DOM (no navigation/clicks)
+        const extracted: string[] = await page.evaluate(() => {
+            const imgs: string[] = [];
+            // Thumbnail images in the business panel (loaded on domcontentloaded)
+            document.querySelectorAll(
+                'button[aria-label*="Photo"] img, .Uf0tqf img, .RZ66Rb img, img.V37fqd, img.YQ4gaf'
+            ).forEach(img => {
+                const src = (img as HTMLImageElement).src;
+                if (src && src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
+                    // Request a larger version by bumping the size param
+                    imgs.push(src.replace(/=w\d+-h\d+/, '=w800-h600'));
+                }
+            });
+            // Fallback: any googleusercontent / lh image on the page
+            if (imgs.length === 0) {
+                document.querySelectorAll('img[src^="https://lh"]').forEach(img => {
+                    const src = (img as HTMLImageElement).src;
+                    if (src && !imgs.includes(src)) imgs.push(src);
+                });
+            }
+            return [...new Set(imgs)].slice(0, 20);
+        }).catch(() => []);
+
+        images.push(...extracted);
+        if (images.length > 0) {
+            console.log(`[Job ${jobId}] Scraped ${images.length} Google Maps images.`);
+        }
+    } catch (e: any) {
+        console.warn(`[Job ${jobId}] Google Maps image scrape failed: ${e.message}`);
+    }
+    return images;
+}
+
+/**
+ * Scrape Yelp business images from the detail page.
+ */
+async function scrapeYelpImages(page: any, jobId: string): Promise<string[]> {
+    const images: string[] = [];
+    try {
+        const extracted: string[] = await page.evaluate(() => {
+            const imgs: string[] = [];
+            // Main photo mosaic
+            document.querySelectorAll('img[src*="bphoto"], img[class*="photo"], div[data-testid] img').forEach(img => {
+                const src = (img as HTMLImageElement).src;
+                if (src && src.startsWith('http') && !src.includes('avatar') && !src.includes('icon')) {
+                    // Yelp images: replace size suffix for full-size
+                    imgs.push(src.replace(/\/[0-9]+s\.jpg/, '/ls.jpg').replace(/o\.jpg/, 'l.jpg'));
+                }
+            });
+            return [...new Set(imgs)].slice(0, 20);
+        }).catch(() => []);
+        images.push(...extracted);
+        console.log(`[Job ${jobId}] Scraped ${images.length} Yelp images.`);
+    } catch (e: any) {
+        console.warn(`[Job ${jobId}] Yelp image scrape failed: ${e.message}`);
+    }
+    return images;
+}
+
+/**
+ * Scrape YellowPages business images from the detail page.
+ */
+async function scrapeYPImages(page: any, jobId: string): Promise<string[]> {
+    const images: string[] = [];
+    try {
+        const extracted: string[] = await page.evaluate(() => {
+            const imgs: string[] = [];
+            document.querySelectorAll('.photo-gallery img, .media-thumbnail img, [class*="gallery"] img, img[src*="yellowpages"]').forEach(img => {
+                const src = (img as HTMLImageElement).src || (img as HTMLImageElement).dataset.src;
+                if (src && src.startsWith('http')) imgs.push(src);
+            });
+            return [...new Set(imgs)].slice(0, 20);
+        }).catch(() => []);
+        images.push(...extracted);
+        console.log(`[Job ${jobId}] Scraped ${images.length} YP images.`);
+    } catch (e: any) {
+        console.warn(`[Job ${jobId}] YP image scrape failed: ${e.message}`);
+    }
+    return images;
+}
+
 // ---- Review Scraping ----
 
 /**
@@ -210,12 +301,20 @@ async function scrapeGoogleMapsReviews(page: any, jobId: string): Promise<RawRev
                 const ratingText = ratingEl?.getAttribute('aria-label') || '';
                 const ratingMatch = ratingText.match(/(\d+(\.\d+)?)/);
 
+                // Review photos attached to the review card
+                const reviewImgs: string[] = [];
+                card.querySelectorAll('img[src*="googleusercontent"], img[src^="https://lh"]').forEach(img => {
+                    const src = (img as HTMLImageElement).src;
+                    if (src) reviewImgs.push(src);
+                });
+
                 return {
                     reviewerName: nameEl?.textContent?.trim() || null,
                     rating: ratingMatch ? parseFloat(ratingMatch[1]) : null,
                     reviewText: textEl?.textContent?.trim() || null,
                     reviewDate: dateEl?.textContent?.trim() || null,
                     profileLink: profileLinkEl?.href || null,
+                    images: reviewImgs,
                 };
             });
         }).catch(() => []);
@@ -331,9 +430,10 @@ async function saveReviewBatch(jobId: string, businessId: number, reviews: RawRe
                 businessId,
                 reviewerName: r.reviewerName,
                 rating: r.rating,
-                reviewText: r.reviewText?.substring(0, 2000) || null, // cap length
+                reviewText: r.reviewText?.substring(0, 2000) || null,
                 reviewDate: r.reviewDate,
                 profileLink: r.profileLink,
+                images: r.images ?? [],
                 source,
             }));
 
@@ -485,6 +585,7 @@ async function saveBusinessBatch(
                         reviewCount: biz.reviewCount,
                         website: biz.website || undefined,
                         fingerprint: biz.fingerprint,
+                        ...(biz.images?.length ? { images: biz.images } : {}),
                     },
                     create: { ...biz, slug },
                     select: { id: true },
@@ -818,24 +919,19 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 };
                             });
 
+                            // NOW scrape images (after details, from same page state)
+                            const bizImages = await scrapeGoogleMapsImages(page, jobId);
+
                             if (!details.name || details.name.toLowerCase() === 'results') {
                                 details.name = item.name;
                             }
 
                             if (details.name && details.name.toLowerCase() !== 'results' && details.name !== 'Unknown') {
-                                console.log(`[Job ${jobId}] ✓ Extracted: "${details.name}" | Phone: ${details.phone || 'N/A'} | Website: ${details.website || 'N/A'}`);
-                                resultBatch.push(details);
+                                console.log(`[Job ${jobId}] ✓ Extracted: "${details.name}" | Phone: ${details.phone || 'N/A'} | Images: ${bizImages.length}`);
+                                resultBatch.push({ ...details, images: bizImages });
 
                                 if (resultBatch.length >= BATCH_SIZE) {
-                                    const batchSaved = await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite });
-                                    // Review scraping for each saved business
-                                    if (scrapeReviews) {
-                                        for (const saved of batchSaved) {
-                                            if (!saved.isNew) continue;
-                                            // Navigate back to that business to scrape reviews
-                                            // (we are already on the detail page for the last one — handle individually instead)
-                                        }
-                                    }
+                                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite });
                                     resultBatch = [];
                                 }
                             } else {
@@ -844,7 +940,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                             // If review scraping is on, do it now before navigating away
                             if (scrapeReviews && details.name && details.name !== 'Unknown') {
-                                const saved = await saveBusinessBatch(jobId, [details], currentCat, location, 'google-maps', userId, { requireWebsite });
+                                const saved = await saveBusinessBatch(jobId, [{ ...details, images: bizImages }], currentCat, location, 'google-maps', userId, { requireWebsite });
                                 if (saved.length > 0 && saved[0].isNew) {
                                     const reviews = await scrapeGoogleMapsReviews(page, jobId);
                                     if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, 'google-maps');
@@ -957,8 +1053,10 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                             });
 
                             if (bizData.name && bizData.name !== 'Unknown') {
-                                console.log(`[Job ${jobId}] ✓ Yelp: "${bizData.name}" | Website: ${bizData.website || 'N/A'}`);
-                                const saved = await saveBusiness(jobId, bizData, currentCat, location, 'yelp.com', userId, { requireWebsite });
+                                // Scrape Yelp business images
+                                const yelpImages = await scrapeYelpImages(page, jobId);
+                                console.log(`[Job ${jobId}] ✓ Yelp: "${bizData.name}" | Images: ${yelpImages.length}`);
+                                const saved = await saveBusiness(jobId, { ...bizData, images: yelpImages }, currentCat, location, 'yelp.com', userId, { requireWebsite });
 
                                 if (scrapeReviews && saved.length > 0 && saved[0].isNew) {
                                     const reviews = await scrapeYelpReviews(page, jobId);
@@ -1109,21 +1207,30 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         const s = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
                         if (!s || s.saved >= limit || s.status === 'cancelled') break;
 
-                        console.log(`[Job ${jobId}] ✓ YP: "${listing.name}" | Website: ${listing.website || 'N/A'}`);
-                        const saved = await saveBusiness(jobId, listing, currentCat, location, source, userId, { requireWebsite });
-
-                        // Review scraping for YP: need to navigate to the detail page
-                        if (scrapeReviews && saved.length > 0 && saved[0].isNew && listing.sourceUrl) {
+                        // Visit the YP detail page only when review/image scraping is requested
+                        let ypImages: string[] = [];
+                        let alreadySaved = false;
+                        if (listing.sourceUrl && scrapeReviews) {
                             try {
                                 await page.goto(listing.sourceUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
                                 await new Promise(r => setTimeout(r, 1500));
-                                const reviews = await scrapeYPReviews(page, jobId);
-                                if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, source);
-                                // Navigate back to the listing page
+                                ypImages = await scrapeYPImages(page, jobId);
+                                const detailSaved = await saveBusiness(jobId, { ...listing, images: ypImages }, currentCat, location, source, userId, { requireWebsite });
+                                if (detailSaved.length > 0 && detailSaved[0].isNew) {
+                                    const reviews = await scrapeYPReviews(page, jobId);
+                                    if (reviews.length > 0) await saveReviewBatch(jobId, detailSaved[0].id, reviews, source);
+                                }
+                                alreadySaved = true;
+                                // Navigate back to listing page
                                 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => { });
                             } catch (e: any) {
-                                console.warn(`[Job ${jobId}] YP review scrape nav failed: ${e.message}`);
+                                console.warn(`[Job ${jobId}] YP detail scrape nav failed: ${e.message}`);
                             }
+                        }
+
+                        console.log(`[Job ${jobId}] ✓ YP: "${listing.name}" | Images: ${ypImages.length}`);
+                        if (!alreadySaved) {
+                            await saveBusiness(jobId, { ...listing, images: ypImages }, currentCat, location, source, userId, { requireWebsite });
                         }
                     }
 

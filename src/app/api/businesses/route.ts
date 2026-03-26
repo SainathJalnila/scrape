@@ -51,9 +51,18 @@ export async function GET(request: NextRequest) {
             prisma.business.findMany({ where: { userId }, distinct: ['source'], select: { source: true } })
         ]);
 
+        // Count businesses per job
+        const jobCounts = await prisma.business.groupBy({
+            by: ['jobId'],
+            where: { userId, jobId: { not: null } },
+            _count: { jobId: true },
+        });
+        const jobCountMap = new Map(jobCounts.map(j => [j.jobId, j._count.jobId]));
+
         const jobStats = (jobs as any[]).map(j => ({
             jobId: j.id,
-            createdAt: j.createdAt
+            count: jobCountMap.get(j.id) ?? 0,
+            createdAt: j.createdAt,
         }));
 
         const categories = categoryData.map(c => c.category).filter(Boolean);
@@ -62,7 +71,6 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json({
             businesses,
-            jobStats,
             meta: {
                 total,
                 page,
@@ -71,8 +79,10 @@ export async function GET(request: NextRequest) {
                 filters: {
                     categories,
                     locations,
-                    sources
-                }
+                    sources,
+                    jobIds: jobStats.map(j => j.jobId),
+                },
+                jobStats,
             },
         });
     } catch (error: any) {

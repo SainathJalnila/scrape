@@ -24,6 +24,7 @@ import {
   MessageSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { NovaBackground } from "@/components/ui/nova-background";
 
 // ---- Types ----
@@ -475,110 +476,38 @@ export default function HomePage() {
       fetchBusinesses(); // Refresh table
     } catch (e) {
       console.error("Import failed:", e);
-    } finally {
       setImportLoading(false);
     }
   };
 
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-zinc-50 overflow-x-hidden font-sans">
-      <NovaBackground />
-
-      <style>{`
-        .accent-lines{position:absolute;inset:0;pointer-events:none;opacity:.4}
-        .hline,.vline{position:absolute;background:#27272a;will-change:transform,opacity}
-        .hline{left:0;right:0;height:1px;transform:scaleX(0);transform-origin:50% 50%;animation:drawX .8s cubic-bezier(.22,.61,.36,1) forwards}
-        .vline{top:0;bottom:0;width:1px;transform:scaleY(0);transform-origin:50% 0%;animation:drawY .9s cubic-bezier(.22,.61,.36,1) forwards}
-        .hline:nth-child(1){top:18%;animation-delay:.12s}
-        .hline:nth-child(2){top:50%;animation-delay:.22s}
-        .hline:nth-child(3){top:82%;animation-delay:.32s}
-        .vline:nth-child(4){left:22%;animation-delay:.42s}
-        .vline:nth-child(5){left:50%;animation-delay:.54s}
-        .vline:nth-child(6){left:78%;animation-delay:.66s}
-        .hline::after,.vline::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(250,250,250,.24),transparent);opacity:0;animation:shimmer .9s ease-out forwards}
-        .hline:nth-child(1)::after{animation-delay:.12s}
-        .hline:nth-child(2)::after{animation-delay:.22s}
-        .hline:nth-child(3)::after{animation-delay:.32s}
-        .vline:nth-child(4)::after{animation-delay:.42s}
-        .vline:nth-child(5)::after{animation-delay:.54s}
-        .vline:nth-child(6)::after{animation-delay:.66s}
-        @keyframes drawX{0%{transform:scaleX(0);opacity:0}60%{opacity:.95}100%{transform:scaleX(1);opacity:.7}}
-        @keyframes drawY{0%{transform:scaleY(0);opacity:0}60%{opacity:.95}100%{transform:scaleY(1);opacity:.7}}
-        @keyframes shimmer{0%{opacity:0}35%{opacity:.25}100%{opacity:0}}
-
-        .glass-container {
-          background: rgba(9, 9, 11, 0.7);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(39, 39, 42, 0.8);
-        }
-        select option {
-          background-color: #09090b;
-          color: #fafafa;
-        }
-      `}</style>
-
-      {/* Subtle vignette */}
-      <div className="absolute inset-0 pointer-events-none [background:radial-gradient(80%_60%_at_50%_30%,rgba(255,255,255,0.06),transparent_60%)]" />
-
-      {/* Animated accent lines */}
-      <div className="accent-lines">
-        <div className="hline" />
-        <div className="hline" />
-        <div className="hline" />
-        <div className="vline" />
-        <div className="vline" />
-        <div className="vline" />
-      </div>
-
-
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md">
-        <div className="mx-auto flex items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-zinc-50 flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-              <Zap className="w-5 h-5 text-zinc-950 fill-zinc-950" />
-            </div>
-            <div>
-              <span className="text-sm font-bold tracking-tight text-zinc-50">EXTRACTLY</span>
-              <div className="text-[10px] uppercase tracking-widest text-zinc-500 font-medium">Enterprise Suite</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-4 px-4 py-1.5 rounded-full bg-zinc-900/50 border border-zinc-800/50">
-              <div className="flex items-center gap-2 text-zinc-400 text-xs">
-                <Database className="h-3.5 w-3.5" />
-                <span className="text-zinc-100 font-bold">{totalSaved.toLocaleString()}</span>
-                <span className="text-[10px] uppercase tracking-wider">Entries</span>
-              </div>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-9 rounded-lg border-zinc-800 bg-zinc-900 text-zinc-50 hover:bg-zinc-900/80"
-              onClick={handleLogout}
-            >
-              <LogOut className="h-4 w-4 mr-2" />
-              <span>Sign Out</span>
-            </Button>
-          </div>
+    <DashboardLayout>
+      <div className="relative">
+        <NovaBackground />
+        
+        {/* Animated accent lines */}
+        <div className="accent-lines">
+          <div className="hline" />
+          <div className="hline" />
+          <div className="hline" />
+          <div className="vline" />
+          <div className="vline" />
+          <div className="vline" />
         </div>
-      </header>
 
-      <main className="relative z-10  mx-auto px-6 py-12">
         {/* Hero */}
         <div className="text-center mb-16 space-y-4">
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
             <span className="text-zinc-500">Intelligent</span>{" "}
-            <span className="bg-gradient-to-b from-zinc-50 to-zinc-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-b from-zinc-50 to-zinc-400 dark:from-zinc-50 dark:to-zinc-400 bg-clip-text text-transparent">
               Data Extraction
             </span>
           </h1>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto font-medium">
+          <p className="text-zinc-500 dark:text-zinc-400 text-lg max-w-2xl mx-auto font-medium">
             Next-generation business intelligence. Scrape, analyze, and export multi-source data with cinematic efficiency.
           </p>
         </div>
+
 
         {/* Scrape Card */}
         <Card className="max-w-3xl mx-auto mb-16 glass-container border-zinc-800 shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -835,7 +764,7 @@ export default function HomePage() {
                   <option value="">All Scrape Jobs</option>
                   {data?.meta?.jobStats?.map(job => (
                     <option key={job.jobId} value={job.jobId}>
-                      {job.jobId} {job.createdAt ? `(${new Date(job.createdAt).toLocaleDateString()})` : ''}
+                      {job.createdAt ? new Date(job.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : job.jobId.slice(0, 8)} — {job.count} saved
                     </option>
                   ))}
                 </select>
@@ -1099,7 +1028,6 @@ export default function HomePage() {
             </div>
           </CardContent>
         </Card>
-      </main>
 
       {/* Footer */}
       <footer className="relative z-10 py-12 border-t border-zinc-900 mt-12 bg-zinc-950/20">
@@ -1274,6 +1202,7 @@ export default function HomePage() {
           </Card>
         </div>
       )}
-    </div>
+      </div>
+    </DashboardLayout>
   );
 }
