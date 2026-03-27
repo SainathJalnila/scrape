@@ -1,15 +1,14 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/generated/client"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider = "postgresql"
 }
 
 model Business {
-  id          Int               @id @default(autoincrement())
+  id          Int              @id @default(autoincrement())
   userId      Int
   jobId       String?
   name        String
@@ -28,11 +27,12 @@ model Business {
   location    String?
   source      String?
   sourceUrl   String?
-  images      String[]          @default([])
-  createdAt   DateTime          @default(now())
+  images      String[]         @default([])
+  createdAt   DateTime         @default(now())
   fingerprint String
   reviews     BusinessReview[]
-  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timelines   Timeline[]
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
@@ -47,19 +47,20 @@ model Business {
 }
 
 model BusinessReview {
-  id           Int      @id @default(autoincrement())
-  userId       Int?
-  businessId   Int
-  reviewerName String?
-  rating       Float?
-  reviewText   String?
-  reviewDate   String?
-  profileLink  String?
-  source       String?
-  images       String[] @default([])
-  createdAt    DateTime @default(now())
-  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
-  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  id            Int      @id @default(autoincrement())
+  userId        Int?
+  businessId    Int
+  reviewerName  String?
+  reviewerImage String?
+  rating        Float?
+  reviewText    String?
+  reviewDate    String?
+  profileLink   String?
+  source        String?
+  images        String[] @default([])
+  createdAt     DateTime @default(now())
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([businessId])
   @@index([userId])
@@ -82,11 +83,37 @@ model ScrapeJob {
 }
 
 model User {
-  id        Int              @id @default(autoincrement())
-  email     String           @unique
-  password  String
-  createdAt DateTime         @default(now())
+  id         Int              @id @default(autoincrement())
+  email      String           @unique
+  password   String
+  createdAt  DateTime         @default(now())
   businesses Business[]
   jobs       ScrapeJob[]
   reviews    BusinessReview[]
+  timelines  Timeline[]
+}
+
+enum TimelineType {
+  CALL
+  WHATSAPP
+  EMAIL
+  SITE_VISIT
+  NOTE
+  CUSTOM
+}
+
+model Timeline {
+  id           Int          @id @default(autoincrement())
+  businessId   Int
+  userId       Int
+  type         TimelineType @default(CUSTOM)
+  content      String?
+  source       String? // CALL, WHATSAPP, SYSTEM, etc.
+  nextFollowUp DateTime?
+  createdAt    DateTime     @default(now())
+  business     Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([userId])
 }

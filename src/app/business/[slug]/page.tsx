@@ -20,10 +20,12 @@ import { cn } from "@/lib/utils";
 import { NovaBackground } from "@/components/ui/nova-background";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SmartImage } from '@/components/ui/smart-image';
 
 interface Review {
     id: number;
     reviewerName: string | null;
+    reviewerImage: string | null;
     rating: number | null;
     reviewText: string | null;
     reviewDate: string | null;
@@ -111,7 +113,7 @@ function StarRating({ rating, size = 18 }: { rating: number; size?: number }) {
                     )}
                 />
             ))}
-            <span className="ml-2 font-black text-amber-500 tracking-tighter">{rating.toFixed(1)}</span>
+            <span className="ml-2 font-bold text-amber-500 tracking-tighter">{rating.toFixed(1)}</span>
         </div>
     );
 }
@@ -123,11 +125,11 @@ function SourceBadge({ source }: { source: string | null }) {
 
     return (
         <span className={cn(
-            "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border transition-all duration-300",
-            isYelp ? "bg-red-500/10 text-red-500 border-red-500/20" :
-                isGoogle ? "bg-blue-500/10 text-blue-500 border-blue-500/20" :
-                    isYellow ? "bg-amber-500/10 text-amber-500 border-amber-500/20" :
-                        "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+            "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border transition-all duration-300",
+            isYelp ? "bg-red-600 text-white border-red-700" :
+                isGoogle ? "bg-blue-600 text-white border-blue-700" :
+                    isYellow ? "bg-amber-500 text-black border-amber-600" :
+                        "bg-zinc-600 text-white border-zinc-700"
         )}>
             {source || 'External Node'}
         </span>
@@ -136,12 +138,12 @@ function SourceBadge({ source }: { source: string | null }) {
 
 function normalizeWhatsAppPhone(phone: string): string {
     if (!phone) return '';
-    return phone.replace(/\D/g, ''); // Remove all non-numeric characters
+    return phone.replace(/\D/g, '');
 }
 
 function generateWhatsAppUrl(phone: string, businessName: string): string {
     const normalizedPhone = normalizeWhatsAppPhone(phone);
-    const message = `Hello ${businessName}, I found your business online and wanted to connect.`;
+    const message = `Hello ${businessName}, I found your business inside the Extractly repository and wanted to connect.`;
     return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }
 
@@ -150,12 +152,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const biz = await getBusiness(slug);
     if (!biz) return { title: 'Intelligence Node Not Found' };
     return {
-        title: `${biz.name} | Extractly Intelligence Node`,
-        description: `Deep analysis of ${biz.name} - Intelligence Repository Access.`,
+        title: `${biz.name} | Business Intelligence Repository`,
+        description: `Verified intelligence for ${biz.name} located in ${biz.city}, ${biz.state}. Category: ${biz.category}.`,
     };
 }
 
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
+import { BusinessTimeline } from '@/components/dashboard/business-timeline';
+import { BusinessContactActions, BusinessSmallContact } from '@/components/dashboard/business-actions';
 
 export default async function BusinessProfilePage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -187,7 +191,7 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
             />
             <div className="relative animate-in fade-in duration-700">
-                <NovaBackground />
+                {/* <NovaBackground /> */}
 
                 {/* Architectural Accents */}
                 <div className="accent-lines">
@@ -198,36 +202,33 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                 </div>
 
                 {/* Business Information Card */}
-                <Card className="glass-container overflow-hidden border-zinc-200 dark:border-zinc-800/50">
+                <Card className="premium-card overflow-hidden border-zinc-200 dark:border-zinc-800">
                     <div className="p-6 md:p-12 space-y-6 md:space-y-8">
-                        <div className="flex flex-col lg:flex-row justify-between items-start gap-6 md:gap-8">
+                        <div className="flex flex-col xl:flex-row justify-between items-start gap-6 md:gap-8">
                             <div className="space-y-4 flex-1 w-full min-w-0">
                                 <div className="flex flex-wrap items-center gap-3">
                                     <SourceBadge source={biz.source} />
-                                    <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-500 uppercase tracking-widest border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 rounded">ID: #{biz.id}</span>
+                                    <span className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-500 uppercase tracking-widest border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 rounded">ID: #{biz.id}</span>
                                 </div>
-                                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-zinc-950 dark:text-white italic tracking-tighter leading-tight break-words">
+                                <div className="text-2xl md:text-3xl font-bold text-zinc-950 dark:text-white tracking-tighter leading-tight break-words">
                                     {biz.name}
-                                </h1>
+                                </div>
                                 <div className="flex flex-wrap items-center gap-4 md:gap-6">
                                     {biz.rating && <StarRating rating={biz.rating} size={20} />}
                                     {biz.reviewCount !== null && (
                                         <div className="flex items-center gap-2 text-zinc-500">
                                             <MessageSquare className="h-4 w-4" />
-                                            <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest">{biz.reviewCount} Reports</span>
+                                            <span className="text-[10px] md:text-xs font-semibold uppercase tracking-widest">{biz.reviewCount} Reports</span>
                                         </div>
                                     )}
                                 </div>
                             </div>
                             <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
-                                {biz.phone && (
-                                    <Link href={generateWhatsAppUrl(biz.phone, biz.name)} target="_blank" className="w-full sm:w-auto">
-                                        <Button className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-[#25D366] text-white hover:bg-[#20bd5a] font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(37,211,102,0.15)] border-0 transition-colors">
-                                            <MessageSquare className="h-4 w-4 text-white" />
-                                            Chat on WhatsApp
-                                        </Button>
-                                    </Link>
-                                )}
+                                <BusinessContactActions
+                                    businessId={biz.id}
+                                    businessName={biz.name}
+                                    phone={biz.phone}
+                                />
                                 {websiteHref && (
                                     <Link href={websiteHref} target="_blank" className="w-full sm:w-auto">
                                         <Button variant="outline" className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-md transition-all">
@@ -245,7 +246,7 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-8 border-t border-zinc-200 dark:border-zinc-800/50">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pt-8 border-t border-zinc-200 dark:border-zinc-800">
                             {[
                                 { label: 'Geographic Sector', value: biz.address ? [biz.address, biz.city, biz.state, biz.zip].filter(Boolean).join(', ') : 'N/A', icon: MapPin },
                                 { label: 'Connectivity', value: biz.phone || 'Inactive', icon: Phone, isLink: biz.phone ? `tel:${biz.phone}` : null },
@@ -255,10 +256,17 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                                 <div key={idx} className="space-y-3">
                                     <div className="flex items-center gap-2 text-zinc-500">
                                         <item.icon className="h-3 w-3" />
-                                        <span className="text-[10px] font-black uppercase tracking-[0.2em]">{item.label}</span>
+                                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">{item.label}</span>
                                     </div>
-                                    <div className="text-sm font-bold text-zinc-900 dark:text-zinc-200">
-                                        {item.isLink ? (
+                                    <div className="text-sm font-medium text-zinc-900 dark:text-zinc-200">
+                                        {item.isLink && item.label === 'Connectivity' && biz.phone ? (
+                                            <BusinessSmallContact
+                                                businessId={biz.id}
+                                                phone={biz.phone}
+                                                label={item.label}
+                                                value={item.value}
+                                            />
+                                        ) : item.isLink ? (
                                             <a href={item.isLink} className="text-zinc-950 dark:text-zinc-100 hover:opacity-80 transition-colors italic">
                                                 {item.value}
                                             </a>
@@ -277,14 +285,14 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                     <div className="mt-8 space-y-4">
                         <div className="flex items-center gap-4">
                             <div className="h-8 w-1 bg-zinc-950 dark:bg-zinc-100 rounded-full" />
-                            <h2 className="text-xl font-black text-zinc-950 dark:text-white italic uppercase tracking-tight">Photo Gallery</h2>
-                            <div className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <h2 className="text-xl font-bold text-zinc-950 dark:text-white uppercase tracking-tight">Photo Gallery</h2>
+                            <div className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">
                                 {(biz as any).images.length} Images
                             </div>
                         </div>
-                        <Card className="glass-container overflow-hidden border-zinc-200 dark:border-zinc-800/50">
+                        <Card className="premium-card overflow-hidden border-zinc-200 dark:border-zinc-800">
                             <div className="p-4 md:p-6">
-                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-3">
+                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 md:gap-3">
                                     {(biz as any).images.map((src: string, idx: number) => (
                                         <a
                                             key={idx}
@@ -293,15 +301,12 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                                             rel="noopener noreferrer"
                                             className="group relative aspect-square overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-300 shadow-sm"
                                         >
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
+                                            <SmartImage
                                                 src={src}
                                                 alt={`${biz.name} photo ${idx + 1}`}
                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                                loading="lazy"
-                                                onError={(e) => { (e.target as HTMLImageElement).parentElement!.style.display = 'none'; }}
                                             />
-                                            <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/20 transition-all duration-300 flex items-center justify-center">
+                                            <div className="absolute inset-0 bg-transparent group-hover:bg-zinc-950/40 transition-all duration-300 flex items-center justify-center">
                                                 <ExternalLink className="h-5 w-5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-lg" />
                                             </div>
                                         </a>
@@ -312,101 +317,114 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                     </div>
                 )}
 
-                {/* Reviews Section */}
-                <div className="mt-12 space-y-6">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-4">
-                            <div className="h-8 w-1 bg-zinc-950 dark:bg-zinc-100 rounded-full" />
-                            <h2 className="text-xl font-black text-zinc-950 dark:text-white italic uppercase tracking-tight">Intelligence Reports</h2>
-                        </div>
-                        <div className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-                            {biz.reviews.length} Verified Blocks
+                {/* Timeline Grid Layout */}
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 mt-12">
+                    <div className="xl:col-span-8 space-y-12">
+                        {/* Reviews Section */}
+                        <div className="space-y-6">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-4">
+                                    <div className="h-8 w-1 bg-zinc-950 dark:bg-zinc-100 rounded-full" />
+                                    <h2 className="text-xl font-bold text-zinc-950 dark:text-white uppercase tracking-tight">Intelligence Reports</h2>
+                                </div>
+                                <div className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                                    {biz.reviews.length} Verified Blocks
+                                </div>
+                            </div>
+
+                            {biz.reviews.length === 0 ? (
+                                <Card className="premium-card p-20 text-center border-zinc-200 dark:border-zinc-800">
+                                    <div className="max-w-xs mx-auto space-y-4">
+                                        <div className="h-16 w-16 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                            <MessageSquare className="h-8 w-8 text-zinc-400 dark:text-zinc-700" />
+                                        </div>
+                                        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-200 italic">No Intelligence Collected</h3>
+                                        <p className="text-xs text-zinc-500 uppercase tracking-widest leading-relaxed">Activate review harvesting in the primary dashboard to populate this data node.</p>
+                                    </div>
+                                </Card>
+                            ) : (
+                                <div className="grid gap-4">
+                                    {biz.reviews.map((review, idx) => (
+                                        <Card key={review.id} className="premium-card border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 animate-in fade-in slide-in-from-bottom-2" style={{ animationDelay: `${idx * 50}ms` }}>
+                                            <div className="p-6 md:p-8 space-y-6">
+                                                <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
+                                                    <div className="flex items-center gap-4">
+                                                        <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden flex items-center justify-center text-lg font-bold text-zinc-950 dark:text-zinc-200 shadow-sm italic relative shrink-0">
+                                                            {review.reviewerImage ? (
+                                                                <SmartImage
+                                                                    src={review.reviewerImage}
+                                                                    alt={review.reviewerName || 'A'}
+                                                                    className="w-full h-full object-cover"
+                                                                />
+                                                            ) : (
+                                                                <span>{(review.reviewerName || 'A')[0].toUpperCase()}</span>
+                                                            )}
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            {review.profileLink ? (
+                                                                <a href={review.profileLink} target="_blank" className="text-sm font-bold text-zinc-950 dark:text-white hover:opacity-80 transition-colors uppercase tracking-tight">
+                                                                    {review.reviewerName || 'Anonymous Agent'}
+                                                                </a>
+                                                            ) : (
+                                                                <span className="text-sm font-bold text-zinc-950 dark:text-white uppercase tracking-tight">
+                                                                    {review.reviewerName || 'Anonymous Agent'}
+                                                                </span>
+                                                            )}
+                                                            <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-600 uppercase tracking-widest flex items-center gap-2">
+                                                                <span>{review.reviewDate}</span>
+                                                                <span>•</span>
+                                                                <div className="flex gap-0.5">
+                                                                    {Array.from({ length: 5 }).map((_, i) => (
+                                                                        <Star key={i} size={8} className={cn(i < Math.round(review.rating || 0) ? "fill-zinc-400 text-zinc-500 dark:text-zinc-400" : "text-zinc-200 dark:text-zinc-800")} />
+                                                                    ))}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    {review.rating !== null && (
+                                                        <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 rounded-lg text-amber-500 font-bold text-sm italic tracking-tighter shadow-inner">
+                                                            {review.rating.toFixed(1)}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                {review.reviewText && (
+                                                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium pl-0 sm:pl-14 md:pl-16">
+                                                        {review.reviewText}
+                                                    </p>
+                                                )}
+                                                {/* Review Images */}
+                                                {review.images?.length > 0 && (
+                                                    <div className="pl-0 sm:pl-14 md:pl-16 flex flex-wrap gap-2">
+                                                        {review.images.map((src, imgIdx) => (
+                                                            <a
+                                                                key={imgIdx}
+                                                                href={src}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="group relative h-20 w-20 overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-200 shrink-0"
+                                                            >
+                                                                <SmartImage
+                                                                    src={src}
+                                                                    alt={`Review ${idx + 1} photo ${imgIdx + 1}`}
+                                                                    className="w-full h-full object-cover pointer-events-none"
+                                                                />
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </Card>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
 
-                    {biz.reviews.length === 0 ? (
-                        <Card className="glass-container p-20 text-center border-zinc-200 dark:border-zinc-800/50">
-                            <div className="max-w-xs mx-auto space-y-4">
-                                <div className="h-16 w-16 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                                    <MessageSquare className="h-8 w-8 text-zinc-400 dark:text-zinc-700" />
-                                </div>
-                                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-200 italic">No Intelligence Collected</h3>
-                                <p className="text-xs text-zinc-500 uppercase tracking-widest leading-relaxed">Activate review harvesting in the primary dashboard to populate this data node.</p>
-                            </div>
-                        </Card>
-                    ) : (
-                        <div className="grid gap-4">
-                            {biz.reviews.map((review, idx) => (
-                                <Card key={review.id} className="glass-container border-zinc-200 dark:border-zinc-800/50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 animate-in fade-in slide-in-from-bottom-2" style={{ animationDelay: `${idx * 50}ms` }}>
-                                    <div className="p-6 md:p-8 space-y-6">
-                                        <div className="flex justify-between items-start gap-4">
-                                            <div className="flex items-center gap-4">
-                                                <div className="h-12 w-12 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-lg font-black text-zinc-950 dark:text-zinc-200 shadow-sm italic">
-                                                    {(review.reviewerName || 'A')[0].toUpperCase()}
-                                                </div>
-                                                <div className="space-y-1">
-                                                    {review.profileLink ? (
-                                                        <a href={review.profileLink} target="_blank" className="text-sm font-black text-zinc-950 dark:text-white hover:opacity-80 transition-colors uppercase tracking-tight">
-                                                            {review.reviewerName || 'Anonymous Agent'}
-                                                        </a>
-                                                    ) : (
-                                                        <span className="text-sm font-black text-zinc-950 dark:text-white uppercase tracking-tight">
-                                                            {review.reviewerName || 'Anonymous Agent'}
-                                                        </span>
-                                                    )}
-                                                    <div className="text-[10px] font-bold text-zinc-500 dark:text-zinc-600 uppercase tracking-widest flex items-center gap-2">
-                                                        <span>{review.reviewDate}</span>
-                                                        <span>•</span>
-                                                        <div className="flex gap-0.5">
-                                                            {Array.from({ length: 5 }).map((_, i) => (
-                                                                <Star key={i} size={8} className={cn(i < Math.round(review.rating || 0) ? "fill-zinc-400 text-zinc-500 dark:text-zinc-400" : "text-zinc-200 dark:text-zinc-800")} />
-                                                            ))}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            {review.rating !== null && (
-                                                <div className="bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 px-3 py-1 rounded-lg text-amber-500 font-black text-sm italic tracking-tighter shadow-inner">
-                                                    {review.rating.toFixed(1)}
-                                                </div>
-                                            )}
-                                        </div>
-                                        {review.reviewText && (
-                                            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium pl-14">
-                                                {review.reviewText}
-                                            </p>
-                                        )}
-                                        {/* Review Images */}
-                                        {review.images?.length > 0 && (
-                                            <div className="pl-14 flex flex-wrap gap-2">
-                                                {review.images.map((src, imgIdx) => (
-                                                    <a
-                                                        key={imgIdx}
-                                                        href={src}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="group relative h-20 w-20 overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-200 shrink-0"
-                                                    >
-                                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                        <img
-                                                            src={src}
-                                                            alt={`Review photo ${imgIdx + 1}`}
-                                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                                                            loading="lazy"
-                                                            onError={(e) => { (e.target as HTMLImageElement).parentElement!.style.display = 'none'; }}
-                                                        />
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                </Card>
-                            ))}
-                        </div>
-                    )}
+                    <div className="xl:col-span-4 space-y-8">
+                        <BusinessTimeline businessId={biz.id} />
+                    </div>
                 </div>
             </div>
         </DashboardLayout>
     );
 }
-

@@ -7,59 +7,93 @@ export function NovaBackground() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    const setSize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    let rafId: number;
+    let width = 0;
+    let height = 0;
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
     };
-    setSize();
+    resize();
+    window.addEventListener('resize', resize);
 
-    type P = { x: number; y: number; v: number; o: number };
-    let ps: P[] = [];
-    let raf = 0;
+    // Node network parameters for business intelligence theme
+    const NODE_COUNT = 80; // Tech data nodes
+    const MAX_DISTANCE = 150; // Distance to draw lines
+    const SPEED = 0.5;
 
-    const make = () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      v: Math.random() * 0.25 + 0.05,
-      o: Math.random() * 0.35 + 0.15,
-    });
+    type Node = { x: number, y: number, vx: number, vy: number, r: number };
+    const nodes: Node[] = [];
 
-    const init = () => {
-      ps = [];
-      const count = Math.floor((canvas.width * canvas.height) / 9000);
-      for (let i = 0; i < count; i++) ps.push(make());
-    };
+    // Initialize nodes
+    for (let i = 0; i < NODE_COUNT; i++) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * SPEED,
+        vy: (Math.random() - 0.5) * SPEED,
+        r: Math.random() * 1.5 + 0.5
+      });
+    }
+
+    const isDarkMode = document.documentElement.classList.contains('dark');
+    const nodeColor = isDarkMode ? 'rgba(6, 182, 212, 0.4)' : 'rgba(15, 23, 42, 0.2)'; // Cyan in dark, Slate in light
+    const lineColor = isDarkMode ? 'rgba(6, 182, 212, ' : 'rgba(15, 23, 42, ';
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ps.forEach((p) => {
-        p.y -= p.v;
-        if (p.y < 0) {
-          p.x = Math.random() * canvas.width;
-          p.y = canvas.height + Math.random() * 40;
-          p.v = Math.random() * 0.25 + 0.05;
-          p.o = Math.random() * 0.35 + 0.15;
+      ctx.clearRect(0, 0, width, height);
+
+      // Update positions
+      for (const node of nodes) {
+        node.x += node.vx;
+        node.y += node.vy;
+
+        // Bounce off edges
+        if (node.x <= 0 || node.x >= width) node.vx *= -1;
+        if (node.y <= 0 || node.y >= height) node.vy *= -1;
+
+        // Draw Node
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ctx.fillStyle = nodeColor;
+        ctx.fill();
+      }
+
+      // Draw Network Lines (Business / Intelligence Analysis motif)
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < MAX_DISTANCE) {
+            // Opacity scales with distance
+            const opacity = (1 - dist / MAX_DISTANCE) * 0.25;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = `${lineColor}${opacity})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
         }
-        ctx.fillStyle = `rgba(161, 161, 170, ${p.o})`;
-        ctx.fillRect(p.x, p.y, 1.5, 1.5);
-      });
-      raf = requestAnimationFrame(draw);
+      }
+
+      rafId = requestAnimationFrame(draw);
     };
 
-    init();
     draw();
 
-    window.addEventListener("resize", () => {
-      setSize();
-      init();
-    });
-
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", setSize);
+      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -67,7 +101,7 @@ export function NovaBackground() {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ background: 'transparent' }}
+      style={{}}
     />
   );
 }
