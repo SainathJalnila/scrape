@@ -1398,6 +1398,12 @@ export namespace Prisma {
     rating: number | null
     reviewCount: number | null
     leadValue: number | null
+    sentimentScore: number | null
+    positiveReviews: number | null
+    negativeReviews: number | null
+    seoScore: number | null
+    loadTime: number | null
+    businessScore: number | null
   }
 
   export type BusinessSumAggregateOutputType = {
@@ -1406,6 +1412,12 @@ export namespace Prisma {
     rating: number | null
     reviewCount: number | null
     leadValue: number | null
+    sentimentScore: number | null
+    positiveReviews: number | null
+    negativeReviews: number | null
+    seoScore: number | null
+    loadTime: number | null
+    businessScore: number | null
   }
 
   export type BusinessMinAggregateOutputType = {
@@ -1435,6 +1447,19 @@ export namespace Prisma {
     leadValue: number | null
     priority: string | null
     leadConvertedAt: Date | null
+    sentimentScore: number | null
+    positiveReviews: number | null
+    negativeReviews: number | null
+    websiteStatus: string | null
+    hasSSL: boolean | null
+    hasTitle: boolean | null
+    hasMeta: boolean | null
+    seoScore: number | null
+    loadTime: number | null
+    businessScore: number | null
+    opportunity: string | null
+    message: string | null
+    lastAnalyzedAt: Date | null
   }
 
   export type BusinessMaxAggregateOutputType = {
@@ -1464,6 +1489,19 @@ export namespace Prisma {
     leadValue: number | null
     priority: string | null
     leadConvertedAt: Date | null
+    sentimentScore: number | null
+    positiveReviews: number | null
+    negativeReviews: number | null
+    websiteStatus: string | null
+    hasSSL: boolean | null
+    hasTitle: boolean | null
+    hasMeta: boolean | null
+    seoScore: number | null
+    loadTime: number | null
+    businessScore: number | null
+    opportunity: string | null
+    message: string | null
+    lastAnalyzedAt: Date | null
   }
 
   export type BusinessCountAggregateOutputType = {
@@ -1494,6 +1532,19 @@ export namespace Prisma {
     leadValue: number
     priority: number
     leadConvertedAt: number
+    sentimentScore: number
+    positiveReviews: number
+    negativeReviews: number
+    websiteStatus: number
+    hasSSL: number
+    hasTitle: number
+    hasMeta: number
+    seoScore: number
+    loadTime: number
+    businessScore: number
+    opportunity: number
+    message: number
+    lastAnalyzedAt: number
     _all: number
   }
 
@@ -1504,6 +1555,12 @@ export namespace Prisma {
     rating?: true
     reviewCount?: true
     leadValue?: true
+    sentimentScore?: true
+    positiveReviews?: true
+    negativeReviews?: true
+    seoScore?: true
+    loadTime?: true
+    businessScore?: true
   }
 
   export type BusinessSumAggregateInputType = {
@@ -1512,6 +1569,12 @@ export namespace Prisma {
     rating?: true
     reviewCount?: true
     leadValue?: true
+    sentimentScore?: true
+    positiveReviews?: true
+    negativeReviews?: true
+    seoScore?: true
+    loadTime?: true
+    businessScore?: true
   }
 
   export type BusinessMinAggregateInputType = {
@@ -1541,6 +1604,19 @@ export namespace Prisma {
     leadValue?: true
     priority?: true
     leadConvertedAt?: true
+    sentimentScore?: true
+    positiveReviews?: true
+    negativeReviews?: true
+    websiteStatus?: true
+    hasSSL?: true
+    hasTitle?: true
+    hasMeta?: true
+    seoScore?: true
+    loadTime?: true
+    businessScore?: true
+    opportunity?: true
+    message?: true
+    lastAnalyzedAt?: true
   }
 
   export type BusinessMaxAggregateInputType = {
@@ -1570,6 +1646,19 @@ export namespace Prisma {
     leadValue?: true
     priority?: true
     leadConvertedAt?: true
+    sentimentScore?: true
+    positiveReviews?: true
+    negativeReviews?: true
+    websiteStatus?: true
+    hasSSL?: true
+    hasTitle?: true
+    hasMeta?: true
+    seoScore?: true
+    loadTime?: true
+    businessScore?: true
+    opportunity?: true
+    message?: true
+    lastAnalyzedAt?: true
   }
 
   export type BusinessCountAggregateInputType = {
@@ -1600,6 +1689,19 @@ export namespace Prisma {
     leadValue?: true
     priority?: true
     leadConvertedAt?: true
+    sentimentScore?: true
+    positiveReviews?: true
+    negativeReviews?: true
+    websiteStatus?: true
+    hasSSL?: true
+    hasTitle?: true
+    hasMeta?: true
+    seoScore?: true
+    loadTime?: true
+    businessScore?: true
+    opportunity?: true
+    message?: true
+    lastAnalyzedAt?: true
     _all?: true
   }
 
@@ -1717,6 +1819,19 @@ export namespace Prisma {
     leadValue: number | null
     priority: string | null
     leadConvertedAt: Date | null
+    sentimentScore: number | null
+    positiveReviews: number | null
+    negativeReviews: number | null
+    websiteStatus: string | null
+    hasSSL: boolean | null
+    hasTitle: boolean | null
+    hasMeta: boolean | null
+    seoScore: number | null
+    loadTime: number | null
+    businessScore: number | null
+    opportunity: string | null
+    message: string | null
+    lastAnalyzedAt: Date | null
     _count: BusinessCountAggregateOutputType | null
     _avg: BusinessAvgAggregateOutputType | null
     _sum: BusinessSumAggregateOutputType | null
@@ -1766,6 +1881,19 @@ export namespace Prisma {
     leadValue?: boolean
     priority?: boolean
     leadConvertedAt?: boolean
+    sentimentScore?: boolean
+    positiveReviews?: boolean
+    negativeReviews?: boolean
+    websiteStatus?: boolean
+    hasSSL?: boolean
+    hasTitle?: boolean
+    hasMeta?: boolean
+    seoScore?: boolean
+    loadTime?: boolean
+    businessScore?: boolean
+    opportunity?: boolean
+    message?: boolean
+    lastAnalyzedAt?: boolean
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -1800,6 +1928,19 @@ export namespace Prisma {
     leadValue?: boolean
     priority?: boolean
     leadConvertedAt?: boolean
+    sentimentScore?: boolean
+    positiveReviews?: boolean
+    negativeReviews?: boolean
+    websiteStatus?: boolean
+    hasSSL?: boolean
+    hasTitle?: boolean
+    hasMeta?: boolean
+    seoScore?: boolean
+    loadTime?: boolean
+    businessScore?: boolean
+    opportunity?: boolean
+    message?: boolean
+    lastAnalyzedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -1831,6 +1972,19 @@ export namespace Prisma {
     leadValue?: boolean
     priority?: boolean
     leadConvertedAt?: boolean
+    sentimentScore?: boolean
+    positiveReviews?: boolean
+    negativeReviews?: boolean
+    websiteStatus?: boolean
+    hasSSL?: boolean
+    hasTitle?: boolean
+    hasMeta?: boolean
+    seoScore?: boolean
+    loadTime?: boolean
+    businessScore?: boolean
+    opportunity?: boolean
+    message?: boolean
+    lastAnalyzedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -1862,9 +2016,22 @@ export namespace Prisma {
     leadValue?: boolean
     priority?: boolean
     leadConvertedAt?: boolean
+    sentimentScore?: boolean
+    positiveReviews?: boolean
+    negativeReviews?: boolean
+    websiteStatus?: boolean
+    hasSSL?: boolean
+    hasTitle?: boolean
+    hasMeta?: boolean
+    seoScore?: boolean
+    loadTime?: boolean
+    businessScore?: boolean
+    opportunity?: boolean
+    message?: boolean
+    lastAnalyzedAt?: boolean
   }
 
-  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt", ExtArgs["result"]["business"]>
+  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "hasSSL" | "hasTitle" | "hasMeta" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "lastAnalyzedAt", ExtArgs["result"]["business"]>
   export type BusinessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
@@ -1913,6 +2080,19 @@ export namespace Prisma {
       leadValue: number | null
       priority: string | null
       leadConvertedAt: Date | null
+      sentimentScore: number | null
+      positiveReviews: number | null
+      negativeReviews: number | null
+      websiteStatus: string | null
+      hasSSL: boolean | null
+      hasTitle: boolean | null
+      hasMeta: boolean | null
+      seoScore: number | null
+      loadTime: number | null
+      businessScore: number | null
+      opportunity: string | null
+      message: string | null
+      lastAnalyzedAt: Date | null
     }, ExtArgs["result"]["business"]>
     composites: {}
   }
@@ -2366,6 +2546,19 @@ export namespace Prisma {
     readonly leadValue: FieldRef<"Business", 'Float'>
     readonly priority: FieldRef<"Business", 'String'>
     readonly leadConvertedAt: FieldRef<"Business", 'DateTime'>
+    readonly sentimentScore: FieldRef<"Business", 'Float'>
+    readonly positiveReviews: FieldRef<"Business", 'Int'>
+    readonly negativeReviews: FieldRef<"Business", 'Int'>
+    readonly websiteStatus: FieldRef<"Business", 'String'>
+    readonly hasSSL: FieldRef<"Business", 'Boolean'>
+    readonly hasTitle: FieldRef<"Business", 'Boolean'>
+    readonly hasMeta: FieldRef<"Business", 'Boolean'>
+    readonly seoScore: FieldRef<"Business", 'Int'>
+    readonly loadTime: FieldRef<"Business", 'Float'>
+    readonly businessScore: FieldRef<"Business", 'Int'>
+    readonly opportunity: FieldRef<"Business", 'String'>
+    readonly message: FieldRef<"Business", 'String'>
+    readonly lastAnalyzedAt: FieldRef<"Business", 'DateTime'>
   }
     
 
@@ -7603,7 +7796,20 @@ export namespace Prisma {
     leadStatus: 'leadStatus',
     leadValue: 'leadValue',
     priority: 'priority',
-    leadConvertedAt: 'leadConvertedAt'
+    leadConvertedAt: 'leadConvertedAt',
+    sentimentScore: 'sentimentScore',
+    positiveReviews: 'positiveReviews',
+    negativeReviews: 'negativeReviews',
+    websiteStatus: 'websiteStatus',
+    hasSSL: 'hasSSL',
+    hasTitle: 'hasTitle',
+    hasMeta: 'hasMeta',
+    seoScore: 'seoScore',
+    loadTime: 'loadTime',
+    businessScore: 'businessScore',
+    opportunity: 'opportunity',
+    message: 'message',
+    lastAnalyzedAt: 'lastAnalyzedAt'
   };
 
   export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
@@ -7781,6 +7987,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'TimelineType'
    */
   export type EnumTimelineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimelineType'>
@@ -7828,6 +8041,19 @@ export namespace Prisma {
     leadValue?: FloatNullableFilter<"Business"> | number | null
     priority?: StringNullableFilter<"Business"> | string | null
     leadConvertedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    sentimentScore?: FloatNullableFilter<"Business"> | number | null
+    positiveReviews?: IntNullableFilter<"Business"> | number | null
+    negativeReviews?: IntNullableFilter<"Business"> | number | null
+    websiteStatus?: StringNullableFilter<"Business"> | string | null
+    hasSSL?: BoolNullableFilter<"Business"> | boolean | null
+    hasTitle?: BoolNullableFilter<"Business"> | boolean | null
+    hasMeta?: BoolNullableFilter<"Business"> | boolean | null
+    seoScore?: IntNullableFilter<"Business"> | number | null
+    loadTime?: FloatNullableFilter<"Business"> | number | null
+    businessScore?: IntNullableFilter<"Business"> | number | null
+    opportunity?: StringNullableFilter<"Business"> | string | null
+    message?: StringNullableFilter<"Business"> | string | null
+    lastAnalyzedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -7861,6 +8087,19 @@ export namespace Prisma {
     leadValue?: SortOrderInput | SortOrder
     priority?: SortOrderInput | SortOrder
     leadConvertedAt?: SortOrderInput | SortOrder
+    sentimentScore?: SortOrderInput | SortOrder
+    positiveReviews?: SortOrderInput | SortOrder
+    negativeReviews?: SortOrderInput | SortOrder
+    websiteStatus?: SortOrderInput | SortOrder
+    hasSSL?: SortOrderInput | SortOrder
+    hasTitle?: SortOrderInput | SortOrder
+    hasMeta?: SortOrderInput | SortOrder
+    seoScore?: SortOrderInput | SortOrder
+    loadTime?: SortOrderInput | SortOrder
+    businessScore?: SortOrderInput | SortOrder
+    opportunity?: SortOrderInput | SortOrder
+    message?: SortOrderInput | SortOrder
+    lastAnalyzedAt?: SortOrderInput | SortOrder
     reviews?: BusinessReviewOrderByRelationAggregateInput
     timelines?: TimelineOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
@@ -7900,6 +8139,19 @@ export namespace Prisma {
     leadValue?: FloatNullableFilter<"Business"> | number | null
     priority?: StringNullableFilter<"Business"> | string | null
     leadConvertedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    sentimentScore?: FloatNullableFilter<"Business"> | number | null
+    positiveReviews?: IntNullableFilter<"Business"> | number | null
+    negativeReviews?: IntNullableFilter<"Business"> | number | null
+    websiteStatus?: StringNullableFilter<"Business"> | string | null
+    hasSSL?: BoolNullableFilter<"Business"> | boolean | null
+    hasTitle?: BoolNullableFilter<"Business"> | boolean | null
+    hasMeta?: BoolNullableFilter<"Business"> | boolean | null
+    seoScore?: IntNullableFilter<"Business"> | number | null
+    loadTime?: FloatNullableFilter<"Business"> | number | null
+    businessScore?: IntNullableFilter<"Business"> | number | null
+    opportunity?: StringNullableFilter<"Business"> | string | null
+    message?: StringNullableFilter<"Business"> | string | null
+    lastAnalyzedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -7933,6 +8185,19 @@ export namespace Prisma {
     leadValue?: SortOrderInput | SortOrder
     priority?: SortOrderInput | SortOrder
     leadConvertedAt?: SortOrderInput | SortOrder
+    sentimentScore?: SortOrderInput | SortOrder
+    positiveReviews?: SortOrderInput | SortOrder
+    negativeReviews?: SortOrderInput | SortOrder
+    websiteStatus?: SortOrderInput | SortOrder
+    hasSSL?: SortOrderInput | SortOrder
+    hasTitle?: SortOrderInput | SortOrder
+    hasMeta?: SortOrderInput | SortOrder
+    seoScore?: SortOrderInput | SortOrder
+    loadTime?: SortOrderInput | SortOrder
+    businessScore?: SortOrderInput | SortOrder
+    opportunity?: SortOrderInput | SortOrder
+    message?: SortOrderInput | SortOrder
+    lastAnalyzedAt?: SortOrderInput | SortOrder
     _count?: BusinessCountOrderByAggregateInput
     _avg?: BusinessAvgOrderByAggregateInput
     _max?: BusinessMaxOrderByAggregateInput
@@ -7971,6 +8236,19 @@ export namespace Prisma {
     leadValue?: FloatNullableWithAggregatesFilter<"Business"> | number | null
     priority?: StringNullableWithAggregatesFilter<"Business"> | string | null
     leadConvertedAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
+    sentimentScore?: FloatNullableWithAggregatesFilter<"Business"> | number | null
+    positiveReviews?: IntNullableWithAggregatesFilter<"Business"> | number | null
+    negativeReviews?: IntNullableWithAggregatesFilter<"Business"> | number | null
+    websiteStatus?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    hasSSL?: BoolNullableWithAggregatesFilter<"Business"> | boolean | null
+    hasTitle?: BoolNullableWithAggregatesFilter<"Business"> | boolean | null
+    hasMeta?: BoolNullableWithAggregatesFilter<"Business"> | boolean | null
+    seoScore?: IntNullableWithAggregatesFilter<"Business"> | number | null
+    loadTime?: FloatNullableWithAggregatesFilter<"Business"> | number | null
+    businessScore?: IntNullableWithAggregatesFilter<"Business"> | number | null
+    opportunity?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    message?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    lastAnalyzedAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
   }
 
   export type BusinessReviewWhereInput = {
@@ -8312,6 +8590,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -8345,6 +8636,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
   }
@@ -8375,6 +8679,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -8408,6 +8725,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
   }
@@ -8440,6 +8770,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
   }
 
   export type BusinessUpdateManyMutationInput = {
@@ -8468,6 +8811,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BusinessUncheckedUpdateManyInput = {
@@ -8498,6 +8854,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BusinessReviewCreateInput = {
@@ -8931,6 +9300,11 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type BusinessReviewListRelationFilter = {
     every?: BusinessReviewWhereInput
     some?: BusinessReviewWhereInput
@@ -9004,6 +9378,19 @@ export namespace Prisma {
     leadValue?: SortOrder
     priority?: SortOrder
     leadConvertedAt?: SortOrder
+    sentimentScore?: SortOrder
+    positiveReviews?: SortOrder
+    negativeReviews?: SortOrder
+    websiteStatus?: SortOrder
+    hasSSL?: SortOrder
+    hasTitle?: SortOrder
+    hasMeta?: SortOrder
+    seoScore?: SortOrder
+    loadTime?: SortOrder
+    businessScore?: SortOrder
+    opportunity?: SortOrder
+    message?: SortOrder
+    lastAnalyzedAt?: SortOrder
   }
 
   export type BusinessAvgOrderByAggregateInput = {
@@ -9012,6 +9399,12 @@ export namespace Prisma {
     rating?: SortOrder
     reviewCount?: SortOrder
     leadValue?: SortOrder
+    sentimentScore?: SortOrder
+    positiveReviews?: SortOrder
+    negativeReviews?: SortOrder
+    seoScore?: SortOrder
+    loadTime?: SortOrder
+    businessScore?: SortOrder
   }
 
   export type BusinessMaxOrderByAggregateInput = {
@@ -9041,6 +9434,19 @@ export namespace Prisma {
     leadValue?: SortOrder
     priority?: SortOrder
     leadConvertedAt?: SortOrder
+    sentimentScore?: SortOrder
+    positiveReviews?: SortOrder
+    negativeReviews?: SortOrder
+    websiteStatus?: SortOrder
+    hasSSL?: SortOrder
+    hasTitle?: SortOrder
+    hasMeta?: SortOrder
+    seoScore?: SortOrder
+    loadTime?: SortOrder
+    businessScore?: SortOrder
+    opportunity?: SortOrder
+    message?: SortOrder
+    lastAnalyzedAt?: SortOrder
   }
 
   export type BusinessMinOrderByAggregateInput = {
@@ -9070,6 +9476,19 @@ export namespace Prisma {
     leadValue?: SortOrder
     priority?: SortOrder
     leadConvertedAt?: SortOrder
+    sentimentScore?: SortOrder
+    positiveReviews?: SortOrder
+    negativeReviews?: SortOrder
+    websiteStatus?: SortOrder
+    hasSSL?: SortOrder
+    hasTitle?: SortOrder
+    hasMeta?: SortOrder
+    seoScore?: SortOrder
+    loadTime?: SortOrder
+    businessScore?: SortOrder
+    opportunity?: SortOrder
+    message?: SortOrder
+    lastAnalyzedAt?: SortOrder
   }
 
   export type BusinessSumOrderByAggregateInput = {
@@ -9078,6 +9497,12 @@ export namespace Prisma {
     rating?: SortOrder
     reviewCount?: SortOrder
     leadValue?: SortOrder
+    sentimentScore?: SortOrder
+    positiveReviews?: SortOrder
+    negativeReviews?: SortOrder
+    seoScore?: SortOrder
+    loadTime?: SortOrder
+    businessScore?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -9210,6 +9635,14 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type BusinessScalarRelationFilter = {
@@ -9524,6 +9957,10 @@ export namespace Prisma {
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
   }
 
   export type BusinessReviewUpdateManyWithoutBusinessNestedInput = {
@@ -9948,6 +10385,11 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -10087,6 +10529,14 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumTimelineTypeFilter<$PrismaModel = never> = {
@@ -10316,6 +10766,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
   }
@@ -10348,6 +10811,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
   }
 
@@ -10417,6 +10893,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
   }
@@ -10449,6 +10938,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
@@ -10562,6 +11064,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
   }
@@ -10593,6 +11108,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
   }
@@ -10754,6 +11282,19 @@ export namespace Prisma {
     leadValue?: FloatNullableFilter<"Business"> | number | null
     priority?: StringNullableFilter<"Business"> | string | null
     leadConvertedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    sentimentScore?: FloatNullableFilter<"Business"> | number | null
+    positiveReviews?: IntNullableFilter<"Business"> | number | null
+    negativeReviews?: IntNullableFilter<"Business"> | number | null
+    websiteStatus?: StringNullableFilter<"Business"> | string | null
+    hasSSL?: BoolNullableFilter<"Business"> | boolean | null
+    hasTitle?: BoolNullableFilter<"Business"> | boolean | null
+    hasMeta?: BoolNullableFilter<"Business"> | boolean | null
+    seoScore?: IntNullableFilter<"Business"> | number | null
+    loadTime?: FloatNullableFilter<"Business"> | number | null
+    businessScore?: IntNullableFilter<"Business"> | number | null
+    opportunity?: StringNullableFilter<"Business"> | string | null
+    message?: StringNullableFilter<"Business"> | string | null
+    lastAnalyzedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
   }
 
   export type ScrapeJobUpsertWithWhereUniqueWithoutUserInput = {
@@ -10846,6 +11387,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
   }
@@ -10878,6 +11432,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
   }
 
@@ -10947,6 +11514,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
   }
@@ -10979,6 +11559,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
@@ -11133,6 +11726,19 @@ export namespace Prisma {
     leadValue?: number | null
     priority?: string | null
     leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    lastAnalyzedAt?: Date | string | null
   }
 
   export type ScrapeJobCreateManyUserInput = {
@@ -11197,6 +11803,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
   }
@@ -11228,6 +11847,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
   }
@@ -11259,6 +11891,19 @@ export namespace Prisma {
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
     leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ScrapeJobUpdateWithoutUserInput = {

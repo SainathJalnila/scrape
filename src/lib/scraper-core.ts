@@ -3,6 +3,7 @@
 
 import { prisma } from './prisma';
 import type { Page } from 'playwright';
+import { enqueueAnalysis } from '../services/analysis-queue.service';
 
 let chromium: any = null;
 
@@ -15,6 +16,7 @@ interface ScrapeOptions {
     source: 'yellowpages.com' | 'yellowpages.in' | 'google-maps' | 'yelp.com';
     requireWebsite?: boolean;   // Feature 1: only save if website exists
     scrapeReviews?: boolean;    // Feature 2: also scrape full reviews per business
+    autoAnalyze?: boolean;      // Feature 3: automatically run analysis after saving
 }
 
 interface RawReview {
@@ -60,7 +62,7 @@ const VIEWPORTS = [
 
 // PROXIES: Read from ENV
 const PROXIES = process.env.PROXY_LIST
-    ? process.env.PROXY_LIST.split(',').map(p => p.trim())
+    ? process.env.PROXY_LIST.split(',').map(p => p.trim()).filter(Boolean)
     : [];
 
 // ---- Helpers ----
@@ -547,7 +549,7 @@ async function saveBusinessBatch(
     location: string,
     source: string,
     userId: number,
-    opts: Pick<ScrapeOptions, 'requireWebsite'> = {}
+    opts: Pick<ScrapeOptions, 'requireWebsite' | 'autoAnalyze'> = {}
 ): Promise<Array<{ id: number; isNew: boolean }>> {
     if (batch.length === 0) return [];
 
@@ -621,6 +623,13 @@ async function saveBusinessBatch(
                 if (isNew) {
                     newCount++;
                     saved.push({ id: result.id, isNew: true });
+                    // Trigger auto-analysis if active
+                    if (opts.autoAnalyze) {
+                        enqueueAnalysis(result.id).catch(async () => {
+                            const { runFullAnalysis } = await import('../services/business-analyzer.service');
+                            runFullAnalysis(result.id).catch(() => {});
+                        });
+                    }
                 } else {
                     saved.push({ id: existingRecord!.id, isNew: false });
                 }
@@ -674,7 +683,7 @@ async function saveBusiness(
     location: string,
     source: string,
     userId: number,
-    opts: Pick<ScrapeOptions, 'requireWebsite'> = {}
+    opts: Pick<ScrapeOptions, 'requireWebsite' | 'autoAnalyze'> = {}
 ) {
     return saveBusinessBatch(jobId, [data], category, location, source, userId, opts);
 }
@@ -828,7 +837,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 };
                             });
                             if (details.name && details.name !== 'Unknown') {
-                                const saved = await saveBusiness(jobId, details, currentCat, location, 'google-maps', userId, { requireWebsite });
+                                const saved = await saveBusiness(jobId, details, currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                                 if (scrapeReviews && saved.length > 0) {
                                     const reviews = await scrapeGoogleMapsReviews(page, jobId);
                                     if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, 'google-maps');
@@ -959,7 +968,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 resultBatch.push({ ...details, images: bizImages });
 
                                 if (resultBatch.length >= BATCH_SIZE) {
-                                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite });
+                                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                                     resultBatch = [];
                                 }
                             } else {
@@ -968,7 +977,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                             // If review scraping is on, do it now before navigating away
                             if (scrapeReviews && details.name && details.name !== 'Unknown') {
-                                const saved = await saveBusinessBatch(jobId, [{ ...details, images: bizImages }], currentCat, location, 'google-maps', userId, { requireWebsite });
+                                const saved = await saveBusinessBatch(jobId, [{ ...details, images: bizImages }], currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                                 if (saved.length > 0 && saved[0].isNew) {
                                     const reviews = await scrapeGoogleMapsReviews(page, jobId);
                                     if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, 'google-maps');
@@ -988,7 +997,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                 // Flush remaining batch
                 if (resultBatch.length > 0) {
                     console.log(`[Job ${jobId}] Final flush: ${resultBatch.length} remaining records.`);
-                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite });
+                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                     resultBatch = [];
                 }
 
@@ -1084,7 +1093,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 // Scrape Yelp business images
                                 const yelpImages = await scrapeYelpImages(page, jobId);
                                 console.log(`[Job ${jobId}] ✓ Yelp: "${bizData.name}" | Images: ${yelpImages.length}`);
-                                const saved = await saveBusiness(jobId, { ...bizData, images: yelpImages }, currentCat, location, 'yelp.com', userId, { requireWebsite });
+                                const saved = await saveBusiness(jobId, { ...bizData, images: yelpImages }, currentCat, location, 'yelp.com', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
 
                                 if (scrapeReviews && saved.length > 0 && saved[0].isNew) {
                                     const reviews = await scrapeYelpReviews(page, jobId);
@@ -1176,42 +1185,206 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         };
 
                         if (src === 'yellowpages.com') {
-                            document.querySelectorAll('.result').forEach(el => {
-                                const nameEl = el.querySelector('a.business-name');
-                                if (!nameEl) return;
-                                const phoneEl = el.querySelector('.phones.phone.primary') || el.querySelector('.phone');
-                                const streetEl = el.querySelector('.street-address');
-                                const cityEl = el.querySelector('.locality');
-                                const ratingEl = el.querySelector('[class*="rating"] div') || el.querySelector('.result-rating');
-                                const reviewsEl = el.querySelector('.count');
-                                const websiteEl = el.querySelector('a.track-visit-website') as HTMLAnchorElement | null;
+                            // Try multiple container selectors — YP.com changes these periodically
+                            const containerSelectors = [
+                                // 2024/2025 selectors
+                                '.srp-listing-blk',
+                                '.srp-listing',
+                                // Older fallbacks
+                                '.result',
+                                '.listing',
+                                '.listings article',
+                                'article.result',
+                                '[class*="listing--"]',
+                                '[class*="srp-listing"]',
+                                'div[class*="organic"]',
+                                // JSON-LD fallback handled separately
+                            ];
 
-                                let rating = null;
+                            let cards: NodeListOf<Element> | Element[] | null = null;
+                            let usedSelector = '';
+                            for (const sel of containerSelectors) {
+                                const found = document.querySelectorAll(sel);
+                                if (found.length > 0) {
+                                    cards = found;
+                                    usedSelector = sel;
+                                    break;
+                                }
+                            }
+
+                            if (!cards || cards.length === 0) {
+                                // Last resort: try JSON-LD structured data
+                                const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+                                scripts.forEach(s => {
+                                    try {
+                                        const data = JSON.parse(s.textContent || '{}');
+                                        const items = Array.isArray(data) ? data : (data['@graph'] || [data]);
+                                        items.forEach((item: any) => {
+                                            if (item['@type'] === 'LocalBusiness' || item['@type'] === 'Restaurant') {
+                                                results.push({
+                                                    name: item.name || '',
+                                                    phone: item.telephone || null,
+                                                    address: item.address?.streetAddress
+                                                        ? `${item.address.streetAddress}, ${item.address.addressLocality}`
+                                                        : null,
+                                                    rating: item.aggregateRating?.ratingValue ? parseFloat(item.aggregateRating.ratingValue) : null,
+                                                    reviewCount: item.aggregateRating?.reviewCount ? parseInt(item.aggregateRating.reviewCount) : null,
+                                                    website: item.url || null,
+                                                    sourceUrl: item.url || window.location.href,
+                                                });
+                                            }
+                                        });
+                                    } catch (_) {}
+                                });
+                                return results;
+                            }
+
+                            Array.from(cards).forEach(el => {
+                                // Name — try multiple selectors
+                                const nameSelectors = [
+                                    'a.listing-name',
+                                    'a.business-name',
+                                    '.business-name a',
+                                    'h2 a',
+                                    'h3 a',
+                                    '[class*="business-name"] a',
+                                    '[class*="listing-name"]',
+                                    'a[class*="name"]',
+                                ];
+                                let nameEl: Element | null = null;
+                                for (const s of nameSelectors) {
+                                    nameEl = el.querySelector(s);
+                                    if (nameEl) break;
+                                }
+                                if (!nameEl) return;
+
+                                // Phone
+                                const phoneSelectors = [
+                                    '.phones.phone.primary',
+                                    '.phone',
+                                    '[class*="phone"]',
+                                    'a[href^="tel:"]',
+                                    '[data-phone]',
+                                ];
+                                let phoneEl: Element | null = null;
+                                for (const s of phoneSelectors) {
+                                    phoneEl = el.querySelector(s);
+                                    if (phoneEl) break;
+                                }
+                                let phone = phoneEl?.textContent?.trim() || null;
+                                // Also try href tel:
+                                if (!phone) {
+                                    const telLink = el.querySelector('a[href^="tel:"]') as HTMLAnchorElement | null;
+                                    if (telLink) phone = telLink.href.replace('tel:', '');
+                                }
+
+                                // Address
+                                const addrSelectors = [
+                                    '.street-address',
+                                    '.adr',
+                                    '[class*="address"]',
+                                    '.locality',
+                                    'address',
+                                ];
+                                let addrEl: Element | null = null;
+                                for (const s of addrSelectors) {
+                                    addrEl = el.querySelector(s);
+                                    if (addrEl) break;
+                                }
+                                const streetEl = el.querySelector('.street-address, [class*="street"]');
+                                const cityEl = el.querySelector('.locality, [class*="locality"], [class*="city"]');
+                                let address = '';
+                                if (streetEl || cityEl) {
+                                    address = [streetEl?.textContent?.trim(), cityEl?.textContent?.trim()].filter(Boolean).join(', ');
+                                } else {
+                                    address = addrEl?.textContent?.trim() || '';
+                                }
+
+                                // Rating
+                                const ratingSelectors = [
+                                    '[class*="rating"] div',
+                                    '.result-rating',
+                                    '[class*="stars"]',
+                                    '[aria-label*="stars"]',
+                                    '[aria-label*="star"]',
+                                ];
+                                let ratingEl: Element | null = null;
+                                for (const s of ratingSelectors) {
+                                    ratingEl = el.querySelector(s);
+                                    if (ratingEl) break;
+                                }
+                                let rating: number | null = null;
                                 if (ratingEl) {
                                     const classAttr = ratingEl.getAttribute('class') || '';
+                                    const ariaLabel = ratingEl.getAttribute('aria-label') || '';
+                                    // Try word-based class map
                                     for (const [key, val] of Object.entries(RATING_MAP)) {
                                         if (classAttr.includes(key)) { rating = val; break; }
                                     }
+                                    // Try aria-label parse: "4.5 out of 5 stars" or "4 stars"
+                                    if (!rating) {
+                                        const m = ariaLabel.match(/(\d+(\.\d+)?)/);
+                                        if (m) rating = parseFloat(m[1]);
+                                    }
+                                    // Try data-rating attr
+                                    if (!rating) {
+                                        const dr = ratingEl.getAttribute('data-rating');
+                                        if (dr) rating = parseFloat(dr);
+                                    }
+                                }
+
+                                // Review count
+                                const reviewsEl = el.querySelector('.count, [class*="review-count"], [class*="count"]');
+                                const reviewCount = reviewsEl
+                                    ? parseInt(reviewsEl.textContent?.replace(/[^\d]/g, '') || '0') || null
+                                    : null;
+
+                                // Website
+                                const websiteSelectors = [
+                                    'a.track-visit-website',
+                                    'a[class*="visit-website"]',
+                                    'a[class*="website"]',
+                                    'a[target="_blank"][rel*="nofollow"]',
+                                    'a[data-analytics*="website"]',
+                                ];
+                                let websiteEl: HTMLAnchorElement | null = null;
+                                for (const s of websiteSelectors) {
+                                    websiteEl = el.querySelector(s) as HTMLAnchorElement | null;
+                                    if (websiteEl) break;
                                 }
 
                                 results.push({
                                     name: nameEl.textContent?.trim() || '',
-                                    phone: phoneEl?.textContent?.trim() || null,
-                                    address: [streetEl?.textContent?.trim(), cityEl?.textContent?.trim()].filter(Boolean).join(', '),
+                                    phone,
+                                    address,
                                     rating,
-                                    reviewCount: parseInt(reviewsEl?.textContent?.replace(/[()]/g, '') || '0') || null,
+                                    reviewCount,
                                     website: websiteEl ? websiteEl.href : null,
-                                    sourceUrl: (nameEl as HTMLAnchorElement).href,
+                                    sourceUrl: (nameEl as HTMLAnchorElement).href || window.location.href,
                                 });
                             });
                         } else {
-                            // YP.in
-                            document.querySelectorAll('div.eachPopular').forEach(el => {
-                                const nameEl = el.querySelector('a.eachPopularTitle');
+                            // YP.in — updated selectors with fallbacks
+                            const ypInSelectors = [
+                                'div.eachPopular',
+                                '.company-list li',
+                                '[class*="company-item"]',
+                                '[class*="biz-item"]',
+                                '.listing-item',
+                            ];
+                            let ypCards: NodeListOf<Element> | null = null;
+                            for (const sel of ypInSelectors) {
+                                const found = document.querySelectorAll(sel);
+                                if (found.length > 0) { ypCards = found; break; }
+                            }
+                            if (!ypCards) return results;
+
+                            Array.from(ypCards).forEach(el => {
+                                const nameEl = el.querySelector('a.eachPopularTitle, a[class*="title"], h2 a, h3 a, a.business-name');
                                 if (!nameEl) return;
-                                const phoneEl = el.querySelector('a.businessContact');
-                                const addressEl = el.querySelector('.eachPopularAddress');
-                                const websiteEl = el.querySelector('a[href^="http"]') as HTMLAnchorElement | null;
+                                const phoneEl = el.querySelector('a.businessContact, a[href^="tel:"], [class*="phone"]');
+                                const addressEl = el.querySelector('.eachPopularAddress, [class*="address"], address');
+                                const websiteEl = el.querySelector('a[href^="http"]:not([href*="yellowpages"])') as HTMLAnchorElement | null;
 
                                 results.push({
                                     name: nameEl.textContent?.trim() || '',
@@ -1243,7 +1416,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 await page.goto(listing.sourceUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
                                 await new Promise(r => setTimeout(r, 1500));
                                 ypImages = await scrapeYPImages(page, jobId);
-                                const detailSaved = await saveBusiness(jobId, { ...listing, images: ypImages }, currentCat, location, source, userId, { requireWebsite });
+                                const detailSaved = await saveBusiness(jobId, { ...listing, images: ypImages }, currentCat, location, source, userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                                 if (detailSaved.length > 0 && detailSaved[0].isNew) {
                                     const reviews = await scrapeYPReviews(page, jobId);
                                     if (reviews.length > 0) await saveReviewBatch(jobId, detailSaved[0].id, reviews, source);
@@ -1258,7 +1431,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                         console.log(`[Job ${jobId}] ✓ YP: "${listing.name}" | Images: ${ypImages.length}`);
                         if (!alreadySaved) {
-                            await saveBusiness(jobId, { ...listing, images: ypImages }, currentCat, location, source, userId, { requireWebsite });
+                            await saveBusiness(jobId, { ...listing, images: ypImages }, currentCat, location, source, userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                         }
                     }
 

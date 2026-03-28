@@ -39,6 +39,24 @@ model Business {
   leadConvertedAt DateTime?
   user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  sentimentScore  Float?
+  positiveReviews Int?   @default(0)
+  negativeReviews Int?   @default(0)
+
+  websiteStatus String?
+  hasSSL        Boolean?
+  hasTitle      Boolean?
+  hasMeta       Boolean?
+  seoScore      Int?
+  loadTime      Float?
+
+  businessScore Int?
+
+  opportunity String?
+  message     String?
+
+  lastAnalyzedAt DateTime?
+
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
   @@unique([userId, fingerprint])
@@ -49,6 +67,8 @@ model Business {
   @@index([city])
   @@index([slug])
   @@index([jobId])
+  @@index([priority])
+  @@index([businessScore])
 }
 
 model BusinessReview {

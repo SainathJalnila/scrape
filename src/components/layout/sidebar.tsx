@@ -13,7 +13,8 @@ import {
   Briefcase,
   X,
   Activity,
-  PhoneCall
+  PhoneCall,
+  Target
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/context/sidebar-context';
@@ -63,6 +64,7 @@ export function Sidebar() {
             { label: 'Dashboard', icon: LayoutDashboard, href: '/' },
             { label: 'Extractors', icon: Search, href: '/extractors' },
             { label: 'Intelligence Hub', icon: Database, href: '/business' },
+            { label: 'Lead Targeting', icon: Target, href: '/lead-targeting' },
             { label: 'Lead Pipeline', icon: Activity, href: '/pipeline' },
             { label: 'Upcoming Follow-ups', icon: PhoneCall, href: '/follow-ups' },
             { label: 'Data Center', icon: Briefcase, href: '/data-center' },
