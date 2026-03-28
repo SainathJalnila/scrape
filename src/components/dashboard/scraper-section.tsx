@@ -16,7 +16,8 @@ import {
   XCircle,
   AlertCircle,
   Globe,
-  Settings2
+  Settings2,
+  Sparkles
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -27,6 +28,7 @@ export function ScraperSection() {
   const [source, setSource] = useState('yellowpages.com');
   const [requireWebsite, setRequireWebsite] = useState(false);
   const [scrapeReviews, setScrapeReviews] = useState(false);
+  const [autoAnalyze, setAutoAnalyze] = useState(false);
   const [isScraping, setIsScraping] = useState(false);
   const [jobId, setJobId] = useState<string | null>(null);
   const [status, setStatus] = useState<any>(null);
@@ -60,7 +62,7 @@ export function ScraperSection() {
       const res = await fetch('/api/scrape/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ category, location, limit, source, requireWebsite, scrapeReviews }),
+        body: JSON.stringify({ category, location, limit, source, requireWebsite, scrapeReviews, autoAnalyze }),
       });
       const data = await res.json();
       setJobId(data.jobId);
@@ -196,6 +198,31 @@ export function ScraperSection() {
                   scrapeReviews ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
                 )}>Scrape Reviews</span>
                 <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Deep data extraction</span>
+              </div>
+            </label>
+            
+            <label className="flex items-center gap-4 cursor-pointer group">
+              <div
+                onClick={() => setAutoAnalyze(!autoAnalyze)}
+                className={cn(
+                  "h-7 w-14 rounded-full p-1 transition-all duration-300 shadow-inner",
+                  autoAnalyze ? "bg-emerald-500" : "bg-zinc-200 dark:bg-zinc-800"
+                )}
+              >
+                <div className={cn(
+                  "h-5 w-5 rounded-full transition-all duration-300 shadow-md",
+                  autoAnalyze ? "bg-white translate-x-7" : "bg-zinc-400 dark:bg-zinc-600 translate-x-0"
+                )} />
+              </div>
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className={cn("h-3 w-3", autoAnalyze ? "text-emerald-500 fill-emerald-500/20" : "text-zinc-500")} />
+                  <span className={cn(
+                    "text-[11px] font-black uppercase tracking-widest block transition-colors",
+                    autoAnalyze ? "text-emerald-500" : "text-zinc-500 dark:text-zinc-400"
+                  )}>Auto-Analyse</span>
+                </div>
+                <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight italic">AI Research Enabled</span>
               </div>
             </label>
           </div>

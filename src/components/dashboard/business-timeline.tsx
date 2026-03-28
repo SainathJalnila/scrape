@@ -140,6 +140,7 @@ export function BusinessTimeline({ businessId }: TimelineProps) {
       case 'SITE_VISIT': return <MapPinned className="h-4 w-4" />;
       case 'NOTE': return <FileText className="h-4 w-4" />;
       case 'CUSTOM': return <Activity className="h-4 w-4" />;
+      case 'LEAD_CONVERSION': return <Zap className="h-4 w-4" />;
       default: return <Clock className="h-4 w-4" />;
     }
   };
@@ -152,6 +153,7 @@ export function BusinessTimeline({ businessId }: TimelineProps) {
       case 'SITE_VISIT': return "bg-violet-500 text-violet-50 dark:bg-violet-900/40 dark:text-violet-300 ring-2 ring-violet-500/20";
       case 'NOTE': return "bg-rose-500 text-rose-50 dark:bg-rose-900/40 dark:text-rose-300 ring-2 ring-rose-500/20";
       case 'CUSTOM': return "bg-indigo-500 text-indigo-50 dark:bg-indigo-900/40 dark:text-indigo-300 ring-2 ring-indigo-500/20";
+      case 'LEAD_CONVERSION': return "bg-amber-400 text-zinc-950 dark:bg-amber-500/40 dark:text-amber-300 ring-2 ring-amber-400/20 shadow-[0_0_20px_rgba(251,191,36,0.2)]";
       default: return "bg-zinc-500 text-zinc-50 dark:bg-zinc-800 dark:text-zinc-300 ring-2 ring-zinc-500/20";
     }
   };

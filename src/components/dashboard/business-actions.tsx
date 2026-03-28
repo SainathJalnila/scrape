@@ -1,17 +1,34 @@
 'use client';
 
-import { Phone, MessageSquare } from "lucide-react";
+import { Phone, MessageSquare, Zap, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
 import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { Modal } from "@/components/ui/modal";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 interface BusinessContactActionsProps {
     businessId: number;
     businessName: string;
     phone: string | null;
+    isLead?: boolean;
+    leadStatus?: string | null;
+    leadValue?: string | number | null;
+    priority?: string | null;
+    variant?: 'default' | 'compact';
 }
 
-export function BusinessContactActions({ businessId, businessName, phone }: BusinessContactActionsProps) {
+export function BusinessContactActions({ businessId, businessName, phone, isLead, leadStatus, leadValue, priority, variant = 'default' }: BusinessContactActionsProps) {
+    const [isConverting, setIsConverting] = useState(false);
+    const [showLeadModal, setShowLeadModal] = useState(false);
+    const [leadData, setLeadData] = useState({
+        leadStatus: leadStatus || 'NEW',
+        leadValue: leadValue?.toString() || '',
+        priority: priority || 'MEDIUM'
+    });
+
     const logActivity = async (type: string, source: string, content?: string) => {
         try {
             await fetch('/api/timeline', {
@@ -26,41 +43,184 @@ export function BusinessContactActions({ businessId, businessName, phone }: Busi
         }
     };
 
+    const convertToLead = async () => {
+        setIsConverting(true);
+        try {
+            const res = await fetch('/api/business/convert-to-lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    businessId,
+                    ...leadData
+                })
+            });
+            if (res.ok) {
+                setShowLeadModal(false);
+                // Dispatch event instead of reloading the page
+                window.dispatchEvent(new CustomEvent('lead-updated', { 
+                    detail: { 
+                        businessId, 
+                        leadStatus: leadData.leadStatus,
+                        leadValue: leadData.leadValue ? Number(leadData.leadValue) : null,
+                        priority: leadData.priority
+                    }
+                }));
+            }
+        } catch (e) {
+            console.error('Lead conversion failed:', e);
+        } finally {
+            setIsConverting(false);
+        }
+    };
+    
     const normalizeWhatsAppPhone = (p: string): string => {
         return p.replace(/\D/g, '');
     };
 
     const generateWhatsAppUrl = (p: string, name: string): string => {
-        const normalizedPhone = normalizeWhatsAppPhone(p);
+        const normalizedPhone = normalizeWhatsAppPhone(p || '');
         const message = `Hello ${name}, I found your business inside the Extractly repository and wanted to connect.`;
         return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
     };
 
-    if (!phone) return null;
-
     return (
-        <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
-            <Link 
-                href={generateWhatsAppUrl(phone, businessName)} 
-                target="_blank" 
-                onClick={() => logActivity('WHATSAPP', 'WHATSAPP', 'WhatsApp message sent')}
-                className="w-full sm:w-auto"
-            >
-                <Button className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-[#25D366] text-white hover:bg-[#20bd5a] font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(37,211,102,0.15)] border-0 transition-colors">
-                    <MessageSquare className="h-4 w-4 text-white" />
-                    Chat on WhatsApp
+        <div className={cn("flex w-full lg:w-auto gap-3 shrink-0", variant === 'compact' ? "flex-col" : "flex-col sm:flex-row")}>
+            {!isLead && (
+                <Button 
+                    onClick={() => setShowLeadModal(true)}
+                    disabled={isConverting}
+                    className={cn(
+                        "bg-amber-400 text-zinc-950 hover:bg-amber-500 font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-xl transition-all border-0 group",
+                        variant === 'compact' ? "w-full h-10 rounded-lg text-[10px] px-4" : "w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl text-xs"
+                    )}
+                >
+                    <Zap className={cn("h-4 w-4 transition-transform group-hover:scale-125 group-hover:rotate-12", isConverting ? "animate-spin" : "")} />
+                    Convert to Lead
                 </Button>
-            </Link>
-            <a 
-                href={`tel:${phone}`}
-                onClick={() => logActivity('CALL', 'CALL', 'Calling initiate')}
-                className="w-full sm:w-auto"
-            >
-                <Button variant="outline" className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-md transition-all">
-                    <Phone className="h-4 w-4" />
-                    Call Now
+            )}
+
+            {isLead && (
+                <Button 
+                    variant="outline"
+                    onClick={() => setShowLeadModal(true)}
+                    className={cn(
+                        "bg-emerald-500/10 border-emerald-500/20 text-emerald-500 hover:bg-emerald-500 hover:text-white font-bold uppercase tracking-widest flex items-center justify-center gap-3 transition-colors shadow-none",
+                        variant === 'compact' ? "w-full h-10 rounded-lg text-[10px] px-4" : "h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl text-[10px] tracking-[0.2em]"
+                    )}
+                >
+                    <Check className="h-3 w-3" />
+                    Verified Lead: {leadStatus}
                 </Button>
-            </a>
+            )}
+
+            {phone && (
+                <div className={cn("flex gap-2", variant === 'compact' ? "flex-col mt-2 w-full" : "flex-col sm:flex-row")}>
+                    <Link 
+                        href={generateWhatsAppUrl(phone, businessName)} 
+                        target="_blank" 
+                        onClick={() => logActivity('WHATSAPP', 'WHATSAPP', 'WhatsApp message sent')}
+                        className="w-full"
+                    >
+                        <Button className={cn(
+                            "w-full bg-[#25D366] text-white hover:bg-[#20bd5a] font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-md border-0 transition-colors",
+                            variant === 'compact' ? "h-10 rounded-lg text-[10px]" : "h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl text-xs"
+                        )}>
+                            <MessageSquare className="h-4 w-4 text-white" />
+                            WhatsApp
+                        </Button>
+                    </Link>
+                    <a 
+                        href={`tel:${phone}`}
+                        onClick={() => logActivity('CALL', 'CALL', 'Calling initiate')}
+                        className="w-full"
+                    >
+                        <Button variant="outline" className={cn(
+                            "w-full font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-md transition-all",
+                            variant === 'compact' ? "h-10 rounded-lg text-[10px]" : "h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl text-xs"
+                        )}>
+                            <Phone className="h-4 w-4" />
+                            Call
+                        </Button>
+                    </a>
+                </div>
+            )}
+
+            <Modal 
+                isOpen={showLeadModal} 
+                onClose={() => setShowLeadModal(false)}
+                title={isLead ? "Update Lead Protocol" : "Lead Integration Protocol"}
+            >
+                <div className="space-y-6 pt-4">
+                    <div className="space-y-4">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Pipeline Stage</Label>
+                        <div className="grid grid-cols-2 gap-2">
+                            {['NEW', 'CONTACTED', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION'].map((s) => (
+                                <button
+                                    key={s}
+                                    onClick={() => setLeadData({ ...leadData, leadStatus: s })}
+                                    className={cn(
+                                        "px-4 py-3 rounded-xl border-2 text-[10px] font-black uppercase tracking-widest transition-all",
+                                        leadData.leadStatus === s 
+                                            ? "border-amber-400 bg-amber-400/5 text-amber-600" 
+                                            : "border-zinc-100 dark:border-zinc-900 text-zinc-400"
+                                    )}
+                                >
+                                    {s}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="space-y-4">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Estimated Value ($)</Label>
+                        <Input 
+                            type="number"
+                            placeholder="0.00"
+                            value={leadData.leadValue}
+                            onChange={(e) => setLeadData({ ...leadData, leadValue: e.target.value })}
+                            className="h-14 rounded-2xl border-2 border-zinc-100 dark:border-zinc-900 bg-zinc-50/50 dark:bg-zinc-900/50 font-mono text-lg"
+                        />
+                    </div>
+
+                    <div className="space-y-4">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Priority Matrix</Label>
+                        <div className="flex gap-2">
+                            {['LOW', 'MEDIUM', 'HIGH'].map((p) => (
+                                <button
+                                    key={p}
+                                    onClick={() => setLeadData({ ...leadData, priority: p })}
+                                    className={cn(
+                                        "flex-1 py-3 rounded-xl border-2 text-[10px] font-black uppercase tracking-widest transition-all",
+                                        leadData.priority === p 
+                                            ? "border-amber-400 bg-amber-400/10 text-amber-600" 
+                                            : "border-zinc-100 dark:border-zinc-900 text-zinc-400"
+                                    )}
+                                >
+                                    {p}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="flex gap-4 pt-4">
+                        <Button 
+                            variant="ghost" 
+                            onClick={() => setShowLeadModal(false)}
+                            className="flex-1 h-14 rounded-2xl font-bold uppercase tracking-widest text-[10px]"
+                        >
+                            Abort
+                        </Button>
+                        <Button 
+                            onClick={convertToLead}
+                            disabled={isConverting}
+                            className="flex-2 h-14 rounded-2xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-bold uppercase tracking-widest text-[10px] flex items-center justify-center gap-3 shadow-2xl transition-all"
+                        >
+                            {isConverting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
+                            {isLead ? "Update Target" : "Execute Conversion"}
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
         </div>
     );
 }

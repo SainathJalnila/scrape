@@ -14,6 +14,11 @@ interface Business {
   state: string | null;
   category: string | null;
   source: string | null;
+  status: string;
+  leadStatus: string | null;
+  leadValue: number | null;
+  priority: string | null;
+  location: string | null;
   images?: string[];
   createdAt: string;
 }
@@ -55,6 +60,8 @@ interface BusinessTableContextType {
   setJobIdFilter: (j: string) => void;
   hasMore: boolean;
   setHasMore: (h: boolean) => void;
+  statusFilter: string;
+  setStatusFilter: (s: string) => void;
 }
 
 const BusinessTableContext = createContext<BusinessTableContextType | undefined>(undefined);
@@ -68,6 +75,7 @@ export function BusinessTableProvider({ children }: { children: ReactNode }) {
   const [locationFilter, setLocationFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [jobIdFilter, setJobIdFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
   const [hasMore, setHasMore] = useState(true);
 
   return (
@@ -80,7 +88,8 @@ export function BusinessTableProvider({ children }: { children: ReactNode }) {
       locationFilter, setLocationFilter,
       categoryFilter, setCategoryFilter,
       jobIdFilter, setJobIdFilter,
-      hasMore, setHasMore
+      hasMore, setHasMore,
+      statusFilter, setStatusFilter
     }}>
       {children}
     </BusinessTableContext.Provider>

@@ -32,7 +32,30 @@ model Business {
   fingerprint String
   reviews     BusinessReview[]
   timelines   Timeline[]
+  status      BusinessStatus   @default(POTENTIAL)
+  leadStatus  LeadStatus?
+  leadValue   Float?
+  priority    String?          @default("MEDIUM")
+  leadConvertedAt DateTime?
   user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sentimentScore   Float?
+  positiveReviews  Int?     @default(0)
+  negativeReviews  Int?     @default(0)
+
+  websiteStatus    String?
+  hasSSL           Boolean?
+  hasTitle         Boolean?
+  hasMeta          Boolean?
+  seoScore         Int?
+  loadTime         Float?
+
+  businessScore    Int?
+
+  opportunity      String?
+  message          String?
+
+  lastAnalyzedAt   DateTime?
 
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
@@ -44,6 +67,8 @@ model Business {
   @@index([city])
   @@index([slug])
   @@index([jobId])
+  @@index([priority])
+  @@index([businessScore])
 }
 
 model BusinessReview {
@@ -93,6 +118,23 @@ model User {
   timelines  Timeline[]
 }
 
+enum BusinessStatus {
+  POTENTIAL
+  LEAD
+  CUSTOMER
+  ARCHIVED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL
+  NEGOTIATION
+  WON
+  LOST
+}
+
 enum TimelineType {
   CALL
   WHATSAPP
@@ -100,6 +142,7 @@ enum TimelineType {
   SITE_VISIT
   NOTE
   CUSTOM
+  LEAD_CONVERSION
 }
 
 model Timeline {

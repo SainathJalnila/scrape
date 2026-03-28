@@ -53,10 +53,16 @@ export async function GET(request: NextRequest) {
             where: { business: { userId } }
         });
 
+        // Lead count
+        const totalLeads = await prisma.business.count({
+            where: { userId, status: 'LEAD' as any }
+        });
+
         return NextResponse.json({
             summary: {
                 totalAssets: totalCount,
                 totalEvents,
+                totalLeads,
                 storageAcquired: `${totalMB} MB`,
                 storageBytes: totalBytes,
                 healthProtocol: 'Optimal'

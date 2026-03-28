@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { startScrapeJob, ScrapeOptions } from '@/lib/scraper-core';
 import { randomUUID } from 'crypto';
+import { startAnalysisWorker } from '@/services/analysis-queue.service';
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 export async function POST(request: NextRequest) {
     console.log('[API] POST /api/scrape/start hit');
     try {
+        startAnalysisWorker(); // Ensure worker is running
         const session = await getSession();
         if (!session || !session.id) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -23,6 +25,7 @@ export async function POST(request: NextRequest) {
             source = 'yellowpages.com',
             requireWebsite = false,
             scrapeReviews = false,
+            autoAnalyze = false,
         } = body;
 
         if (!category || !location) {
@@ -38,6 +41,7 @@ export async function POST(request: NextRequest) {
             source: source as ScrapeOptions['source'],
             requireWebsite: Boolean(requireWebsite),
             scrapeReviews: Boolean(scrapeReviews),
+            autoAnalyze: Boolean(autoAnalyze),
         };
 
         startScrapeJob(jobId, opts).catch(err => console.error(`[Job ${jobId}] Error:`, err));

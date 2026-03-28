@@ -142,7 +142,25 @@ exports.Prisma.BusinessScalarFieldEnum = {
   sourceUrl: 'sourceUrl',
   images: 'images',
   createdAt: 'createdAt',
-  fingerprint: 'fingerprint'
+  fingerprint: 'fingerprint',
+  status: 'status',
+  leadStatus: 'leadStatus',
+  leadValue: 'leadValue',
+  priority: 'priority',
+  leadConvertedAt: 'leadConvertedAt',
+  sentimentScore: 'sentimentScore',
+  positiveReviews: 'positiveReviews',
+  negativeReviews: 'negativeReviews',
+  websiteStatus: 'websiteStatus',
+  hasSSL: 'hasSSL',
+  hasTitle: 'hasTitle',
+  hasMeta: 'hasMeta',
+  seoScore: 'seoScore',
+  loadTime: 'loadTime',
+  businessScore: 'businessScore',
+  opportunity: 'opportunity',
+  message: 'message',
+  lastAnalyzedAt: 'lastAnalyzedAt'
 };
 
 exports.Prisma.BusinessReviewScalarFieldEnum = {
@@ -205,13 +223,31 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.BusinessStatus = exports.$Enums.BusinessStatus = {
+  POTENTIAL: 'POTENTIAL',
+  LEAD: 'LEAD',
+  CUSTOMER: 'CUSTOMER',
+  ARCHIVED: 'ARCHIVED'
+};
+
+exports.LeadStatus = exports.$Enums.LeadStatus = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  QUALIFIED: 'QUALIFIED',
+  PROPOSAL: 'PROPOSAL',
+  NEGOTIATION: 'NEGOTIATION',
+  WON: 'WON',
+  LOST: 'LOST'
+};
+
 exports.TimelineType = exports.$Enums.TimelineType = {
   CALL: 'CALL',
   WHATSAPP: 'WHATSAPP',
   EMAIL: 'EMAIL',
   SITE_VISIT: 'SITE_VISIT',
   NOTE: 'NOTE',
-  CUSTOM: 'CUSTOM'
+  CUSTOM: 'CUSTOM',
+  LEAD_CONVERSION: 'LEAD_CONVERSION'
 };
 
 exports.Prisma.ModelName = {

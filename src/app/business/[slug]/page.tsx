@@ -14,13 +14,23 @@ import {
     MessageSquare,
     Building2,
     ExternalLink,
-    Download
+    Download,
+    MoreVertical,
+    Layers
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NovaBackground } from "@/components/ui/nova-background";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SmartImage } from '@/components/ui/smart-image';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Review {
     id: number;
@@ -52,6 +62,10 @@ interface Business {
     source: string | null;
     images: string[];
     createdAt: string;
+    status: string;
+    leadStatus: string | null;
+    leadValue: number | null;
+    priority: string | null;
     reviews: Review[];
 }
 
@@ -224,25 +238,10 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                                 </div>
                             </div>
                             <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
-                                <BusinessContactActions
-                                    businessId={biz.id}
-                                    businessName={biz.name}
-                                    phone={biz.phone}
-                                />
-                                {websiteHref && (
-                                    <Link href={websiteHref} target="_blank" className="w-full sm:w-auto">
-                                        <Button variant="outline" className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-md transition-all">
-                                            WebSite
-                                            <ExternalLink className="h-4 w-4" />
-                                        </Button>
-                                    </Link>
-                                )}
-                                <a href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(biz, null, 2))}`} download={`${biz.slug}-data.json`} className="w-full sm:w-auto">
-                                    <Button variant="secondary" className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 transition-all">
-                                        <Download className="h-4 w-4" />
-                                        Export JSON
-                                    </Button>
-                                </a>
+                                {/* Actions moved to floating button */}
+                                <div className="hidden">
+                                     Actions have been moved to the floating menu
+                                </div>
                             </div>
                         </div>
 
@@ -423,6 +422,79 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                     <div className="xl:col-span-4 space-y-8">
                         <BusinessTimeline businessId={biz.id} />
                     </div>
+                </div>
+                
+                {/* Floating Action Button */}
+                <div className="fixed bottom-8 right-8 z-50 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500 hidden md:block">
+                    <DropdownMenu modal={false}>
+                        <DropdownMenuTrigger asChild>
+                            <Button className="h-16 w-16 rounded-full bg-primary text-white shadow-[0_10px_40px_rgba(37,99,235,0.4)] hover:shadow-[0_10px_50px_rgba(37,99,235,0.6)] hover:scale-110 active:scale-95 transition-all outline-none border-0">
+                                <Layers className="h-7 w-7" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent 
+                            align="end" 
+                            side="top" 
+                            sideOffset={16} 
+                            className="w-64 p-3 rounded-2xl shadow-2xl border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex flex-col gap-2 relative"
+                        >
+                             <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic px-2">Entity Actions</DropdownMenuLabel>
+                             <div className="px-2 pb-2">
+                                <BusinessContactActions
+                                    businessId={biz.id}
+                                    businessName={biz.name}
+                                    phone={biz.phone}
+                                    isLead={biz.status === 'LEAD'}
+                                    leadStatus={biz.leadStatus}
+                                    leadValue={biz.leadValue}
+                                    priority={biz.priority}
+                                    variant="compact"
+                                />
+                             </div>
+                             
+                             <DropdownMenuSeparator className="mx-2" />
+                             
+                             {websiteHref && (
+                                <DropdownMenuItem asChild>
+                                    <Link href={websiteHref} target="_blank" className="flex items-center gap-3 text-xs font-bold cursor-pointer rounded-xl p-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                                        <ExternalLink className="h-4 w-4" />
+                                        Visit Original Website
+                                    </Link>
+                                </DropdownMenuItem>
+                             )}
+                             
+                             <DropdownMenuItem asChild>
+                                <a href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(biz, null, 2))}`} download={`${biz.slug}-data.json`} className="flex items-center gap-3 text-xs font-bold cursor-pointer rounded-xl p-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                                    <Download className="h-4 w-4" />
+                                    Export JSON Source Data
+                                </a>
+                             </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+
+                {/* Mobile Floating Actions inside doc view */}
+                <div className="md:hidden mt-12 mb-6">
+                    <Card className="premium-card p-4 border-zinc-200 dark:border-zinc-800 space-y-3">
+                         <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic px-2 mb-2">Entity Actions</div>
+                         <BusinessContactActions
+                            businessId={biz.id}
+                            businessName={biz.name}
+                            phone={biz.phone}
+                            isLead={biz.status === 'LEAD'}
+                            leadStatus={biz.leadStatus}
+                            leadValue={biz.leadValue}
+                            priority={biz.priority}
+                         />
+                         {websiteHref && (
+                            <Link href={websiteHref} target="_blank" className="w-full">
+                                <Button variant="outline" className="w-full h-12 px-6 rounded-xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-md transition-all">
+                                    WebSite
+                                    <ExternalLink className="h-4 w-4" />
+                                </Button>
+                            </Link>
+                         )}
+                    </Card>
                 </div>
             </div>
         </DashboardLayout>
