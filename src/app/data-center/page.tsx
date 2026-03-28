@@ -97,7 +97,7 @@ export default function DataCenterPage() {
             { label: 'Total Inventory', value: data.summary.totalAssets.toLocaleString(), sub: 'Asset Records', icon: Box, color: 'text-blue-500' },
             { label: 'Storage Index', value: data.summary.storageAcquired, sub: 'Relational Payload', icon: HardDrive, color: 'text-purple-500' },
             { label: 'Event History', value: data.summary.totalEvents.toLocaleString(), sub: 'Timeline Entries', icon: Activity, color: 'text-emerald-500' },
-            { label: 'Cluster Health', value: 'Optimal', sub: 'Redundancy Layer', icon: Zap, color: 'text-amber-500' },
+            { label: 'Lead Conversion', value: data.summary.totalLeads?.toLocaleString() || '0', sub: 'Verified Leads', icon: Zap, color: 'text-amber-500' },
           ].map((stat, i) => (
             <Card key={i} className="premium-card overflow-hidden dark:bg-[#080404] border-zinc-200 dark:border-zinc-800 rounded-[2rem] group hover:scale-[1.02] transition-all">
               <CardContent className="p-6">

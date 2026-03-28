@@ -43,18 +43,50 @@ export type Timeline = $Result.DefaultSelection<Prisma.$TimelinePayload>
  * Enums
  */
 export namespace $Enums {
-  export const TimelineType: {
+  export const BusinessStatus: {
+  POTENTIAL: 'POTENTIAL',
+  LEAD: 'LEAD',
+  CUSTOMER: 'CUSTOMER',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type BusinessStatus = (typeof BusinessStatus)[keyof typeof BusinessStatus]
+
+
+export const LeadStatus: {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  QUALIFIED: 'QUALIFIED',
+  PROPOSAL: 'PROPOSAL',
+  NEGOTIATION: 'NEGOTIATION',
+  WON: 'WON',
+  LOST: 'LOST'
+};
+
+export type LeadStatus = (typeof LeadStatus)[keyof typeof LeadStatus]
+
+
+export const TimelineType: {
   CALL: 'CALL',
   WHATSAPP: 'WHATSAPP',
   EMAIL: 'EMAIL',
   SITE_VISIT: 'SITE_VISIT',
   NOTE: 'NOTE',
-  CUSTOM: 'CUSTOM'
+  CUSTOM: 'CUSTOM',
+  LEAD_CONVERSION: 'LEAD_CONVERSION'
 };
 
 export type TimelineType = (typeof TimelineType)[keyof typeof TimelineType]
 
 }
+
+export type BusinessStatus = $Enums.BusinessStatus
+
+export const BusinessStatus: typeof $Enums.BusinessStatus
+
+export type LeadStatus = $Enums.LeadStatus
+
+export const LeadStatus: typeof $Enums.LeadStatus
 
 export type TimelineType = $Enums.TimelineType
 
@@ -1365,6 +1397,7 @@ export namespace Prisma {
     userId: number | null
     rating: number | null
     reviewCount: number | null
+    leadValue: number | null
   }
 
   export type BusinessSumAggregateOutputType = {
@@ -1372,6 +1405,7 @@ export namespace Prisma {
     userId: number | null
     rating: number | null
     reviewCount: number | null
+    leadValue: number | null
   }
 
   export type BusinessMinAggregateOutputType = {
@@ -1396,6 +1430,11 @@ export namespace Prisma {
     sourceUrl: string | null
     createdAt: Date | null
     fingerprint: string | null
+    status: $Enums.BusinessStatus | null
+    leadStatus: $Enums.LeadStatus | null
+    leadValue: number | null
+    priority: string | null
+    leadConvertedAt: Date | null
   }
 
   export type BusinessMaxAggregateOutputType = {
@@ -1420,6 +1459,11 @@ export namespace Prisma {
     sourceUrl: string | null
     createdAt: Date | null
     fingerprint: string | null
+    status: $Enums.BusinessStatus | null
+    leadStatus: $Enums.LeadStatus | null
+    leadValue: number | null
+    priority: string | null
+    leadConvertedAt: Date | null
   }
 
   export type BusinessCountAggregateOutputType = {
@@ -1445,6 +1489,11 @@ export namespace Prisma {
     images: number
     createdAt: number
     fingerprint: number
+    status: number
+    leadStatus: number
+    leadValue: number
+    priority: number
+    leadConvertedAt: number
     _all: number
   }
 
@@ -1454,6 +1503,7 @@ export namespace Prisma {
     userId?: true
     rating?: true
     reviewCount?: true
+    leadValue?: true
   }
 
   export type BusinessSumAggregateInputType = {
@@ -1461,6 +1511,7 @@ export namespace Prisma {
     userId?: true
     rating?: true
     reviewCount?: true
+    leadValue?: true
   }
 
   export type BusinessMinAggregateInputType = {
@@ -1485,6 +1536,11 @@ export namespace Prisma {
     sourceUrl?: true
     createdAt?: true
     fingerprint?: true
+    status?: true
+    leadStatus?: true
+    leadValue?: true
+    priority?: true
+    leadConvertedAt?: true
   }
 
   export type BusinessMaxAggregateInputType = {
@@ -1509,6 +1565,11 @@ export namespace Prisma {
     sourceUrl?: true
     createdAt?: true
     fingerprint?: true
+    status?: true
+    leadStatus?: true
+    leadValue?: true
+    priority?: true
+    leadConvertedAt?: true
   }
 
   export type BusinessCountAggregateInputType = {
@@ -1534,6 +1595,11 @@ export namespace Prisma {
     images?: true
     createdAt?: true
     fingerprint?: true
+    status?: true
+    leadStatus?: true
+    leadValue?: true
+    priority?: true
+    leadConvertedAt?: true
     _all?: true
   }
 
@@ -1646,6 +1712,11 @@ export namespace Prisma {
     images: string[]
     createdAt: Date
     fingerprint: string
+    status: $Enums.BusinessStatus
+    leadStatus: $Enums.LeadStatus | null
+    leadValue: number | null
+    priority: string | null
+    leadConvertedAt: Date | null
     _count: BusinessCountAggregateOutputType | null
     _avg: BusinessAvgAggregateOutputType | null
     _sum: BusinessSumAggregateOutputType | null
@@ -1690,6 +1761,11 @@ export namespace Prisma {
     images?: boolean
     createdAt?: boolean
     fingerprint?: boolean
+    status?: boolean
+    leadStatus?: boolean
+    leadValue?: boolean
+    priority?: boolean
+    leadConvertedAt?: boolean
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -1719,6 +1795,11 @@ export namespace Prisma {
     images?: boolean
     createdAt?: boolean
     fingerprint?: boolean
+    status?: boolean
+    leadStatus?: boolean
+    leadValue?: boolean
+    priority?: boolean
+    leadConvertedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -1745,6 +1826,11 @@ export namespace Prisma {
     images?: boolean
     createdAt?: boolean
     fingerprint?: boolean
+    status?: boolean
+    leadStatus?: boolean
+    leadValue?: boolean
+    priority?: boolean
+    leadConvertedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -1771,9 +1857,14 @@ export namespace Prisma {
     images?: boolean
     createdAt?: boolean
     fingerprint?: boolean
+    status?: boolean
+    leadStatus?: boolean
+    leadValue?: boolean
+    priority?: boolean
+    leadConvertedAt?: boolean
   }
 
-  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint", ExtArgs["result"]["business"]>
+  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt", ExtArgs["result"]["business"]>
   export type BusinessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
@@ -1817,6 +1908,11 @@ export namespace Prisma {
       images: string[]
       createdAt: Date
       fingerprint: string
+      status: $Enums.BusinessStatus
+      leadStatus: $Enums.LeadStatus | null
+      leadValue: number | null
+      priority: string | null
+      leadConvertedAt: Date | null
     }, ExtArgs["result"]["business"]>
     composites: {}
   }
@@ -2265,6 +2361,11 @@ export namespace Prisma {
     readonly images: FieldRef<"Business", 'String[]'>
     readonly createdAt: FieldRef<"Business", 'DateTime'>
     readonly fingerprint: FieldRef<"Business", 'String'>
+    readonly status: FieldRef<"Business", 'BusinessStatus'>
+    readonly leadStatus: FieldRef<"Business", 'LeadStatus'>
+    readonly leadValue: FieldRef<"Business", 'Float'>
+    readonly priority: FieldRef<"Business", 'String'>
+    readonly leadConvertedAt: FieldRef<"Business", 'DateTime'>
   }
     
 
@@ -7497,7 +7598,12 @@ export namespace Prisma {
     sourceUrl: 'sourceUrl',
     images: 'images',
     createdAt: 'createdAt',
-    fingerprint: 'fingerprint'
+    fingerprint: 'fingerprint',
+    status: 'status',
+    leadStatus: 'leadStatus',
+    leadValue: 'leadValue',
+    priority: 'priority',
+    leadConvertedAt: 'leadConvertedAt'
   };
 
   export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
@@ -7647,6 +7753,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'BusinessStatus'
+   */
+  export type EnumBusinessStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BusinessStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'BusinessStatus[]'
+   */
+  export type ListEnumBusinessStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BusinessStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeadStatus'
+   */
+  export type EnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeadStatus[]'
+   */
+  export type ListEnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'TimelineType'
    */
   export type EnumTimelineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimelineType'>
@@ -7689,6 +7823,11 @@ export namespace Prisma {
     images?: StringNullableListFilter<"Business">
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
+    status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
+    leadStatus?: EnumLeadStatusNullableFilter<"Business"> | $Enums.LeadStatus | null
+    leadValue?: FloatNullableFilter<"Business"> | number | null
+    priority?: StringNullableFilter<"Business"> | string | null
+    leadConvertedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -7717,6 +7856,11 @@ export namespace Prisma {
     images?: SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
+    status?: SortOrder
+    leadStatus?: SortOrderInput | SortOrder
+    leadValue?: SortOrderInput | SortOrder
+    priority?: SortOrderInput | SortOrder
+    leadConvertedAt?: SortOrderInput | SortOrder
     reviews?: BusinessReviewOrderByRelationAggregateInput
     timelines?: TimelineOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
@@ -7751,6 +7895,11 @@ export namespace Prisma {
     images?: StringNullableListFilter<"Business">
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
+    status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
+    leadStatus?: EnumLeadStatusNullableFilter<"Business"> | $Enums.LeadStatus | null
+    leadValue?: FloatNullableFilter<"Business"> | number | null
+    priority?: StringNullableFilter<"Business"> | string | null
+    leadConvertedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -7779,6 +7928,11 @@ export namespace Prisma {
     images?: SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
+    status?: SortOrder
+    leadStatus?: SortOrderInput | SortOrder
+    leadValue?: SortOrderInput | SortOrder
+    priority?: SortOrderInput | SortOrder
+    leadConvertedAt?: SortOrderInput | SortOrder
     _count?: BusinessCountOrderByAggregateInput
     _avg?: BusinessAvgOrderByAggregateInput
     _max?: BusinessMaxOrderByAggregateInput
@@ -7812,6 +7966,11 @@ export namespace Prisma {
     images?: StringNullableListFilter<"Business">
     createdAt?: DateTimeWithAggregatesFilter<"Business"> | Date | string
     fingerprint?: StringWithAggregatesFilter<"Business"> | string
+    status?: EnumBusinessStatusWithAggregatesFilter<"Business"> | $Enums.BusinessStatus
+    leadStatus?: EnumLeadStatusNullableWithAggregatesFilter<"Business"> | $Enums.LeadStatus | null
+    leadValue?: FloatNullableWithAggregatesFilter<"Business"> | number | null
+    priority?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    leadConvertedAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
   }
 
   export type BusinessReviewWhereInput = {
@@ -8148,6 +8307,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -8176,6 +8340,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
   }
@@ -8201,6 +8370,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -8229,6 +8403,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
   }
@@ -8256,6 +8435,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
   }
 
   export type BusinessUpdateManyMutationInput = {
@@ -8279,6 +8463,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BusinessUncheckedUpdateManyInput = {
@@ -8304,6 +8493,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BusinessReviewCreateInput = {
@@ -8712,6 +8906,31 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type EnumBusinessStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBusinessStatusFilter<$PrismaModel> | $Enums.BusinessStatus
+  }
+
+  export type EnumLeadStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadStatusNullableFilter<$PrismaModel> | $Enums.LeadStatus | null
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type BusinessReviewListRelationFilter = {
     every?: BusinessReviewWhereInput
     some?: BusinessReviewWhereInput
@@ -8780,6 +8999,11 @@ export namespace Prisma {
     images?: SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
+    status?: SortOrder
+    leadStatus?: SortOrder
+    leadValue?: SortOrder
+    priority?: SortOrder
+    leadConvertedAt?: SortOrder
   }
 
   export type BusinessAvgOrderByAggregateInput = {
@@ -8787,6 +9011,7 @@ export namespace Prisma {
     userId?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
+    leadValue?: SortOrder
   }
 
   export type BusinessMaxOrderByAggregateInput = {
@@ -8811,6 +9036,11 @@ export namespace Prisma {
     sourceUrl?: SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
+    status?: SortOrder
+    leadStatus?: SortOrder
+    leadValue?: SortOrder
+    priority?: SortOrder
+    leadConvertedAt?: SortOrder
   }
 
   export type BusinessMinOrderByAggregateInput = {
@@ -8835,6 +9065,11 @@ export namespace Prisma {
     sourceUrl?: SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
+    status?: SortOrder
+    leadStatus?: SortOrder
+    leadValue?: SortOrder
+    priority?: SortOrder
+    leadConvertedAt?: SortOrder
   }
 
   export type BusinessSumOrderByAggregateInput = {
@@ -8842,6 +9077,7 @@ export namespace Prisma {
     userId?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
+    leadValue?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -8940,6 +9176,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type EnumBusinessStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBusinessStatusWithAggregatesFilter<$PrismaModel> | $Enums.BusinessStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBusinessStatusFilter<$PrismaModel>
+    _max?: NestedEnumBusinessStatusFilter<$PrismaModel>
+  }
+
+  export type EnumLeadStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.LeadStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type BusinessScalarRelationFilter = {
@@ -9118,17 +9388,6 @@ export namespace Prisma {
     not?: NestedEnumTimelineTypeFilter<$PrismaModel> | $Enums.TimelineType
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type TimelineCountOrderByAggregateInput = {
     id?: SortOrder
     businessId?: SortOrder
@@ -9182,20 +9441,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTimelineTypeFilter<$PrismaModel>
     _max?: NestedEnumTimelineTypeFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type BusinessCreateimagesInput = {
@@ -9267,6 +9512,18 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type EnumBusinessStatusFieldUpdateOperationsInput = {
+    set?: $Enums.BusinessStatus
+  }
+
+  export type NullableEnumLeadStatusFieldUpdateOperationsInput = {
+    set?: $Enums.LeadStatus | null
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type BusinessReviewUpdateManyWithoutBusinessNestedInput = {
@@ -9578,10 +9835,6 @@ export namespace Prisma {
     set?: $Enums.TimelineType
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type BusinessUpdateOneRequiredWithoutTimelinesNestedInput = {
     create?: XOR<BusinessCreateWithoutTimelinesInput, BusinessUncheckedCreateWithoutTimelinesInput>
     connectOrCreate?: BusinessCreateOrConnectWithoutTimelinesInput
@@ -9668,6 +9921,31 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedEnumBusinessStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBusinessStatusFilter<$PrismaModel> | $Enums.BusinessStatus
+  }
+
+  export type NestedEnumLeadStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadStatusNullableFilter<$PrismaModel> | $Enums.LeadStatus | null
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -9777,32 +10055,24 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedEnumTimelineTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumTimelineTypeFilter<$PrismaModel> | $Enums.TimelineType
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel> | $Enums.TimelineType
+  export type NestedEnumBusinessStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBusinessStatusWithAggregatesFilter<$PrismaModel> | $Enums.BusinessStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumTimelineTypeFilter<$PrismaModel>
-    _max?: NestedEnumTimelineTypeFilter<$PrismaModel>
+    _min?: NestedEnumBusinessStatusFilter<$PrismaModel>
+    _max?: NestedEnumBusinessStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.LeadStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -9817,6 +10087,23 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTimelineTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTimelineTypeFilter<$PrismaModel> | $Enums.TimelineType
+  }
+
+  export type NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel> | $Enums.TimelineType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTimelineTypeFilter<$PrismaModel>
+    _max?: NestedEnumTimelineTypeFilter<$PrismaModel>
   }
 
   export type BusinessReviewCreateWithoutBusinessInput = {
@@ -10024,6 +10311,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
   }
@@ -10051,6 +10343,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
   }
 
@@ -10115,6 +10412,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
   }
@@ -10142,6 +10444,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
@@ -10250,6 +10557,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
   }
@@ -10276,6 +10588,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
   }
@@ -10432,6 +10749,11 @@ export namespace Prisma {
     images?: StringNullableListFilter<"Business">
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
+    status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
+    leadStatus?: EnumLeadStatusNullableFilter<"Business"> | $Enums.LeadStatus | null
+    leadValue?: FloatNullableFilter<"Business"> | number | null
+    priority?: StringNullableFilter<"Business"> | string | null
+    leadConvertedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
   }
 
   export type ScrapeJobUpsertWithWhereUniqueWithoutUserInput = {
@@ -10519,6 +10841,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
   }
@@ -10546,6 +10873,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
   }
 
@@ -10610,6 +10942,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
   }
@@ -10637,6 +10974,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
@@ -10786,6 +11128,11 @@ export namespace Prisma {
     images?: BusinessCreateimagesInput | string[]
     createdAt?: Date | string
     fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
   }
 
   export type ScrapeJobCreateManyUserInput = {
@@ -10845,6 +11192,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
   }
@@ -10871,6 +11223,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
   }
@@ -10897,6 +11254,11 @@ export namespace Prisma {
     images?: BusinessUpdateimagesInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ScrapeJobUpdateWithoutUserInput = {

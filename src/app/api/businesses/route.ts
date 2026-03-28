@@ -16,6 +16,7 @@ export async function GET(request: NextRequest) {
         const source = searchParams.get('source');
         const jobId = searchParams.get('jobId');
         const search = searchParams.get('search');
+        const status = searchParams.get('status');
         const page = parseInt(searchParams.get('page') || '1');
         const pageSize = parseInt(searchParams.get('limit') || '10');
 
@@ -25,6 +26,7 @@ export async function GET(request: NextRequest) {
         if (location) where.location = location;
         if (source) where.source = source;
         if (jobId) where.jobId = jobId;
+        if (status) where.status = status;
         if (search) {
             where.OR = [
                 { name: { contains: search, mode: 'insensitive' } },

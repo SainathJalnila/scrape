@@ -13,7 +13,10 @@ import {
   History,
   Filter,
   User,
-  Layout
+  Layout,
+  MoreVertical,
+  Zap,
+  Phone
 } from 'lucide-react';
 import { 
   useReactTable, 
@@ -32,6 +35,15 @@ import { format } from 'date-fns';
 import { Modal } from '@/components/ui/modal';
 import { BusinessTimeline } from './business-timeline';
 import { useBusinessTable } from '@/context/business-table-context';
+import { BusinessContactActions } from './business-actions';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Business {
   id: number;
@@ -45,6 +57,11 @@ interface Business {
   state: string | null;
   category: string | null;
   source: string | null;
+  status: string;
+  location: string | null;
+  leadStatus: string | null;
+  leadValue: number | null;
+  priority: string | null;
   images?: string[];
   createdAt: string;
 }
@@ -59,6 +76,7 @@ export function BusinessTable() {
     locationFilter, setLocationFilter,
     categoryFilter, setCategoryFilter,
     jobIdFilter, setJobIdFilter,
+    statusFilter, setStatusFilter,
     hasMore, setHasMore
   } = useBusinessTable();
 
@@ -78,6 +96,7 @@ export function BusinessTable() {
         location: locationFilter,
         category: categoryFilter,
         jobId: jobIdFilter,
+        status: statusFilter,
         page: currentPage.toString(),
         limit: '10' // Updated to 10 per batch
       });
@@ -102,7 +121,7 @@ export function BusinessTable() {
     } finally {
       setLoading(false);
     }
-  }, [search, locationFilter, categoryFilter, jobIdFilter, page, loading, businesses]);
+  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, page, loading, businesses]);
 
   // Initial and Search trigger
   useEffect(() => {
@@ -127,6 +146,27 @@ export function BusinessTable() {
     } else {
         scrollRestored.current = true;
     }
+
+    const handleLeadUpdated = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const { businessId, leadStatus, leadValue, priority } = customEvent.detail;
+      
+      setBusinesses(businesses.map((b: Business) => {
+        if (b.id === businessId) {
+          return {
+            ...b,
+            status: 'LEAD',
+            leadStatus,
+            leadValue,
+            priority
+          };
+        }
+        return b;
+      }));
+    };
+
+    window.addEventListener('lead-updated', handleLeadUpdated);
+    return () => window.removeEventListener('lead-updated', handleLeadUpdated);
   }, []);
 
   // Search effect
@@ -136,7 +176,7 @@ export function BusinessTable() {
             scrollRestored.current = true;
         });
     }
-  }, [search, locationFilter, categoryFilter, jobIdFilter]);
+  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter]);
 
   // Track scroll position
   useEffect(() => {
@@ -215,7 +255,7 @@ export function BusinessTable() {
     }
   };
 
-  const columns = useMemo<ColumnDef<Business>[]>(() => [
+  const columns = useMemo<ColumnDef<Business, any>[]>(() => [
     {
       id: "select",
       header: ({ table }) => (
@@ -247,7 +287,7 @@ export function BusinessTable() {
       ),
     },
     {
-      accessorKey: "asset",
+      id: "asset",
       header: "Asset",
       cell: ({ row }) => (
         <div className="h-10 w-10 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 overflow-hidden flex items-center justify-center shadow-sm">
@@ -283,7 +323,7 @@ export function BusinessTable() {
       ),
     },
     {
-      accessorKey: "contact",
+      id: "contact",
       header: "Connectivity",
       cell: ({ row }) => (
         <div className="space-y-1.5 min-w-[120px]">
@@ -304,6 +344,32 @@ export function BusinessTable() {
             </>
           ) : (
             <span className="text-[9px] text-zinc-300 dark:text-zinc-800 font-black uppercase tracking-widest">Offline</span>
+          )}
+        </div>
+      ),
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+      cell: ({ row }) => (
+        <div className="flex flex-col gap-1">
+          <span className={cn(
+            "px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest whitespace-nowrap italic border",
+            row.original.status === 'LEAD' 
+              ? "bg-amber-400/10 text-amber-500 border-amber-400/20 shadow-[0_0_10px_rgba(251,191,36,0.1)]" 
+              : "bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-400"
+          )}>
+            {row.original.status === 'LEAD' ? `LEAD: ${row.original.leadStatus || 'NEW'}` : 'POTENTIAL'}
+          </span>
+          {row.original.status === 'LEAD' && row.original.priority && (
+            <span className={cn(
+              "text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full w-fit",
+              row.original.priority === 'HIGH' ? "bg-rose-500/10 text-rose-500" :
+              row.original.priority === 'MEDIUM' ? "bg-blue-500/10 text-blue-500" :
+              "bg-zinc-500/10 text-zinc-500"
+            )}>
+              {row.original.priority} PRIORITY
+            </span>
           )}
         </div>
       ),
@@ -336,7 +402,7 @@ export function BusinessTable() {
       ),
     },
     {
-      accessorKey: "location",
+      id: "sector",
       header: "Sector",
       cell: ({ row }) => (
         <div className="space-y-0.5 max-w-[150px]">
@@ -349,34 +415,55 @@ export function BusinessTable() {
     },
     {
       id: "actions",
-      header: "Interactions",
+      header: "Actions",
       cell: ({ row }) => (
-        <div className="flex items-center gap-2">
-          <Button
-            size="sm"
-            onClick={() => setTimelineBusinessId(row.original.id)}
-            className="h-8 px-3 bg-zinc-100 dark:bg-zinc-900 hover:bg-primary hover:text-white text-zinc-600 dark:text-zinc-400 text-[9px] font-black uppercase tracking-widest border border-zinc-200 dark:border-zinc-800 rounded-lg transition-all"
-          >
-            <History className="mr-1.5 h-3 w-3" />
-            Timeline
-          </Button>
-          <Link href={`/business/${row.original.slug}`}>
-            <Button
-              size="sm"
-              className="h-8 px-3 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-primary dark:hover:bg-primary transition-all rounded-lg text-[9px] font-black uppercase tracking-widest shadow-md"
-            >
-              <User className="mr-1.5 h-3 w-3" />
-              Entity
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="h-8 w-8 p-0 hover:bg-zinc-100 dark:hover:bg-zinc-900 data-[state=open]:bg-zinc-100 dark:data-[state=open]:bg-zinc-900 rounded-lg">
+              <span className="sr-only">Open menu</span>
+              <MoreVertical className="h-4 w-4" />
             </Button>
-          </Link>
-        </div>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent 
+            align="end" 
+            className="min-w-[220px] rounded-xl p-2 gap-1 flex flex-col"
+          >
+            <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic">Actions</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+              <Link href={`/business/${row.original.slug}`} className="flex items-center gap-2 text-xs font-bold cursor-pointer rounded-lg p-2">
+                <User className="h-3.5 w-3.5" />
+                View Detailed Node
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem 
+              className="flex items-center gap-2 text-xs font-bold cursor-pointer rounded-lg p-2"
+              onClick={() => setTimelineBusinessId(row.original.id)}
+            >
+              <History className="h-3.5 w-3.5" />
+              Intelligence Timeline
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <div className="px-2 py-1">
+              <BusinessContactActions 
+                businessId={row.original.id}
+                businessName={row.original.name}
+                phone={row.original.phone}
+                isLead={row.original.status === 'LEAD'}
+                leadStatus={row.original.leadStatus}
+                leadValue={row.original.leadValue}
+                priority={row.original.priority}
+                variant="compact"
+              />
+            </div>
+          </DropdownMenuContent>
+        </DropdownMenu>
       ),
     },
   ], [selectedIds, businesses]);
 
   const table = useReactTable({
     data: businesses,
-    columns,
+    columns: columns as any,
     getCoreRowModel: getCoreRowModel(),
   });
 
@@ -429,6 +516,28 @@ export function BusinessTable() {
                 Purge Data
               </Button>
             </div>
+          </div>
+          <div className="flex gap-4 border-b border-zinc-100 dark:border-zinc-800/50 mt-4 px-2">
+            {[
+              { id: '', label: 'All Entities' },
+              { id: 'LEAD', label: 'Verified Leads' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setStatusFilter(tab.id)}
+                className={cn(
+                  "pb-4 px-2 text-[11px] font-black uppercase tracking-widest transition-all relative",
+                  statusFilter === tab.id 
+                    ? "text-primary" 
+                    : "text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                )}
+              >
+                {tab.label}
+                {statusFilter === tab.id && (
+                  <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-t-full shadow-[0_-2px_10px_rgba(37,99,235,0.5)]" />
+                )}
+              </button>
+            ))}
           </div>
         </CardHeader>
         
