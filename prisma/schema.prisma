@@ -44,9 +44,12 @@ model Business {
   negativeReviews  Int?     @default(0)
 
   websiteStatus    String?
+  language         String?
+  techStack        String?
   hasSSL           Boolean?
   hasTitle         Boolean?
   hasMeta          Boolean?
+  h1Count          Int?
   seoScore         Int?
   loadTime         Float?
 
@@ -55,7 +58,14 @@ model Business {
   opportunity      String?
   message          String?
 
-  lastAnalyzedAt   DateTime?
+  isHotLead        Boolean? @default(false)
+  leadReason       String?
+
+  lastAnalyzedAt     DateTime?
+  websiteScreenshot   String?
+  screenshotDesktop   String?
+  screenshotTablet    String?
+  screenshotMobile    String?
 
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
@@ -69,6 +79,7 @@ model Business {
   @@index([jobId])
   @@index([priority])
   @@index([businessScore])
+  @@index([isHotLead])
 }
 
 model BusinessReview {

@@ -1,4 +1,7 @@
 import { chromium, Browser, BrowserContext } from 'playwright';
+import { detectTechStack } from './tech-detector.service';
+import * as fs from 'fs';
+import * as path from 'path';
 
 export interface WebsiteAnalysisResult {
   websiteStatus: 'ACTIVE' | 'INACTIVE';
@@ -11,6 +14,12 @@ export interface WebsiteAnalysisResult {
   metaDescription?: string;
   h1Present: boolean;
   imagesWithoutAlt: number;
+  language?: string;
+  techStack?: string;
+  screenshotPath?: string;
+  screenshotDesktop?: string;
+  screenshotTablet?: string;
+  screenshotMobile?: string;
 }
 
 // Browser pool for concurrency control
@@ -49,7 +58,7 @@ async function releaseBrowser() {
 
 async function withConcurrencyLimit<T>(fn: () => Promise<T>): Promise<T> {
   while (activeCount >= MAX_CONCURRENCY) {
-    await new Promise(r => setTimeout(r, 200));
+    await new Promise((r) => setTimeout(r, 200));
   }
   activeCount++;
   try {
@@ -59,7 +68,7 @@ async function withConcurrencyLimit<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-export async function analyzeWebsite(url: string): Promise<WebsiteAnalysisResult> {
+export async function analyzeWebsite(url: string, businessId?: number): Promise<WebsiteAnalysisResult> {
   if (!url || url.trim() === '') {
     return buildInactiveResult();
   }
@@ -69,7 +78,7 @@ export async function analyzeWebsite(url: string): Promise<WebsiteAnalysisResult
   if (!normalizedUrl.startsWith('http://') && !normalizedUrl.startsWith('https://')) {
     normalizedUrl = 'https://' + normalizedUrl;
   }
-
+  
   return withConcurrencyLimit(async () => {
     const browser = await getBrowser();
     let context: BrowserContext | null = null;
@@ -105,12 +114,20 @@ export async function analyzeWebsite(url: string): Promise<WebsiteAnalysisResult
       }
 
       // Extract SEO signals
-      const [titleText, metaDesc, h1Count, imagesWithoutAlt] = await Promise.all([
+      const [titleText, metaDesc, h1Count, imagesWithoutAlt, language, html] = await Promise.all([
         page.title().catch(() => ''),
         page.$eval('meta[name="description"]', (el) => (el as HTMLMetaElement).content).catch(() => ''),
         page.$$eval('h1', (els) => els.length).catch(() => 0),
         page.$$eval('img:not([alt]), img[alt=""]', (els) => els.length).catch(() => 0),
+        page.$eval('html', (el) => el.lang || '').catch(() => 
+          page.$eval('meta[property="og:locale"]', (el) => (el as HTMLMetaElement).content).catch(() => 
+            page.$eval('meta[http-equiv="content-language"]', (el) => (el as HTMLMetaElement).content).catch(() => '')
+          )
+        ),
+        page.content().catch(() => ''),
       ]);
+
+      const techStack = detectTechStack(html).join(', ');
 
       const hasSSL = normalizedUrl.startsWith('https://');
       const hasTitle = !!titleText && titleText.length > 0;
@@ -127,6 +144,31 @@ export async function analyzeWebsite(url: string): Promise<WebsiteAnalysisResult
       if (imagesWithoutAlt > 0) seoScore -= Math.min(10, imagesWithoutAlt * 2);
       seoScore = Math.max(0, seoScore);
 
+      // Multidimensional Responsiveness Protocol
+      const screenshotDir = path.join(process.cwd(), 'public', 'analysis-screenshots');
+      if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true });
+      
+      const views = [
+        { name: 'desktop', width: 1920, height: 1080 },
+        { name: 'tablet', width: 1024, height: 768 },
+        { name: 'mobile', width: 375, height: 812 }
+      ];
+
+      const captures: Record<string, string> = {};
+      
+      for (const view of views) {
+        await page.setViewportSize({ width: view.width, height: view.height });
+        // Wait a bit for layout to settle
+        await page.waitForTimeout(500).catch(() => {});
+        
+        const fileName = `${businessId || Date.now()}_${view.name}.png`;
+        const filePath = path.join(screenshotDir, fileName);
+        await page.screenshot({ path: filePath, fullPage: false }).catch(() => {});
+        captures[view.name] = `/analysis-screenshots/${fileName}`;
+      }
+
+      const primaryPath = captures['desktop'];
+      
       await context.close();
       await releaseBrowser();
 
@@ -141,6 +183,12 @@ export async function analyzeWebsite(url: string): Promise<WebsiteAnalysisResult
         metaDescription: metaDesc,
         h1Present,
         imagesWithoutAlt,
+        language,
+        techStack,
+        screenshotPath: primaryPath,
+        screenshotDesktop: captures['desktop'],
+        screenshotTablet: captures['tablet'],
+        screenshotMobile: captures['mobile']
       };
     } catch {
       if (context) await context.close().catch(() => {});

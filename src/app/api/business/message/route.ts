@@ -38,12 +38,15 @@ export async function POST(req: NextRequest) {
       website: true,
       rating: true,
       reviewCount: true,
+      category: true,
       websiteStatus: true,
       hasSSL: true,
       hasTitle: true,
       hasMeta: true,
       seoScore: true,
       loadTime: true,
+      language: true,
+      techStack: true,
       sentimentScore: true,
       positiveReviews: true,
       negativeReviews: true,
@@ -68,8 +71,6 @@ export async function POST(req: NextRequest) {
       hasMeta: business.hasMeta ?? false,
       seoScore: business.seoScore ?? 0,
       loadTime: business.loadTime ?? 0,
-      h1Present: false,
-      imagesWithoutAlt: 0,
     };
     reviewAnalysis = {
       sentimentScore: business.sentimentScore ?? 50,
@@ -86,6 +87,7 @@ export async function POST(req: NextRequest) {
   const scoring = computeBusinessScore({
     rating: business.rating,
     reviewCount: business.reviewCount,
+    category: business.category,
     websiteAnalysis,
     reviewAnalysis,
   });
