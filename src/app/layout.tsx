@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
+import { SidebarProvider } from '@/context/sidebar-context';
+import { BusinessTableProvider } from '@/context/business-table-context';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -25,7 +27,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <SidebarProvider>
+            <BusinessTableProvider>
+              {children}
+            </BusinessTableProvider>
+          </SidebarProvider>
         </ThemeProvider>
       </body>
     </html>

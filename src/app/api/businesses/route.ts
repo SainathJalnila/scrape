@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
         const jobId = searchParams.get('jobId');
         const search = searchParams.get('search');
         const page = parseInt(searchParams.get('page') || '1');
-        const pageSize = 50;
+        const pageSize = parseInt(searchParams.get('limit') || '10');
 
         let where: any = { userId };
 

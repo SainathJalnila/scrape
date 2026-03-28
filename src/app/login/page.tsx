@@ -231,7 +231,7 @@ export default function LoginPage() {
               </div>
 
               {error && (
-                <div className="p-3 rounded-md bg-red-500 border border-red-500/20 text-red-500 text-sm text-center">
+                <div className="p-3 rounded-md bg-red-500/20 border border-red-500/20 ß text-sm text-center">
                   {error}
                 </div>
               )}

@@ -13,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { loginSchema, type LoginFormValues } from "@/lib/validations/auth"
 import { cn } from "@/lib/utils"
 
-interface LoginFormProps extends React.HTMLAttributes<HTMLDivElement> {}
+interface LoginFormProps extends React.HTMLAttributes<HTMLDivElement> { }
 
 export function LoginForm({ className, ...props }: LoginFormProps) {
   const [error, setError] = React.useState<string | null>(null)
@@ -114,7 +114,7 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
             </label>
           </div>
           {error && (
-            <div className="p-3 rounded-md bg-red-500 border border-red-500/20 text-red-500 text-sm text-center">
+            <div className="p-3 rounded-md bg-red-500/20 border border-red-500/20  text-sm text-center">
               {error}
             </div>
           )}

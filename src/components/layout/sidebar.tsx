@@ -13,28 +13,12 @@ import {
   Briefcase,
   X
 } from 'lucide-react';
-import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useSidebar } from '@/context/sidebar-context';
 
-const navItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, href: '/' },
-  { label: 'Extractors', icon: Search, href: '/extractors' },
-  { label: 'Intelligence Hub', icon: Database, href: '/business' },
-  { label: 'Settings', icon: Settings, href: '/settings' },
-];
-
-export function Sidebar({ 
-  isMobileOpen, 
-  setIsMobileOpen,
-  isCollapsed,
-  setIsCollapsed
-}: { 
-  isMobileOpen?: boolean; 
-  setIsMobileOpen?: (v: boolean) => void;
-  isCollapsed: boolean;
-  setIsCollapsed: (v: boolean) => void;
-}) {
+export function Sidebar() {
   const pathname = usePathname();
+  const { isCollapsed, setIsCollapsed, isMobileOpen, setIsMobileOpen } = useSidebar();
 
   return (
     <>
@@ -43,7 +27,7 @@ export function Sidebar({
           "fixed inset-0 z-40 bg-zinc-950/80 backdrop-blur-sm md:hidden transition-opacity duration-300", 
           isMobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         )} 
-        onClick={() => setIsMobileOpen?.(false)} 
+        onClick={() => setIsMobileOpen(false)} 
       />
       
       <aside 
@@ -54,7 +38,7 @@ export function Sidebar({
         )}
       >
         <div className="flex h-16 items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-3 overflow-hidden" onClick={() => setIsMobileOpen?.(false)}>
+          <Link href="/" className="flex items-center gap-3 overflow-hidden" onClick={() => setIsMobileOpen(false)}>
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-premium uppercase font-bold italic">
                EX
             </div>
@@ -66,20 +50,26 @@ export function Sidebar({
           </Link>
           <button 
             className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900"
-            onClick={() => setIsMobileOpen?.(false)}
+            onClick={() => setIsMobileOpen(false)}
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <nav className="mt-4 flex flex-col gap-1 px-2">
-          {navItems.map((item) => {
+          {[
+            { label: 'Dashboard', icon: LayoutDashboard, href: '/' },
+            { label: 'Extractors', icon: Search, href: '/extractors' },
+            { label: 'Intelligence Hub', icon: Database, href: '/business' },
+            { label: 'Data Center', icon: Briefcase, href: '/data-center' },
+            { label: 'Settings', icon: Settings, href: '/settings' },
+          ].map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setIsMobileOpen?.(false)}
+                onClick={() => setIsMobileOpen(false)}
                 className={cn(
                   "group flex items-center rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200",
                   isCollapsed && !isMobileOpen ? "justify-center" : "justify-start",
@@ -101,7 +91,7 @@ export function Sidebar({
         <div className="absolute bottom-4 left-0 w-full px-2">
           <Link
             href="/help"
-            onClick={() => setIsMobileOpen?.(false)}
+            onClick={() => setIsMobileOpen(false)}
             className="flex h-10 w-full items-center rounded-lg px-3 text-sm font-medium text-zinc-500 transition-colors hover:bg-zinc-50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
           >
             <HelpCircle className="h-5 w-5 shrink-0" />
@@ -125,3 +115,4 @@ export function Sidebar({
     </>
   );
 }
+

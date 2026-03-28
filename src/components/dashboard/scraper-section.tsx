@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,7 +14,9 @@ import {
   History,
   CheckCircle2,
   XCircle,
-  AlertCircle
+  AlertCircle,
+  Globe,
+  Settings2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -69,70 +71,86 @@ export function ScraperSection() {
   };
 
   return (
-    <div className="space-y-8 w-full   mx-auto">
-      <Card className="bg-[#0c0c0e] border-zinc-800 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] rounded-[2rem] overflow-hidden p-2">
-        <CardContent className="p-8 md:p-12 space-y-10">
-          <div className="space-y-1">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600 block pl-1">
-              New Scrape Job
-            </span>
-            <h2 className="text-3xl font-black text-white italic tracking-tighter uppercase">
-              Extraction Parameters
-            </h2>
+    <div className="space-y-8 w-full mx-auto">
+      <Card className="premium-card border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden bg-white dark:bg-[#080404] transition-all duration-500 hover:shadow-2xl rounded-[2.5rem]">
+        <CardHeader className="p-8 md:p-12 pb-4 border-0">
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <div className="absolute -inset-2 bg-primary/20 blur-xl rounded-full animate-pulse" />
+              <div className="relative p-3 rounded-2xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950">
+                <Database className="h-6 w-6" />
+              </div>
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary italic">Initialization Hub</span>
+              </div>
+              <CardTitle className="text-2xl md:text-3xl font-black text-foreground italic tracking-tighter uppercase">Extraction Parameters</CardTitle>
+              <CardDescription className="text-[10px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest">Configure tactical intelligence acquisition protocols</CardDescription>
+            </div>
           </div>
+        </CardHeader>
 
+        <CardContent className="p-8 md:p-12 pt-4 space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 pl-1">Service / Category</Label>
+              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Service / Category</Label>
               <div className="relative group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 group-focus-within:text-white transition-colors" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                 <Input
                   placeholder="e.g. car services, cafes, dentist..."
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="h-14 bg-zinc-900 border-zinc-800 rounded-2xl pl-11 text-sm font-bold text-white placeholder:text-zinc-600 focus:ring-1 focus:ring-white border-2 hover:border-zinc-700 transition-all outline-none"
+                  className="h-14 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl pl-11 text-sm font-bold text-foreground placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:ring-1 focus:ring-primary border-2 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 pl-1">Location</Label>
+              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Location</Label>
               <div className="relative group">
-                <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 group-focus-within:text-white transition-colors" />
+                <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                 <Input
                   placeholder="e.g. Mumbai, San Diego CA, New York..."
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="h-14 bg-zinc-900 border-zinc-800 rounded-2xl pl-11 text-sm font-bold text-white placeholder:text-zinc-600 focus:ring-1 focus:ring-white border-2 hover:border-zinc-700 transition-all outline-none"
+                  className="h-14 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl pl-11 text-sm font-bold text-foreground placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:ring-1 focus:ring-primary border-2 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 pl-1">Max Records</Label>
-              <select
-                value={limit}
-                onChange={(e) => setLimit(parseInt(e.target.value))}
-                className="w-full h-14 px-4 bg-zinc-900 border-zinc-800 border-2 rounded-2xl text-sm font-bold text-white outline-none focus:ring-1 focus:ring-white hover:border-zinc-700 transition-all appearance-none cursor-pointer"
-              >
-                <option value={10}>10 records</option>
-                <option value={50}>50 records</option>
-                <option value={100}>100 records</option>
-                <option value={500}>500 records (Deep Scan)</option>
-              </select>
+              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Max Records</Label>
+              <div className="relative group">
+                <Settings2 className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors z-10" />
+                <select
+                  value={limit}
+                  onChange={(e) => setLimit(parseInt(e.target.value))}
+                  className="w-full h-14 pl-11 pr-4 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 border-2 rounded-2xl text-sm font-bold text-foreground outline-none focus:ring-1 focus:ring-primary hover:border-zinc-300 dark:hover:border-zinc-700 transition-all appearance-none cursor-pointer"
+                >
+                  <option value={10}>10 records</option>
+                  <option value={50}>50 records</option>
+                  <option value={100}>100 records</option>
+                  <option value={500}>500 records (Deep Scan)</option>
+                </select>
+              </div>
             </div>
 
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 pl-1">Source</Label>
-              <select
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-                className="w-full h-14 px-4 bg-zinc-900 border-zinc-800 border-2 rounded-2xl text-sm font-bold text-white outline-none focus:ring-1 focus:ring-white hover:border-zinc-700 transition-all appearance-none cursor-pointer"
-              >
-                <option value="yellowpages.com">yellowpages.com (USA)</option>
-                <option value="google-maps">Google Maps (Global)</option>
-                <option value="yelp.com">Yelp.com (Multi-region)</option>
-              </select>
+              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Source</Label>
+              <div className="relative group">
+                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors z-10" />
+                <select
+                  value={source}
+                  onChange={(e) => setSource(e.target.value)}
+                  className="w-full h-14 pl-11 pr-4 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 border-2 rounded-2xl text-sm font-bold text-foreground outline-none focus:ring-1 focus:ring-primary hover:border-zinc-300 dark:hover:border-zinc-700 transition-all appearance-none cursor-pointer"
+                >
+                  <option value="yellowpages.com">yellowpages.com (USA)</option>
+                  <option value="google-maps">Google Maps (Global)</option>
+                  <option value="yelp.com">Yelp.com (Multi-region)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -141,18 +159,21 @@ export function ScraperSection() {
               <div
                 onClick={() => setRequireWebsite(!requireWebsite)}
                 className={cn(
-                  "h-6 w-12 rounded-full p-1 transition-all duration-300",
-                  requireWebsite ? "bg-zinc-100" : "bg-zinc-800"
+                  "h-7 w-14 rounded-full p-1 transition-all duration-300 shadow-inner",
+                  requireWebsite ? "bg-primary" : "bg-zinc-200 dark:bg-zinc-800"
                 )}
               >
                 <div className={cn(
-                  "h-4 w-4 rounded-full transition-all duration-300",
-                  requireWebsite ? "bg-zinc-950 translate-x-6" : "bg-zinc-500 translate-x-0"
+                  "h-5 w-5 rounded-full transition-all duration-300 shadow-md",
+                  requireWebsite ? "bg-white translate-x-7" : "bg-zinc-400 dark:bg-zinc-600 translate-x-0"
                 )} />
               </div>
               <div className="space-y-0.5">
-                <span className="text-[11px] font-black uppercase tracking-widest text-zinc-100 block">Website Only</span>
-                <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-tight">Verified domains only</span>
+                <span className={cn(
+                  "text-[11px] font-black uppercase tracking-widest block transition-colors",
+                  requireWebsite ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
+                )}>Website Only</span>
+                <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Verified domains only</span>
               </div>
             </label>
 
@@ -160,18 +181,21 @@ export function ScraperSection() {
               <div
                 onClick={() => setScrapeReviews(!scrapeReviews)}
                 className={cn(
-                  "h-6 w-12 rounded-full p-1 transition-all duration-300",
-                  scrapeReviews ? "bg-zinc-100" : "bg-zinc-800"
+                  "h-7 w-14 rounded-full p-1 transition-all duration-300 shadow-inner",
+                  scrapeReviews ? "bg-primary" : "bg-zinc-200 dark:bg-zinc-800"
                 )}
               >
                 <div className={cn(
-                  "h-4 w-4 rounded-full transition-all duration-300",
-                  scrapeReviews ? "bg-zinc-950 translate-x-6" : "bg-zinc-500 translate-x-0"
+                  "h-5 w-5 rounded-full transition-all duration-300 shadow-md",
+                  scrapeReviews ? "bg-white translate-x-7" : "bg-zinc-400 dark:bg-zinc-600 translate-x-0"
                 )} />
               </div>
               <div className="space-y-0.5">
-                <span className="text-[11px] font-black uppercase tracking-widest text-zinc-100 block">Scrape Reviews</span>
-                <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-tight">Deep data extraction</span>
+                <span className={cn(
+                  "text-[11px] font-black uppercase tracking-widest block transition-colors",
+                  scrapeReviews ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
+                )}>Scrape Reviews</span>
+                <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Deep data extraction</span>
               </div>
             </label>
           </div>
@@ -180,7 +204,7 @@ export function ScraperSection() {
             <Button
               onClick={startScrape}
               disabled={isScraping || !category || !location}
-              className="w-full h-16 bg-zinc-500 hover:bg-zinc-400 text-zinc-950 transition-all rounded-2xl font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-2xl active:scale-95 disabled:opacity-30"
+              className="w-full h-16 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all rounded-2xl font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-2xl active:scale-[0.98] disabled:opacity-30"
             >
               {isScraping ? (
                 <>
@@ -199,37 +223,47 @@ export function ScraperSection() {
       </Card>
 
       {status && (
-        <Card className="bg-[#0c0c0e] border-zinc-800 rounded-[2rem] overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <Card className="premium-card border-zinc-200 dark:border-zinc-800 rounded-[2rem] overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 bg-white dark:bg-[#080404]">
           <div className="p-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-              <div className="space-y-3 flex-1 w-full">
-                <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-widest text-zinc-500">
+              <div className="space-y-4 flex-1 w-full">
+                <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-widest">
                   <div className="flex items-center gap-2">
-                    <History className="h-3.5 w-3.5" />
-                    Protocol Status: <span className={cn(
+                    <History className="h-3.5 w-3.5 text-zinc-400" />
+                    <span className="text-zinc-500">Protocol Status:</span>
+                    <span className={cn(
                       "font-black px-2 py-0.5 rounded italic",
-                      status.status === 'running' ? "text-amber-500" :
-                        status.status === 'done' ? "text-emerald-500" : "text-rose-500"
+                      status.status === 'running' ? "text-amber-500 bg-amber-500/10" :
+                        status.status === 'done' ? "text-emerald-500 bg-emerald-500/10" : "text-rose-500 bg-rose-500/10"
                     )}>{status.status}</span>
                   </div>
                   <span className="text-zinc-400">{status.saved} / {status.total} Records Synced</span>
                 </div>
-                <div className="h-2 w-full bg-zinc-900 rounded-full overflow-hidden p-0.5">
+                <div className="h-2 w-full bg-zinc-100 dark:bg-zinc-900 rounded-full overflow-hidden p-0.5">
                   <div
-                    className="h-full bg-white rounded-full transition-all duration-1000"
+                    className={cn(
+                       "h-full rounded-full transition-all duration-1000",
+                       status.status === 'done' ? "bg-emerald-500" : "bg-primary"
+                    )}
                     style={{ width: `${(status.saved / status.total) * 100}%` }}
                   />
                 </div>
-                <div className="flex items-center gap-2 pt-1 font-mono text-[10px] text-zinc-500">
+                <div className="flex items-center gap-2 pt-1 font-mono text-[10px] text-zinc-400">
                   <Loader2 className="h-2.5 w-2.5 animate-spin" />
                   {status.current}
                 </div>
               </div>
               <div className="shrink-0">
                 {status.status === 'done' ? (
-                  <span className="text-emerald-500 text-[10px] font-black uppercase italic tracking-widest border border-emerald-500/20 px-4 py-2 rounded-xl">Success</span>
+                  <div className="flex items-center gap-2 text-emerald-500 text-[10px] font-black uppercase italic tracking-widest border border-emerald-500/20 px-4 py-2 rounded-xl bg-emerald-500/5">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Success
+                  </div>
                 ) : status.status === 'error' ? (
-                  <span className="text-rose-500 text-[10px] font-black uppercase italic tracking-widest border border-rose-500/20 px-4 py-2 rounded-xl">Failed</span>
+                  <div className="flex items-center gap-2 text-rose-500 text-[10px] font-black uppercase italic tracking-widest border border-rose-500/20 px-4 py-2 rounded-xl bg-rose-500/5">
+                    <XCircle className="h-3.5 w-3.5" />
+                    Failed
+                  </div>
                 ) : null}
               </div>
             </div>
@@ -239,3 +273,4 @@ export function ScraperSection() {
     </div>
   );
 }
+
