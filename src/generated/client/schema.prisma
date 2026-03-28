@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Business {
+  id          Int              @id @default(autoincrement())
+  userId      Int
+  jobId       String?
+  name        String
+  slug        String?
+  phone       String?
+  address     String?
+  city        String?
+  state       String?
+  zip         String?
+  country     String?
+  website     String?
+  email       String?
+  rating      Float?
+  reviewCount Int?
+  category    String?
+  location    String?
+  source      String?
+  sourceUrl   String?
+  images      String[]         @default([])
+  createdAt   DateTime         @default(now())
+  fingerprint String
+  reviews     BusinessReview[]
+  timelines   Timeline[]
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, slug])
+  @@unique([userId, sourceUrl])
+  @@unique([userId, fingerprint])
+  @@index([userId])
+  @@index([category])
+  @@index([location])
+  @@index([source])
+  @@index([city])
+  @@index([slug])
+  @@index([jobId])
+}
+
+model BusinessReview {
+  id            Int      @id @default(autoincrement())
+  userId        Int?
+  businessId    Int
+  reviewerName  String?
+  reviewerImage String?
+  rating        Float?
+  reviewText    String?
+  reviewDate    String?
+  profileLink   String?
+  source        String?
+  images        String[] @default([])
+  createdAt     DateTime @default(now())
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([businessId])
+  @@index([userId])
+}
+
+model ScrapeJob {
+  id         String   @id
+  userId     Int
+  total      Int
+  saved      Int      @default(0)
+  duplicates Int      @default(0)
+  current    String?
+  status     String
+  error      String?
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model User {
+  id         Int              @id @default(autoincrement())
+  email      String           @unique
+  password   String
+  createdAt  DateTime         @default(now())
+  businesses Business[]
+  jobs       ScrapeJob[]
+  reviews    BusinessReview[]
+  timelines  Timeline[]
+}
+
+enum TimelineType {
+  CALL
+  WHATSAPP
+  EMAIL
+  SITE_VISIT
+  NOTE
+  CUSTOM
+}
+
+model Timeline {
+  id           Int          @id @default(autoincrement())
+  businessId   Int
+  userId       Int
+  type         TimelineType @default(CUSTOM)
+  content      String?
+  source       String? // CALL, WHATSAPP, SYSTEM, etc.
+  nextFollowUp DateTime?
+  createdAt    DateTime     @default(now())
+  business     Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([userId])
+}

@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
     'puppeteer-extra-plugin',
     'merge-deep',
     'clone-deep',
-    'is-plain-object'
+    'is-plain-object',
+    '@prisma/client',
+    '@prisma/adapter-pg',
+    'pg'
   ],
   output: 'standalone',
   experimental: {
@@ -22,12 +25,13 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: '**.googleusercontent.com' },
-      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
-      { protocol: 'https', hostname: '**.yelp.com' },
-      { protocol: 'https', hostname: 's3-media*.fl.yelp.com' },
-      { protocol: 'https', hostname: '**.yellowpages.com' },
-      { protocol: 'https', hostname: '**.yp.com' },
+      { protocol: 'https', hostname: '*.googleusercontent.com' },
+      { protocol: 'https', hostname: '*.googleapis.com' },
+      { protocol: 'https', hostname: '*.yelpcdn.com' },
+      { protocol: 'https', hostname: 'external-content.duckduckgo.com' },
+      { protocol: 'https', hostname: 'www.yellowpages.com' },
+      { protocol: 'https', hostname: '*.ypncdn.com' },
+      { protocol: 'https', hostname: '*.yp.com' },
     ],
   },
 };

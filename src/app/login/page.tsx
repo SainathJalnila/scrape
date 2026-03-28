@@ -108,7 +108,7 @@ export default function LoginPage() {
 
         /* === Card minimal fade-up animation === */
         .card-animate {
-          opacity: 0;
+          opacity: 5;
           transform: translateY(20px);
           animation: fadeUp 0.8s cubic-bezier(.22,.61,.36,1) 0.4s forwards;
         }
@@ -134,7 +134,7 @@ export default function LoginPage() {
       </div>
 
       {/* Particles */}
-      <NovaBackground />
+      {/* <NovaBackground /> */}
 
       {/* Header */}
       <header className="absolute left-0 right-0 top-0 flex items-center justify-between px-6 py-4 border-b border-zinc-800/80">
@@ -231,7 +231,7 @@ export default function LoginPage() {
               </div>
 
               {error && (
-                <div className="p-3 rounded-md bg-red-500/10 border border-red-500/20 text-red-500 text-sm text-center">
+                <div className="p-3 rounded-md bg-red-500/20 border border-red-500/20 ß text-sm text-center">
                   {error}
                 </div>
               )}

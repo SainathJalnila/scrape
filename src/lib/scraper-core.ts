@@ -19,11 +19,12 @@ interface ScrapeOptions {
 
 interface RawReview {
     reviewerName: string | null;
+    reviewerImage: string | null;
     rating: number | null;
     reviewText: string | null;
     reviewDate: string | null;
     profileLink: string | null;
-    images?: string[];
+    images: string[];
 }
 
 // ---- YP.in Category IDs ----
@@ -164,27 +165,41 @@ const CATEGORY_EXPANSIONS: Record<string, string[]> = {
 async function scrapeGoogleMapsImages(page: any, jobId: string): Promise<string[]> {
     const images: string[] = [];
     try {
-        // Extract images directly from the current DOM (no navigation/clicks)
+        // Attempt to find more images by waiting a bit and searching broadly
+        await new Promise(r => setTimeout(r, 1000));
+        
         const extracted: string[] = await page.evaluate(() => {
-            const imgs: string[] = [];
-            // Thumbnail images in the business panel (loaded on domcontentloaded)
+            const imgs: Set<string> = new Set();
+            const processSrc = (src: string) => {
+                if (src && src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
+                    // Force high resolution
+                    return src.replace(/=w\d+-h\d+/, '=w1000-h800').split('=')[0] + '=w1000-h800';
+                }
+                return src;
+            };
+
+            // 1. All images in the main panel that look like business photos
             document.querySelectorAll(
-                'button[aria-label*="Photo"] img, .Uf0tqf img, .RZ66Rb img, img.V37fqd, img.YQ4gaf'
+                'button[aria-label*="Photo"] img, .Uf0tqf img, .RZ66Rb img, img.V37fqd, img.YQ4gaf, .m6QErb img'
             ).forEach(img => {
                 const src = (img as HTMLImageElement).src;
-                if (src && src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
-                    // Request a larger version by bumping the size param
-                    imgs.push(src.replace(/=w\d+-h\d+/, '=w800-h600'));
-                }
+                if (src) imgs.add(processSrc(src));
             });
-            // Fallback: any googleusercontent / lh image on the page
-            if (imgs.length === 0) {
-                document.querySelectorAll('img[src^="https://lh"]').forEach(img => {
-                    const src = (img as HTMLImageElement).src;
-                    if (src && !imgs.includes(src)) imgs.push(src);
-                });
-            }
-            return [...new Set(imgs)].slice(0, 20);
+
+            // 2. Background images of divs in the media section
+            document.querySelectorAll('div[style*="background-image"]').forEach(div => {
+                const style = (div as HTMLElement).style.backgroundImage;
+                const match = style.match(/url\$$"(.*?)"\$$/);
+                if (match && match[1]) imgs.add(processSrc(match[1]));
+            });
+
+            // 3. Featured images in the header
+            document.querySelectorAll('img[src*="googleusercontent"]').forEach(img => {
+                 const src = (img as HTMLImageElement).src;
+                 if (src && !src.includes('profile')) imgs.add(processSrc(src));
+            });
+
+            return Array.from(imgs).filter(s => s && s.startsWith('http')).slice(0, 15);
         }).catch(() => []);
 
         images.push(...extracted);
@@ -308,8 +323,13 @@ async function scrapeGoogleMapsReviews(page: any, jobId: string): Promise<RawRev
                     if (src) reviewImgs.push(src);
                 });
 
+                // Reviewer profile image
+                const reviewerImgEl = card.querySelector('img.NBa79c, [src*="googleusercontent.com/a/"]');
+                const reviewerImg = (reviewerImgEl as HTMLImageElement)?.src || null;
+
                 return {
                     reviewerName: nameEl?.textContent?.trim() || null,
+                    reviewerImage: reviewerImg,
                     rating: ratingMatch ? parseFloat(ratingMatch[1]) : null,
                     reviewText: textEl?.textContent?.trim() || null,
                     reviewDate: dateEl?.textContent?.trim() || null,
@@ -345,15 +365,18 @@ async function scrapeYelpReviews(page: any, jobId: string): Promise<RawReview[]>
                     const textEl = card.querySelector('[itemprop="reviewBody"], p[lang]');
                     const dateEl = card.querySelector('[itemprop="datePublished"]') ||
                         card.querySelector('span[class*="date"]');
+                    const reviewerImgEl = card.querySelector('img[class*="photo-box"]'); // Common Yelp reviewer image selector
 
                     const ratingAttr = ratingEl?.getAttribute('content') ||
                         ratingEl?.getAttribute('aria-label')?.match(/(\d)/)?.[1] || null;
                     return {
                         reviewerName: nameEl?.textContent?.trim() || null,
+                        reviewerImage: (reviewerImgEl as HTMLImageElement)?.src || null,
                         rating: ratingAttr ? parseFloat(ratingAttr) : null,
                         reviewText: textEl?.textContent?.trim() || null,
                         reviewDate: dateEl?.getAttribute('content') || dateEl?.textContent?.trim() || null,
                         profileLink: null,
+                        images: [], // Yelp reviews typically don't have inline images easily scraped this way
                     };
                 });
             }
@@ -368,10 +391,12 @@ async function scrapeYelpReviews(page: any, jobId: string): Promise<RawReview[]>
             });
             return allReviews.map(r => ({
                 reviewerName: r.author?.name || null,
+                reviewerImage: r.author?.image || null, // JSON-LD might have reviewer image
                 rating: r.reviewRating?.ratingValue ? parseFloat(r.reviewRating.ratingValue) : null,
                 reviewText: r.reviewBody || null,
                 reviewDate: r.datePublished || null,
                 profileLink: null,
+                images: [],
             }));
         }).catch(() => []);
 
@@ -397,6 +422,7 @@ async function scrapeYPReviews(page: any, jobId: string): Promise<RawReview[]> {
                 const ratingEl = card.querySelector('[class*="rating"], [aria-label*="star"]');
                 const textEl = card.querySelector('.review-body, p[itemprop="reviewBody"], .review-content');
                 const dateEl = card.querySelector('.review-date, [itemprop="datePublished"]');
+                const reviewerImgEl = card.querySelector('.review-user-avatar img, .reviewer-image img'); // Common YP reviewer image selector
 
                 const ratingText = ratingEl?.getAttribute('aria-label') ||
                     ratingEl?.getAttribute('class') || '';
@@ -404,10 +430,12 @@ async function scrapeYPReviews(page: any, jobId: string): Promise<RawReview[]> {
 
                 return {
                     reviewerName: nameEl?.textContent?.trim() || null,
+                    reviewerImage: (reviewerImgEl as HTMLImageElement)?.src || null,
                     rating: ratingNum ? parseFloat(ratingNum) : null,
                     reviewText: textEl?.textContent?.trim() || null,
                     reviewDate: dateEl?.textContent?.trim() || null,
                     profileLink: null,
+                    images: [],
                 };
             });
         }).catch(() => []);
@@ -429,6 +457,7 @@ async function saveReviewBatch(jobId: string, businessId: number, reviews: RawRe
             .map(r => ({
                 businessId,
                 reviewerName: r.reviewerName,
+                reviewerImage: r.reviewerImage,
                 rating: r.rating,
                 reviewText: r.reviewText?.substring(0, 2000) || null,
                 reviewDate: r.reviewDate,
@@ -453,8 +482,8 @@ async function saveReviewBatch(jobId: string, businessId: number, reviews: RawRe
 
 async function scrollGoogleMapsSidebar(page: any, limit: number, jobId: string) {
     console.log(`[Google Maps] Scrolling sidebar to find approx ${limit} results...`);
-    const sidebarSelector = 'div[role="feed"], .m67Hec, section';
-    const noResultsSelector = '.HlvSq, .nop7P';
+    const sidebarSelector = 'div[role="feed"], [role="main"] [role="region"], div[aria-label*="Results"]';
+    const noResultsSelector = '.D6kYec, .fontBodyMedium .v7v7GY';
     const singleResultSelector = 'h1.DUwDvf';
 
     try {
@@ -462,50 +491,47 @@ async function scrollGoogleMapsSidebar(page: any, limit: number, jobId: string) 
             page.waitForSelector(sidebarSelector, { timeout: 15000 }),
             page.waitForSelector(noResultsSelector, { timeout: 15000 }),
             page.waitForSelector(singleResultSelector, { timeout: 15000 }),
-        ]).catch(async () => {
-            await takeDiagnosticScreenshot(page, jobId, 'gmaps_sidebar_timeout');
-        });
+        ]).catch(() => { }); // Catch to prevent unhandled promise rejection if one selector times out
 
-        if (await page.$(noResultsSelector)) {
-            console.log(`[Job ${jobId}] No results found on page.`);
+        // If it's already a detail page and not a list, nothing to scroll
+        if (await page.$(singleResultSelector) && !(await page.$(sidebarSelector))) {
+            console.log(`[Job ${jobId}] Detected single result detail page, no sidebar to scroll.`);
             return;
         }
 
-        if (await page.$(singleResultSelector)) {
-            console.log(`[Job ${jobId}] Detected single result detail page.`);
-            return;
-        }
-
-        const actualSidebar = await page.evaluate((sel: string) => {
-            const el = document.querySelector(sel);
-            return el ? sel : 'window';
+        const feedEl = await page.evaluate((sel: string) => {
+            const sels = sel.split(',').map(s => s.trim());
+            for (const s of sels) {
+                const el = document.querySelector(s);
+                if (el) return s; // Return the selector that matched
+            }
+            return null; // No matching selector found
         }, sidebarSelector);
 
+        if (!feedEl) {
+            console.log(`[Job ${jobId}] Sidebar feed not found, using window scroll fallback.`);
+        }
+
         let noChangeCount = 0;
-        while (noChangeCount < 15) {
-            const currentCount = await page.$$eval('a.hfpxzc', (els: any[]) => els.length);
+        let lastCount = 0;
+        while (noChangeCount < 10) { // Increased noChangeCount for more robust scrolling
+            const currentCount = await page.$$eval('a.hfpxzc, a[href*="/maps/place/"]', (els: any[]) => els.length);
             if (currentCount >= limit) break;
 
-            const prevScrollHeight = await page.evaluate((sel: string) => {
-                const el = document.querySelector(sel);
-                return el ? el.scrollHeight : 0;
-            }, actualSidebar);
-
-            await page.evaluate((sel: string) => {
-                const el = document.querySelector(sel);
-                if (el) el.scrollTop = el.scrollHeight;
-                else window.scrollBy(0, 1000);
-            }, actualSidebar);
-
-            try {
-                await page.waitForFunction((sel: string, prev: number) => {
-                    const el = document.querySelector(sel);
-                    return el ? el.scrollHeight > prev : false;
-                }, { timeout: 4000 }, actualSidebar, prevScrollHeight);
-                noChangeCount = 0;
-            } catch (e) {
+            if (currentCount === lastCount) {
                 noChangeCount++;
+            } else {
+                noChangeCount = 0;
             }
+            lastCount = currentCount;
+
+            await page.evaluate((selector: string | null) => {
+                const el = selector ? document.querySelector(selector) : null;
+                if (el) el.scrollTop = el.scrollHeight;
+                else window.scrollBy(0, 1000); // Fallback to window scroll if feed element not found
+            }, feedEl);
+
+            await new Promise(r => setTimeout(r, 1500)); // Wait for content to load
         }
     } catch (e) {
         console.warn('[Google Maps] Sidebar scroll issue:', e);
@@ -585,6 +611,7 @@ async function saveBusinessBatch(
                         reviewCount: biz.reviewCount,
                         website: biz.website || undefined,
                         fingerprint: biz.fingerprint,
+                        jobId: biz.jobId,
                         ...(biz.images?.length ? { images: biz.images } : {}),
                     },
                     create: { ...biz, slug },
@@ -601,14 +628,14 @@ async function saveBusinessBatch(
                 if (upsertErr.code === 'P2002') {
                     try {
                         const existing = await prisma.business.findFirst({
-                            where: { 
+                            where: {
                                 fingerprint: biz.fingerprint,
                                 userId: userId
                             },
                             select: { id: true },
                         });
                         await prisma.business.updateMany({
-                            where: { 
+                            where: {
                                 fingerprint: biz.fingerprint,
                                 userId: userId
                             },
@@ -616,6 +643,7 @@ async function saveBusinessBatch(
                                 rating: biz.rating,
                                 reviewCount: biz.reviewCount,
                                 website: biz.website || undefined,
+                                jobId: biz.jobId,
                             },
                         });
                         if (existing) saved.push({ id: existing.id, isNew: false });
@@ -626,12 +654,11 @@ async function saveBusinessBatch(
             }
         }
 
-        if (newCount > 0) {
-            await (prisma as any).scrapeJob.update({
-                where: { id: jobId },
-                data: { saved: { increment: newCount } },
-            });
-        }
+        // Increment saved count for all processed businesses in this batch
+        await (prisma as any).scrapeJob.update({
+            where: { id: jobId },
+            data: { saved: { increment: businessesToSave.length } },
+        });
         console.log(`[Job ${jobId}] Batch saved: ${newCount} new, ${batch.length - newCount} updated/skipped.`);
         return saved;
     } catch (err: any) {
@@ -824,19 +851,20 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                     const status = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
                     if (!status || status.saved >= limit || status.status === 'cancelled') break;
 
-                    const isOnResults = await page.$('a.hfpxzc').catch(() => null);
+                    const itemSelector = 'a.hfpxzc, a[href*="/maps/place/"]';
+                    const isOnResults = await page.$(itemSelector).catch(() => null);
                     if (!isOnResults) {
                         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => { });
-                        await page.waitForSelector('a.hfpxzc', { timeout: 15000 }).catch(() => { });
+                        await page.waitForSelector(itemSelector, { timeout: 15000 }).catch(() => { });
                     }
 
-                    const allUrls: { href: string; name: string }[] = await page.evaluate(() => {
-                        const links = document.querySelectorAll('a.hfpxzc');
+                    const allUrls: { href: string; name: string }[] = await page.evaluate((sel: string) => {
+                        const links = document.querySelectorAll(sel);
                         return Array.from(links).map(link => ({
                             href: (link as HTMLAnchorElement).href,
-                            name: link.getAttribute('aria-label') || 'Unknown',
+                            name: link.getAttribute('aria-label') || (link as HTMLElement).innerText || 'Unknown',
                         })).filter(item => item.href && item.href.includes('google.com/maps'));
-                    });
+                    }, itemSelector);
 
                     const newUrls = allUrls.filter(item => !processedUrls.has(item.href));
 
@@ -845,7 +873,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         console.log(`[Job ${jobId}] All ${prevCount} visible results collected. Scrolling for more...`);
                         await scrollGoogleMapsSidebar(page, processedUrls.size + 20, jobId);
                         await new Promise(r => setTimeout(r, 1500));
-                        const newCount = await page.$$eval('a.hfpxzc', (els: any[]) => els.length);
+                        const newCount = await page.$$eval('a.hfpxzc, a[href*="/maps/place/"]', (els: any[]) => els.length);
                         if (newCount <= prevCount) {
                             noProgressCount++;
                             if (noProgressCount >= 3) {
@@ -1258,6 +1286,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
             where: { id: jobId },
             data: {
                 status: 'done',
+                error: err.message,
                 current: savedCount >= limit
                     ? `Finished! Target ${limit} reached.`
                     : `Finished with error. Saved ${savedCount} results.`,
