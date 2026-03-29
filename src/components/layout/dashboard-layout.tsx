@@ -4,6 +4,8 @@ import * as React from 'react';
 import { Sidebar } from './sidebar';
 import { Navbar } from './navbar';
 import { Breadcrumbs } from './breadcrumbs';
+import { ThemeToggle } from './theme-toggle';
+
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
   return (
@@ -18,6 +20,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           </div>
         </main>
       </div>
+      <ThemeToggle />
     </div>
   );
 }

@@ -142,16 +142,17 @@ export function AnalyticsView() {
         {/* Methodology Breakdown */}
         <Card className="premium-card rounded-[2.5rem]">
            <CardHeader className="p-8 pb-4">
-              <div className="flex items-center gap-3">
-                 <div className="p-3 bg-blue-500/10 text-blue-500 rounded-2xl"><TrendingUp className="h-5 w-5" /></div>
+              <div className="flex items-start md:items-center gap-3">
+                 <div className="p-3 bg-blue-500/10 text-blue-500 rounded-2xl shrink-0"><TrendingUp className="h-5 w-5" /></div>
                  <div>
-                    <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Engagement Strategy</CardTitle>
-                    <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">Active operational methods</CardDescription>
+                    <CardTitle className="text-xl md:text-2xl font-bold italic uppercase tracking-tighter">Engagement Strategy</CardTitle>
+                    <CardDescription className="text-[9px] font-semibold uppercase tracking-widest line-clamp-1">Active operational methods</CardDescription>
                  </div>
               </div>
            </CardHeader>
-           <CardContent className="px-8 pb-8 h-[300px]">
-              <ResponsiveContainer width="100%" height="100%">
+           <CardContent className="px-8 pb-8 h-[350px] flex flex-col">
+              <div className="flex-1 min-h-0">
+                <ResponsiveContainer width="100%" height="100%">
                  <PieChart>
                     <Pie
                       data={data.activeMethods}
@@ -165,11 +166,12 @@ export function AnalyticsView() {
                     <Tooltip content={<CustomTooltip />} />
                  </PieChart>
               </ResponsiveContainer>
-              <div className="flex justify-center gap-4 flex-wrap mt-4">
+              </div>
+              <div className="flex justify-center gap-4 flex-wrap mt-4 shrink-0">
                  {data.activeMethods.map((m: any, idx: number) => (
                     <span key={idx} className="text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
-                       <span className="w-2 h-2 rounded-full" style={{ background: COLORS[idx % COLORS.length] }}></span>
-                       {m.method}: {m.count}
+                       <span className="w-2 h-2 rounded-full shrink-0" style={{ background: COLORS[idx % COLORS.length] }}></span>
+                       <span className="truncate">{m.method}: {m.count}</span>
                     </span>
                  ))}
               </div>
@@ -181,15 +183,15 @@ export function AnalyticsView() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Leads by Category */}
         <Card className="premium-card rounded-[2.5rem]">
-            <CardHeader className="p-8 pb-4">
-               <div className="flex items-center gap-3">
-                  <div className="p-3 bg-indigo-500/10 text-indigo-500 rounded-2xl"><Layers className="h-5 w-5" /></div>
-                  <div>
-                     <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Lead Conversion Demographics</CardTitle>
-                     <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">Dominant sectors pivoting into leads</CardDescription>
-                  </div>
-               </div>
-            </CardHeader>
+             <CardHeader className="p-6 md:p-8 pb-4">
+                <div className="flex items-start md:items-center gap-3">
+                   <div className="p-3 bg-indigo-500/10 text-indigo-500 rounded-2xl shrink-0"><Layers className="h-5 w-5" /></div>
+                   <div>
+                      <CardTitle className="text-xl md:text-2xl font-bold italic uppercase tracking-tighter leading-none">Lead Conversion Demographics</CardTitle>
+                      <CardDescription className="text-[9px] font-semibold uppercase tracking-widest mt-1 line-clamp-1">Dominant sectors pivoting into leads</CardDescription>
+                   </div>
+                </div>
+             </CardHeader>
             <CardContent className="px-8 pb-8 h-[300px]">
                <ResponsiveContainer width="100%" height="100%">
                  <BarChart data={data.leadsByCategory} layout="vertical" margin={{ left: -20 }}>
@@ -208,15 +210,15 @@ export function AnalyticsView() {
 
          {/* Leads by Location */}
          <Card className="premium-card rounded-[2.5rem]">
-            <CardHeader className="p-8 pb-4">
-               <div className="flex items-center gap-3">
-                  <div className="p-3 bg-rose-500/10 text-rose-500 rounded-2xl"><MapPin className="h-5 w-5" /></div>
-                  <div>
-                     <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Strategic Geospatial Conversions</CardTitle>
-                     <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">High-conversion territories</CardDescription>
-                  </div>
-               </div>
-            </CardHeader>
+             <CardHeader className="p-6 md:p-8 pb-4">
+                <div className="flex items-start md:items-center gap-3">
+                   <div className="p-3 bg-rose-500/10 text-rose-500 rounded-2xl shrink-0"><MapPin className="h-5 w-5" /></div>
+                   <div>
+                      <CardTitle className="text-xl md:text-2xl font-bold italic uppercase tracking-tighter leading-none">Strategic Geospatial Conversions</CardTitle>
+                      <CardDescription className="text-[9px] font-semibold uppercase tracking-widest mt-1 line-clamp-1">High-conversion territories</CardDescription>
+                   </div>
+                </div>
+             </CardHeader>
             <CardContent className="px-8 pb-8 h-[300px]">
                <ResponsiveContainer width="100%" height="100%">
                  <BarChart data={data.leadsByLocation} layout="vertical" margin={{ left: -20 }}>
