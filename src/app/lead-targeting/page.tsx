@@ -5,7 +5,9 @@ import {
   Globe, Shield, FileText, Search, Zap, Star, AlertTriangle,
   TrendingUp, Target, MessageSquare, RefreshCw, ChevronDown,
   CheckCircle, XCircle, Clock, BarChart2, Filter, ArrowUpRight,
+  Users, Flame, MessageCircle
 } from 'lucide-react';
+import axios from 'axios';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { cn } from '@/lib/utils';
 
@@ -33,9 +35,18 @@ interface BIBusiness {
   sentimentScore: number | null;
   positiveReviews: number | null;
   negativeReviews: number | null;
+  websiteScreenshot: string | null;
+  screenshotDesktop: string | null;
+  screenshotTablet: string | null;
+  screenshotMobile: string | null;
+  isHotLead: boolean | null;
+  leadReason: string | null;
+  language: string | null;
+  techStack: string | null;
+  phone: string | null;
 }
 
-type FilterType = 'all' | 'high_priority' | 'seo_issues' | 'no_website' | 'low_rating';
+type FilterType = 'all' | 'hot_leads' | 'high_priority' | 'seo_issues' | 'no_website' | 'low_rating';
 
 function ScoreBadge({ score, size = 'md' }: { score: number | null; size?: 'sm' | 'md' }) {
   if (score === null) return <span className="text-zinc-500 text-xs">—</span>;
@@ -45,7 +56,7 @@ function ScoreBadge({ score, size = 'md' }: { score: number | null; size?: 'sm' 
     : 'text-red-400 border-red-500/30 bg-red-500/10';
   return (
     <span className={cn(
-      'font-black tabular-nums border rounded-lg px-2 py-0.5',
+      'font-bold tabular-nums border rounded-lg px-2 py-0.5',
       size === 'sm' ? 'text-xs' : 'text-sm',
       color
     )}>
@@ -63,7 +74,7 @@ function PriorityBadge({ priority }: { priority: string | null }) {
   const p = priority ?? 'LOW';
   return (
     <span className={cn(
-      'text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border',
+      'text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border',
       map[p] ?? map['LOW']
     )}>
       {p}
@@ -71,11 +82,16 @@ function PriorityBadge({ priority }: { priority: string | null }) {
   );
 }
 
-function WebsiteStatusIcon({ status }: { status: string | null }) {
+function WebsiteStatusIcon({ status, website }: { status: string | null, website: string | null }) {
+  const isInstagram = website?.toLowerCase().includes('instagram.com');
+  const isExpired = website?.toLowerCase().includes('expired');
+  
+  if (isInstagram) return <AlertTriangle className="h-4 w-4 text-rose-500 animate-pulse" />;
+  if (isExpired) return <AlertTriangle className="h-4 w-4 text-zinc-500" />;
   if (!status) return <XCircle className="h-4 w-4 text-zinc-600" />;
   return status === 'ACTIVE'
     ? <CheckCircle className="h-4 w-4 text-emerald-400" />
-    : <XCircle className="h-4 w-4 text-red-400" />;
+    : <XCircle className="h-4 w-4 text-red-500" />;
 }
 
 function AnalyzeButton({
@@ -92,12 +108,8 @@ function AnalyzeButton({
   const handleAnalyze = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/business/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ businessId, force: true }),
-      });
-      if (res.ok) onDone?.();
+      await axios.post('/api/business/analyze', { businessId, force: true });
+      onDone?.();
     } catch {}
     setLoading(false);
   };
@@ -122,7 +134,6 @@ function AnalyzeButton({
 
 export default function LeadTargetingPage() {
   const [businesses, setBusinesses] = useState<BIBusiness[]>([]);
-  const [filtered, setFiltered] = useState<BIBusiness[]>([]);
   const [filter, setFilter] = useState<FilterType>('all');
   const [loading, setLoading] = useState(true);
   const [batchLoading, setBatchLoading] = useState(false);
@@ -132,11 +143,8 @@ export default function LeadTargetingPage() {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/businesses?limit=200&page=1');
-      if (!res.ok) throw new Error('Failed to fetch');
-      const json = await res.json();
-      const items: BIBusiness[] = (json.businesses ?? json.data ?? []);
-      setBusinesses(items);
+      const res = await axios.get<{ businesses?: BIBusiness[], data?: BIBusiness[] }>('/api/businesses?limit=200&page=1');
+      setBusinesses(res.data.businesses ?? res.data.data ?? []);
     } catch {
       setBusinesses([]);
     }
@@ -145,100 +153,150 @@ export default function LeadTargetingPage() {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
-  useEffect(() => {
-    let result = businesses;
+  const filtered = businesses.filter(b => {
     if (search.trim()) {
       const q = search.toLowerCase();
-      result = result.filter(b =>
-        b.name.toLowerCase().includes(q) ||
-        (b.city ?? '').toLowerCase().includes(q) ||
-        (b.category ?? '').toLowerCase().includes(q)
-      );
+      if (!(b.name.toLowerCase().includes(q) || (b.city ?? '').toLowerCase().includes(q) || (b.category ?? '').toLowerCase().includes(q))) return false;
     }
-    switch (filter) {
-      case 'high_priority':
-        result = result.filter(b => b.priority === 'HIGH'); break;
-      case 'seo_issues':
-        result = result.filter(b => (b.seoScore ?? 100) < 50 && b.websiteStatus === 'ACTIVE'); break;
-      case 'no_website':
-        result = result.filter(b => !b.website || b.websiteStatus === 'INACTIVE'); break;
-      case 'low_rating':
-        result = result.filter(b => (b.rating ?? 5) < 3.5); break;
-    }
-    setFiltered(result);
-  }, [businesses, filter, search]);
+    if (filter === 'all') return true;
+    if (filter === 'hot_leads') return b.isHotLead;
+    if (filter === 'high_priority') return b.priority === 'HIGH';
+    if (filter === 'seo_issues') return (b.seoScore ?? 100) < 50;
+    if (filter === 'no_website') return !b.website || b.websiteStatus !== 'ACTIVE';
+    if (filter === 'low_rating') return (b.rating ?? 5) < 3.5;
+    return true;
+  });
+
+  const [batchProgress, setBatchProgress] = useState<{ current: number; total: number } | null>(null);
+  const [stopBatch, setStopBatch] = useState(false);
 
   const handleBatchAnalyze = async () => {
+    if (batchLoading) {
+      setStopBatch(true);
+      return;
+    }
+
+    const targets = filtered.filter(b => !b.lastAnalyzedAt);
+    if (targets.length === 0) return;
+
     setBatchLoading(true);
-    try {
-      await fetch('/api/business/analyze-all', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ force: false }),
-      });
-      await fetchData();
-    } catch {}
+    setStopBatch(false);
+    setBatchProgress({ current: 0, total: targets.length });
+
+    for (let i = 0; i < targets.length; i++) {
+      if (stopBatch) break;
+      
+      setBatchProgress(prev => prev ? { ...prev, current: i + 1 } : null);
+      try {
+        await axios.post('/api/business/analyze', { businessId: targets[i].id, force: false });
+        // Optional: reload individual business or fetch all after each chunk
+        if ((i + 1) % 5 === 0 || i === targets.length - 1) {
+            await fetchData();
+        }
+      } catch (err) {
+        console.error('Batch error:', err);
+      }
+    }
+
     setBatchLoading(false);
+    setBatchProgress(null);
+    setStopBatch(false);
+    await fetchData();
   };
 
-  // Stats
-  const analyzed = businesses.filter(b => b.lastAnalyzedAt).length;
-  const highPriority = businesses.filter(b => b.priority === 'HIGH').length;
-  const avgScore = businesses.length
-    ? Math.round(businesses.reduce((s, b) => s + (b.businessScore ?? 0), 0) / businesses.length)
-    : 0;
-  const noWebsite = businesses.filter(b => !b.website || b.websiteStatus === 'INACTIVE').length;
+  const stats = [
+    { label: 'Total Leads', value: businesses.length, icon: Users, color: 'text-blue-400' },
+    { label: 'Hot Leads', value: businesses.filter(b => b.isHotLead).length, icon: Flame, color: 'text-rose-500' },
+    { label: 'High Priority', value: businesses.filter(b => b.priority === 'HIGH').length, icon: Target, color: 'text-emerald-400' },
+    { label: 'Digital Presence Gaps', value: businesses.filter(b => !b.website || b.websiteStatus !== 'ACTIVE').length, icon: Globe, color: 'text-amber-400' }
+  ];
 
   const FILTERS: { key: FilterType; label: string }[] = [
-    { key: 'all', label: 'All Leads' },
-    { key: 'high_priority', label: '🔥 High Priority' },
-    { key: 'seo_issues', label: '🔍 SEO Issues' },
-    { key: 'no_website', label: '🌐 No Website' },
-    { key: 'low_rating', label: '⭐ Low Rating' },
+    { label: 'Unified Inbox (All)', key: 'all' },
+    { label: 'Hot Leads 🔥', key: 'hot_leads' },
+    { label: 'High Priority', key: 'high_priority' },
+    { label: 'SEO Flaws', key: 'seo_issues' },
+    { label: 'No Website', key: 'no_website' },
+    { label: '⭐ Low Rating', key: 'low_rating' },
   ];
 
   return (
     <DashboardLayout>
       <div className="space-y-8 animate-in fade-in duration-500">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black text-white uppercase tracking-tight">
-              Lead Targeting
+            <h1 className="text-2xl md:text-3xl font-bold text-white uppercase tracking-tight italic flex items-center gap-3">
+              Extractly <span className="text-blue-500">Dashboard</span>
             </h1>
-            <p className="text-xs text-zinc-500 uppercase tracking-widest mt-1">
-              Business Intelligence + Outreach Engine
+            <p className="text-xs text-zinc-500 uppercase tracking-widest mt-1 font-semibold">
+              Business Intelligence • Multi-Page Analysis • Tactical Conversion
             </p>
           </div>
-          <button
-            onClick={handleBatchAnalyze}
-            disabled={batchLoading}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black uppercase tracking-widest transition-all disabled:opacity-50 shadow-lg shadow-blue-500/20"
-          >
-            <Zap className={cn('h-4 w-4', batchLoading && 'animate-pulse')} />
-            {batchLoading ? 'Analysing Batch…' : 'Analyse All (20)'}
-          </button>
+          <div className="flex items-center gap-3">
+            {batchLoading && batchProgress && (
+              <div className="hidden md:flex flex-col items-end gap-1.5 min-w-[140px]">
+                <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                  Progress <span className="text-blue-500 tabular-nums">{batchProgress.current}/{batchProgress.total}</span>
+                </div>
+                <div className="w-full h-1 bg-zinc-800 rounded-full overflow-hidden shadow-inner border border-zinc-800/50">
+                  <div 
+                    className="h-full bg-linear-to-r from-blue-600 to-indigo-500 transition-all duration-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" 
+                    style={{ width: `${(batchProgress.current / batchProgress.total) * 100}%` }}
+                  />
+                </div>
+              </div>
+            )}
+            <button
+              onClick={handleBatchAnalyze}
+              className={cn(
+                "group relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs font-bold uppercase tracking-widest transition-all shadow-lg active:scale-95",
+                batchLoading 
+                  ? "bg-rose-600/20 border border-rose-500/50 text-rose-500 hover:bg-rose-600/30" 
+                  : "bg-linear-to-br from-blue-600 to-indigo-600 hover:shadow-blue-500/25 border border-white/10"
+              )}
+            >
+              {batchLoading ? (
+                <>
+                  <XCircle className="h-4 w-4 animate-pulse" />
+                  <span>{stopBatch ? 'Aborting...' : 'Stop Protocol'}</span>
+                </>
+              ) : (
+                <>
+                  <Zap className="h-4 w-4" />
+                  <span>Execute Analysis All Protocol</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* Stats Row */}
+        {batchLoading && batchProgress && (
+            <div className="md:hidden space-y-2">
+                <div className="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                    <span>Batch Processing</span>
+                    <span className="text-blue-500">{batchProgress.current}/{batchProgress.total}</span>
+                </div>
+                <div className="h-1.5 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800">
+                    <div 
+                        className="h-full bg-linear-to-r from-blue-600 to-indigo-400 transition-all duration-500" 
+                        style={{ width: `${(batchProgress.current / batchProgress.total) * 100}%` }}
+                    />
+                </div>
+            </div>
+        )}
+
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { label: 'Total Leads', value: businesses.length, icon: Target, color: 'text-blue-400' },
-            { label: 'Analyzed', value: analyzed, icon: BarChart2, color: 'text-purple-400' },
-            { label: 'High Priority', value: highPriority, icon: AlertTriangle, color: 'text-red-400' },
-            { label: 'Avg BI Score', value: avgScore, icon: TrendingUp, color: 'text-emerald-400' },
-          ].map(stat => (
+          {stats.map(stat => (
             <div key={stat.label} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">{stat.label}</span>
+                <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">{stat.label}</span>
                 <stat.icon className={cn('h-4 w-4', stat.color)} />
               </div>
-              <div className={cn('text-3xl font-black tabular-nums', stat.color)}>{stat.value}</div>
+              <div className={cn('text-3xl font-bold tabular-nums', stat.color)}>{stat.value}</div>
             </div>
           ))}
         </div>
 
-        {/* Filters + Search */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
@@ -256,7 +314,7 @@ export default function LeadTargetingPage() {
                 key={f.key}
                 onClick={() => setFilter(f.key)}
                 className={cn(
-                  'text-[10px] font-black uppercase tracking-widest px-3 py-2 rounded-xl border transition-all',
+                  'text-[10px] font-bold uppercase tracking-widest px-3 py-2 rounded-xl border transition-all',
                   filter === f.key
                     ? 'bg-blue-600 border-blue-500 text-white'
                     : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600'
@@ -268,7 +326,6 @@ export default function LeadTargetingPage() {
           </div>
         </div>
 
-        {/* Table */}
         {loading ? (
           <div className="flex items-center justify-center py-24 text-zinc-500 text-sm">
             <RefreshCw className="h-5 w-5 animate-spin mr-2" /> Loading intelligence…
@@ -280,158 +337,185 @@ export default function LeadTargetingPage() {
           </div>
         ) : (
           <div className="space-y-2">
-            {/* Header row */}
-            <div className="hidden lg:grid grid-cols-[2fr_1fr_80px_80px_80px_120px_80px_100px] gap-4 px-4 text-[10px] font-black text-zinc-600 uppercase tracking-widest">
-              <span>Business</span>
-              <span>Opportunity</span>
-              <span>Score</span>
-              <span>SEO</span>
-              <span>Load</span>
-              <span>Website</span>
-              <span>Priority</span>
-              <span>Action</span>
-            </div>
-
             {filtered.map(biz => (
               <div key={biz.id} className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-700 transition-all">
-                {/* Main row */}
                 <div
                   className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_80px_80px_80px_120px_80px_100px] gap-4 px-4 py-3 items-center cursor-pointer"
                   onClick={() => setExpandedId(expandedId === biz.id ? null : biz.id)}
                 >
-                  {/* Business info */}
                   <div className="flex items-center gap-3 min-w-0">
                     <ChevronDown className={cn('h-4 w-4 text-zinc-600 shrink-0 transition-transform', expandedId === biz.id && 'rotate-180')} />
-                    <div className="min-w-0">
-                      <div className="font-bold text-sm text-white truncate">{biz.name}</div>
-                      <div className="text-[10px] text-zinc-500 uppercase tracking-widest truncate">
-                        {[biz.city, biz.state, biz.category].filter(Boolean).join(' · ')}
+                    <div className="flex flex-col min-w-0">
+                      <div className="flex items-center gap-2 overflow-hidden">
+                        {biz.isHotLead && <Flame className="h-3 w-3 text-rose-500 shrink-0" />}
+                        <span className="text-sm font-bold text-white truncate uppercase tracking-tight italic">
+                          {biz.name}
+                        </span>
                       </div>
+                      <span className="text-[10px] text-zinc-500 font-semibold truncate lowercase italic">
+                        {biz.category || 'Untracked Segment'}
+                      </span>
                     </div>
                   </div>
-
-                  {/* Opportunity */}
                   <div className="text-xs text-amber-400 font-semibold truncate hidden lg:block">
                     {biz.opportunity ?? <span className="text-zinc-600">—</span>}
                   </div>
-
-                  {/* Business Score */}
                   <div className="hidden lg:flex"><ScoreBadge score={biz.businessScore} /></div>
-
-                  {/* SEO Score */}
                   <div className="hidden lg:flex"><ScoreBadge score={biz.seoScore} size="sm" /></div>
-
-                  {/* Load time */}
                   <div className="hidden lg:flex items-center gap-1 text-xs text-zinc-400">
-                    {biz.loadTime != null ? (
-                      <>
-                        <Clock className="h-3 w-3" />
-                        {biz.loadTime.toFixed(1)}s
-                      </>
-                    ) : '—'}
+                    {biz.loadTime != null ? <><Clock className="h-3 w-3" />{biz.loadTime.toFixed(1)}s</> : '—'}
                   </div>
-
-                  {/* Website status */}
                   <div className="hidden lg:flex items-center gap-2">
-                    <WebsiteStatusIcon status={biz.websiteStatus} />
-                    <span className="text-xs text-zinc-400 truncate max-w-[80px]">
-                      {biz.hasSSL ? '🔒' : ''} {biz.websiteStatus ?? 'Not checked'}
-                    </span>
+                    <WebsiteStatusIcon status={biz.websiteStatus} website={biz.website} />
+                    <span className="text-xs font-semibold text-zinc-400 truncate max-w-[80px]">{biz.websiteStatus ?? 'Not checked'}</span>
                   </div>
-
-                  {/* Priority */}
                   <div className="hidden lg:block"><PriorityBadge priority={biz.priority} /></div>
-
-                  {/* Action */}
                   <div className="hidden lg:flex" onClick={e => e.stopPropagation()}>
                     <AnalyzeButton businessId={biz.id} onDone={fetchData} small />
                   </div>
                 </div>
 
-                {/* Expanded detail panel */}
                 {expandedId === biz.id && (
                   <div className="border-t border-zinc-800 bg-zinc-950/50 px-4 py-5 animate-in fade-in slide-in-from-top-2 duration-200">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-
-                      {/* Website Audit */}
-                      <div className="space-y-3">
-                        <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest flex items-center gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                      
+                      {/* Column 1: Website Audit */}
+                      <div className="space-y-4">
+                        <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
                           <Globe className="h-3 w-3" /> Website Audit
                         </div>
-                        <div className="space-y-2 text-xs">
+                        <div className="space-y-3">
                           <AuditRow label="Status" value={biz.websiteStatus ?? '—'} ok={biz.websiteStatus === 'ACTIVE'} />
                           <AuditRow label="SSL / HTTPS" value={biz.hasSSL ? 'Yes' : 'No'} ok={biz.hasSSL ?? false} />
-                          <AuditRow label="Page Title" value={biz.hasTitle ?? null} />
-                          <AuditRow label="Meta Desc." value={biz.hasMeta ?? null} />
-                          <AuditRow label="Load Time" value={biz.loadTime != null ? `${biz.loadTime.toFixed(2)}s` : '—'} ok={(biz.loadTime ?? 99) <= 3} />
+                          <AuditRow label="Page Title" value={biz.hasTitle ? 'Valid' : 'Missing'} ok={biz.hasTitle ?? false} />
+                          <AuditRow label="Meta Desc." value={biz.hasMeta ? 'Valid' : 'Missing'} ok={biz.hasMeta ?? false} />
+                          <AuditRow label="Language" value={biz.language?.toUpperCase() ?? 'Not detected'} />
+                          <AuditRow label="Tech Stack" value={biz.techStack ?? 'Unknown'} />
                         </div>
                       </div>
 
-                      {/* Review Sentiment */}
-                      <div className="space-y-3">
-                        <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest flex items-center gap-2">
+                      {/* Column 2: Opportunity & BA Insights */}
+                      <div className="space-y-4">
+                        <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
+                          <Target className="h-3 w-3" /> Opportunity Insight
+                        </div>
+                        <div className="p-3 bg-zinc-900 border border-zinc-800 rounded-xl space-y-2 shadow-inner">
+                          <div className="text-sm font-bold text-white uppercase tracking-tight">{biz.opportunity || 'General Opportunity'}</div>
+                          <p className="text-xs text-zinc-400 font-semibold leading-relaxed italic">
+                            {biz.leadReason || 'Analysis protocol pending deeper site indexing…'}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Column 3: Reputation & Sentiment */}
+                      <div className="space-y-4">
+                        <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
                           <Star className="h-3 w-3" /> Review Sentiment
                         </div>
-                        <div className="space-y-2 text-xs">
+                        <div className="space-y-3 text-xs">
                           <div className="flex justify-between text-zinc-400">
-                            <span>Rating</span>
+                            <span>Google Rating</span>
                             <span className="text-amber-400 font-bold">{biz.rating?.toFixed(1) ?? '—'} / 5</span>
                           </div>
                           <div className="flex justify-between text-zinc-400">
                             <span>Sentiment Score</span>
                             <ScoreBadge score={biz.sentimentScore} size="sm" />
                           </div>
-                          <div className="flex justify-between text-zinc-400">
-                            <span>Positive Reviews</span>
-                            <span className="text-emerald-400 font-bold">{biz.positiveReviews ?? '—'}</span>
-                          </div>
-                          <div className="flex justify-between text-zinc-400">
-                            <span>Negative Reviews</span>
-                            <span className="text-red-400 font-bold">{biz.negativeReviews ?? '—'}</span>
+                          <div className="flex justify-between text-zinc-400 italic">
+                            <span>Lead Proof</span>
+                            <span className="text-zinc-500">{biz.reviewCount ?? 0} total interactions</span>
                           </div>
                         </div>
                       </div>
 
-                      {/* Score Breakdown */}
-                      <div className="space-y-3">
-                        <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest flex items-center gap-2">
-                          <TrendingUp className="h-3 w-3" /> Score Breakdown
+                      {/* Column 4: Scoring & Actions */}
+                      <div className="space-y-4">
+                        <div className="text-[10px] font-bold text-rose-500 uppercase tracking-widest italic flex items-center justify-between">
+                          <span>{biz.priority} PRIORITY</span>
+                          {biz.isHotLead && <span className="text-[9px] bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/30">HOT_LEAD</span>}
                         </div>
-                        <div className="space-y-2">
+                        <div className="space-y-3">
                           <ScoreBar label="Rating (40%)" value={Math.round(((biz.rating ?? 0) / 5) * 100)} color="bg-amber-500" />
-                          <ScoreBar label="Website (30%)" value={biz.websiteStatus === 'ACTIVE' ? 70 : 0} color="bg-blue-500" />
+                          <ScoreBar label="Presence (30%)" value={biz.websiteStatus === 'ACTIVE' ? 70 : 0} color="bg-blue-500" />
                           <ScoreBar label="SEO (30%)" value={biz.seoScore ?? 0} color="bg-purple-500" />
-                          <div className="flex justify-between items-center pt-1 border-t border-zinc-800 mt-2">
-                            <span className="text-[10px] text-zinc-500 uppercase font-black tracking-widest">Total</span>
+                          <div className="flex justify-between items-center pt-2 border-t border-zinc-800">
+                            <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest italic">Total Score</span>
                             <ScoreBadge score={biz.businessScore} />
                           </div>
                         </div>
                       </div>
 
-                      {/* Outreach Message */}
-                      <div className="space-y-3">
-                        <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest flex items-center gap-2">
-                          <MessageSquare className="h-3 w-3" /> Outreach Message
-                        </div>
-                        {biz.message ? (
-                          <div className="text-xs text-zinc-400 leading-relaxed bg-zinc-900 rounded-xl p-3 border border-zinc-800 max-h-32 overflow-y-auto">
-                            {biz.message}
-                          </div>
-                        ) : (
-                          <p className="text-[10px] text-zinc-600 uppercase tracking-widest">Run analysis to generate</p>
-                        )}
-                        <div className="flex gap-2 flex-wrap" onClick={e => e.stopPropagation()}>
-                          <AnalyzeButton businessId={biz.id} onDone={fetchData} />
-                          <a
-                            href={`/business/${biz.slug}`}
-                            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 hover:border-zinc-500 transition-all"
-                          >
-                            <ArrowUpRight className="h-3 w-3" />
-                            Full Profile
-                          </a>
-                        </div>
-                      </div>
                     </div>
+
+                    {/* Full Width Visibility/Message Section */}
+                    <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                       {/* Responsiveness Proof */}
+                       <div className="space-y-4">
+                          <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-1.5 italic">
+                            <Zap className="h-2.5 w-2.5 text-blue-500" /> Responsiveness Hub: LIVE_CAPTURE
+                          </div>
+                          <div className="grid grid-cols-3 gap-3">
+                            <div className="space-y-1.5">
+                              <span className="text-[8px] font-bold text-zinc-600 uppercase tracking-tighter">💻 Desktop</span>
+                              <div className="relative group overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 aspect-video">
+                                {biz.screenshotDesktop || biz.websiteScreenshot ? (
+                                  <img src={biz.screenshotDesktop || biz.websiteScreenshot || ''} className="w-full h-full object-cover object-top opacity-60 group-hover:opacity-100 transition-all cursor-zoom-in" onClick={() => window.open(biz.screenshotDesktop || biz.websiteScreenshot || '', '_blank')} />
+                                ) : <div className="absolute inset-0 flex items-center justify-center text-[7px] text-zinc-700 font-bold">N/A</div>}
+                              </div>
+                            </div>
+                            <div className="space-y-1.5">
+                              <span className="text-[8px] font-bold text-zinc-600 uppercase tracking-tighter">📟 Tablet</span>
+                              <div className="relative group overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 aspect-[4/3]">
+                                {biz.screenshotTablet ? (
+                                  <img src={biz.screenshotTablet} className="w-full h-full object-cover object-top opacity-60 group-hover:opacity-100 transition-all cursor-zoom-in" onClick={() => window.open(biz.screenshotTablet || '', '_blank')} />
+                                ) : <div className="absolute inset-0 flex items-center justify-center text-[7px] text-zinc-700 font-bold italic">WAITING</div>}
+                              </div>
+                            </div>
+                            <div className="space-y-1.5">
+                              <span className="text-[8px] font-bold text-zinc-600 uppercase tracking-tighter">📱 Mobile</span>
+                              <div className="relative group overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 aspect-[9/16]">
+                                {biz.screenshotMobile ? (
+                                  <img src={biz.screenshotMobile} className="w-full h-full object-cover object-top opacity-60 group-hover:opacity-100 transition-all cursor-zoom-in" onClick={() => window.open(biz.screenshotMobile || '', '_blank')} />
+                                ) : <div className="absolute inset-0 flex items-center justify-center text-[7px] text-zinc-700 font-bold italic">WAITING</div>}
+                              </div>
+                            </div>
+                          </div>
+                       </div>
+
+                       {/* Outreach Message */}
+                       <div className="space-y-4">
+                          <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
+                            <MessageSquare className="h-3 w-3" /> Generated Outreach Protocol
+                          </div>
+                          {biz.message ? (
+                            <div className="text-xs text-zinc-400 leading-relaxed bg-zinc-900 border border-zinc-800 rounded-xl p-4 shadow-inner italic">
+                              "{biz.message}"
+                            </div>
+                          ) : (
+                            <div className="text-[10px] text-zinc-600 uppercase italic">Awaiting analysis to finalize message strategy…</div>
+                          )}
+                          <div className="flex gap-2">
+                            <AnalyzeButton businessId={biz.id} onDone={fetchData} />
+                            <a href={`/business/${biz.slug}`} className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:border-zinc-500 transition-all">
+                              <ArrowUpRight className="h-3 w-3" /> Full Profile
+                            </a>
+                            <button className="px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400 border border-emerald-500/30 rounded-lg hover:bg-emerald-500/10" onClick={() => navigator.clipboard.writeText(biz.message || '')}>Copy Protocol</button>
+                            <button
+                                className="px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#25D366] border border-[#25D366]/30 rounded-lg hover:bg-[#25D366]/10 flex items-center gap-1.5 transition-all"
+                                onClick={() => {
+                                  const phoneStr = biz.phone?.replace(/[^\d]/g, '');
+                                  const waUrl = phoneStr
+                                    ? `https://wa.me/${phoneStr}?text=${encodeURIComponent(biz.message || '')}`
+                                    : `https://api.whatsapp.com/send?text=${encodeURIComponent(biz.message || '')}`;
+                                  window.open(waUrl, '_blank');
+                                }}
+                            >
+                                <MessageCircle className="h-3 w-3" /> WhatsApp
+                            </button>
+                          </div>
+                       </div>
+                    </div>
+
                   </div>
                 )}
               </div>
@@ -452,14 +536,13 @@ function AuditRow({
   value: string | boolean | null;
   ok?: boolean;
 }) {
-  const display =
-    typeof value === 'boolean' ? (value ? 'Yes' : 'No') : (value ?? '—');
+  const display = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : (value ?? '—');
   const isGood = ok !== undefined ? ok : typeof value === 'boolean' ? value : null;
   return (
-    <div className="flex justify-between text-zinc-400">
+    <div className="flex justify-between text-xs text-zinc-400">
       <span>{label}</span>
       <span className={cn(
-        'font-semibold',
+        'font-bold',
         isGood === true ? 'text-emerald-400'
         : isGood === false ? 'text-red-400'
         : 'text-zinc-300'
@@ -473,9 +556,9 @@ function AuditRow({
 function ScoreBar({ label, value, color }: { label: string; value: number; color: string }) {
   return (
     <div className="space-y-1">
-      <div className="flex justify-between text-[10px] text-zinc-500">
+      <div className="flex justify-between text-[9px] text-zinc-500 uppercase font-bold tracking-tight">
         <span>{label}</span>
-        <span>{value}</span>
+        <span>{value}%</span>
       </div>
       <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
         <div

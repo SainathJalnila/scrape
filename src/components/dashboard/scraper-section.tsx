@@ -88,48 +88,48 @@ export function ScraperSection() {
                 <div className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary italic">Initialization Hub</span>
               </div>
-              <CardTitle className="text-2xl md:text-3xl font-black text-foreground italic tracking-tighter uppercase">Extraction Parameters</CardTitle>
-              <CardDescription className="text-[10px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest">Configure tactical intelligence acquisition protocols</CardDescription>
+              <CardTitle className="text-2xl md:text-3xl font-bold text-foreground italic tracking-tighter uppercase">Extraction Parameters</CardTitle>
+              <CardDescription className="text-[10px] font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest">Configure tactical intelligence acquisition protocols</CardDescription>
             </div>
           </div>
         </CardHeader>
 
-        <CardContent className="p-8 md:p-12 pt-4 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+        <CardContent className="p-6 md:p-12 pt-4 space-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Service / Category</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Service / Category</Label>
               <div className="relative group">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                 <Input
                   placeholder="e.g. car services, cafes, dentist..."
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="h-14 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl pl-11 text-sm font-bold text-foreground placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:ring-1 focus:ring-primary border-2 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all outline-none"
+                  className="h-14 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl pl-11 text-sm font-semibold text-foreground placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:ring-1 focus:ring-primary border-2 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Location</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Location</Label>
               <div className="relative group">
                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors" />
                 <Input
                   placeholder="e.g. Mumbai, San Diego CA, New York..."
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="h-14 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl pl-11 text-sm font-bold text-foreground placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:ring-1 focus:ring-primary border-2 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all outline-none"
+                  className="h-14 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl pl-11 text-sm font-semibold text-foreground placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:ring-1 focus:ring-primary border-2 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Max Records</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Max Records</Label>
               <div className="relative group">
                 <Settings2 className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors z-10" />
                 <select
                   value={limit}
                   onChange={(e) => setLimit(parseInt(e.target.value))}
-                  className="w-full h-14 pl-11 pr-4 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 border-2 rounded-2xl text-sm font-bold text-foreground outline-none focus:ring-1 focus:ring-primary hover:border-zinc-300 dark:hover:border-zinc-700 transition-all appearance-none cursor-pointer"
+                  className="w-full h-14 pl-11 pr-4 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 border-2 rounded-2xl text-sm font-semibold text-foreground outline-none focus:ring-1 focus:ring-primary hover:border-zinc-300 dark:hover:border-zinc-700 transition-all appearance-none cursor-pointer"
                 >
                   <option value={10}>10 records</option>
                   <option value={50}>50 records</option>
@@ -140,13 +140,13 @@ export function ScraperSection() {
             </div>
 
             <div className="space-y-3">
-              <Label className="text-[11px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Source</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 pl-1">Source</Label>
               <div className="relative group">
                 <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 group-focus-within:text-primary transition-colors z-10" />
                 <select
                   value={source}
                   onChange={(e) => setSource(e.target.value)}
-                  className="w-full h-14 pl-11 pr-4 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 border-2 rounded-2xl text-sm font-bold text-foreground outline-none focus:ring-1 focus:ring-primary hover:border-zinc-300 dark:hover:border-zinc-700 transition-all appearance-none cursor-pointer"
+                  className="w-full h-14 pl-11 pr-4 bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 border-2 rounded-2xl text-sm font-semibold text-foreground outline-none focus:ring-1 focus:ring-primary hover:border-zinc-300 dark:hover:border-zinc-700 transition-all appearance-none cursor-pointer"
                 >
                   <option value="yellowpages.com">yellowpages.com (USA)</option>
                   <option value="google-maps">Google Maps (Global)</option>
@@ -156,7 +156,7 @@ export function ScraperSection() {
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-8 pt-2">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-8 pt-2">
             <label className="flex items-center gap-4 cursor-pointer group">
               <div
                 onClick={() => setRequireWebsite(!requireWebsite)}
@@ -172,10 +172,10 @@ export function ScraperSection() {
               </div>
               <div className="space-y-0.5">
                 <span className={cn(
-                  "text-[11px] font-black uppercase tracking-widest block transition-colors",
+                  "text-[11px] font-bold uppercase tracking-widest block transition-colors",
                   requireWebsite ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
                 )}>Website Only</span>
-                <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Verified domains only</span>
+                <span className="text-[9px] font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Verified domains only</span>
               </div>
             </label>
 
@@ -194,10 +194,10 @@ export function ScraperSection() {
               </div>
               <div className="space-y-0.5">
                 <span className={cn(
-                  "text-[11px] font-black uppercase tracking-widest block transition-colors",
+                  "text-[11px] font-bold uppercase tracking-widest block transition-colors",
                   scrapeReviews ? "text-primary" : "text-zinc-500 dark:text-zinc-400"
                 )}>Scrape Reviews</span>
-                <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Deep data extraction</span>
+                <span className="text-[9px] font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight">Deep data extraction</span>
               </div>
             </label>
             
@@ -218,11 +218,11 @@ export function ScraperSection() {
                 <div className="flex items-center gap-1.5">
                   <Sparkles className={cn("h-3 w-3", autoAnalyze ? "text-emerald-500 fill-emerald-500/20" : "text-zinc-500")} />
                   <span className={cn(
-                    "text-[11px] font-black uppercase tracking-widest block transition-colors",
+                    "text-[11px] font-bold uppercase tracking-widest block transition-colors",
                     autoAnalyze ? "text-emerald-500" : "text-zinc-500 dark:text-zinc-400"
                   )}>Auto-Analyse</span>
                 </div>
-                <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight italic">AI Research Enabled</span>
+                <span className="text-[9px] font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-tight italic">AI Research Enabled</span>
               </div>
             </label>
           </div>
@@ -231,7 +231,7 @@ export function ScraperSection() {
             <Button
               onClick={startScrape}
               disabled={isScraping || !category || !location}
-              className="w-full h-16 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all rounded-2xl font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-2xl active:scale-[0.98] disabled:opacity-30"
+              className="w-full h-16 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all rounded-[2rem] font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-2xl active:scale-[0.98] disabled:opacity-30"
             >
               {isScraping ? (
                 <>

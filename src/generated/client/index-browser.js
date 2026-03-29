@@ -152,15 +152,24 @@ exports.Prisma.BusinessScalarFieldEnum = {
   positiveReviews: 'positiveReviews',
   negativeReviews: 'negativeReviews',
   websiteStatus: 'websiteStatus',
+  language: 'language',
+  techStack: 'techStack',
   hasSSL: 'hasSSL',
   hasTitle: 'hasTitle',
   hasMeta: 'hasMeta',
+  h1Count: 'h1Count',
   seoScore: 'seoScore',
   loadTime: 'loadTime',
   businessScore: 'businessScore',
   opportunity: 'opportunity',
   message: 'message',
-  lastAnalyzedAt: 'lastAnalyzedAt'
+  isHotLead: 'isHotLead',
+  leadReason: 'leadReason',
+  lastAnalyzedAt: 'lastAnalyzedAt',
+  websiteScreenshot: 'websiteScreenshot',
+  screenshotDesktop: 'screenshotDesktop',
+  screenshotTablet: 'screenshotTablet',
+  screenshotMobile: 'screenshotMobile'
 };
 
 exports.Prisma.BusinessReviewScalarFieldEnum = {

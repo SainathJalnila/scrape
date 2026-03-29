@@ -138,9 +138,12 @@ export default function LoginPage() {
 
       {/* Header */}
       <header className="absolute left-0 right-0 top-0 flex items-center justify-between px-6 py-4 border-b border-zinc-800/80">
-        <span className="text-xs tracking-[0.14em] uppercase text-zinc-400">
-          EXTRACTLY
-        </span>
+        <div className="flex items-center gap-2">
+          <img src="/logo.png" alt="Extractly Logo" className="h-8 w-auto object-contain" />
+          <span className="font-bold tracking-[0.14em] uppercase text-zinc-200">
+            EXTRACTLY
+          </span>
+        </div>
         <Button
           variant="outline"
           className="h-9 rounded-lg border-zinc-800 bg-zinc-900 text-zinc-50 hover:bg-zinc-900/80"
@@ -242,7 +245,7 @@ export default function LoginPage() {
                 disabled={isLoading}
               >
                 {isLoading && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <img src="/logo.png" alt="Loading" className="mr-2 h-4 w-4 animate-spin object-contain" />
                 )}
                 Continue
               </Button>

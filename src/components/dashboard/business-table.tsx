@@ -290,7 +290,7 @@ export function BusinessTable() {
       id: "asset",
       header: "Asset",
       cell: ({ row }) => (
-        <div className="h-10 w-10 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 overflow-hidden flex items-center justify-center shadow-sm">
+        <div className="flex h-10 w-10 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 overflow-hidden flex items-center justify-center shadow-sm shrink-0">
           {row.original.images && row.original.images.length > 0 ? (
             <SmartImage 
               src={row.original.images[0]} 
@@ -298,7 +298,7 @@ export function BusinessTable() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="text-[8px] font-bold text-zinc-300 uppercase tracking-tighter opacity-50">NULL</div>
+            <div className="text-[8px] font-bold text-zinc-300 dark:text-zinc-700 uppercase tracking-tighter opacity-50 italic">NULL_NODE</div>
           )}
         </div>
       ),
@@ -326,25 +326,19 @@ export function BusinessTable() {
       id: "contact",
       header: "Connectivity",
       cell: ({ row }) => (
-        <div className="space-y-1.5 min-w-[120px]">
-          {row.original.phone ? (
-            <>
-              <a href={`tel:${row.original.phone}`} onClick={() => logActivity(row.original.id, 'CALL', 'SYSTEM', 'Calling initiate')} className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 hover:text-primary block font-mono">
-                {row.original.phone}
-              </a>
-              <a 
-                href={`https://wa.me/${row.original.phone.replace(/\D/g, '')}`} 
-                target="_blank" 
-                onClick={() => logActivity(row.original.id, 'WHATSAPP', 'SYSTEM', 'WhatsApp message sent')}
-                className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border border-emerald-500/20 text-[8px] font-black uppercase tracking-widest transition-all hover:bg-emerald-500 hover:text-white"
-              >
-                <MessageSquare className="h-2.5 w-2.5" />
-                Signal
-              </a>
-            </>
-          ) : (
-            <span className="text-[9px] text-zinc-300 dark:text-zinc-800 font-black uppercase tracking-widest">Offline</span>
-          )}
+        <div className="flex flex-col gap-1.5 min-w-[140px]">
+          <a href={`tel:${row.original.phone}`} onClick={() => logActivity(row.original.id, 'CALL', 'SYSTEM', 'Calling initiate')} className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-primary block font-mono">
+            {row.original.phone}
+          </a>
+          <a 
+            href={`https://wa.me/${row.original.phone?.replace(/\D/g, '')}`} 
+            target="_blank" 
+            onClick={() => logActivity(row.original.id, 'WHATSAPP', 'SYSTEM', 'WhatsApp message sent')}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border border-emerald-500/20 text-[8px] font-semibold uppercase tracking-widest transition-all hover:bg-emerald-500 hover:text-white shadow-sm"
+          >
+            <MessageSquare className="h-2.5 w-2.5" />
+            WhatsApp Direct
+          </a>
         </div>
       ),
     },
@@ -352,21 +346,21 @@ export function BusinessTable() {
       accessorKey: "status",
       header: "Status",
       cell: ({ row }) => (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5 min-w-[100px]">
           <span className={cn(
-            "px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest whitespace-nowrap italic border",
+            "px-2 py-0.5 rounded-md text-[8px] font-bold uppercase tracking-widest whitespace-nowrap italic border text-center shadow-inner",
             row.original.status === 'LEAD' 
-              ? "bg-amber-400/10 text-amber-500 border-amber-400/20 shadow-[0_0_10px_rgba(251,191,36,0.1)]" 
+              ? "bg-amber-400/10 text-amber-500 border-amber-400/20" 
               : "bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-400"
           )}>
-            {row.original.status === 'LEAD' ? `LEAD: ${row.original.leadStatus || 'NEW'}` : 'POTENTIAL'}
+            {row.original.status === 'LEAD' ? `ALPHA: ${row.original.leadStatus || 'NEW'}` : 'GAMMA: DISCOVERY'}
           </span>
           {row.original.status === 'LEAD' && row.original.priority && (
             <span className={cn(
-              "text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full w-fit",
-              row.original.priority === 'HIGH' ? "bg-rose-500/10 text-rose-500" :
-              row.original.priority === 'MEDIUM' ? "bg-blue-500/10 text-blue-500" :
-              "bg-zinc-500/10 text-zinc-500"
+              "text-[7px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full w-fit border shadow-sm mx-auto",
+              row.original.priority === 'HIGH' ? "bg-rose-500/10 text-rose-500 border-rose-500/20 animate-pulse" :
+              row.original.priority === 'MEDIUM' ? "bg-blue-500/10 text-blue-500 border-blue-500/20" :
+              "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
             )}>
               {row.original.priority} PRIORITY
             </span>
@@ -377,20 +371,41 @@ export function BusinessTable() {
     {
       accessorKey: "website",
       header: "Digital Node",
-      cell: ({ row }) => (
-        row.original.website ? (
-          <a
-            href={row.original.website.startsWith('http') ? row.original.website : `https://${row.original.website}`}
-            target="_blank"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[9px] font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-lg"
-          >
-            <Globe className="h-2.5 w-2.5" />
-            Entry
-          </a>
-        ) : (
-          <span className="text-[8px] text-zinc-300 dark:text-zinc-800 font-black uppercase tracking-tighter italic">No Path</span>
-        )
-      ),
+      cell: ({ row }) => {
+        const website = row.original.website;
+        const isInstagram = website?.toLowerCase().includes('instagram.com');
+        const isSuspectedExpired = website?.toLowerCase().includes('expired');
+        const href = website?.startsWith('http') ? website : `https://${website}`;
+
+        if (!website) {
+          return <span className="text-[8px] text-zinc-300 dark:text-zinc-800 font-bold uppercase tracking-tighter italic">No Path</span>;
+        }
+
+        return (
+          <div className="flex flex-col gap-1.5">
+            <a
+              href={href}
+              target="_blank"
+              className={cn(
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95",
+                isInstagram 
+                  ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20" 
+                  : isSuspectedExpired
+                    ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-700"
+                    : "bg-zinc-950 dark:bg-white text-white dark:text-zinc-950"
+              )}
+            >
+              <Globe className="h-2.5 w-2.5" />
+              <span className="truncate max-w-[80px] md:max-w-[120px]">
+                {isInstagram ? 'SOCIAL REDIRECT' : isSuspectedExpired ? 'EXPIRED?' : 'ENTRY'}
+              </span>
+            </a>
+            {isInstagram && (
+              <span className="text-[7px] font-black tracking-widest text-rose-500 uppercase leading-none px-1">Warning: Instagram Host</span>
+            )}
+          </div>
+        );
+      },
     },
     {
       accessorKey: "category",

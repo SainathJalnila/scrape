@@ -54,7 +54,7 @@ export function AnalyticsView() {
     return (
       <div className="h-[400px] flex flex-col items-center justify-center gap-4 text-zinc-500">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] italic">Compiling advanced deployment telemetry...</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] italic">Compiling advanced deployment telemetry...</span>
       </div>
     );
   }
@@ -65,8 +65,8 @@ export function AnalyticsView() {
     if (active && payload && payload.length) {
       return (
         <div className="bg-zinc-950/90 backdrop-blur-md border border-zinc-800 p-3 rounded-2xl shadow-xl">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-1">{label}</p>
-          <p className="text-xl font-black italic text-white flex items-center gap-2">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-1">{label}</p>
+          <p className="text-xl font-bold italic text-white flex items-center gap-2">
             {payload[0].value} <span className="text-[10px] opacity-50 tracking-widest not-italic">HITS</span>
           </p>
         </div>
@@ -84,9 +84,9 @@ export function AnalyticsView() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
                <div className="p-3 bg-amber-500/10 text-amber-500 rounded-2xl"><Clock className="h-5 w-5" /></div>
-               <CardTitle className="text-2xl font-black text-foreground uppercase tracking-tight italic">Extraction Chronology</CardTitle>
+               <CardTitle className="text-2xl font-bold text-foreground uppercase tracking-tight italic">Extraction Chronology</CardTitle>
             </div>
-            <CardDescription className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Temporal analysis of high-density extraction hours</CardDescription>
+            <CardDescription className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">Temporal analysis of high-density extraction hours</CardDescription>
           </div>
         </CardHeader>
         <CardContent className="px-8 pb-8 h-[350px]">
@@ -98,8 +98,8 @@ export function AnalyticsView() {
                   <stop offset="95%" stopColor="#f59e0b" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <XAxis dataKey="hour" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 900, fill: '#71717a' }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 900, fill: '#71717a' }} />
+              <XAxis dataKey="hour" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: '#71717a' }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: '#71717a' }} />
               <Tooltip content={<CustomTooltip />} />
               <Area type="monotone" dataKey="count" stroke="#f59e0b" strokeWidth={4} fillOpacity={1} fill="url(#colorCount)" />
             </AreaChart>
@@ -107,7 +107,7 @@ export function AnalyticsView() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         
         {/* Most Responsive Businesses */}
         <Card className="premium-card rounded-[2.5rem]">
@@ -115,8 +115,8 @@ export function AnalyticsView() {
               <div className="flex items-center gap-3">
                  <div className="p-3 bg-emerald-500/10 text-emerald-500 rounded-2xl"><Activity className="h-5 w-5" /></div>
                  <div>
-                    <CardTitle className="text-xl font-black italic uppercase tracking-tighter">Most Responsive Targets</CardTitle>
-                    <CardDescription className="text-[9px] font-bold uppercase tracking-widest">Ranked by outbound interactions</CardDescription>
+                    <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Most Responsive Targets</CardTitle>
+                    <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">Ranked by outbound interactions</CardDescription>
                  </div>
               </div>
            </CardHeader>
@@ -125,10 +125,10 @@ export function AnalyticsView() {
                  {data.mostResponsive.length > 0 ? data.mostResponsive.map((target: any, idx: number) => (
                     <div key={idx} className="flex items-center justify-between p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
                        <div className="flex flex-col gap-1 overflow-hidden pr-4">
-                          <span className="text-sm font-bold truncate">{target.name}</span>
-                          <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest truncate">{target.category}</span>
+                          <span className="text-sm font-semibold truncate">{target.name}</span>
+                          <span className="text-[9px] font-semibold text-zinc-500 uppercase tracking-widest truncate">{target.category}</span>
                        </div>
-                       <div className="shrink-0 flex items-center justify-center bg-emerald-500 text-white font-black italic rounded-xl px-4 py-2">
+                       <div className="shrink-0 flex items-center justify-center bg-emerald-500 text-white font-bold italic rounded-xl px-4 py-2">
                           {target.interactions}
                        </div>
                     </div>
@@ -145,8 +145,8 @@ export function AnalyticsView() {
               <div className="flex items-center gap-3">
                  <div className="p-3 bg-blue-500/10 text-blue-500 rounded-2xl"><TrendingUp className="h-5 w-5" /></div>
                  <div>
-                    <CardTitle className="text-xl font-black italic uppercase tracking-tighter">Engagement Strategy</CardTitle>
-                    <CardDescription className="text-[9px] font-bold uppercase tracking-widest">Active operational methods</CardDescription>
+                    <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Engagement Strategy</CardTitle>
+                    <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">Active operational methods</CardDescription>
                  </div>
               </div>
            </CardHeader>
@@ -185,8 +185,8 @@ export function AnalyticsView() {
                <div className="flex items-center gap-3">
                   <div className="p-3 bg-indigo-500/10 text-indigo-500 rounded-2xl"><Layers className="h-5 w-5" /></div>
                   <div>
-                     <CardTitle className="text-xl font-black italic uppercase tracking-tighter">Lead Conversion Demographics</CardTitle>
-                     <CardDescription className="text-[9px] font-bold uppercase tracking-widest">Dominant sectors pivoting into leads</CardDescription>
+                     <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Lead Conversion Demographics</CardTitle>
+                     <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">Dominant sectors pivoting into leads</CardDescription>
                   </div>
                </div>
             </CardHeader>
@@ -212,8 +212,8 @@ export function AnalyticsView() {
                <div className="flex items-center gap-3">
                   <div className="p-3 bg-rose-500/10 text-rose-500 rounded-2xl"><MapPin className="h-5 w-5" /></div>
                   <div>
-                     <CardTitle className="text-xl font-black italic uppercase tracking-tighter">Strategic Geospatial Conversions</CardTitle>
-                     <CardDescription className="text-[9px] font-bold uppercase tracking-widest">High-conversion territories</CardDescription>
+                     <CardTitle className="text-xl font-bold italic uppercase tracking-tighter">Strategic Geospatial Conversions</CardTitle>
+                     <CardDescription className="text-[9px] font-semibold uppercase tracking-widest">High-conversion territories</CardDescription>
                   </div>
                </div>
             </CardHeader>
