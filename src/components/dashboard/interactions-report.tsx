@@ -92,7 +92,6 @@ export function InteractionsReport() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                  <div className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
-                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary italic">Operational Metrics</span>
                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary italic">Operational Metrics</span>
               </div>
               <CardTitle className="text-xl md:text-2xl font-bold text-foreground uppercase tracking-tight italic">Interaction Intelligence</CardTitle>
@@ -100,8 +99,8 @@ export function InteractionsReport() {
             </div>
           </div>
           
-          <div className="flex overflow-x-auto pb-2 md:pb-0 scrollbar-hide -mx-2 px-2 md:mx-0 md:px-0">
-            <div className="flex gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shrink-0">
+          <div className="w-full md:w-auto overflow-x-auto pb-4 md:pb-0 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
+            <div className="flex gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 w-max shrink-0">
               {filters.map((f) => (
                 <button
                   key={f.id}
@@ -140,8 +139,12 @@ export function InteractionsReport() {
                     dataKey="name" 
                     axisLine={false} 
                     tickLine={false} 
-                    tick={{ fontSize: 9, fontWeight: 700, fill: '#71717a' }}
+                    tick={{ fontSize: 8, fontWeight: 700, fill: '#71717a' }}
+                    angle={-35}
+                    textAnchor="end"
+                    height={50}
                     interval={0}
+                    tickFormatter={(val) => val.replace('_', ' ')}
                   />
                   <YAxis 
                     axisLine={false} 
