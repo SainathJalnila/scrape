@@ -42,8 +42,8 @@ export function Sidebar() {
       >
         <div className="flex h-16 items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-3 overflow-hidden" onClick={() => setIsMobileOpen(false)}>
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-premium uppercase font-bold italic">
-               EX
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center">
+              <img src="/logo.png" alt="Extractly Logo" className="h-full w-full object-contain drop-shadow-sm" />
             </div>
             {(!isCollapsed || isMobileOpen) && (
               <span className="font-bold tracking-tight text-primary uppercase italic text-sm">

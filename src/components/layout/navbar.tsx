@@ -47,6 +47,10 @@ export function Navbar() {
         >
           <Menu className="h-5 w-5" />
         </button>
+        <div className="flex md:hidden items-center gap-2">
+          <img src="/logo.png" alt="Extractly" className="h-7 w-auto object-contain drop-shadow-sm" />
+          <span className="font-bold tracking-tight text-primary uppercase italic text-sm">Extractly</span>
+        </div>
         <div className="relative group max-w-md w-full">
           <label htmlFor="search-input" className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors">
             <Search className="h-4 w-4" />
