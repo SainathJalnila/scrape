@@ -16,7 +16,7 @@ import {
     ExternalLink,
     Download,
     MoreVertical,
-    Layers
+    SlidersHorizontal
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NovaBackground } from "@/components/ui/nova-background";
@@ -198,8 +198,56 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
         } : undefined,
     };
 
+    const floatingFab = (
+        <DropdownMenu modal={false}>
+            <DropdownMenuTrigger asChild>
+                <Button className="h-14 w-14 rounded-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-[0_8px_32px_rgba(0,0,0,0.35)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)] hover:scale-110 active:scale-95 transition-all outline-none border-0">
+                    <SlidersHorizontal className="h-6 w-6" />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+                align="end"
+                side="top"
+                sideOffset={16}
+                className="w-64 p-3 rounded-2xl shadow-2xl border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex flex-col gap-2 relative"
+            >
+                 <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic px-2">Entity Actions</DropdownMenuLabel>
+                 <div className="px-2 pb-2">
+                    <BusinessContactActions
+                        businessId={biz.id}
+                        businessName={biz.name}
+                        phone={biz.phone}
+                        isLead={biz.status === 'LEAD'}
+                        leadStatus={biz.leadStatus}
+                        leadValue={biz.leadValue}
+                        priority={biz.priority}
+                        variant="compact"
+                    />
+                 </div>
+
+                 <DropdownMenuSeparator className="mx-2" />
+
+                 {websiteHref && (
+                    <DropdownMenuItem asChild>
+                        <Link href={websiteHref} target="_blank" className="flex items-center gap-3 text-xs font-bold cursor-pointer rounded-xl p-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                            <ExternalLink className="h-4 w-4" />
+                            Visit Original Website
+                        </Link>
+                    </DropdownMenuItem>
+                 )}
+
+                 <DropdownMenuItem asChild>
+                    <a href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(biz, null, 2))}`} download={`${biz.slug}-data.json`} className="flex items-center gap-3 text-xs font-bold cursor-pointer rounded-xl p-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                        <Download className="h-4 w-4" />
+                        Export JSON Source Data
+                    </a>
+                 </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+
     return (
-        <DashboardLayout>
+        <DashboardLayout floatingChildren={floatingFab}>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -424,54 +472,7 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                     </div>
                 </div>
                 
-                {/* Floating Action Button */}
-                <div className="fixed bottom-8 right-8 z-50 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500 hidden md:block">
-                    <DropdownMenu modal={false}>
-                        <DropdownMenuTrigger asChild>
-                            <Button className="h-16 w-16 rounded-full bg-primary text-white shadow-[0_10px_40px_rgba(37,99,235,0.4)] hover:shadow-[0_10px_50px_rgba(37,99,235,0.6)] hover:scale-110 active:scale-95 transition-all outline-none border-0">
-                                <Layers className="h-7 w-7" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent 
-                            align="end" 
-                            side="top" 
-                            sideOffset={16} 
-                            className="w-64 p-3 rounded-2xl shadow-2xl border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex flex-col gap-2 relative"
-                        >
-                             <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic px-2">Entity Actions</DropdownMenuLabel>
-                             <div className="px-2 pb-2">
-                                <BusinessContactActions
-                                    businessId={biz.id}
-                                    businessName={biz.name}
-                                    phone={biz.phone}
-                                    isLead={biz.status === 'LEAD'}
-                                    leadStatus={biz.leadStatus}
-                                    leadValue={biz.leadValue}
-                                    priority={biz.priority}
-                                    variant="compact"
-                                />
-                             </div>
-                             
-                             <DropdownMenuSeparator className="mx-2" />
-                             
-                             {websiteHref && (
-                                <DropdownMenuItem asChild>
-                                    <Link href={websiteHref} target="_blank" className="flex items-center gap-3 text-xs font-bold cursor-pointer rounded-xl p-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
-                                        <ExternalLink className="h-4 w-4" />
-                                        Visit Original Website
-                                    </Link>
-                                </DropdownMenuItem>
-                             )}
-                             
-                             <DropdownMenuItem asChild>
-                                <a href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(biz, null, 2))}`} download={`${biz.slug}-data.json`} className="flex items-center gap-3 text-xs font-bold cursor-pointer rounded-xl p-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
-                                    <Download className="h-4 w-4" />
-                                    Export JSON Source Data
-                                </a>
-                             </DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
+
 
                 {/* Mobile Floating Actions inside doc view */}
                 <div className="md:hidden mt-12 mb-6">
