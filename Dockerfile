@@ -33,15 +33,13 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/app/pw-browsers
 COPY package*.json ./
 RUN npm install
 
-<<<<<<< HEAD
 # Install only Chromium to keep image size manageable
 # '--with-deps' is less reliable in some slim images, so we install only the browser here
 # and rely on the apt-get install above for the libraries.
 RUN npx playwright install chromium
 
-=======
 RUN npx playwright install --with-deps 
->>>>>>> main
+
 COPY . .
 
 # Generate Prisma client
