@@ -4,10 +4,15 @@ import * as React from 'react';
 import { Sidebar } from './sidebar';
 import { Navbar } from './navbar';
 import { Breadcrumbs } from './breadcrumbs';
-import { ThemeToggle } from './theme-toggle';
+import { FloatingActions } from './floating-actions';
 
-export function DashboardLayout({ children }: { children: React.ReactNode }) {
-
+export function DashboardLayout({
+  children,
+  floatingChildren,
+}: {
+  children: React.ReactNode;
+  floatingChildren?: React.ReactNode;
+}) {
   return (
     <div className="flex h-screen w-full bg-background text-foreground transition-colors duration-300 relative overflow-hidden">
       <Sidebar />
@@ -20,8 +25,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           </div>
         </main>
       </div>
-      <ThemeToggle />
+      {/* Single FloatingActions container: ThemeToggle always present, page FAB injected via floatingChildren */}
+      <FloatingActions>{floatingChildren}</FloatingActions>
     </div>
   );
 }
-
