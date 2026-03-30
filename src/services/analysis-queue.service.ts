@@ -155,7 +155,10 @@ export async function enqueueBatchAnalysis(
   force = false
 ): Promise<number> {
   const businesses = await prisma.business.findMany({
-    where: { userId },
+    where: { 
+      userId,
+      ...(force ? {} : { lastAnalyzedAt: null }) // 🔥 Only analyze "remaining" (un-analyzed) unless forced
+    },
     select: { id: true },
   });
 
@@ -167,6 +170,7 @@ export async function enqueueBatchAnalysis(
 
   return count;
 }
+
 
 // ---------------------------------------------------------
 // Worker Setup

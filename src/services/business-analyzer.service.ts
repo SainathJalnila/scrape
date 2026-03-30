@@ -28,6 +28,7 @@ export async function runFullAnalysis(
     where: { id: businessId },
     select: {
       id: true,
+      status: true,
       website: true,
       rating: true,
       reviewCount: true,
@@ -61,6 +62,8 @@ export async function runFullAnalysis(
           negativeReviews: true,
           isHotLead: true,
           leadReason: true,
+          status: true,
+          leadStatus: true,
           websiteScreenshot: true,
           screenshotDesktop: true,
           screenshotTablet: true,
@@ -113,28 +116,39 @@ export async function runFullAnalysis(
     reviewAnalysis,
   });
 
+  // Prepare data update object
+  const dataToUpdate: any = {
+    websiteStatus: primaryStatus,
+    seoScore: websiteAnalysis.avgSEOScore,
+    loadTime: homePage?.loadTime || 0,
+    sentimentScore: reviewAnalysis.sentimentScore,
+    positiveReviews: reviewAnalysis.positiveReviews,
+    negativeReviews: reviewAnalysis.negativeReviews,
+    businessScore: scoring.businessScore,
+    opportunity: scoring.opportunity,
+    priority: scoring.priority,
+    message: scoring.message,
+    isHotLead: scoring.isHotLead,
+    leadReason: scoring.leadReason,
+    websiteScreenshot: homePage?.screenshotPath,
+    screenshotDesktop: homePage?.screenshotPath, // Fallback or primary
+    language: websiteAnalysis.language,
+    techStack: websiteAnalysis.techStack,
+    lastAnalyzedAt: new Date(),
+  };
+
+  // ✅ Auto-upgrade status to LEAD if it's a hot lead and currently just POTENTIAL
+  if (scoring.isHotLead && business.status === 'POTENTIAL') {
+    dataToUpdate.status = 'LEAD';
+    dataToUpdate.leadStatus = 'NEW';
+    dataToUpdate.leadConvertedAt = new Date();
+    console.log(`[Analysis] Business #${businessId} is a hot lead! Upgraded status to LEAD.`);
+  }
+
   // Persist to DB
   await prisma.business.update({
     where: { id: businessId },
-    data: {
-      websiteStatus: primaryStatus,
-      seoScore: websiteAnalysis.avgSEOScore,
-      loadTime: homePage?.loadTime || 0,
-      sentimentScore: reviewAnalysis.sentimentScore,
-      positiveReviews: reviewAnalysis.positiveReviews,
-      negativeReviews: reviewAnalysis.negativeReviews,
-      businessScore: scoring.businessScore,
-      opportunity: scoring.opportunity,
-      priority: scoring.priority,
-      message: scoring.message,
-      isHotLead: scoring.isHotLead,
-      leadReason: scoring.leadReason,
-      websiteScreenshot: homePage?.screenshotPath,
-      screenshotDesktop: homePage?.screenshotPath, // Fallback or primary
-      language: websiteAnalysis.language,
-      techStack: websiteAnalysis.techStack,
-      lastAnalyzedAt: new Date(),
-    },
+    data: dataToUpdate,
   });
 
   return {
