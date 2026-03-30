@@ -623,16 +623,20 @@ async function saveBusinessBatch(
                 if (isNew) {
                     newCount++;
                     saved.push({ id: result.id, isNew: true });
-                    // Trigger auto-analysis if active
-                    if (opts.autoAnalyze) {
-                        enqueueAnalysis(result.id).catch(async () => {
-                            const { runFullAnalysis } = await import('../services/business-analyzer.service');
-                            runFullAnalysis(result.id).catch(() => {});
-                        });
-                    }
                 } else {
                     saved.push({ id: existingRecord!.id, isNew: false });
                 }
+
+                // Global check: Trigger auto-analysis if active (for both NEW and UPDATED businesses)
+                if (opts.autoAnalyze) {
+                    const bizId = isNew ? result.id : existingRecord!.id;
+                    enqueueAnalysis(bizId).catch(async () => {
+                        // Fallback to direct call if queue fails (e.g. Redis down)
+                        const { runFullAnalysis } = await import('../services/business-analyzer.service');
+                        runFullAnalysis(bizId).catch(() => {});
+                    });
+                }
+
             } catch (upsertErr: any) {
                 if (upsertErr.code === 'P2002') {
                     try {

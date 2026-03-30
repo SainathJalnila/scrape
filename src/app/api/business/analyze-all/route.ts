@@ -36,13 +36,17 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Inline batch — process first 20 concurrently (3 at a time)
+  // Inline batch — process first 20 concurrently
   const businesses = await (prisma as any).business.findMany({
-    where: { userId: session.id },
+    where: { 
+      userId: session.id,
+      ...(force ? {} : { lastAnalyzedAt: null }) // 🔥 Filter for "remaining" only
+    },
     select: { id: true },
     take: 20,
     orderBy: { createdAt: 'desc' },
   });
+
 
   const results: { id: number; status: string }[] = [];
   const CHUNK = 3;

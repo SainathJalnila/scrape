@@ -1,48 +1,115 @@
 import { Queue, Worker, Job } from 'bullmq';
-import IORedis from 'ioredis';
+import IORedis, { RedisOptions } from 'ioredis';
 import { runFullAnalysis } from './business-analyzer.service';
 import { prisma } from '@/lib/prisma';
+
+/**
+ * REDIS CONFIGURATION FOR PRODUCTION (BullMQ + Redis Cloud)
+ * 
+ * Redis Cloud requires TLS (rediss://). BullMQ requires strict Redis settings
+ * like maxRetriesPerRequest = null to handle job scheduling correctly.
+ */
 
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
 const QUEUE_NAME = 'business-analysis';
 
-// Lazy connection
-let connection: IORedis | null = null;
+// Singleton instances to prevent memory leaks and connection limit issues
+let redisConnection: IORedis | null = null;
 let analysisQueue: Queue | null = null;
 let workerInstance: Worker | null = null;
 
-// 🔥 Smart Redis connection (handles local + cloud)
-function getConnection(): IORedis {
-  if (!connection) {
-    const isCloud = REDIS_URL.startsWith('rediss://');
+/**
+ * Generates the Redis configuration object.
+ * Support for both URL-based and object-based config is handled by IORedis.
+ */
+function getRedisConfig(): RedisOptions {
+  const isCloud = REDIS_URL.startsWith('rediss://');
 
-    connection = new IORedis(REDIS_URL, {
-      maxRetriesPerRequest: null,
-      enableReadyCheck: false,
-      ...(isCloud && {
-        tls: {}, // ✅ required for Redis Cloud
-      }),
-    });
+  const config: RedisOptions = {
+    // BullMQ mandatory settings
+    maxRetriesPerRequest: null,
+    enableReadyCheck: false,
+    
+    // Stability settings
+    retryStrategy(times) {
+      const delay = Math.min(times * 50, 2000);
+      return delay;
+    },
+    reconnectOnError(err) {
+      const targetError = 'READONLY';
+      if (err.message.includes(targetError)) {
+        return true;
+      }
+      return false;
+    },
+    // TLS Configuration for Redis Cloud
+    ...(isCloud && {
+      tls: {
+        rejectUnauthorized: false, // Necessary for most cloud providers unless you provide a CA
+      },
+    }),
+  };
 
-    connection.on('connect', () => {
-      console.log('[Redis] Connected');
-    });
-
-    connection.on('error', (err) => {
-      console.error('[Redis] Error:', err.message);
-    });
-  }
-
-  return connection;
+  return config;
 }
 
-// ----------------------
+/**
+ * Lazy-initialized singleton connection to Redis.
+ */
+export function getRedisConnection(): IORedis {
+  if (!redisConnection) {
+    try {
+      console.log(`[Redis] 🔌 Connecting to Redis...`);
+      
+      // IORedis handles both URL string or options object
+      redisConnection = new IORedis(REDIS_URL, getRedisConfig());
+
+      redisConnection.on('connect', () => {
+        console.log('[Redis] ✅ Connected successfully');
+      });
+
+      redisConnection.on('error', (err) => {
+        console.error('[Redis] ❌ Error:', err.message);
+        if (err.message.includes('ERR_SSL_WRONG_VERSION_NUMBER')) {
+          console.error('[Redis] 💡 SSL Version Error: Ensure your REDIS_URL uses "rediss://" for TLS or check your port.');
+        }
+      });
+
+      redisConnection.on('ready', () => {
+        console.log('[Redis] 🚀 Connection is ready for BullMQ');
+      });
+
+    } catch (error) {
+      console.error('[Redis] 💥 Critical connection failure:', error);
+      throw error;
+    }
+  }
+
+  return redisConnection;
+}
+
+/**
+ * Health check to verify Redis connectivity at runtime.
+ */
+export async function checkRedisHealth(): Promise<boolean> {
+  const conn = getRedisConnection();
+  try {
+    const status = await conn.ping();
+    return status === 'PONG';
+  } catch (err) {
+    console.error('[Redis] 💓 Health check failed:', err);
+    return false;
+  }
+}
+
+// ---------------------------------------------------------
 // Queue Setup
-// ----------------------
+// ---------------------------------------------------------
+
 export function getAnalysisQueue(): Queue {
   if (!analysisQueue) {
     analysisQueue = new Queue(QUEUE_NAME, {
-      connection: getConnection(),
+      connection: getRedisConnection(),
       defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -57,9 +124,10 @@ export function getAnalysisQueue(): Queue {
   return analysisQueue;
 }
 
-// ----------------------
-// Add Single Job
-// ----------------------
+// ---------------------------------------------------------
+// Job Operations
+// ---------------------------------------------------------
+
 export async function enqueueAnalysis(
   businessId: number,
   force = false
@@ -71,31 +139,30 @@ export async function enqueueAnalysis(
       'analyze',
       { businessId, force },
       {
-        jobId: `analyze-${businessId}`,
+        jobId: `analyze-${businessId}`, // Prevent duplicate pending jobs for the same business
       }
     );
 
     return job.id ?? null;
   } catch (err) {
-    console.error('[Queue] Failed to enqueue business', businessId, err);
+    console.error('[Queue] ❌ Failed to enqueue business', businessId, err);
     return null;
   }
 }
 
-// ----------------------
-// Batch Jobs
-// ----------------------
 export async function enqueueBatchAnalysis(
   userId: number,
   force = false
 ): Promise<number> {
   const businesses = await prisma.business.findMany({
-    where: { userId },
+    where: { 
+      userId,
+      ...(force ? {} : { lastAnalyzedAt: null }) // 🔥 Only analyze "remaining" (un-analyzed) unless forced
+    },
     select: { id: true },
   });
 
   let count = 0;
-
   for (const b of businesses) {
     const queued = await enqueueAnalysis(b.id, force);
     if (queued) count++;
@@ -104,9 +171,11 @@ export async function enqueueBatchAnalysis(
   return count;
 }
 
-// ----------------------
-// Worker (Run separately)
-// ----------------------
+
+// ---------------------------------------------------------
+// Worker Setup
+// ---------------------------------------------------------
+
 export function startAnalysisWorker(concurrency = 3): Worker {
   if (workerInstance) return workerInstance;
 
@@ -118,33 +187,36 @@ export function startAnalysisWorker(concurrency = 3): Worker {
         force: boolean;
       };
 
-      console.log(`[Worker] 🚀 Processing business ${businessId}`);
+      console.log(`[Worker] 🚀 Processing Job ${job.id} for business ${businessId}`);
 
       const result = await runFullAnalysis(businessId, force);
 
       if (!result) {
-        throw new Error(`Business ${businessId} not found`);
+        throw new Error(`Business ${businessId} not found or analysis failed`);
       }
 
       return result;
     },
     {
-      connection: getConnection(),
+      connection: getRedisConnection(),
       concurrency,
     }
   );
 
+  // Lifecycle Logging
   workerInstance.on('completed', (job) => {
-    console.log(`[Worker] ✅ Job ${job.id} completed`);
+    console.log(`[Worker] ✅ Job ${job.id} completed successfully`);
   });
 
   workerInstance.on('failed', (job, err) => {
-    console.error(`[Worker] ❌ Job ${job?.id} failed`, err.message);
+    console.error(`[Worker] ❌ Job ${job?.id} failed:`, err.message);
   });
 
   workerInstance.on('error', (err) => {
-    console.error('[Worker] 🚨 Error:', err.message);
+    console.error('[Worker] 🚨 Internal Error:', err);
   });
+
+  console.log(`[Worker] 👷 Started with concurrency: ${concurrency}`);
 
   return workerInstance;
 }
