@@ -5,8 +5,9 @@ import {
   Globe, Shield, FileText, Search, Zap, Star, AlertTriangle,
   TrendingUp, Target, MessageSquare, RefreshCw, ChevronDown,
   CheckCircle, XCircle, Clock, BarChart2, Filter, ArrowUpRight,
-  Users, Flame, MessageCircle
+  Users, Flame, MessageCircle, Phone
 } from 'lucide-react';
+import { format } from 'date-fns';
 import axios from 'axios';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { cn } from '@/lib/utils';
@@ -139,17 +140,27 @@ export default function LeadTargetingPage() {
   const [batchLoading, setBatchLoading] = useState(false);
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [search, setSearch] = useState('');
+  const [jobIdFilter, setJobIdFilter] = useState('');
+  const [jobStats, setJobStats] = useState<any[]>([]);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axios.get<{ businesses?: BIBusiness[], data?: BIBusiness[] }>('/api/businesses?limit=200&page=1');
-      setBusinesses(res.data.businesses ?? res.data.data ?? []);
+      const params = new URLSearchParams({
+        limit: '200',
+        page: '1',
+      });
+      if (jobIdFilter) params.append('jobId', jobIdFilter);
+      
+      const res = await axios.get<{ businesses?: BIBusiness[], data?: BIBusiness[], meta?: { jobStats: any[] } }>(`/api/businesses?${params.toString()}`);
+      const data = res.data.businesses ?? res.data.data ?? [];
+      setBusinesses(data);
+      setJobStats(res.data.meta?.jobStats ?? []);
     } catch {
       setBusinesses([]);
     }
     setLoading(false);
-  }, []);
+  }, [jobIdFilter]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -324,6 +335,24 @@ export default function LeadTargetingPage() {
               </button>
             ))}
           </div>
+
+          {/* Job ID Selection */}
+          <div className="relative min-w-[220px]">
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500 pointer-events-none" />
+            <select
+              value={jobIdFilter}
+              onChange={(e) => setJobIdFilter(e.target.value)}
+              className="w-full h-10 pl-10 pr-10 bg-zinc-900 border border-zinc-800 rounded-xl text-[10px] font-bold uppercase tracking-widest text-white outline-none focus:border-blue-500/50 transition-all appearance-none shadow-inner"
+            >
+              <option value="">Protocol: All Nodes</option>
+              {jobStats.map((stat) => (
+                <option key={stat.jobId} value={stat.jobId}>
+                  JOB: {format(new Date(stat.createdAt), 'MMM dd // HH:mm')}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none opacity-50" />
+          </div>
         </div>
 
         {loading ? (
@@ -340,12 +369,12 @@ export default function LeadTargetingPage() {
             {filtered.map(biz => (
               <div key={biz.id} className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-700 transition-all">
                 <div
-                  className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_80px_80px_80px_120px_80px_100px] gap-4 px-4 py-3 items-center cursor-pointer"
+                  className="flex flex-col lg:grid lg:grid-cols-[1.5fr_1fr_80px_80px_120px_80px_200px_100px] gap-4 px-4 py-4 lg:py-3 items-start lg:items-center cursor-pointer"
                   onClick={() => setExpandedId(expandedId === biz.id ? null : biz.id)}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 w-full lg:w-auto">
                     <ChevronDown className={cn('h-4 w-4 text-zinc-600 shrink-0 transition-transform', expandedId === biz.id && 'rotate-180')} />
-                    <div className="flex flex-col min-w-0">
+                    <div className="flex flex-col min-w-0 flex-1">
                       <div className="flex items-center gap-2 overflow-hidden">
                         {biz.isHotLead && <Flame className="h-3 w-3 text-rose-500 shrink-0" />}
                         <span className="text-sm font-bold text-white truncate uppercase tracking-tight italic">
@@ -356,20 +385,69 @@ export default function LeadTargetingPage() {
                         {biz.category || 'Untracked Segment'}
                       </span>
                     </div>
+
+                    {/* Mobile Connectivity Buttons */}
+                    <div className="flex lg:hidden items-center gap-2" onClick={e => e.stopPropagation()}>
+                      {biz.phone && (
+                        <a href={`tel:${biz.phone}`} className="p-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400">
+                          <Phone className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {biz.website && (
+                        <a href={biz.website.startsWith('http') ? biz.website : `https://${biz.website}`} target="_blank" className="p-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400">
+                          <Globe className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
+
                   <div className="text-xs text-amber-400 font-semibold truncate hidden lg:block">
                     {biz.opportunity ?? <span className="text-zinc-600">—</span>}
                   </div>
                   <div className="hidden lg:flex"><ScoreBadge score={biz.businessScore} /></div>
                   <div className="hidden lg:flex"><ScoreBadge score={biz.seoScore} size="sm" /></div>
-                  <div className="hidden lg:flex items-center gap-1 text-xs text-zinc-400">
-                    {biz.loadTime != null ? <><Clock className="h-3 w-3" />{biz.loadTime.toFixed(1)}s</> : '—'}
-                  </div>
                   <div className="hidden lg:flex items-center gap-2">
                     <WebsiteStatusIcon status={biz.websiteStatus} website={biz.website} />
                     <span className="text-xs font-semibold text-zinc-400 truncate max-w-[80px]">{biz.websiteStatus ?? 'Not checked'}</span>
                   </div>
                   <div className="hidden lg:block"><PriorityBadge priority={biz.priority} /></div>
+                  
+                  {/* Desktop Connectivity Buttons */}
+                  <div className="hidden lg:flex items-center gap-2" onClick={e => e.stopPropagation()}>
+                    {biz.phone ? (
+                      <a 
+                        href={`tel:${biz.phone}`}
+                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-blue-400 hover:border-blue-500/50 transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest"
+                        title={biz.phone}
+                      >
+                        <Phone className="h-3 w-3" />
+                        Call
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800/50 border border-zinc-800 text-zinc-700 cursor-not-allowed text-[10px] font-bold uppercase tracking-widest">
+                        <Phone className="h-3 w-3 opacity-20" />
+                        Call
+                      </div>
+                    )}
+                    
+                    {biz.website ? (
+                      <a 
+                        href={biz.website.startsWith('http') ? biz.website : `https://${biz.website}`}
+                        target="_blank"
+                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest"
+                        title="Visit Website"
+                      >
+                        <Globe className="h-3 w-3" />
+                        Site
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800/50 border border-zinc-800 text-zinc-700 cursor-not-allowed text-[10px] font-bold uppercase tracking-widest">
+                        <Globe className="h-3 w-3 opacity-20" />
+                        Site
+                      </div>
+                    )}
+                  </div>
+
                   <div className="hidden lg:flex" onClick={e => e.stopPropagation()}>
                     <AnalyzeButton businessId={biz.id} onDone={fetchData} small />
                   </div>
