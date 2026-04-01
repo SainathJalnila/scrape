@@ -77,10 +77,13 @@ export function BusinessTable() {
     categoryFilter, setCategoryFilter,
     jobIdFilter, setJobIdFilter,
     statusFilter, setStatusFilter,
+    userFilter, setUserFilter,
     hasMore, setHasMore
   } = useBusinessTable();
 
   const [loading, setLoading] = useState(false);
+  const [session, setSession] = useState<any>(null);
+  const [users, setUsers] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [timelineBusinessId, setTimelineBusinessId] = useState<number | null>(null);
   const observerTarget = useRef(null);
@@ -97,6 +100,7 @@ export function BusinessTable() {
         category: categoryFilter,
         jobId: jobIdFilter,
         status: statusFilter,
+        userId: userFilter,
         page: currentPage.toString(),
         limit: '10' // Updated to 10 per batch
       });
@@ -121,10 +125,28 @@ export function BusinessTable() {
     } finally {
       setLoading(false);
     }
-  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, page, loading, businesses]);
+  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, userFilter, page, loading, businesses]);
 
   // Initial and Search trigger
   useEffect(() => {
+    const fetchSession = async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        setSession(data);
+        
+        if (data.role === 'SUPERADMIN') {
+          const resUsers = await fetch('/api/users');
+          const dataUsers = await resUsers.json();
+          setUsers(dataUsers.users || []);
+        }
+      } catch (e) {
+        console.error('Session fetch failed:', e);
+      }
+    };
+
+    fetchSession();
+
     // If we already have businesses and it's NOT a search change, don't refetch
     if (businesses.length > 0 && !scrollRestored.current) {
         // Just restore scroll
@@ -176,7 +198,7 @@ export function BusinessTable() {
             scrollRestored.current = true;
         });
     }
-  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter]);
+  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, userFilter]);
 
   // Track scroll position
   useEffect(() => {
@@ -557,7 +579,30 @@ export function BusinessTable() {
         </CardHeader>
         
         <CardContent className="p-0">
-          <div className="p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 bg-zinc-50 dark:bg-[#0c0c0e] border-y border-zinc-100 dark:border-zinc-800/50">
+          <div className={cn(
+            "p-8 grid gap-4 bg-zinc-50 dark:bg-[#0c0c0e] border-y border-zinc-100 dark:border-zinc-800/50",
+            session?.role === 'SUPERADMIN' 
+              ? "grid-cols-1 md:grid-cols-3 lg:grid-cols-5" 
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+          )}>
+            {session?.role === 'SUPERADMIN' && (
+              <div className="relative">
+                <User className="absolute left-3 top-3.5 h-4 w-4 text-zinc-400 pointer-events-none" />
+                <select
+                  value={userFilter}
+                  onChange={(e) => setUserFilter(e.target.value)}
+                  className="w-full h-11 pl-10 pr-4 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-xl text-[10px] font-bold uppercase tracking-widest text-foreground outline-none focus:ring-4 focus:ring-primary/10 shadow-sm appearance-none transition-all"
+                >
+                  <option value="">User: All Clusters</option>
+                  {users.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.email.split('@')[0]} ({u._count.businesses})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
             <div className="relative group">
               <Search className="absolute left-3 top-3.5 h-4 w-4 text-zinc-400 group-focus-within:text-primary" />
               <Input

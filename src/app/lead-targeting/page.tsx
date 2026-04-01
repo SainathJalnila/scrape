@@ -142,6 +142,9 @@ export default function LeadTargetingPage() {
   const [search, setSearch] = useState('');
   const [jobIdFilter, setJobIdFilter] = useState('');
   const [jobStats, setJobStats] = useState<any[]>([]);
+  const [userFilter, setUserFilter] = useState('');
+  const [session, setSession] = useState<any>(null);
+  const [users, setUsers] = useState<any[]>([]);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -151,6 +154,7 @@ export default function LeadTargetingPage() {
         page: '1',
       });
       if (jobIdFilter) params.append('jobId', jobIdFilter);
+      if (userFilter) params.append('userId', userFilter);
       
       const res = await axios.get<{ businesses?: BIBusiness[], data?: BIBusiness[], meta?: { jobStats: any[] } }>(`/api/businesses?${params.toString()}`);
       const data = res.data.businesses ?? res.data.data ?? [];
@@ -160,7 +164,25 @@ export default function LeadTargetingPage() {
       setBusinesses([]);
     }
     setLoading(false);
-  }, [jobIdFilter]);
+  }, [jobIdFilter, userFilter]);
+
+  useEffect(() => {
+    const fetchSession = async () => {
+      try {
+        const res = await axios.get<any>('/api/auth/me');
+        setSession(res.data);
+        
+        if (res.data.role === 'SUPERADMIN') {
+          const resUsers = await axios.get<any>('/api/users');
+          setUsers(resUsers.data.users || []);
+        }
+      } catch (e) {
+        console.error('Session fetch failed:', e);
+      }
+    };
+
+    fetchSession();
+  }, []);
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -335,6 +357,26 @@ export default function LeadTargetingPage() {
               </button>
             ))}
           </div>
+
+          {/* User ID Selection (Superadmin only) */}
+          {session?.role === 'SUPERADMIN' && (
+            <div className="relative min-w-[220px]">
+              <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500 pointer-events-none" />
+              <select
+                value={userFilter}
+                onChange={(e) => setUserFilter(e.target.value)}
+                className="w-full h-10 pl-10 pr-10 bg-zinc-900 border border-zinc-800 rounded-xl text-[10px] font-bold uppercase tracking-widest text-white outline-none focus:border-blue-500/50 transition-all appearance-none shadow-inner"
+              >
+                <option value="">User: All Clusters</option>
+                {users.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.email.split('@')[0]} ({u._count.businesses})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 pointer-events-none opacity-50" />
+            </div>
+          )}
 
           {/* Job ID Selection */}
           <div className="relative min-w-[220px]">

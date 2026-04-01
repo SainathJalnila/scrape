@@ -8,64 +8,64 @@ datasource db {
 }
 
 model Business {
-  id          Int              @id @default(autoincrement())
-  userId      Int
-  jobId       String?
-  name        String
-  slug        String?
-  phone       String?
-  address     String?
-  city        String?
-  state       String?
-  zip         String?
-  country     String?
-  website     String?
-  email       String?
-  rating      Float?
-  reviewCount Int?
-  category    String?
-  location    String?
-  source      String?
-  sourceUrl   String?
-  images      String[]         @default([])
-  createdAt   DateTime         @default(now())
-  fingerprint String
-  reviews     BusinessReview[]
-  timelines   Timeline[]
-  status      BusinessStatus   @default(POTENTIAL)
-  leadStatus  LeadStatus?
-  leadValue   Float?
-  priority    String?          @default("MEDIUM")
+  id              Int              @id @default(autoincrement())
+  userId          Int
+  jobId           String?
+  name            String
+  slug            String?
+  phone           String?
+  address         String?
+  city            String?
+  state           String?
+  zip             String?
+  country         String?
+  website         String?
+  email           String?
+  rating          Float?
+  reviewCount     Int?
+  category        String?
+  location        String?
+  source          String?
+  sourceUrl       String?
+  images          String[]         @default([])
+  createdAt       DateTime         @default(now())
+  fingerprint     String
+  reviews         BusinessReview[]
+  timelines       Timeline[]
+  status          BusinessStatus   @default(POTENTIAL)
+  leadStatus      LeadStatus?
+  leadValue       Float?
+  priority        String?          @default("MEDIUM")
   leadConvertedAt DateTime?
-  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  sentimentScore   Float?
-  positiveReviews  Int?     @default(0)
-  negativeReviews  Int?     @default(0)
+  sentimentScore  Float?
+  positiveReviews Int?   @default(0)
+  negativeReviews Int?   @default(0)
 
-  websiteStatus    String?
-  language         String?
-  techStack        String?
-  hasSSL           Boolean?
-  hasTitle         Boolean?
-  hasMeta          Boolean?
-  h1Count          Int?
-  seoScore         Int?
-  loadTime         Float?
+  websiteStatus String?
+  language      String?
+  techStack     String?
+  hasSSL        Boolean?
+  hasTitle      Boolean?
+  hasMeta       Boolean?
+  h1Count       Int?
+  seoScore      Int?
+  loadTime      Float?
 
-  businessScore    Int?
+  businessScore Int?
 
-  opportunity      String?
-  message          String?
+  opportunity String?
+  message     String?
 
-  isHotLead        Boolean? @default(false)
-  leadReason       String?
+  isHotLead  Boolean? @default(false)
+  leadReason String?
 
-  lastAnalyzedAt     DateTime?
-  websiteScreenshot   String?
-  screenshotDesktop   String?
-  screenshotTablet    String?
-  screenshotMobile    String?
+  lastAnalyzedAt    DateTime?
+  websiteScreenshot String?
+  screenshotDesktop String?
+  screenshotTablet  String?
+  screenshotMobile  String?
 
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
@@ -118,10 +118,16 @@ model ScrapeJob {
   @@index([userId])
 }
 
+enum UserRole {
+  USER
+  SUPERADMIN
+}
+
 model User {
   id         Int              @id @default(autoincrement())
   email      String           @unique
   password   String
+  role       UserRole         @default(USER)
   createdAt  DateTime         @default(now())
   businesses Business[]
   jobs       ScrapeJob[]
