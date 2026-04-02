@@ -5,12 +5,25 @@ import {
   Globe, Shield, FileText, Search, Zap, Star, AlertTriangle,
   TrendingUp, Target, MessageSquare, RefreshCw, ChevronDown,
   CheckCircle, XCircle, Clock, BarChart2, Filter, ArrowUpRight,
-  Users, Flame, MessageCircle, Phone
+  Users, Flame, MessageCircle, Phone, MoreVertical, History, User
 } from 'lucide-react';
 import { format } from 'date-fns';
 import axios from 'axios';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { cn } from '@/lib/utils';
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { Modal } from '@/components/ui/modal';
+import { BusinessContactActions } from '@/components/dashboard/business-actions';
+import { BusinessTimeline } from '@/components/dashboard/business-timeline';
+import Link from 'next/link';
 
 interface BIBusiness {
   id: number;
@@ -45,6 +58,9 @@ interface BIBusiness {
   language: string | null;
   techStack: string | null;
   phone: string | null;
+  status: string;
+  leadStatus: string | null;
+  leadValue: number | null;
 }
 
 type FilterType = 'all' | 'hot_leads' | 'high_priority' | 'seo_issues' | 'no_website' | 'low_rating';
@@ -145,6 +161,7 @@ export default function LeadTargetingPage() {
   const [userFilter, setUserFilter] = useState('');
   const [session, setSession] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
+  const [timelineBusinessId, setTimelineBusinessId] = useState<number | null>(null);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -182,6 +199,27 @@ export default function LeadTargetingPage() {
     };
 
     fetchSession();
+
+    const handleLeadUpdated = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const { businessId, leadStatus, leadValue, priority } = customEvent.detail;
+      
+      setBusinesses(prev => prev.map((b: BIBusiness) => {
+        if (b.id === businessId) {
+          return {
+            ...b,
+            status: 'LEAD',
+            leadStatus,
+            leadValue,
+            priority
+          };
+        }
+        return b;
+      }));
+    };
+
+    window.addEventListener('lead-updated', handleLeadUpdated);
+    return () => window.removeEventListener('lead-updated', handleLeadUpdated);
   }, []);
 
   useEffect(() => { fetchData(); }, [fetchData]);
@@ -454,37 +492,61 @@ export default function LeadTargetingPage() {
                   </div>
                   <div className="hidden lg:block"><PriorityBadge priority={biz.priority} /></div>
                   
-                  {/* Desktop Connectivity Buttons */}
+                  {/* Desktop Actions Dropdown */}
                   <div className="hidden lg:flex items-center gap-2" onClick={e => e.stopPropagation()}>
-                    {biz.phone ? (
-                      <a 
-                        href={`tel:${biz.phone}`}
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-blue-400 hover:border-blue-500/50 transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest"
-                        title={biz.phone}
+                    <DropdownMenu modal={false}>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="h-9 w-9 p-0 hover:bg-zinc-800 data-[state=open]:bg-zinc-800 rounded-xl border border-zinc-800/50">
+                          <MoreVertical className="h-4 w-4 text-zinc-400" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent 
+                        align="end" 
+                        className="min-w-[220px] bg-zinc-950 border-zinc-800 rounded-xl p-2 gap-1 flex flex-col shadow-2xl"
                       >
-                        <Phone className="h-3 w-3" />
-                        Call
-                      </a>
-                    ) : (
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800/50 border border-zinc-800 text-zinc-700 cursor-not-allowed text-[10px] font-bold uppercase tracking-widest">
-                        <Phone className="h-3 w-3 opacity-20" />
-                        Call
-                      </div>
-                    )}
-                    
+                        <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic px-2 py-1.5">Node Operations</DropdownMenuLabel>
+                        <DropdownMenuItem asChild>
+                          <Link href={`/business/${biz.slug}`} className="flex items-center gap-2 text-[11px] font-bold cursor-pointer rounded-lg p-2 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+                            <User className="h-3.5 w-3.5 text-blue-500" />
+                            View Detailed Profile
+                          </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          className="flex items-center gap-2 text-[11px] font-bold cursor-pointer rounded-lg p-2 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors"
+                          onClick={() => setTimelineBusinessId(biz.id)}
+                        >
+                          <History className="h-3.5 w-3.5 text-amber-500" />
+                          Intelligence Timeline
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator className="bg-zinc-800 my-1" />
+                        <div className="px-1 py-1">
+                          <BusinessContactActions 
+                            businessId={biz.id}
+                            businessName={biz.name}
+                            phone={biz.phone}
+                            isLead={biz.status === 'LEAD'}
+                            leadStatus={biz.leadStatus}
+                            leadValue={biz.leadValue}
+                            priority={biz.priority}
+                            variant="compact"
+                          />
+                        </div>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+
                     {biz.website ? (
                       <a 
                         href={biz.website.startsWith('http') ? biz.website : `https://${biz.website}`}
                         target="_blank"
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest"
+                        className="flex items-center gap-2 h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest"
                         title="Visit Website"
                       >
-                        <Globe className="h-3 w-3" />
+                        <Globe className="h-3.5 w-3.5" />
                         Site
                       </a>
                     ) : (
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-800/50 border border-zinc-800 text-zinc-700 cursor-not-allowed text-[10px] font-bold uppercase tracking-widest">
-                        <Globe className="h-3 w-3 opacity-20" />
+                      <div className="flex items-center gap-2 h-9 px-3 rounded-xl bg-zinc-800/10 border border-zinc-800/50 text-zinc-700 cursor-not-allowed text-[10px] font-bold uppercase tracking-widest">
+                        <Globe className="h-3.5 w-3.5 opacity-20" />
                         Site
                       </div>
                     )}
@@ -614,25 +676,26 @@ export default function LeadTargetingPage() {
                           ) : (
                             <div className="text-[10px] text-zinc-600 uppercase italic">Awaiting analysis to finalize message strategy…</div>
                           )}
-                          <div className="flex gap-2">
-                            <AnalyzeButton businessId={biz.id} onDone={fetchData} />
-                            <a href={`/business/${biz.slug}`} className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:border-zinc-500 transition-all">
-                              <ArrowUpRight className="h-3 w-3" /> Full Profile
-                            </a>
-                            <button className="px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400 border border-emerald-500/30 rounded-lg hover:bg-emerald-500/10" onClick={() => navigator.clipboard.writeText(biz.message || '')}>Copy Protocol</button>
-                            <button
-                                className="px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#25D366] border border-[#25D366]/30 rounded-lg hover:bg-[#25D366]/10 flex items-center gap-1.5 transition-all"
-                                onClick={() => {
-                                  const phoneStr = biz.phone?.replace(/[^\d]/g, '');
-                                  const waUrl = phoneStr
-                                    ? `https://wa.me/${phoneStr}?text=${encodeURIComponent(biz.message || '')}`
-                                    : `https://api.whatsapp.com/send?text=${encodeURIComponent(biz.message || '')}`;
-                                  window.open(waUrl, '_blank');
-                                }}
-                            >
-                                <MessageCircle className="h-3 w-3" /> WhatsApp
-                            </button>
-                          </div>
+                          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                             <div className="flex-1">
+                               <BusinessContactActions 
+                                 businessId={biz.id}
+                                 businessName={biz.name}
+                                 phone={biz.phone}
+                                 isLead={biz.status === 'LEAD'}
+                                 leadStatus={biz.leadStatus}
+                                 leadValue={biz.leadValue}
+                                 priority={biz.priority}
+                                 variant="default"
+                               />
+                             </div>
+                             <div className="flex items-end gap-2 shrink-0">
+                               <AnalyzeButton businessId={biz.id} onDone={fetchData} />
+                               <Link href={`/business/${biz.slug}`} className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider h-12 md:h-14 px-6 rounded-xl md:rounded-2xl border border-zinc-800 text-zinc-400 hover:border-zinc-500 transition-all">
+                                 <ArrowUpRight className="h-3.5 w-3.5" /> Profile
+                               </Link>
+                             </div>
+                           </div>
                        </div>
                     </div>
 
@@ -643,6 +706,15 @@ export default function LeadTargetingPage() {
           </div>
         )}
       </div>
+
+      <Modal 
+        isOpen={!!timelineBusinessId} 
+        onClose={() => setTimelineBusinessId(null)}
+        title="Asset Intelligence Timeline"
+        description="Full lifecycle history and manual interaction logs"
+      >
+        {timelineBusinessId && <BusinessTimeline businessId={timelineBusinessId} />}
+      </Modal>
     </DashboardLayout>
   );
 }
