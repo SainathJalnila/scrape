@@ -35,7 +35,7 @@ export async function POST(request: Request) {
 
         // Create session (Auto-login)
         const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
-        const session = await encrypt({ email: user.email, expires });
+        const session = await encrypt({ id: user.id, email: user.email, role: user.role, expires });
 
         const cookieStore = await cookies();
         cookieStore.set(AUTH_COOKIE_NAME, session, {

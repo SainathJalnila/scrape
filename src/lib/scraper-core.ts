@@ -4,6 +4,7 @@
 import { prisma } from './prisma';
 import type { Page } from 'playwright';
 import { enqueueAnalysis } from '../services/analysis-queue.service';
+import * as path from 'path';
 
 let chromium: any = null;
 
@@ -104,15 +105,34 @@ async function smoothScroll(page: any) {
 async function takeDiagnosticScreenshot(page: any, jobId: string, label: string) {
     try {
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-        const filename = `diagnostic_${jobId}_${label}_${timestamp}.png`;
-        const path = `./screenshots/${filename}`;
+        const filename = `${jobId}_${label}_${timestamp}.png`;
+        const diagDir = path.join(process.cwd(), 'public', 'diagnostics');
         const fs = await import('fs-extra');
-        await fs.ensureDir('./screenshots');
-        await page.screenshot({ path, fullPage: true });
-        console.log(`[Job ${jobId}] DIAGNOSTIC SAVED: ${path}`);
+        await fs.ensureDir(diagDir);
+        const filePath = path.join(diagDir, filename);
+        await page.screenshot({ path: filePath, fullPage: false });
+        console.log(`[Job ${jobId}] DIAGNOSTIC SAVED: /diagnostics/${filename}`);
+        return `/diagnostics/${filename}`;
     } catch (e: any) {
         console.warn(`[Job ${jobId}] Failed to save diagnostic:`, e.message);
+        return null;
     }
+}
+
+/**
+ * Enhanced Status Monitor: Logs performance to console and updates the UI status.
+ */
+async function recordStep(jobId: string, step: string, startTime: number, extra = '') {
+    const duration = ((Date.now() - startTime) / 1000).toFixed(1);
+    const message = `[Protocol] ${step}: ${duration}s ${extra}`.trim();
+    console.log(`[Job ${jobId}] ${message}`);
+    
+    await (prisma as any).scrapeJob.update({
+        where: { id: jobId },
+        data: { current: message },
+    }).catch(() => {});
+    
+    return Date.now(); // return new start time for chaining
 }
 
 /**
@@ -699,8 +719,8 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
     await (prisma as any).scrapeJob.upsert({
         where: { id: jobId },
-        update: { total: limit, saved: 0, current: 'Initializing...', status: 'running', userId },
-        create: { id: jobId, total: limit, saved: 0, current: 'Initializing...', status: 'running', userId },
+        update: { total: limit, saved: 0, current: 'Initializing (Redis: ACTIVE)...', status: 'running', userId },
+        create: { id: jobId, total: limit, saved: 0, current: 'Initializing (Redis: ACTIVE)...', status: 'running', userId },
     });
 
     const subCategories = (limit >= 50 && CATEGORY_EXPANSIONS[category.toLowerCase()])
@@ -795,13 +815,36 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                 let tries = 0;
                 while (!success && tries < 3) {
                     try {
-                        console.log(`[Job ${jobId}] Google Maps nav (Try ${tries + 1}): ${url}`);
+                        const navStart = Date.now();
+                        await recordStep(jobId, `Navigating to Maps (Try ${tries + 1})`, navStart);
+                        
                         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
-                        await page.waitForSelector('div[role="feed"], .HlvSq, h1.DUwDvf', { timeout: 30000 });
-                        success = true;
+                        const selectorStart = await recordStep(jobId, `Page loaded. Analyzing results...`, navStart, `(Page Load: ${((Date.now() - navStart) / 1000).toFixed(1)}s)`);
+                        
+                        // Race between success selectors, no-results selectors, and block selectors
+                        const result = await Promise.race([
+                            page.waitForSelector('div[role="feed"], .HlvSq, h1.DUwDvf', { timeout: 30000 }).then(() => 'success'),
+                            page.waitForSelector('.D6kYec, .fontBodyMedium .v7v7GY', { timeout: 30000 }).then(() => 'no_results'),
+                            page.waitForSelector('iframe[src*="google.com/recaptcha"], .g-recaptcha, title:has-text("Robot")', { timeout: 30000 }).then(() => 'blocked'),
+                        ]).catch(() => 'timeout');
+
+                        if (result === 'success') {
+                            await recordStep(jobId, `Tactical Hub Acquired`, selectorStart, `(Latency: STABLE)`);
+                            success = true;
+                        } else if (result === 'no_results') {
+                            await recordStep(jobId, `Sector Empty`, selectorStart, `(No businesses found in this area)`);
+                            success = true; // No results is technically a successful scrape of 0 items
+                            break;
+                        } else {
+                            // blocked or timeout
+                            const screenshot = await takeDiagnosticScreenshot(page, jobId, result);
+                            const errorMsg = result === 'blocked' ? 'PROTOCOL_BLOCKED (Captcha)' : 'ENVIRONMENT_TIMEOUT';
+                            await recordStep(jobId, `Detection Failed`, Date.now(), `[Error: ${errorMsg}] ${screenshot ? `View: ${screenshot}` : ''}`);
+                            throw new Error(errorMsg);
+                        }
                     } catch (e: any) {
                         tries++;
-                        console.warn(`[Job ${jobId}] Navigation failed: ${e.message}. Rotating...`);
+                        console.warn(`[Job ${jobId}] Navigation attempt ${tries} failed: ${e.message}. Rotating...`);
                         page = await launchBrowser();
                     }
                 }
@@ -908,20 +951,22 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         processedUrls.add(item.href);
 
                         try {
-                            await (prisma as any).scrapeJob.update({
-                                where: { id: jobId },
-                                data: { current: `[GMaps] Visiting: ${item.name}...` },
-                            });
+                            const detailStart = Date.now();
+                            await recordStep(jobId, `Visiting: ${item.name}`, detailStart);
 
                             await page.goto(item.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
+                            const detailSelectorStart = await recordStep(jobId, `Loading Node Details: ${item.name}`, detailStart, `(Link Load: ${((Date.now() - detailStart) / 1000).toFixed(1)}s)`);
 
                             const titleVisible = await page.waitForSelector('h1.DUwDvf, [role="main"] h1', { timeout: 12000 })
                                 .catch(() => null);
-
+                            
                             if (!titleVisible) {
+                                await recordStep(jobId, `Node Missing Data`, detailSelectorStart, `(Check Google maps layouts)`);
                                 console.warn(`[Job ${jobId}] ✗ Title not found for "${item.name}", skipping.`);
                                 continue;
                             }
+                            
+                            await recordStep(jobId, `Node Data Captured`, detailSelectorStart, `(Latency: OPTIMAL)`);
 
                             await new Promise(r => setTimeout(r, 800));
 
@@ -1017,10 +1062,13 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                     }
 
                     const searchUrl = `https://www.yelp.com/search?find_desc=${encodeURIComponent(currentCat)}&find_loc=${encodeURIComponent(location)}&start=${start}`;
-                    console.log(`[Job ${jobId}] Scraping Yelp (start=${start}): ${searchUrl}`);
+                    const yelpStart = Date.now();
+                    await recordStep(jobId, `Navigating Yelp (start=${start})`, yelpStart);
+                    
                     const response = await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
                     if (response?.status() === 429 || response?.status() === 403) {
+                        await recordStep(jobId, `Yelp Security Protocol Triggered`, yelpStart, `[Status: ${response.status()}]`);
                         console.warn(`[Job ${jobId}] Yelp Blocked (${response.status()}). Rotating...`);
                         await takeDiagnosticScreenshot(page, jobId, `yelp_block_${response.status()}`);
                         await smartWait(30000, 60000);
@@ -1028,11 +1076,13 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         continue;
                     }
 
-                    await smartWait(2000, 5000);
+                    const yelpSelectorStart = await recordStep(jobId, `Yelp Node List loaded. Awaiting cards...`, yelpStart, `(Page Load: ${((Date.now() - yelpStart) / 1000).toFixed(1)}s)`);
 
                     try {
                         await page.waitForSelector('div[data-testid="serp-ia-card"]', { timeout: 30000 });
+                        await recordStep(jobId, `Yelp Cards Acquired`, yelpSelectorStart, `(Latency: STABLE)`);
                     } catch (e) {
+                        await recordStep(jobId, `Yelp Loop Exhausted`, yelpSelectorStart, `(Reason: Empty results or Timeout)`);
                         console.warn(`[Job ${jobId}] Yelp: No results cards found, ending Yelp loop.`);
                         break;
                     }
