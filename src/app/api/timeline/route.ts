@@ -49,10 +49,12 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Missing businessId" }, { status: 400 });
     }
 
+    const isAdmin = session.role === 'SUPERADMIN';
+
     const events = await prisma.timeline.findMany({
       where: {
         businessId: Number(businessId),
-        userId: Number(session.id)
+        ...(isAdmin ? {} : { userId: Number(session.id) })
       },
       orderBy: {
         createdAt: "desc"

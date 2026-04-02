@@ -30,7 +30,12 @@ export async function login(formData: FormData) {
             }
 
             const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-            const session = await encrypt({ email, id: userId, expires });
+            const session = await encrypt({ 
+                email, 
+                id: userId, 
+                role: user?.role || (isLegacy ? "SUPERADMIN" : "USER"),
+                expires 
+            });
             const cookieStore = await cookies();
             cookieStore.set(AUTH_COOKIE_NAME, session, {
                 expires,
@@ -45,7 +50,7 @@ export async function login(formData: FormData) {
         // If DB fails (table not ready), still allow hardcoded fallback
         if (email === "admin@gmail.com" && password === "123456") {
             const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-            const session = await encrypt({ email, id: 1, expires }); // Default ID for emergency fallback
+            const session = await encrypt({ email, id: 1, role: 'SUPERADMIN', expires }); // Default ID for emergency fallback
             const cookieStore = await cookies();
             cookieStore.set(AUTH_COOKIE_NAME, session, {
                 expires,

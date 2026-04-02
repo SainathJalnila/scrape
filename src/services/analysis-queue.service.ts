@@ -3,98 +3,66 @@ import IORedis, { RedisOptions } from 'ioredis';
 import { runFullAnalysis } from './business-analyzer.service';
 import { prisma } from '@/lib/prisma';
 
-/**
- * REDIS CONFIGURATION FOR PRODUCTION (BullMQ + Redis Cloud)
- * 
- * Redis Cloud requires TLS (rediss://). BullMQ requires strict Redis settings
- * like maxRetriesPerRequest = null to handle job scheduling correctly.
- */
-
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
 const QUEUE_NAME = 'business-analysis';
 
-// Singleton instances to prevent memory leaks and connection limit issues
-let redisConnection: IORedis | null = null;
+// Singleton instances
 let analysisQueue: Queue | null = null;
 let workerInstance: Worker | null = null;
+let healthCheckConnection: IORedis | null = null;
 
-/**
- * Generates the Redis configuration object.
- * Support for both URL-based and object-based config is handled by IORedis.
- */
-function getRedisConfig(): RedisOptions {
+// ---------------------------------------------------------
+// Redis Connection Factory
+// Creates a FRESH connection every time — required by BullMQ
+// so that internal duplicate() calls inherit TLS config correctly
+// ---------------------------------------------------------
+
+function createRedisConnection(): IORedis {
   const isCloud = REDIS_URL.startsWith('rediss://');
 
-  const config: RedisOptions = {
-    // BullMQ mandatory settings
-    maxRetriesPerRequest: null,
-    enableReadyCheck: false,
-    
-    // Stability settings
+  const options: RedisOptions = {
+    maxRetriesPerRequest: null,   // BullMQ mandatory
+    enableReadyCheck: false,      // BullMQ mandatory
     retryStrategy(times) {
       const delay = Math.min(times * 50, 2000);
       return delay;
     },
     reconnectOnError(err) {
-      const targetError = 'READONLY';
-      if (err.message.includes(targetError)) {
-        return true;
-      }
+      if (err.message.includes('READONLY')) return true;
       return false;
     },
-    // TLS Configuration for Redis Cloud
     ...(isCloud && {
       tls: {
-        rejectUnauthorized: false, // Necessary for most cloud providers unless you provide a CA
+        rejectUnauthorized: false, // Required for Redis Cloud TLS cert
       },
     }),
   };
 
-  return config;
+  const conn = new IORedis(REDIS_URL, options);
+
+  conn.on('connect', () => console.log('[Redis] ✅ Connected'));
+  conn.on('ready', () => console.log('[Redis] 🚀 Ready'));
+  conn.on('error', (err) => console.error('[Redis] ❌ Error:', err.message));
+
+  return conn;
 }
 
-/**
- * Lazy-initialized singleton connection to Redis.
- */
+// ---------------------------------------------------------
+// Health Check
+// Uses its own singleton connection (not shared with BullMQ)
+// ---------------------------------------------------------
+
 export function getRedisConnection(): IORedis {
-  if (!redisConnection) {
-    try {
-      console.log(`[Redis] 🔌 Connecting to Redis...`);
-      
-      // IORedis handles both URL string or options object
-      redisConnection = new IORedis(REDIS_URL, getRedisConfig());
-
-      redisConnection.on('connect', () => {
-        console.log('[Redis] ✅ Connected successfully');
-      });
-
-      redisConnection.on('error', (err) => {
-        console.error('[Redis] ❌ Error:', err.message);
-        if (err.message.includes('ERR_SSL_WRONG_VERSION_NUMBER')) {
-          console.error('[Redis] 💡 SSL Version Error: Ensure your REDIS_URL uses "rediss://" for TLS or check your port.');
-        }
-      });
-
-      redisConnection.on('ready', () => {
-        console.log('[Redis] 🚀 Connection is ready for BullMQ');
-      });
-
-    } catch (error) {
-      console.error('[Redis] 💥 Critical connection failure:', error);
-      throw error;
-    }
+  if (!healthCheckConnection) {
+    console.log('[Redis] 🔌 Creating health-check connection...');
+    healthCheckConnection = createRedisConnection();
   }
-
-  return redisConnection;
+  return healthCheckConnection;
 }
 
-/**
- * Health check to verify Redis connectivity at runtime.
- */
 export async function checkRedisHealth(): Promise<boolean> {
-  const conn = getRedisConnection();
   try {
-    const status = await conn.ping();
+    const status = await getRedisConnection().ping();
     return status === 'PONG';
   } catch (err) {
     console.error('[Redis] 💓 Health check failed:', err);
@@ -103,13 +71,15 @@ export async function checkRedisHealth(): Promise<boolean> {
 }
 
 // ---------------------------------------------------------
-// Queue Setup
+// Queue
+// Gets its own fresh Redis connection
 // ---------------------------------------------------------
 
 export function getAnalysisQueue(): Queue {
   if (!analysisQueue) {
+    console.log('[Queue] 📦 Initializing analysis queue...');
     analysisQueue = new Queue(QUEUE_NAME, {
-      connection: getRedisConnection(),
+      connection: createRedisConnection(), // fresh connection
       defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -120,7 +90,12 @@ export function getAnalysisQueue(): Queue {
         removeOnFail: 50,
       },
     });
+
+    analysisQueue.on('error', (err) => {
+      console.error('[Queue] ❌ Queue error:', err.message);
+    });
   }
+
   return analysisQueue;
 }
 
@@ -139,10 +114,11 @@ export async function enqueueAnalysis(
       'analyze',
       { businessId, force },
       {
-        jobId: `analyze-${businessId}`, // Prevent duplicate pending jobs for the same business
+        jobId: `analyze-${businessId}`, // Prevents duplicate pending jobs
       }
     );
 
+    console.log(`[Queue] ✅ Enqueued job ${job.id} for business ${businessId}`);
     return job.id ?? null;
   } catch (err) {
     console.error('[Queue] ❌ Failed to enqueue business', businessId, err);
@@ -155,9 +131,9 @@ export async function enqueueBatchAnalysis(
   force = false
 ): Promise<number> {
   const businesses = await prisma.business.findMany({
-    where: { 
+    where: {
       userId,
-      ...(force ? {} : { lastAnalyzedAt: null }) // 🔥 Only analyze "remaining" (un-analyzed) unless forced
+      ...(force ? {} : { lastAnalyzedAt: null }), // Only un-analyzed unless forced
     },
     select: { id: true },
   });
@@ -168,16 +144,19 @@ export async function enqueueBatchAnalysis(
     if (queued) count++;
   }
 
+  console.log(`[Queue] 📊 Enqueued ${count}/${businesses.length} businesses for user ${userId}`);
   return count;
 }
 
-
 // ---------------------------------------------------------
-// Worker Setup
+// Worker
+// Gets its own fresh Redis connection
 // ---------------------------------------------------------
 
 export function startAnalysisWorker(concurrency = 3): Worker {
   if (workerInstance) return workerInstance;
+
+  console.log(`[Worker] 👷 Starting worker with concurrency: ${concurrency}`);
 
   workerInstance = new Worker(
     QUEUE_NAME,
@@ -198,12 +177,11 @@ export function startAnalysisWorker(concurrency = 3): Worker {
       return result;
     },
     {
-      connection: getRedisConnection(),
+      connection: createRedisConnection(), // fresh connection — THIS was the bug
       concurrency,
     }
   );
 
-  // Lifecycle Logging
   workerInstance.on('completed', (job) => {
     console.log(`[Worker] ✅ Job ${job.id} completed successfully`);
   });
@@ -216,7 +194,30 @@ export function startAnalysisWorker(concurrency = 3): Worker {
     console.error('[Worker] 🚨 Internal Error:', err);
   });
 
-  console.log(`[Worker] 👷 Started with concurrency: ${concurrency}`);
-
   return workerInstance;
+}
+
+// ---------------------------------------------------------
+// Graceful Shutdown
+// ---------------------------------------------------------
+
+export async function shutdownQueue(): Promise<void> {
+  console.log('[Shutdown] 🛑 Closing BullMQ connections...');
+
+  if (workerInstance) {
+    await workerInstance.close();
+    workerInstance = null;
+  }
+
+  if (analysisQueue) {
+    await analysisQueue.close();
+    analysisQueue = null;
+  }
+
+  if (healthCheckConnection) {
+    healthCheckConnection.disconnect();
+    healthCheckConnection = null;
+  }
+
+  console.log('[Shutdown] ✅ All connections closed');
 }
