@@ -204,6 +204,7 @@ exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   password: 'password',
+  role: 'role',
   createdAt: 'createdAt'
 };
 
@@ -247,6 +248,11 @@ exports.LeadStatus = exports.$Enums.LeadStatus = {
   NEGOTIATION: 'NEGOTIATION',
   WON: 'WON',
   LOST: 'LOST'
+};
+
+exports.UserRole = exports.$Enums.UserRole = {
+  USER: 'USER',
+  SUPERADMIN: 'SUPERADMIN'
 };
 
 exports.TimelineType = exports.$Enums.TimelineType = {

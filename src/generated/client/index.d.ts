@@ -43,7 +43,15 @@ export type Timeline = $Result.DefaultSelection<Prisma.$TimelinePayload>
  * Enums
  */
 export namespace $Enums {
-  export const BusinessStatus: {
+  export const UserRole: {
+  USER: 'USER',
+  SUPERADMIN: 'SUPERADMIN'
+};
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const BusinessStatus: {
   POTENTIAL: 'POTENTIAL',
   LEAD: 'LEAD',
   CUSTOMER: 'CUSTOMER',
@@ -79,6 +87,10 @@ export const TimelineType: {
 export type TimelineType = (typeof TimelineType)[keyof typeof TimelineType]
 
 }
+
+export type UserRole = $Enums.UserRole
+
+export const UserRole: typeof $Enums.UserRole
 
 export type BusinessStatus = $Enums.BusinessStatus
 
@@ -5568,6 +5580,7 @@ export namespace Prisma {
     id: number | null
     email: string | null
     password: string | null
+    role: $Enums.UserRole | null
     createdAt: Date | null
   }
 
@@ -5575,6 +5588,7 @@ export namespace Prisma {
     id: number | null
     email: string | null
     password: string | null
+    role: $Enums.UserRole | null
     createdAt: Date | null
   }
 
@@ -5582,6 +5596,7 @@ export namespace Prisma {
     id: number
     email: number
     password: number
+    role: number
     createdAt: number
     _all: number
   }
@@ -5599,6 +5614,7 @@ export namespace Prisma {
     id?: true
     email?: true
     password?: true
+    role?: true
     createdAt?: true
   }
 
@@ -5606,6 +5622,7 @@ export namespace Prisma {
     id?: true
     email?: true
     password?: true
+    role?: true
     createdAt?: true
   }
 
@@ -5613,6 +5630,7 @@ export namespace Prisma {
     id?: true
     email?: true
     password?: true
+    role?: true
     createdAt?: true
     _all?: true
   }
@@ -5707,6 +5725,7 @@ export namespace Prisma {
     id: number
     email: string
     password: string
+    role: $Enums.UserRole
     createdAt: Date
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
@@ -5733,6 +5752,7 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
     createdAt?: boolean
     businesses?: boolean | User$businessesArgs<ExtArgs>
     jobs?: boolean | User$jobsArgs<ExtArgs>
@@ -5745,6 +5765,7 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -5752,6 +5773,7 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -5759,10 +5781,11 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "role" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     businesses?: boolean | User$businessesArgs<ExtArgs>
     jobs?: boolean | User$jobsArgs<ExtArgs>
@@ -5785,6 +5808,7 @@ export namespace Prisma {
       id: number
       email: string
       password: string
+      role: $Enums.UserRole
       createdAt: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -6216,6 +6240,7 @@ export namespace Prisma {
     readonly id: FieldRef<"User", 'Int'>
     readonly email: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'UserRole'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
   }
     
@@ -7983,6 +8008,7 @@ export namespace Prisma {
     id: 'id',
     email: 'email',
     password: 'password',
+    role: 'role',
     createdAt: 'createdAt'
   };
 
@@ -8120,6 +8146,20 @@ export namespace Prisma {
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'UserRole'
+   */
+  export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
+    
+
+
+  /**
+   * Reference to a field of type 'UserRole[]'
+   */
+  export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
     
 
 
@@ -8610,6 +8650,7 @@ export namespace Prisma {
     id?: IntFilter<"User"> | number
     email?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
+    role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     createdAt?: DateTimeFilter<"User"> | Date | string
     businesses?: BusinessListRelationFilter
     jobs?: ScrapeJobListRelationFilter
@@ -8621,6 +8662,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
     createdAt?: SortOrder
     businesses?: BusinessOrderByRelationAggregateInput
     jobs?: ScrapeJobOrderByRelationAggregateInput
@@ -8635,6 +8677,7 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     password?: StringFilter<"User"> | string
+    role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     createdAt?: DateTimeFilter<"User"> | Date | string
     businesses?: BusinessListRelationFilter
     jobs?: ScrapeJobListRelationFilter
@@ -8646,6 +8689,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
     createdAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
@@ -8661,6 +8705,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"User"> | number
     email?: StringWithAggregatesFilter<"User"> | string
     password?: StringWithAggregatesFilter<"User"> | string
+    role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
@@ -9300,6 +9345,7 @@ export namespace Prisma {
   export type UserCreateInput = {
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
@@ -9311,6 +9357,7 @@ export namespace Prisma {
     id?: number
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
@@ -9321,6 +9368,7 @@ export namespace Prisma {
   export type UserUpdateInput = {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
@@ -9332,6 +9380,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
@@ -9343,12 +9392,14 @@ export namespace Prisma {
     id?: number
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
   }
 
   export type UserUpdateManyMutationInput = {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9356,6 +9407,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -10032,6 +10084,13 @@ export namespace Prisma {
     duplicates?: SortOrder
   }
 
+  export type EnumUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
   export type BusinessListRelationFilter = {
     every?: BusinessWhereInput
     some?: BusinessWhereInput
@@ -10056,6 +10115,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -10067,6 +10127,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -10074,11 +10135,22 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
     createdAt?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
     id?: SortOrder
+  }
+
+  export type EnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumUserRoleFilter<$PrismaModel>
   }
 
   export type EnumTimelineTypeFilter<$PrismaModel = never> = {
@@ -10409,6 +10481,10 @@ export namespace Prisma {
     connectOrCreate?: TimelineCreateOrConnectWithoutUserInput | TimelineCreateOrConnectWithoutUserInput[]
     createMany?: TimelineCreateManyUserInputEnvelope
     connect?: TimelineWhereUniqueInput | TimelineWhereUniqueInput[]
+  }
+
+  export type EnumUserRoleFieldUpdateOperationsInput = {
+    set?: $Enums.UserRole
   }
 
   export type BusinessUpdateManyWithoutUserNestedInput = {
@@ -10806,6 +10882,23 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type NestedEnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
   export type NestedEnumTimelineTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
     in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
@@ -10892,6 +10985,7 @@ export namespace Prisma {
   export type UserCreateWithoutBusinessesInput = {
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
@@ -10902,6 +10996,7 @@ export namespace Prisma {
     id?: number
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
@@ -10991,6 +11086,7 @@ export namespace Prisma {
   export type UserUpdateWithoutBusinessesInput = {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
@@ -11001,6 +11097,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11120,6 +11217,7 @@ export namespace Prisma {
   export type UserCreateWithoutReviewsInput = {
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
@@ -11130,6 +11228,7 @@ export namespace Prisma {
     id?: number
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
@@ -11271,6 +11370,7 @@ export namespace Prisma {
   export type UserUpdateWithoutReviewsInput = {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
@@ -11281,6 +11381,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
@@ -11290,6 +11391,7 @@ export namespace Prisma {
   export type UserCreateWithoutJobsInput = {
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
@@ -11300,6 +11402,7 @@ export namespace Prisma {
     id?: number
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
@@ -11325,6 +11428,7 @@ export namespace Prisma {
   export type UserUpdateWithoutJobsInput = {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
@@ -11335,6 +11439,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
@@ -11804,6 +11909,7 @@ export namespace Prisma {
   export type UserCreateWithoutTimelinesInput = {
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
@@ -11814,6 +11920,7 @@ export namespace Prisma {
     id?: number
     email: string
     password: string
+    role?: $Enums.UserRole
     createdAt?: Date | string
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
@@ -11955,6 +12062,7 @@ export namespace Prisma {
   export type UserUpdateWithoutTimelinesInput = {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
@@ -11965,6 +12073,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput

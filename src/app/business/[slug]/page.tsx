@@ -74,7 +74,7 @@ async function getBusiness(slug: string): Promise<Business | null> {
     const normalizedSlug = slug.toLowerCase().replace(/\s+/g, '-').replace(/-+/g, '-').trim();
 
     try {
-        let business = await (prisma as any).business.findUnique({
+        let business = await (prisma as any).business.findFirst({
             where: { slug: normalizedSlug },
             include: {
                 reviews: {
