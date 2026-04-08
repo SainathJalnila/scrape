@@ -127,9 +127,17 @@ async function recordStep(jobId: string, step: string, startTime: number, extra 
     const message = `[Protocol] ${step}: ${duration}s ${extra}`.trim();
     console.log(`[Job ${jobId}] ${message}`);
     
+    // Check if this is a review analysis job by looking for stepStatus field
+    const existingJob = await (prisma as any).scrapeJob.findUnique({
+        where: { id: jobId }
+    });
+    
+    // Use stepStatus field if it exists (review analysis job), otherwise use current
+    const updateField = existingJob && existingJob.stepStatus ? 'stepStatus' : 'current';
+    
     await (prisma as any).scrapeJob.update({
         where: { id: jobId },
-        data: { current: message },
+        data: { [updateField]: message },
     }).catch(() => {});
     
     return Date.now(); // return new start time for chaining

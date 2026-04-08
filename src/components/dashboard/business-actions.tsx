@@ -1,6 +1,6 @@
 'use client';
 
-import { Phone, MessageSquare, Zap, Loader2, Check } from "lucide-react";
+import { Phone, MessageSquare, Zap, Loader2, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
 import { cn } from "@/lib/utils";
@@ -22,6 +22,7 @@ interface BusinessContactActionsProps {
 
 export function BusinessContactActions({ businessId, businessName, phone, isLead, leadStatus, leadValue, priority, variant = 'default' }: BusinessContactActionsProps) {
     const [isConverting, setIsConverting] = useState(false);
+    const [isMarkingLost, setIsMarkingLost] = useState(false);
     const [showLeadModal, setShowLeadModal] = useState(false);
     const [leadData, setLeadData] = useState({
         leadStatus: leadStatus || 'NEW',
@@ -72,6 +73,37 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
             setIsConverting(false);
         }
     };
+
+    const markAsLost = async () => {
+        setIsMarkingLost(true);
+        try {
+            const res = await fetch('/api/businesses/update-status', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    businessId,
+                    leadStatus: 'LOST'
+                })
+            });
+            if (res.ok) {
+                // Log the activity
+                await logActivity('STATUS_UPDATE', 'SYSTEM', 'Lead marked as LOST');
+                // Dispatch event to update UI
+                window.dispatchEvent(new CustomEvent('lead-updated', { 
+                    detail: { 
+                        businessId, 
+                        leadStatus: 'LOST',
+                        leadValue: null,
+                        priority: priority || 'MEDIUM'
+                    }
+                }));
+            }
+        } catch (e) {
+            console.error('Mark as lost failed:', e);
+        } finally {
+            setIsMarkingLost(false);
+        }
+    };
     
     const normalizeWhatsAppPhone = (p: string): string => {
         return p.replace(/\D/g, '');
@@ -110,6 +142,21 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                 >
                     <Check className="h-3 w-3" />
                     Verified Lead: {leadStatus}
+                </Button>
+            )}
+
+            {isLead && (
+                <Button 
+                    variant="outline"
+                    onClick={markAsLost}
+                    disabled={isMarkingLost}
+                    className={cn(
+                        "bg-red-500/10 border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white font-bold uppercase tracking-widest flex items-center justify-center gap-3 transition-colors shadow-none",
+                        variant === 'compact' ? "w-full h-10 rounded-lg text-[10px] px-4" : "h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl text-[10px] tracking-[0.2em]"
+                    )}
+                >
+                    <X className={cn("h-3 w-3", isMarkingLost && "animate-pulse")} />
+                    {isMarkingLost ? 'Marking...' : 'Lost'}
                 </Button>
             )}
 

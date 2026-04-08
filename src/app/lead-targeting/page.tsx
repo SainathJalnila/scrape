@@ -5,7 +5,7 @@ import {
   Globe, Shield, FileText, Search, Zap, Star, AlertTriangle,
   TrendingUp, Target, MessageSquare, RefreshCw, ChevronDown,
   CheckCircle, XCircle, Clock, BarChart2, Filter, ArrowUpRight,
-  Users, Flame, MessageCircle, Phone, MoreVertical, History, User
+  Users, Flame, MessageCircle, Phone, MoreVertical, History, User, X
 } from 'lucide-react';
 import { format } from 'date-fns';
 import axios from 'axios';
@@ -225,6 +225,9 @@ export default function LeadTargetingPage() {
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const filtered = businesses.filter(b => {
+    // Exclude businesses with LOST lead status
+    if (b.leadStatus === 'LOST') return false;
+    
     if (search.trim()) {
       const q = search.toLowerCase();
       if (!(b.name.toLowerCase().includes(q) || (b.city ?? '').toLowerCase().includes(q) || (b.category ?? '').toLowerCase().includes(q))) return false;
@@ -240,6 +243,41 @@ export default function LeadTargetingPage() {
 
   const [batchProgress, setBatchProgress] = useState<{ current: number; total: number } | null>(null);
   const [stopBatch, setStopBatch] = useState(false);
+  const [markingLostIds, setMarkingLostIds] = useState<Set<number>>(new Set());
+
+  const handleMarkAsLost = async (businessId: number) => {
+    setMarkingLostIds(prev => new Set(prev).add(businessId));
+    try {
+      await axios.post('/api/businesses/update-status', {
+        businessId,
+        leadStatus: 'LOST'
+      });
+      
+      // Log the activity
+      await fetch('/api/timeline', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          businessId, 
+          type: 'STATUS_UPDATE', 
+          content: 'Lead marked as LOST', 
+          source: 'SYSTEM' 
+        }),
+        keepalive: true
+      });
+      
+      // Refresh the page to update the list
+     await fetchData();
+    } catch (err) {
+      console.error('Mark as lost failed:', err);
+    } finally {
+      setMarkingLostIds(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(businessId);
+        return newSet;
+      });
+    }
+  };
 
   const handleBatchAnalyze = async () => {
     if (batchLoading) {
@@ -550,6 +588,23 @@ export default function LeadTargetingPage() {
                         Site
                       </div>
                     )}
+
+                    
+                      <button
+                        onClick={() => handleMarkAsLost(biz.id)}
+                        disabled={markingLostIds.has(biz.id)}
+                        className={cn(
+                          "flex items-center gap-2 h-9 px-3 rounded-xl transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest",
+                          markingLostIds.has(biz.id)
+                            ? "bg-zinc-800/10 border border-zinc-800/50 text-zinc-700 cursor-not-allowed"
+                            : "bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white"
+                        )}
+                        title="Mark as Lost"
+                      >
+                        <X className={cn("h-3.5 w-3.5", markingLostIds.has(biz.id) && "animate-pulse")} />
+                        {markingLostIds.has(biz.id) ? 'Lost...' : 'Lost'}
+                      </button>
+                    
                   </div>
 
                   <div className="hidden lg:flex" onClick={e => e.stopPropagation()}>
