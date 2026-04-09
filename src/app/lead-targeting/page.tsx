@@ -99,16 +99,28 @@ function PriorityBadge({ priority }: { priority: string | null }) {
   );
 }
 
-function WebsiteStatusIcon({ status, website }: { status: string | null, website: string | null }) {
+function WebsiteStatusIcon({ status, website, businessId, businessName, onWebsiteClick }: { 
+  status: string | null; 
+  website: string | null; 
+  businessId: number;
+  businessName: string;
+  onWebsiteClick: (businessId: number, businessName: string, website: string) => void;
+}) {
   const isInstagram = website?.toLowerCase().includes('instagram.com');
   const isExpired = website?.toLowerCase().includes('expired');
   
-  if (isInstagram) return <AlertTriangle className="h-4 w-4 text-rose-500 animate-pulse" />;
-  if (isExpired) return <AlertTriangle className="h-4 w-4 text-zinc-500" />;
-  if (!status) return <XCircle className="h-4 w-4 text-zinc-600" />;
+  const handleClick = () => {
+    if (website) {
+      onWebsiteClick(businessId, businessName, website);
+    }
+  };
+  
+  if (isInstagram) return <AlertTriangle className="h-4 w-4 text-rose-500 animate-pulse cursor-pointer" onClick={handleClick} />;
+  if (isExpired) return <AlertTriangle className="h-4 w-4 text-zinc-500 cursor-pointer" onClick={handleClick} />;
+  if (!status) return <XCircle className="h-4 w-4 text-zinc-600 cursor-pointer" onClick={handleClick} />;
   return status === 'ACTIVE'
-    ? <CheckCircle className="h-4 w-4 text-emerald-400" />
-    : <XCircle className="h-4 w-4 text-red-500" />;
+    ? <CheckCircle className="h-4 w-4 text-emerald-400 cursor-pointer" onClick={handleClick} />
+    : <XCircle className="h-4 w-4 text-red-500 cursor-pointer" onClick={handleClick} />;
 }
 
 function AnalyzeButton({
@@ -162,6 +174,8 @@ export default function LeadTargetingPage() {
   const [session, setSession] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
   const [timelineBusinessId, setTimelineBusinessId] = useState<number | null>(null);
+  const [latestTimeline, setLatestTimeline] = useState<any[]>([]);
+  const [latestTimelineLoading, setLatestTimelineLoading] = useState(false);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -183,6 +197,76 @@ export default function LeadTargetingPage() {
     setLoading(false);
   }, [jobIdFilter, userFilter]);
 
+  const fetchLatestTimeline = useCallback(async () => {
+    setLatestTimelineLoading(true);
+    try {
+      const params = new URLSearchParams({
+        limit: '20',
+        order: 'desc',
+      });
+      if (userFilter) params.append('userId', userFilter);
+      
+      const res = await axios.get<{ timelines: any[] }>(`/api/timelines/latest?${params.toString()}`);
+      setLatestTimeline(res.data.timelines || []);
+    } catch (error) {
+      console.error('Failed to fetch latest timeline:', error);
+      setLatestTimeline([]);
+    }
+    setLatestTimelineLoading(false);
+  }, [userFilter]);
+
+  const getTimelineIcon = (type: string) => {
+    const icons: Record<string, React.ReactNode> = {
+      CALL: <Phone className="h-4 w-4 text-blue-400" />,
+      WHATSAPP: <MessageCircle className="h-4 w-4 text-green-400" />,
+      EMAIL: <MessageSquare className="h-4 w-4 text-amber-400" />,
+      SITE_VISIT: <Globe className="h-4 w-4 text-purple-400" />,
+      NOTE: <FileText className="h-4 w-4 text-zinc-400" />,
+      CUSTOM: <History className="h-4 w-4 text-rose-400" />,
+      LEAD_CONVERSION: <Target className="h-4 w-4 text-emerald-400" />,
+    };
+    return icons[type] || <History className="h-4 w-4 text-zinc-400" />;
+  };
+
+  const getTimelineTypeColor = (type: string, content: string) => {
+    if (type === 'LEAD_CONVERSION') {
+      if (content.includes('WON')) return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+      if (content.includes('LOST')) return 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+      return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+    }
+    
+    const colors: Record<string, string> = {
+      CALL: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+      WHATSAPP: 'bg-green-500/20 text-green-400 border-green-500/30',
+      EMAIL: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+      SITE_VISIT: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+      NOTE: 'bg-zinc-500/20 text-zinc-400 border-zinc-500/30',
+      CUSTOM: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
+    };
+    return colors[type] || 'bg-zinc-500/20 text-zinc-400 border-zinc-500/30';
+  };
+
+  const getLatestEventForBusiness = (businessId: number) => {
+    const businessEvents = latestTimeline.filter(event => event.businessId === businessId);
+    return businessEvents.length > 0 ? businessEvents[0] : null;
+  };
+
+  const recordWebsiteVisit = async (businessId: number, businessName: string, website: string) => {
+    try {
+      await axios.post('/api/timeline', {
+        businessId,
+        type: 'SITE_VISIT',
+        content: `Visited website: ${website}`,
+        source: 'LEAD_TARGETING_PAGE'
+      });
+      
+      // Refresh latest timeline to show the new event
+      fetchLatestTimeline();
+    } catch (error) {
+      console.error('Failed to record website visit:', error);
+    }
+  };
+
   useEffect(() => {
     const fetchSession = async () => {
       try {
@@ -199,28 +283,40 @@ export default function LeadTargetingPage() {
     };
 
     fetchSession();
+    fetchData();
+    fetchLatestTimeline();
+  }, [fetchData, fetchLatestTimeline]);
 
-    const handleLeadUpdated = (event: Event) => {
-      const customEvent = event as CustomEvent;
-      const { businessId, leadStatus, leadValue, priority } = customEvent.detail;
-      
-      setBusinesses(prev => prev.map((b: BIBusiness) => {
-        if (b.id === businessId) {
-          return {
-            ...b,
-            status: 'LEAD',
-            leadStatus,
-            leadValue,
-            priority
-          };
-        }
-        return b;
-      }));
+  useEffect(() => {
+    fetchLatestTimeline();
+  }, [fetchLatestTimeline]);
+
+  const handleLeadUpdated = (leadStatus: string, leadValue: number, priority: string) => {
+    return (b: BIBusiness) => {
+      if (b.id === timelineBusinessId) {
+        return {
+          ...b,
+          status: 'LEAD',
+          leadStatus,
+          leadValue,
+          priority
+        };
+      }
+      return b;
     };
+  };
 
-    window.addEventListener('lead-updated', handleLeadUpdated);
-    return () => window.removeEventListener('lead-updated', handleLeadUpdated);
-  }, []);
+  useEffect(() => {
+    const handleLeadUpdateEvent = (event: any) => {
+      const { leadStatus, leadValue, priority } = event.detail;
+      setBusinesses(prev => prev.map(b => 
+        b.id === timelineBusinessId ? { ...b, status: 'LEAD', leadStatus, leadValue, priority } : b
+      ));
+    };
+    
+    window.addEventListener('lead-updated', handleLeadUpdateEvent);
+    return () => window.removeEventListener('lead-updated', handleLeadUpdateEvent);
+  }, [timelineBusinessId]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -498,6 +594,32 @@ export default function LeadTargetingPage() {
                         <span className="text-sm font-bold text-white truncate uppercase tracking-tight italic">
                           {biz.name}
                         </span>
+                        {/* Timeline Badge */}
+                        {(() => {
+                          const latestEvent = getLatestEventForBusiness(biz.id);
+                          if (latestEvent) {
+                            const getBadgeContent = () => {
+                              if (latestEvent.type === 'LEAD_CONVERSION') {
+                                if (latestEvent.content.includes('WON')) return 'WON';
+                                if (latestEvent.content.includes('LOST')) return 'LOST';
+                                return 'LEAD';
+                              }
+                              if (latestEvent.type === 'CALL') return `CALL: ${latestEvent.content}`;
+                              if (latestEvent.type === 'SITE_VISIT') return 'VISITED';
+                              return `${latestEvent.type}: ${latestEvent.content}`;
+                            };
+                            
+                            return (
+                              <span className={cn(
+                                "text-[8px] px-1.5 py-0.5 rounded border font-medium shrink-0 max-w-[120px] truncate",
+                                getTimelineTypeColor(latestEvent.type, latestEvent.content)
+                              )}>
+                                {getBadgeContent()}
+                              </span>
+                            );
+                          }
+                          return null;
+                        })()}
                       </div>
                       <span className="text-[10px] text-zinc-500 font-semibold truncate lowercase italic">
                         {biz.category || 'Untracked Segment'}
@@ -512,7 +634,16 @@ export default function LeadTargetingPage() {
                         </a>
                       )}
                       {biz.website && (
-                        <a href={biz.website.startsWith('http') ? biz.website : `https://${biz.website}`} target="_blank" className="p-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400">
+                        <a 
+                          href={biz.website.startsWith('http') ? biz.website : `https://${biz.website}`} 
+                          target="_blank" 
+                          className="p-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            recordWebsiteVisit(biz.id, biz.name, biz.website!);
+                            window.open(biz.website!.startsWith('http') ? biz.website! : `https://${biz.website!}`, '_blank');
+                          }}
+                        >
                           <Globe className="h-3.5 w-3.5" />
                         </a>
                       )}
@@ -525,7 +656,13 @@ export default function LeadTargetingPage() {
                   <div className="hidden lg:flex"><ScoreBadge score={biz.businessScore} /></div>
                   <div className="hidden lg:flex"><ScoreBadge score={biz.seoScore} size="sm" /></div>
                   <div className="hidden lg:flex items-center gap-2">
-                    <WebsiteStatusIcon status={biz.websiteStatus} website={biz.website} />
+                    <WebsiteStatusIcon 
+                      status={biz.websiteStatus} 
+                      website={biz.website} 
+                      businessId={biz.id}
+                      businessName={biz.name}
+                      onWebsiteClick={recordWebsiteVisit}
+                    />
                     <span className="text-xs font-semibold text-zinc-400 truncate max-w-[80px]">{biz.websiteStatus ?? 'Not checked'}</span>
                   </div>
                   <div className="hidden lg:block"><PriorityBadge priority={biz.priority} /></div>
@@ -573,15 +710,17 @@ export default function LeadTargetingPage() {
                     </DropdownMenu>
 
                     {biz.website ? (
-                      <a 
-                        href={biz.website.startsWith('http') ? biz.website : `https://${biz.website}`}
-                        target="_blank"
+                      <button
+                        onClick={() => {
+                          recordWebsiteVisit(biz.id, biz.name, biz.website!);
+                          window.open(biz.website!.startsWith('http') ? biz.website! : `https://${biz.website!}`, '_blank');
+                        }}
                         className="flex items-center gap-2 h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-sm text-[10px] font-bold uppercase tracking-widest"
                         title="Visit Website"
                       >
                         <Globe className="h-3.5 w-3.5" />
                         Site
-                      </a>
+                      </button>
                     ) : (
                       <div className="flex items-center gap-2 h-9 px-3 rounded-xl bg-zinc-800/10 border border-zinc-800/50 text-zinc-700 cursor-not-allowed text-[10px] font-bold uppercase tracking-widest">
                         <Globe className="h-3.5 w-3.5 opacity-20" />
@@ -770,6 +909,69 @@ export default function LeadTargetingPage() {
       >
         {timelineBusinessId && <BusinessTimeline businessId={timelineBusinessId} />}
       </Modal>
+      
+      {/* Latest Timeline Section */}
+      <div className="mt-8">
+        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <History className="h-5 w-5 text-amber-500" />
+              <h3 className="text-lg font-bold text-white">Latest Timeline Activities</h3>
+              <span className="text-xs text-zinc-500 uppercase tracking-widest">Recent Events</span>
+            </div>
+            <button
+              onClick={() => fetchLatestTimeline()}
+              className="flex items-center gap-2 px-3 py-1.5 bg-zinc-800 border border-zinc-700 rounded-lg text-xs text-zinc-400 hover:text-white hover:border-zinc-600 transition-all"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Refresh
+            </button>
+          </div>
+          
+          {latestTimelineLoading ? (
+            <div className="flex items-center justify-center py-8 text-zinc-500 text-sm">
+              <RefreshCw className="h-4 w-4 animate-spin mr-2" />
+              Loading latest timeline...
+            </div>
+          ) : latestTimeline.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-8 text-zinc-600 gap-3">
+              <History className="h-6 w-6" />
+              <p className="text-sm font-bold uppercase tracking-widest">No recent timeline activities</p>
+              <p className="text-xs text-zinc-500">Timeline events will appear here when businesses are processed</p>
+            </div>
+          ) : (
+            <div className="space-y-3 max-h-96 overflow-y-auto">
+              {latestTimeline.map((event, index) => (
+                <div key={index} className="flex items-start gap-3 p-3 bg-zinc-800/50 border border-zinc-700 rounded-lg">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center">
+                    {getTimelineIcon(event.type)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <h4 className="text-sm font-bold text-white truncate">{event.businessName}</h4>
+                      <span className="text-xs text-zinc-500 whitespace-nowrap">
+                        {format(new Date(event.createdAt), 'MMM dd, HH:mm')}
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400 mb-1">{event.content}</p>
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className={cn(
+                        "px-2 py-0.5 rounded border font-medium",
+                        getTimelineTypeColor(event.type, event.content)
+                      )}>
+                        {event.type}
+                      </span>
+                      {event.source && (
+                        <span className="text-zinc-500">Source: {event.source}</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </DashboardLayout>
   );
 }
