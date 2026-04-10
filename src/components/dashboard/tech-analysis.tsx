@@ -1,12 +1,19 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import {
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuTrigger 
+} from '@/components/ui/dropdown-menu';
+import { 
   Globe, Shield, ShieldCheck, ShieldAlert, Server, Layers, Code2,
   BarChart2, ShoppingCart, CreditCard, Lock, Mail, Type, Zap,
   Smartphone, Activity, FileText, CheckCircle2, XCircle,
   RefreshCw, AlertTriangle, Tag, Cpu, ExternalLink, Search,
-  Database, Cloud, TrendingUp, MonitorSmartphone
+  Database, Cloud, TrendingUp, MonitorSmartphone, Download,
+  FileCode, FileJson, FileText as FileTextIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -223,6 +230,156 @@ export function TechAnalysis({ url, businessName, autoLoad = false, className }:
     }
   };
 
+  const downloadReport = () => {
+    if (!data) return;
+    const reportData = {
+      ...data,
+      exportedAt: new Date().toISOString(),
+      reportSource: 'Extractly Tech Scanner'
+    };
+    const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `tech-report-${data.domain.replace(/\./g, '-')}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadReportAsWord = () => {
+    if (!data) return;
+    
+    const content = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>Tech Intelligence Report - ${data.domain}</title>
+      <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        h1 { color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 10px; }
+        h2 { color: #1e3a8a; margin-top: 30px; border-bottom: 1px solid #ddd; }
+        .grid { display: block; margin: 20px 0; }
+        .metric { font-weight: bold; color: #444; }
+        .value { color: #111; margin-bottom: 5px; }
+        .tag { background: #f3f4f6; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 5px; border: 1px solid #e5e7eb; }
+      </style>
+      </head>
+      <body>
+        <h1>Technical Intelligence Report: ${data.domain}</h1>
+        <p><strong>URL:</strong> ${data.url}</p>
+        <p><strong>Generated On:</strong> ${new Date().toLocaleString()}</p>
+        <p><strong>Confidence:</strong> ${data.confidence}%</p>
+        <p><strong>Performance Grade:</strong> ${data.performance.grade}</p>
+
+        <h2>1. Technology Stack</h2>
+        <p><strong>CMS/Platform:</strong> ${data.cms || 'None detected'}</p>
+        <p><strong>Server:</strong> ${data.server || 'None detected'}</p>
+        <p><strong>Frontend Frameworks:</strong> ${data.categories.frameworks.join(', ') || 'None'}</p>
+        <p><strong>Analytics:</strong> ${data.categories.analytics.join(', ') || 'None'}</p>
+        <p><strong>eCommerce:</strong> ${data.categories.ecommerce.join(', ') || 'None'}</p>
+
+        <h2>2. SEO & Presence</h2>
+        <p><strong>Page Title:</strong> ${data.seo.title || 'N/A'}</p>
+        <p><strong>Meta Description:</strong> ${data.seo.description || 'N/A'}</p>
+        <p><strong>Social Card Support:</strong> ${data.seo.hasOpenGraph ? 'Yes' : 'No'}</p>
+        
+        <h2>3. Brand & Authorship</h2>
+        <p><strong>Copyright notice:</strong> ${data.metadata?.copyright || 'None'}</p>
+        <p><strong>Developer:</strong> ${data.metadata?.developer || 'None'}</p>
+
+        <h2>4. External Connections</h2>
+        <ul>
+          ${data.metadata?.externalLinks?.map((l: string) => `<li>${l}</li>`).join('') || '<li>None detected</li>'}
+        </ul>
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `tech-report-${data.domain.slice(0, 15)}.doc`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadReportAsPdf = () => {
+    // For PDF, we'll use window.print with a hidden report element
+    // This is the most reliable client-side way without adding 500kb jspdf library
+    const printWindow = window.open('', '_blank');
+    if (!printWindow || !data) return;
+
+    const html = `
+      <html>
+        <head>
+          <title>Tech Intelligence Report - ${data.domain}</title>
+          <style>
+            body { font-family: system-ui, -apple-system, sans-serif; padding: 40px; color: #111; max-width: 800px; margin: 0 auto; }
+            .header { border-bottom: 4px solid #3b82f6; padding-bottom: 20px; margin-bottom: 30px; }
+            h1 { margin: 0; color: #1e3a8a; text-transform: uppercase; letter-spacing: -0.025em; }
+            .meta { display: flex; justify-content: space-between; font-size: 12px; color: #666; margin-top: 10px; }
+            h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: #3b82f6; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; margin-top: 40px; }
+            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+            .card { padding: 15px; border: 1px solid #f3f4f6; border-radius: 8px; }
+            .label { font-size: 10px; color: #9ca3af; font-weight: bold; text-transform: uppercase; }
+            .val { font-size: 14px; font-weight: 600; margin-top: 4px; }
+            .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+            .tag { font-size: 11px; background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; padding: 2px 8px; rounded: 4px; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>Intelligence Report</h1>
+            <div class="meta">
+              <span>Domain: ${data.domain}</span>
+              <span>Generated: ${new Date().toLocaleDateString()}</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="label">Primary Infrastructure</div>
+              <div class="val">${data.cms || 'None'} / ${data.server || 'None'}</div>
+            </div>
+            <div class="card">
+              <div class="label">Market Presence</div>
+              <div class="val">Confidence: ${data.confidence}% • Signals: ${data.signalCount}</div>
+            </div>
+          </div>
+
+          <h2>Technology Components</h2>
+          <div class="tags">
+            ${[...data.categories.frameworks, ...data.categories.libraries, ...data.cms ? [data.cms] : []].map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+
+          <h2>Analytics & Marketing</h2>
+          <div class="tags">
+            ${[...data.categories.analytics, ...data.categories.advertising].map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+
+          <h2>Digital Footprint</h2>
+          <p><strong>Copyright:</strong> ${data.metadata?.copyright || 'Not detected'}</p>
+          <p><strong>Verified Developer:</strong> ${data.metadata?.developer || 'Not detected'}</p>
+
+          <h2>Asset Connections</h2>
+          <div style="font-size: 12px; color: #444;">
+            ${data.metadata?.externalLinks?.map((l: string) => `<div style="margin-bottom: 4px;">• ${l}</div>`).join('') || 'No external networking links found.'}
+          </div>
+          
+          <script>
+            window.onload = () => { window.print(); window.close(); }
+          </script>
+        </body>
+      </html>
+    `;
+
+    printWindow.document.write(html);
+    printWindow.document.close();
+  };
+
   useEffect(() => {
     if (autoLoad) {
       runAnalysis();
@@ -329,6 +486,33 @@ export function TechAnalysis({ url, businessName, autoLoad = false, className }:
             <StatusBadge status={data.status} ssl={data.ssl} />
           </div>
           <div className="flex items-center gap-3 shrink-0">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className="flex flex-col items-center gap-1 group"
+                  title="Export Intel Report"
+                >
+                  <div className="h-8 w-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                    <Download className="h-4 w-4" />
+                  </div>
+                  <span className="text-[8px] font-bold text-zinc-500 uppercase tracking-tighter">Export</span>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 bg-zinc-900 border-zinc-800 text-zinc-300">
+                <DropdownMenuItem onClick={downloadReportAsPdf} className="flex items-center gap-2 cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800">
+                  <FileTextIcon className="h-4 w-4 text-rose-400" />
+                  <span>Download PDF Report</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={downloadReportAsWord} className="flex items-center gap-2 cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800">
+                  <FileCode className="h-4 w-4 text-blue-400" />
+                  <span>Download Word File</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={downloadReport} className="flex items-center gap-2 cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800">
+                  <FileJson className="h-4 w-4 text-amber-400" />
+                  <span>Export raw JSON</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <div className="text-center">
               <span className="text-[9px] font-bold text-zinc-600 uppercase tracking-widest block">Signals</span>
               <span className="text-xl font-black text-white tabular-nums">{data.signalCount}</span>
