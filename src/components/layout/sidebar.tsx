@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  LayoutDashboard, 
-  Search, 
-  Database, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Search,
+  Database,
+  Settings,
   HelpCircle,
   Menu,
   ChevronLeft,
@@ -14,7 +14,9 @@ import {
   X,
   Activity,
   PhoneCall,
-  Target
+  Target,
+  History,
+  Cpu
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/context/sidebar-context';
@@ -25,15 +27,15 @@ export function Sidebar() {
 
   return (
     <>
-      <div 
+      <div
         className={cn(
-          "fixed inset-0 z-40 bg-zinc-950/80 backdrop-blur-sm md:hidden transition-opacity duration-300", 
+          "fixed inset-0 z-40 bg-zinc-950/80 backdrop-blur-sm md:hidden transition-opacity duration-300",
           isMobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        )} 
-        onClick={() => setIsMobileOpen(false)} 
+        )}
+        onClick={() => setIsMobileOpen(false)}
       />
-      
-      <aside 
+
+      <aside
         className={cn(
           "absolute inset-y-0 left-0 z-50 transform md:relative md:translate-x-0 h-screen border-r border-zinc-200 bg-white transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-950",
           isCollapsed && !isMobileOpen ? "w-16" : "w-64",
@@ -51,7 +53,7 @@ export function Sidebar() {
               </span>
             )}
           </Link>
-          <button 
+          <button
             className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900"
             onClick={() => setIsMobileOpen(false)}
           >
@@ -65,8 +67,10 @@ export function Sidebar() {
             { label: 'Extractors', icon: Search, href: '/extractors' },
             { label: 'Intelligence Hub', icon: Database, href: '/business' },
             { label: 'Lead Targeting', icon: Target, href: '/lead-targeting' },
+            { label: 'Tech Scanner', icon: Cpu, href: '/tech-scanner' },
             { label: 'Lead Pipeline', icon: Activity, href: '/pipeline' },
             { label: 'Upcoming Follow-ups', icon: PhoneCall, href: '/follow-ups' },
+            { label: 'Timeline', icon: History, href: '/timeline' },
             { label: 'Data Center', icon: Briefcase, href: '/data-center' },
             { label: 'Settings', icon: Settings, href: '/settings' },
           ].map((item) => {
@@ -79,8 +83,8 @@ export function Sidebar() {
                 className={cn(
                   "group flex items-center rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200",
                   isCollapsed && !isMobileOpen ? "justify-center" : "justify-start",
-                  isActive 
-                    ? "bg-primary text-primary-foreground font-bold shadow-lg" 
+                  isActive
+                    ? "bg-primary text-primary-foreground font-bold shadow-lg"
                     : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50 font-semibold"
                 )}
               >

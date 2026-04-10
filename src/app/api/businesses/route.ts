@@ -75,6 +75,30 @@ export async function GET(request: NextRequest) {
             })
         ]);
 
+        // Fetch latest timeline events for all businesses
+        const businessIds = businesses.map(b => b.id);
+        const latestTimelineEvents = businessIds.length > 0 ? await (prisma as any).timeline.findMany({
+            where: {
+                businessId: { in: businessIds },
+                ...(where.userId ? { userId: where.userId } : {}),
+            },
+            orderBy: { createdAt: 'desc' },
+        }) : [];
+
+        // Group timeline events by business and get the latest for each
+        const latestTimelineByBusiness = new Map();
+        latestTimelineEvents.forEach((event: any) => {
+            if (!latestTimelineByBusiness.has(event.businessId)) {
+                latestTimelineByBusiness.set(event.businessId, event);
+            }
+        });
+
+        // Attach latest timeline to businesses
+        const businessesWithTimeline = businesses.map((business: any) => ({
+            ...business,
+            latestTimeline: latestTimelineByBusiness.get(business.id) || null
+        }));
+
         // Count businesses per job
         const jobCounts = await prisma.business.groupBy({
             by: ['jobId'],
@@ -97,7 +121,7 @@ export async function GET(request: NextRequest) {
         const sources = sourceData.map(s => s.source).filter(Boolean);
 
         return NextResponse.json({
-            businesses,
+            businesses: businessesWithTimeline,
             meta: {
                 total,
                 page,

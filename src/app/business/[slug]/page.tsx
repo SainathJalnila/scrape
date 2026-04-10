@@ -174,6 +174,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { BusinessTimeline } from '@/components/dashboard/business-timeline';
 import { BusinessContactActions, BusinessSmallContact } from '@/components/dashboard/business-actions';
+import { TechAnalysisEmbed } from '@/components/dashboard/tech-analysis';
 
 export default async function BusinessProfilePage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -326,6 +327,13 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                         </div>
                     </div>
                 </Card>
+
+                {/* Tech Analysis Section */}
+                {websiteHref && (
+                    <div className="mt-8">
+                        <TechAnalysisEmbed url={websiteHref} businessName={biz.name} />
+                    </div>
+                )}
 
                 {/* Photo Gallery Section */}
                 {(biz as any).images?.length > 0 && (
