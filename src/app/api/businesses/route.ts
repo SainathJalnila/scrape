@@ -38,11 +38,18 @@ export async function GET(request: NextRequest) {
         if (jobId) where.jobId = jobId;
         if (status) where.status = status;
         if (search) {
-            where.OR = [
+            const orConditions: any[] = [
                 { name: { contains: search, mode: 'insensitive' } },
                 { city: { contains: search, mode: 'insensitive' } },
                 { address: { contains: search, mode: 'insensitive' } },
             ];
+
+            const numSearch = Number(search);
+            if (!isNaN(numSearch) && numSearch > 0) {
+                orConditions.push({ id: numSearch });
+            }
+
+            where.OR = orConditions;
         }
 
         const [businesses, total, jobs, categoryData, locationData, sourceData] = await Promise.all([

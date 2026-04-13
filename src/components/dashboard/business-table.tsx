@@ -330,12 +330,15 @@ export function BusinessTable() {
       header: "Enterprise",
       cell: ({ row }) => (
         <div className="space-y-0.5 max-w-[200px]">
-          <Link
-            href={`/business/${row.original.slug}`}
-            className="text-[11px] md:text-[13px] font-black text-foreground hover:text-primary transition-colors block leading-tight truncate uppercase tracking-tight italic"
-          >
-            {row.original.name}
-          </Link>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[9px] font-mono text-zinc-500 dark:text-zinc-500 font-bold shrink-0">#{row.original.id}</span>
+            <Link
+              href={`/business/${row.original.slug}`}
+              className="text-[11px] md:text-[13px] font-black text-foreground hover:text-primary transition-colors block leading-tight truncate uppercase tracking-tight italic"
+            >
+              {row.original.name}
+            </Link>
+          </div>
           {row.original.rating && (
             <div className="flex items-center gap-1 text-[9px] font-semibold text-amber-500 italic">
               ★ {row.original.rating.toFixed(1)}

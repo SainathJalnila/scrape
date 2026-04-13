@@ -246,7 +246,7 @@ export default function LeadTargetingPage() {
 
     if (search.trim()) {
       const q = search.toLowerCase();
-      if (!(b.name.toLowerCase().includes(q) || (b.city ?? '').toLowerCase().includes(q) || (b.category ?? '').toLowerCase().includes(q))) return false;
+      if (!(b.name.toLowerCase().includes(q) || (b.city ?? '').toLowerCase().includes(q) || (b.category ?? '').toLowerCase().includes(q) || b.id.toString().includes(q))) return false;
     }
     if (filter === 'all') return true;
     if (filter === 'hot_leads') return b.isHotLead;
@@ -511,6 +511,7 @@ export default function LeadTargetingPage() {
                     <div className="flex flex-col min-w-0 flex-1">
                       <div className="flex items-center gap-2 overflow-hidden">
                         {biz.isHotLead && <Flame className="h-3 w-3 text-rose-500 shrink-0" />}
+                        <span className="text-[10px] font-mono text-zinc-500 font-bold shrink-0">#{biz.id}</span>
                         <span className="text-sm font-bold text-white truncate uppercase tracking-tight italic">
                           {biz.name}
                         </span>
