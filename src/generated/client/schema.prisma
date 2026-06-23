@@ -67,6 +67,13 @@ model Business {
   screenshotTablet  String?
   screenshotMobile  String?
 
+  // Autosender fields
+  businessType  String? // e.g. restaurant, hotel, ecommerce
+  demoUrl       String? // demo URL of our AI product to pitch
+  messageSent   Boolean         @default(false)
+  lastMessageAt DateTime?
+  autoLogs      AutosenderLog[]
+
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
   @@unique([userId, fingerprint])
@@ -124,15 +131,17 @@ enum UserRole {
 }
 
 model User {
-  id         Int              @id @default(autoincrement())
-  email      String           @unique
-  password   String
-  role       UserRole         @default(USER)
-  createdAt  DateTime         @default(now())
-  businesses Business[]
-  jobs       ScrapeJob[]
-  reviews    BusinessReview[]
-  timelines  Timeline[]
+  id               Int               @id @default(autoincrement())
+  email            String            @unique
+  password         String
+  role             UserRole          @default(USER)
+  createdAt        DateTime          @default(now())
+  businesses       Business[]
+  jobs             ScrapeJob[]
+  reviews          BusinessReview[]
+  timelines        Timeline[]
+  autoLogs         AutosenderLog[]
+  autosenderConfig AutosenderConfig?
 }
 
 enum BusinessStatus {
@@ -176,4 +185,36 @@ model Timeline {
 
   @@index([businessId])
   @@index([userId])
+}
+
+model AutosenderConfig {
+  id              Int      @id @default(autoincrement())
+  userId          Int      @unique
+  channelId       String   @default("48303")
+  apiToken        String   @default("76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e")
+  messageTemplate String?  @db.Text
+  businessType    String?
+  demoUrl         String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AutosenderLog {
+  id         Int      @id @default(autoincrement())
+  businessId Int
+  userId     Int
+  phone      String
+  message    String   @db.Text
+  status     String
+  error      String?
+  createdAt  DateTime @default(now())
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
 }

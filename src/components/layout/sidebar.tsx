@@ -17,7 +17,9 @@ import {
   Target,
   History,
   Cpu,
-  BarChart3
+  BarChart3,
+  MessageSquare,
+  Zap
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/context/sidebar-context';
@@ -71,6 +73,7 @@ export function Sidebar() {
             { label: 'Tech Scanner', icon: Cpu, href: '/tech-scanner' },
             { label: 'SEO Intelligence', icon: BarChart3, href: '/seo-report' },
             { label: 'Lead Pipeline', icon: Activity, href: '/pipeline' },
+            { label: 'AutoSender', icon: Zap, href: '/autosender' },
             { label: 'Upcoming Follow-ups', icon: PhoneCall, href: '/follow-ups' },
             { label: 'Timeline', icon: History, href: '/timeline' },
             { label: 'Data Center', icon: Briefcase, href: '/data-center' },

@@ -24,6 +24,10 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
     const [isConverting, setIsConverting] = useState(false);
     const [isMarkingLost, setIsMarkingLost] = useState(false);
     const [showLeadModal, setShowLeadModal] = useState(false);
+    const [showQuickSendModal, setShowQuickSendModal] = useState(false);
+    const [qsMessage, setQsMessage] = useState('');
+    const [qsLoading, setQsLoading] = useState(false);
+    const [qsSending, setQsSending] = useState(false);
     const [leadData, setLeadData] = useState({
         leadStatus: leadStatus || 'NEW',
         leadValue: leadValue?.toString() || '',
@@ -115,6 +119,58 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
         return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
     };
 
+    const handleOpenQuickSend = async () => {
+        setShowQuickSendModal(true);
+        setQsLoading(true);
+        try {
+            // First fetch the user's config to get the template
+            const configRes = await fetch('/api/autosender/config');
+            const configData = await configRes.json();
+            const template = configData.config?.messageTemplate || '';
+
+            const res = await fetch('/api/autosender/preview', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ businessId, template }),
+            });
+            const data = await res.json();
+            if (data.success) {
+                setQsMessage(data.message);
+            } else {
+                setQsMessage(`Error: ${data.error}`);
+            }
+        } catch (e: any) {
+            setQsMessage(`Error: ${e.message}`);
+        } finally {
+            setQsLoading(false);
+        }
+    };
+
+    const handleQuickSend = async () => {
+        if (!qsMessage) return;
+        setQsSending(true);
+        try {
+            const res = await fetch('/api/autosender/send-custom', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ businessId, message: qsMessage }),
+            });
+            const data = await res.json();
+            if (data.success) {
+                setShowQuickSendModal(false);
+                setQsMessage('');
+                alert('WhatsApp message sent successfully via AutoSender!');
+                window.dispatchEvent(new CustomEvent('timeline-updated'));
+            } else {
+                alert(`Failed to send: ${data.error}`);
+            }
+        } catch (e: any) {
+            alert(`Error: ${e.message}`);
+        } finally {
+            setQsSending(false);
+        }
+    };
+
     return (
         <div className={cn("flex w-full lg:w-auto gap-3 shrink-0", variant === 'compact' ? "flex-col" : "flex-col sm:flex-row")}>
             {!isLead && (
@@ -162,6 +218,16 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
 
             {phone && (
                 <div className={cn("flex gap-2", variant === 'compact' ? "flex-col mt-2 w-full" : "flex-col sm:flex-row")}>
+                    <Button 
+                        onClick={handleOpenQuickSend}
+                        className={cn(
+                            "w-full bg-blue-600 text-white hover:bg-blue-700 font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md border-0 transition-colors",
+                            variant === 'compact' ? "h-10 rounded-lg text-[10px]" : "h-12 md:h-14 px-4 rounded-xl md:rounded-2xl text-xs"
+                        )}
+                        title="AI Quick Send"
+                    >
+                        <Zap className="h-4 w-4" /> AutoSend
+                    </Button>
                     <Link 
                         href={generateWhatsAppUrl(phone, businessName)} 
                         target="_blank" 
@@ -268,6 +334,57 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                         >
                             {isConverting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
                             {isLead ? "Update Target" : "Execute Conversion"}
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
+
+            {/* Quick Send Modal */}
+            <Modal 
+                isOpen={showQuickSendModal} 
+                onClose={() => setShowQuickSendModal(false)}
+                title="AI AutoSender - Quick Send"
+            >
+                <div className="space-y-6 pt-4">
+                    <div className="space-y-2">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Target</Label>
+                        <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 font-medium">
+                            {businessName} ({phone})
+                        </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-zinc-500">AI Generated Message</Label>
+                        {qsLoading ? (
+                            <div className="h-40 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 flex flex-col items-center justify-center gap-3 text-zinc-500">
+                                <Loader2 className="h-6 w-6 animate-spin text-blue-500" />
+                                <span className="text-xs font-bold uppercase tracking-widest">Generating pitch...</span>
+                            </div>
+                        ) : (
+                            <textarea
+                                value={qsMessage}
+                                onChange={(e) => setQsMessage(e.target.value)}
+                                className="w-full h-40 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 font-mono text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+                                placeholder="Message content..."
+                            />
+                        )}
+                    </div>
+
+                    <div className="flex gap-4 pt-4">
+                        <Button 
+                            variant="ghost" 
+                            onClick={() => setShowQuickSendModal(false)}
+                            className="flex-1 h-12 rounded-xl font-bold uppercase tracking-widest text-xs"
+                        >
+                            Cancel
+                        </Button>
+                        <Button 
+                            onClick={handleQuickSend}
+                            disabled={qsLoading || qsSending || !qsMessage}
+                            className="flex-1 h-12 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 shadow-lg transition-all"
+                        >
+                            {qsSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
+                            {qsSending ? "Sending..." : "Send via AutoSender"}
                         </Button>
                     </div>
                 </div>

@@ -169,7 +169,11 @@ exports.Prisma.BusinessScalarFieldEnum = {
   websiteScreenshot: 'websiteScreenshot',
   screenshotDesktop: 'screenshotDesktop',
   screenshotTablet: 'screenshotTablet',
-  screenshotMobile: 'screenshotMobile'
+  screenshotMobile: 'screenshotMobile',
+  businessType: 'businessType',
+  demoUrl: 'demoUrl',
+  messageSent: 'messageSent',
+  lastMessageAt: 'lastMessageAt'
 };
 
 exports.Prisma.BusinessReviewScalarFieldEnum = {
@@ -216,6 +220,30 @@ exports.Prisma.TimelineScalarFieldEnum = {
   content: 'content',
   source: 'source',
   nextFollowUp: 'nextFollowUp',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AutosenderConfigScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  channelId: 'channelId',
+  apiToken: 'apiToken',
+  messageTemplate: 'messageTemplate',
+  businessType: 'businessType',
+  demoUrl: 'demoUrl',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AutosenderLogScalarFieldEnum = {
+  id: 'id',
+  businessId: 'businessId',
+  userId: 'userId',
+  phone: 'phone',
+  message: 'message',
+  status: 'status',
+  error: 'error',
   createdAt: 'createdAt'
 };
 
@@ -270,7 +298,9 @@ exports.Prisma.ModelName = {
   BusinessReview: 'BusinessReview',
   ScrapeJob: 'ScrapeJob',
   User: 'User',
-  Timeline: 'Timeline'
+  Timeline: 'Timeline',
+  AutosenderConfig: 'AutosenderConfig',
+  AutosenderLog: 'AutosenderLog'
 };
 
 /**

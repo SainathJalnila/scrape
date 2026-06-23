@@ -38,6 +38,16 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Timeline = $Result.DefaultSelection<Prisma.$TimelinePayload>
+/**
+ * Model AutosenderConfig
+ * 
+ */
+export type AutosenderConfig = $Result.DefaultSelection<Prisma.$AutosenderConfigPayload>
+/**
+ * Model AutosenderLog
+ * 
+ */
+export type AutosenderLog = $Result.DefaultSelection<Prisma.$AutosenderLogPayload>
 
 /**
  * Enums
@@ -274,6 +284,26 @@ export class PrismaClient<
     * ```
     */
   get timeline(): Prisma.TimelineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.autosenderConfig`: Exposes CRUD operations for the **AutosenderConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AutosenderConfigs
+    * const autosenderConfigs = await prisma.autosenderConfig.findMany()
+    * ```
+    */
+  get autosenderConfig(): Prisma.AutosenderConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.autosenderLog`: Exposes CRUD operations for the **AutosenderLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AutosenderLogs
+    * const autosenderLogs = await prisma.autosenderLog.findMany()
+    * ```
+    */
+  get autosenderLog(): Prisma.AutosenderLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -712,7 +742,9 @@ export namespace Prisma {
     BusinessReview: 'BusinessReview',
     ScrapeJob: 'ScrapeJob',
     User: 'User',
-    Timeline: 'Timeline'
+    Timeline: 'Timeline',
+    AutosenderConfig: 'AutosenderConfig',
+    AutosenderLog: 'AutosenderLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -728,7 +760,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "business" | "businessReview" | "scrapeJob" | "user" | "timeline"
+      modelProps: "business" | "businessReview" | "scrapeJob" | "user" | "timeline" | "autosenderConfig" | "autosenderLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1102,6 +1134,154 @@ export namespace Prisma {
           }
         }
       }
+      AutosenderConfig: {
+        payload: Prisma.$AutosenderConfigPayload<ExtArgs>
+        fields: Prisma.AutosenderConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AutosenderConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AutosenderConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.AutosenderConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AutosenderConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
+          }
+          findMany: {
+            args: Prisma.AutosenderConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>[]
+          }
+          create: {
+            args: Prisma.AutosenderConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
+          }
+          createMany: {
+            args: Prisma.AutosenderConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AutosenderConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.AutosenderConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
+          }
+          update: {
+            args: Prisma.AutosenderConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.AutosenderConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AutosenderConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AutosenderConfigUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>[]
+          }
+          upsert: {
+            args: Prisma.AutosenderConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.AutosenderConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAutosenderConfig>
+          }
+          groupBy: {
+            args: Prisma.AutosenderConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AutosenderConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AutosenderConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<AutosenderConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      AutosenderLog: {
+        payload: Prisma.$AutosenderLogPayload<ExtArgs>
+        fields: Prisma.AutosenderLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AutosenderLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AutosenderLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
+          }
+          findFirst: {
+            args: Prisma.AutosenderLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AutosenderLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
+          }
+          findMany: {
+            args: Prisma.AutosenderLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>[]
+          }
+          create: {
+            args: Prisma.AutosenderLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
+          }
+          createMany: {
+            args: Prisma.AutosenderLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AutosenderLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>[]
+          }
+          delete: {
+            args: Prisma.AutosenderLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
+          }
+          update: {
+            args: Prisma.AutosenderLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AutosenderLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AutosenderLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AutosenderLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.AutosenderLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
+          }
+          aggregate: {
+            args: Prisma.AutosenderLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAutosenderLog>
+          }
+          groupBy: {
+            args: Prisma.AutosenderLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AutosenderLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AutosenderLogCountArgs<ExtArgs>
+            result: $Utils.Optional<AutosenderLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1215,6 +1395,8 @@ export namespace Prisma {
     scrapeJob?: ScrapeJobOmit
     user?: UserOmit
     timeline?: TimelineOmit
+    autosenderConfig?: AutosenderConfigOmit
+    autosenderLog?: AutosenderLogOmit
   }
 
   /* Types for Logging */
@@ -1297,11 +1479,13 @@ export namespace Prisma {
   export type BusinessCountOutputType = {
     reviews: number
     timelines: number
+    autoLogs: number
   }
 
   export type BusinessCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | BusinessCountOutputTypeCountReviewsArgs
     timelines?: boolean | BusinessCountOutputTypeCountTimelinesArgs
+    autoLogs?: boolean | BusinessCountOutputTypeCountAutoLogsArgs
   }
 
   // Custom InputTypes
@@ -1329,6 +1513,13 @@ export namespace Prisma {
     where?: TimelineWhereInput
   }
 
+  /**
+   * BusinessCountOutputType without action
+   */
+  export type BusinessCountOutputTypeCountAutoLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AutosenderLogWhereInput
+  }
+
 
   /**
    * Count Type UserCountOutputType
@@ -1339,6 +1530,7 @@ export namespace Prisma {
     jobs: number
     reviews: number
     timelines: number
+    autoLogs: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1346,6 +1538,7 @@ export namespace Prisma {
     jobs?: boolean | UserCountOutputTypeCountJobsArgs
     reviews?: boolean | UserCountOutputTypeCountReviewsArgs
     timelines?: boolean | UserCountOutputTypeCountTimelinesArgs
+    autoLogs?: boolean | UserCountOutputTypeCountAutoLogsArgs
   }
 
   // Custom InputTypes
@@ -1385,6 +1578,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountTimelinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TimelineWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAutoLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AutosenderLogWhereInput
   }
 
 
@@ -1483,6 +1683,10 @@ export namespace Prisma {
     screenshotDesktop: string | null
     screenshotTablet: string | null
     screenshotMobile: string | null
+    businessType: string | null
+    demoUrl: string | null
+    messageSent: boolean | null
+    lastMessageAt: Date | null
   }
 
   export type BusinessMaxAggregateOutputType = {
@@ -1534,6 +1738,10 @@ export namespace Prisma {
     screenshotDesktop: string | null
     screenshotTablet: string | null
     screenshotMobile: string | null
+    businessType: string | null
+    demoUrl: string | null
+    messageSent: boolean | null
+    lastMessageAt: Date | null
   }
 
   export type BusinessCountAggregateOutputType = {
@@ -1586,6 +1794,10 @@ export namespace Prisma {
     screenshotDesktop: number
     screenshotTablet: number
     screenshotMobile: number
+    businessType: number
+    demoUrl: number
+    messageSent: number
+    lastMessageAt: number
     _all: number
   }
 
@@ -1669,6 +1881,10 @@ export namespace Prisma {
     screenshotDesktop?: true
     screenshotTablet?: true
     screenshotMobile?: true
+    businessType?: true
+    demoUrl?: true
+    messageSent?: true
+    lastMessageAt?: true
   }
 
   export type BusinessMaxAggregateInputType = {
@@ -1720,6 +1936,10 @@ export namespace Prisma {
     screenshotDesktop?: true
     screenshotTablet?: true
     screenshotMobile?: true
+    businessType?: true
+    demoUrl?: true
+    messageSent?: true
+    lastMessageAt?: true
   }
 
   export type BusinessCountAggregateInputType = {
@@ -1772,6 +1992,10 @@ export namespace Prisma {
     screenshotDesktop?: true
     screenshotTablet?: true
     screenshotMobile?: true
+    businessType?: true
+    demoUrl?: true
+    messageSent?: true
+    lastMessageAt?: true
     _all?: true
   }
 
@@ -1911,6 +2135,10 @@ export namespace Prisma {
     screenshotDesktop: string | null
     screenshotTablet: string | null
     screenshotMobile: string | null
+    businessType: string | null
+    demoUrl: string | null
+    messageSent: boolean
+    lastMessageAt: Date | null
     _count: BusinessCountAggregateOutputType | null
     _avg: BusinessAvgAggregateOutputType | null
     _sum: BusinessSumAggregateOutputType | null
@@ -1982,9 +2210,14 @@ export namespace Prisma {
     screenshotDesktop?: boolean
     screenshotTablet?: boolean
     screenshotMobile?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    messageSent?: boolean
+    lastMessageAt?: boolean
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    autoLogs?: boolean | Business$autoLogsArgs<ExtArgs>
     _count?: boolean | BusinessCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -2038,6 +2271,10 @@ export namespace Prisma {
     screenshotDesktop?: boolean
     screenshotTablet?: boolean
     screenshotMobile?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    messageSent?: boolean
+    lastMessageAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -2091,6 +2328,10 @@ export namespace Prisma {
     screenshotDesktop?: boolean
     screenshotTablet?: boolean
     screenshotMobile?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    messageSent?: boolean
+    lastMessageAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -2144,13 +2385,18 @@ export namespace Prisma {
     screenshotDesktop?: boolean
     screenshotTablet?: boolean
     screenshotMobile?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    messageSent?: boolean
+    lastMessageAt?: boolean
   }
 
-  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile", ExtArgs["result"]["business"]>
+  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt", ExtArgs["result"]["business"]>
   export type BusinessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    autoLogs?: boolean | Business$autoLogsArgs<ExtArgs>
     _count?: boolean | BusinessCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BusinessIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2166,6 +2412,7 @@ export namespace Prisma {
       reviews: Prisma.$BusinessReviewPayload<ExtArgs>[]
       timelines: Prisma.$TimelinePayload<ExtArgs>[]
       user: Prisma.$UserPayload<ExtArgs>
+      autoLogs: Prisma.$AutosenderLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -2217,6 +2464,10 @@ export namespace Prisma {
       screenshotDesktop: string | null
       screenshotTablet: string | null
       screenshotMobile: string | null
+      businessType: string | null
+      demoUrl: string | null
+      messageSent: boolean
+      lastMessageAt: Date | null
     }, ExtArgs["result"]["business"]>
     composites: {}
   }
@@ -2614,6 +2865,7 @@ export namespace Prisma {
     reviews<T extends Business$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Business$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     timelines<T extends Business$timelinesArgs<ExtArgs> = {}>(args?: Subset<T, Business$timelinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimelinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    autoLogs<T extends Business$autoLogsArgs<ExtArgs> = {}>(args?: Subset<T, Business$autoLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2692,6 +2944,10 @@ export namespace Prisma {
     readonly screenshotDesktop: FieldRef<"Business", 'String'>
     readonly screenshotTablet: FieldRef<"Business", 'String'>
     readonly screenshotMobile: FieldRef<"Business", 'String'>
+    readonly businessType: FieldRef<"Business", 'String'>
+    readonly demoUrl: FieldRef<"Business", 'String'>
+    readonly messageSent: FieldRef<"Business", 'Boolean'>
+    readonly lastMessageAt: FieldRef<"Business", 'DateTime'>
   }
     
 
@@ -3138,6 +3394,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TimelineScalarFieldEnum | TimelineScalarFieldEnum[]
+  }
+
+  /**
+   * Business.autoLogs
+   */
+  export type Business$autoLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    where?: AutosenderLogWhereInput
+    orderBy?: AutosenderLogOrderByWithRelationInput | AutosenderLogOrderByWithRelationInput[]
+    cursor?: AutosenderLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AutosenderLogScalarFieldEnum | AutosenderLogScalarFieldEnum[]
   }
 
   /**
@@ -5758,6 +6038,8 @@ export namespace Prisma {
     jobs?: boolean | User$jobsArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
     timelines?: boolean | User$timelinesArgs<ExtArgs>
+    autoLogs?: boolean | User$autoLogsArgs<ExtArgs>
+    autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5791,6 +6073,8 @@ export namespace Prisma {
     jobs?: boolean | User$jobsArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
     timelines?: boolean | User$timelinesArgs<ExtArgs>
+    autoLogs?: boolean | User$autoLogsArgs<ExtArgs>
+    autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5803,6 +6087,8 @@ export namespace Prisma {
       jobs: Prisma.$ScrapeJobPayload<ExtArgs>[]
       reviews: Prisma.$BusinessReviewPayload<ExtArgs>[]
       timelines: Prisma.$TimelinePayload<ExtArgs>[]
+      autoLogs: Prisma.$AutosenderLogPayload<ExtArgs>[]
+      autosenderConfig: Prisma.$AutosenderConfigPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -6208,6 +6494,8 @@ export namespace Prisma {
     jobs<T extends User$jobsArgs<ExtArgs> = {}>(args?: Subset<T, User$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapeJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviews<T extends User$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     timelines<T extends User$timelinesArgs<ExtArgs> = {}>(args?: Subset<T, User$timelinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimelinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    autoLogs<T extends User$autoLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$autoLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    autosenderConfig<T extends User$autosenderConfigArgs<ExtArgs> = {}>(args?: Subset<T, User$autosenderConfigArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6728,6 +7016,49 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TimelineScalarFieldEnum | TimelineScalarFieldEnum[]
+  }
+
+  /**
+   * User.autoLogs
+   */
+  export type User$autoLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    where?: AutosenderLogWhereInput
+    orderBy?: AutosenderLogOrderByWithRelationInput | AutosenderLogOrderByWithRelationInput[]
+    cursor?: AutosenderLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AutosenderLogScalarFieldEnum | AutosenderLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.autosenderConfig
+   */
+  export type User$autosenderConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    where?: AutosenderConfigWhereInput
   }
 
   /**
@@ -7902,6 +8233,2324 @@ export namespace Prisma {
 
 
   /**
+   * Model AutosenderConfig
+   */
+
+  export type AggregateAutosenderConfig = {
+    _count: AutosenderConfigCountAggregateOutputType | null
+    _avg: AutosenderConfigAvgAggregateOutputType | null
+    _sum: AutosenderConfigSumAggregateOutputType | null
+    _min: AutosenderConfigMinAggregateOutputType | null
+    _max: AutosenderConfigMaxAggregateOutputType | null
+  }
+
+  export type AutosenderConfigAvgAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type AutosenderConfigSumAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type AutosenderConfigMinAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    channelId: string | null
+    apiToken: string | null
+    messageTemplate: string | null
+    businessType: string | null
+    demoUrl: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AutosenderConfigMaxAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    channelId: string | null
+    apiToken: string | null
+    messageTemplate: string | null
+    businessType: string | null
+    demoUrl: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AutosenderConfigCountAggregateOutputType = {
+    id: number
+    userId: number
+    channelId: number
+    apiToken: number
+    messageTemplate: number
+    businessType: number
+    demoUrl: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AutosenderConfigAvgAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type AutosenderConfigSumAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type AutosenderConfigMinAggregateInputType = {
+    id?: true
+    userId?: true
+    channelId?: true
+    apiToken?: true
+    messageTemplate?: true
+    businessType?: true
+    demoUrl?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AutosenderConfigMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    channelId?: true
+    apiToken?: true
+    messageTemplate?: true
+    businessType?: true
+    demoUrl?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AutosenderConfigCountAggregateInputType = {
+    id?: true
+    userId?: true
+    channelId?: true
+    apiToken?: true
+    messageTemplate?: true
+    businessType?: true
+    demoUrl?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AutosenderConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AutosenderConfig to aggregate.
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderConfigs to fetch.
+     */
+    orderBy?: AutosenderConfigOrderByWithRelationInput | AutosenderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AutosenderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AutosenderConfigs
+    **/
+    _count?: true | AutosenderConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AutosenderConfigAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AutosenderConfigSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AutosenderConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AutosenderConfigMaxAggregateInputType
+  }
+
+  export type GetAutosenderConfigAggregateType<T extends AutosenderConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateAutosenderConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAutosenderConfig[P]>
+      : GetScalarType<T[P], AggregateAutosenderConfig[P]>
+  }
+
+
+
+
+  export type AutosenderConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AutosenderConfigWhereInput
+    orderBy?: AutosenderConfigOrderByWithAggregationInput | AutosenderConfigOrderByWithAggregationInput[]
+    by: AutosenderConfigScalarFieldEnum[] | AutosenderConfigScalarFieldEnum
+    having?: AutosenderConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AutosenderConfigCountAggregateInputType | true
+    _avg?: AutosenderConfigAvgAggregateInputType
+    _sum?: AutosenderConfigSumAggregateInputType
+    _min?: AutosenderConfigMinAggregateInputType
+    _max?: AutosenderConfigMaxAggregateInputType
+  }
+
+  export type AutosenderConfigGroupByOutputType = {
+    id: number
+    userId: number
+    channelId: string
+    apiToken: string
+    messageTemplate: string | null
+    businessType: string | null
+    demoUrl: string | null
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: AutosenderConfigCountAggregateOutputType | null
+    _avg: AutosenderConfigAvgAggregateOutputType | null
+    _sum: AutosenderConfigSumAggregateOutputType | null
+    _min: AutosenderConfigMinAggregateOutputType | null
+    _max: AutosenderConfigMaxAggregateOutputType | null
+  }
+
+  type GetAutosenderConfigGroupByPayload<T extends AutosenderConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AutosenderConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AutosenderConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AutosenderConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], AutosenderConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AutosenderConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    channelId?: boolean
+    apiToken?: boolean
+    messageTemplate?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["autosenderConfig"]>
+
+  export type AutosenderConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    channelId?: boolean
+    apiToken?: boolean
+    messageTemplate?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["autosenderConfig"]>
+
+  export type AutosenderConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    channelId?: boolean
+    apiToken?: boolean
+    messageTemplate?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["autosenderConfig"]>
+
+  export type AutosenderConfigSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    channelId?: boolean
+    apiToken?: boolean
+    messageTemplate?: boolean
+    businessType?: boolean
+    demoUrl?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "demoUrl" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
+  export type AutosenderConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AutosenderConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AutosenderConfigIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AutosenderConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AutosenderConfig"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      userId: number
+      channelId: string
+      apiToken: string
+      messageTemplate: string | null
+      businessType: string | null
+      demoUrl: string | null
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["autosenderConfig"]>
+    composites: {}
+  }
+
+  type AutosenderConfigGetPayload<S extends boolean | null | undefined | AutosenderConfigDefaultArgs> = $Result.GetResult<Prisma.$AutosenderConfigPayload, S>
+
+  type AutosenderConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AutosenderConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AutosenderConfigCountAggregateInputType | true
+    }
+
+  export interface AutosenderConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AutosenderConfig'], meta: { name: 'AutosenderConfig' } }
+    /**
+     * Find zero or one AutosenderConfig that matches the filter.
+     * @param {AutosenderConfigFindUniqueArgs} args - Arguments to find a AutosenderConfig
+     * @example
+     * // Get one AutosenderConfig
+     * const autosenderConfig = await prisma.autosenderConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AutosenderConfigFindUniqueArgs>(args: SelectSubset<T, AutosenderConfigFindUniqueArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AutosenderConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AutosenderConfigFindUniqueOrThrowArgs} args - Arguments to find a AutosenderConfig
+     * @example
+     * // Get one AutosenderConfig
+     * const autosenderConfig = await prisma.autosenderConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AutosenderConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, AutosenderConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AutosenderConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigFindFirstArgs} args - Arguments to find a AutosenderConfig
+     * @example
+     * // Get one AutosenderConfig
+     * const autosenderConfig = await prisma.autosenderConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AutosenderConfigFindFirstArgs>(args?: SelectSubset<T, AutosenderConfigFindFirstArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AutosenderConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigFindFirstOrThrowArgs} args - Arguments to find a AutosenderConfig
+     * @example
+     * // Get one AutosenderConfig
+     * const autosenderConfig = await prisma.autosenderConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AutosenderConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, AutosenderConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AutosenderConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AutosenderConfigs
+     * const autosenderConfigs = await prisma.autosenderConfig.findMany()
+     * 
+     * // Get first 10 AutosenderConfigs
+     * const autosenderConfigs = await prisma.autosenderConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const autosenderConfigWithIdOnly = await prisma.autosenderConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AutosenderConfigFindManyArgs>(args?: SelectSubset<T, AutosenderConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AutosenderConfig.
+     * @param {AutosenderConfigCreateArgs} args - Arguments to create a AutosenderConfig.
+     * @example
+     * // Create one AutosenderConfig
+     * const AutosenderConfig = await prisma.autosenderConfig.create({
+     *   data: {
+     *     // ... data to create a AutosenderConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends AutosenderConfigCreateArgs>(args: SelectSubset<T, AutosenderConfigCreateArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AutosenderConfigs.
+     * @param {AutosenderConfigCreateManyArgs} args - Arguments to create many AutosenderConfigs.
+     * @example
+     * // Create many AutosenderConfigs
+     * const autosenderConfig = await prisma.autosenderConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AutosenderConfigCreateManyArgs>(args?: SelectSubset<T, AutosenderConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AutosenderConfigs and returns the data saved in the database.
+     * @param {AutosenderConfigCreateManyAndReturnArgs} args - Arguments to create many AutosenderConfigs.
+     * @example
+     * // Create many AutosenderConfigs
+     * const autosenderConfig = await prisma.autosenderConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AutosenderConfigs and only return the `id`
+     * const autosenderConfigWithIdOnly = await prisma.autosenderConfig.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AutosenderConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, AutosenderConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AutosenderConfig.
+     * @param {AutosenderConfigDeleteArgs} args - Arguments to delete one AutosenderConfig.
+     * @example
+     * // Delete one AutosenderConfig
+     * const AutosenderConfig = await prisma.autosenderConfig.delete({
+     *   where: {
+     *     // ... filter to delete one AutosenderConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AutosenderConfigDeleteArgs>(args: SelectSubset<T, AutosenderConfigDeleteArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AutosenderConfig.
+     * @param {AutosenderConfigUpdateArgs} args - Arguments to update one AutosenderConfig.
+     * @example
+     * // Update one AutosenderConfig
+     * const autosenderConfig = await prisma.autosenderConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AutosenderConfigUpdateArgs>(args: SelectSubset<T, AutosenderConfigUpdateArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AutosenderConfigs.
+     * @param {AutosenderConfigDeleteManyArgs} args - Arguments to filter AutosenderConfigs to delete.
+     * @example
+     * // Delete a few AutosenderConfigs
+     * const { count } = await prisma.autosenderConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AutosenderConfigDeleteManyArgs>(args?: SelectSubset<T, AutosenderConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AutosenderConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AutosenderConfigs
+     * const autosenderConfig = await prisma.autosenderConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AutosenderConfigUpdateManyArgs>(args: SelectSubset<T, AutosenderConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AutosenderConfigs and returns the data updated in the database.
+     * @param {AutosenderConfigUpdateManyAndReturnArgs} args - Arguments to update many AutosenderConfigs.
+     * @example
+     * // Update many AutosenderConfigs
+     * const autosenderConfig = await prisma.autosenderConfig.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AutosenderConfigs and only return the `id`
+     * const autosenderConfigWithIdOnly = await prisma.autosenderConfig.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AutosenderConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, AutosenderConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AutosenderConfig.
+     * @param {AutosenderConfigUpsertArgs} args - Arguments to update or create a AutosenderConfig.
+     * @example
+     * // Update or create a AutosenderConfig
+     * const autosenderConfig = await prisma.autosenderConfig.upsert({
+     *   create: {
+     *     // ... data to create a AutosenderConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AutosenderConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AutosenderConfigUpsertArgs>(args: SelectSubset<T, AutosenderConfigUpsertArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AutosenderConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigCountArgs} args - Arguments to filter AutosenderConfigs to count.
+     * @example
+     * // Count the number of AutosenderConfigs
+     * const count = await prisma.autosenderConfig.count({
+     *   where: {
+     *     // ... the filter for the AutosenderConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AutosenderConfigCountArgs>(
+      args?: Subset<T, AutosenderConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AutosenderConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AutosenderConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AutosenderConfigAggregateArgs>(args: Subset<T, AutosenderConfigAggregateArgs>): Prisma.PrismaPromise<GetAutosenderConfigAggregateType<T>>
+
+    /**
+     * Group by AutosenderConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AutosenderConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AutosenderConfigGroupByArgs['orderBy'] }
+        : { orderBy?: AutosenderConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AutosenderConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAutosenderConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AutosenderConfig model
+   */
+  readonly fields: AutosenderConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AutosenderConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AutosenderConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AutosenderConfig model
+   */
+  interface AutosenderConfigFieldRefs {
+    readonly id: FieldRef<"AutosenderConfig", 'Int'>
+    readonly userId: FieldRef<"AutosenderConfig", 'Int'>
+    readonly channelId: FieldRef<"AutosenderConfig", 'String'>
+    readonly apiToken: FieldRef<"AutosenderConfig", 'String'>
+    readonly messageTemplate: FieldRef<"AutosenderConfig", 'String'>
+    readonly businessType: FieldRef<"AutosenderConfig", 'String'>
+    readonly demoUrl: FieldRef<"AutosenderConfig", 'String'>
+    readonly isActive: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly createdAt: FieldRef<"AutosenderConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"AutosenderConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AutosenderConfig findUnique
+   */
+  export type AutosenderConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderConfig to fetch.
+     */
+    where: AutosenderConfigWhereUniqueInput
+  }
+
+  /**
+   * AutosenderConfig findUniqueOrThrow
+   */
+  export type AutosenderConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderConfig to fetch.
+     */
+    where: AutosenderConfigWhereUniqueInput
+  }
+
+  /**
+   * AutosenderConfig findFirst
+   */
+  export type AutosenderConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderConfig to fetch.
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderConfigs to fetch.
+     */
+    orderBy?: AutosenderConfigOrderByWithRelationInput | AutosenderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AutosenderConfigs.
+     */
+    cursor?: AutosenderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AutosenderConfigs.
+     */
+    distinct?: AutosenderConfigScalarFieldEnum | AutosenderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * AutosenderConfig findFirstOrThrow
+   */
+  export type AutosenderConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderConfig to fetch.
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderConfigs to fetch.
+     */
+    orderBy?: AutosenderConfigOrderByWithRelationInput | AutosenderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AutosenderConfigs.
+     */
+    cursor?: AutosenderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AutosenderConfigs.
+     */
+    distinct?: AutosenderConfigScalarFieldEnum | AutosenderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * AutosenderConfig findMany
+   */
+  export type AutosenderConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderConfigs to fetch.
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderConfigs to fetch.
+     */
+    orderBy?: AutosenderConfigOrderByWithRelationInput | AutosenderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AutosenderConfigs.
+     */
+    cursor?: AutosenderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AutosenderConfigs.
+     */
+    distinct?: AutosenderConfigScalarFieldEnum | AutosenderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * AutosenderConfig create
+   */
+  export type AutosenderConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AutosenderConfig.
+     */
+    data: XOR<AutosenderConfigCreateInput, AutosenderConfigUncheckedCreateInput>
+  }
+
+  /**
+   * AutosenderConfig createMany
+   */
+  export type AutosenderConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AutosenderConfigs.
+     */
+    data: AutosenderConfigCreateManyInput | AutosenderConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AutosenderConfig createManyAndReturn
+   */
+  export type AutosenderConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * The data used to create many AutosenderConfigs.
+     */
+    data: AutosenderConfigCreateManyInput | AutosenderConfigCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AutosenderConfig update
+   */
+  export type AutosenderConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AutosenderConfig.
+     */
+    data: XOR<AutosenderConfigUpdateInput, AutosenderConfigUncheckedUpdateInput>
+    /**
+     * Choose, which AutosenderConfig to update.
+     */
+    where: AutosenderConfigWhereUniqueInput
+  }
+
+  /**
+   * AutosenderConfig updateMany
+   */
+  export type AutosenderConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AutosenderConfigs.
+     */
+    data: XOR<AutosenderConfigUpdateManyMutationInput, AutosenderConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which AutosenderConfigs to update
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * Limit how many AutosenderConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AutosenderConfig updateManyAndReturn
+   */
+  export type AutosenderConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * The data used to update AutosenderConfigs.
+     */
+    data: XOR<AutosenderConfigUpdateManyMutationInput, AutosenderConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which AutosenderConfigs to update
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * Limit how many AutosenderConfigs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AutosenderConfig upsert
+   */
+  export type AutosenderConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AutosenderConfig to update in case it exists.
+     */
+    where: AutosenderConfigWhereUniqueInput
+    /**
+     * In case the AutosenderConfig found by the `where` argument doesn't exist, create a new AutosenderConfig with this data.
+     */
+    create: XOR<AutosenderConfigCreateInput, AutosenderConfigUncheckedCreateInput>
+    /**
+     * In case the AutosenderConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AutosenderConfigUpdateInput, AutosenderConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * AutosenderConfig delete
+   */
+  export type AutosenderConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+    /**
+     * Filter which AutosenderConfig to delete.
+     */
+    where: AutosenderConfigWhereUniqueInput
+  }
+
+  /**
+   * AutosenderConfig deleteMany
+   */
+  export type AutosenderConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AutosenderConfigs to delete
+     */
+    where?: AutosenderConfigWhereInput
+    /**
+     * Limit how many AutosenderConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AutosenderConfig without action
+   */
+  export type AutosenderConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderConfig
+     */
+    select?: AutosenderConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderConfig
+     */
+    omit?: AutosenderConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderConfigInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AutosenderLog
+   */
+
+  export type AggregateAutosenderLog = {
+    _count: AutosenderLogCountAggregateOutputType | null
+    _avg: AutosenderLogAvgAggregateOutputType | null
+    _sum: AutosenderLogSumAggregateOutputType | null
+    _min: AutosenderLogMinAggregateOutputType | null
+    _max: AutosenderLogMaxAggregateOutputType | null
+  }
+
+  export type AutosenderLogAvgAggregateOutputType = {
+    id: number | null
+    businessId: number | null
+    userId: number | null
+  }
+
+  export type AutosenderLogSumAggregateOutputType = {
+    id: number | null
+    businessId: number | null
+    userId: number | null
+  }
+
+  export type AutosenderLogMinAggregateOutputType = {
+    id: number | null
+    businessId: number | null
+    userId: number | null
+    phone: string | null
+    message: string | null
+    status: string | null
+    error: string | null
+    createdAt: Date | null
+  }
+
+  export type AutosenderLogMaxAggregateOutputType = {
+    id: number | null
+    businessId: number | null
+    userId: number | null
+    phone: string | null
+    message: string | null
+    status: string | null
+    error: string | null
+    createdAt: Date | null
+  }
+
+  export type AutosenderLogCountAggregateOutputType = {
+    id: number
+    businessId: number
+    userId: number
+    phone: number
+    message: number
+    status: number
+    error: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AutosenderLogAvgAggregateInputType = {
+    id?: true
+    businessId?: true
+    userId?: true
+  }
+
+  export type AutosenderLogSumAggregateInputType = {
+    id?: true
+    businessId?: true
+    userId?: true
+  }
+
+  export type AutosenderLogMinAggregateInputType = {
+    id?: true
+    businessId?: true
+    userId?: true
+    phone?: true
+    message?: true
+    status?: true
+    error?: true
+    createdAt?: true
+  }
+
+  export type AutosenderLogMaxAggregateInputType = {
+    id?: true
+    businessId?: true
+    userId?: true
+    phone?: true
+    message?: true
+    status?: true
+    error?: true
+    createdAt?: true
+  }
+
+  export type AutosenderLogCountAggregateInputType = {
+    id?: true
+    businessId?: true
+    userId?: true
+    phone?: true
+    message?: true
+    status?: true
+    error?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AutosenderLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AutosenderLog to aggregate.
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderLogs to fetch.
+     */
+    orderBy?: AutosenderLogOrderByWithRelationInput | AutosenderLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AutosenderLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AutosenderLogs
+    **/
+    _count?: true | AutosenderLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AutosenderLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AutosenderLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AutosenderLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AutosenderLogMaxAggregateInputType
+  }
+
+  export type GetAutosenderLogAggregateType<T extends AutosenderLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAutosenderLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAutosenderLog[P]>
+      : GetScalarType<T[P], AggregateAutosenderLog[P]>
+  }
+
+
+
+
+  export type AutosenderLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AutosenderLogWhereInput
+    orderBy?: AutosenderLogOrderByWithAggregationInput | AutosenderLogOrderByWithAggregationInput[]
+    by: AutosenderLogScalarFieldEnum[] | AutosenderLogScalarFieldEnum
+    having?: AutosenderLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AutosenderLogCountAggregateInputType | true
+    _avg?: AutosenderLogAvgAggregateInputType
+    _sum?: AutosenderLogSumAggregateInputType
+    _min?: AutosenderLogMinAggregateInputType
+    _max?: AutosenderLogMaxAggregateInputType
+  }
+
+  export type AutosenderLogGroupByOutputType = {
+    id: number
+    businessId: number
+    userId: number
+    phone: string
+    message: string
+    status: string
+    error: string | null
+    createdAt: Date
+    _count: AutosenderLogCountAggregateOutputType | null
+    _avg: AutosenderLogAvgAggregateOutputType | null
+    _sum: AutosenderLogSumAggregateOutputType | null
+    _min: AutosenderLogMinAggregateOutputType | null
+    _max: AutosenderLogMaxAggregateOutputType | null
+  }
+
+  type GetAutosenderLogGroupByPayload<T extends AutosenderLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AutosenderLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AutosenderLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AutosenderLogGroupByOutputType[P]>
+            : GetScalarType<T[P], AutosenderLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AutosenderLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    businessId?: boolean
+    userId?: boolean
+    phone?: boolean
+    message?: boolean
+    status?: boolean
+    error?: boolean
+    createdAt?: boolean
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["autosenderLog"]>
+
+  export type AutosenderLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    businessId?: boolean
+    userId?: boolean
+    phone?: boolean
+    message?: boolean
+    status?: boolean
+    error?: boolean
+    createdAt?: boolean
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["autosenderLog"]>
+
+  export type AutosenderLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    businessId?: boolean
+    userId?: boolean
+    phone?: boolean
+    message?: boolean
+    status?: boolean
+    error?: boolean
+    createdAt?: boolean
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["autosenderLog"]>
+
+  export type AutosenderLogSelectScalar = {
+    id?: boolean
+    businessId?: boolean
+    userId?: boolean
+    phone?: boolean
+    message?: boolean
+    status?: boolean
+    error?: boolean
+    createdAt?: boolean
+  }
+
+  export type AutosenderLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "businessId" | "userId" | "phone" | "message" | "status" | "error" | "createdAt", ExtArgs["result"]["autosenderLog"]>
+  export type AutosenderLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AutosenderLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AutosenderLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AutosenderLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AutosenderLog"
+    objects: {
+      business: Prisma.$BusinessPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      businessId: number
+      userId: number
+      phone: string
+      message: string
+      status: string
+      error: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["autosenderLog"]>
+    composites: {}
+  }
+
+  type AutosenderLogGetPayload<S extends boolean | null | undefined | AutosenderLogDefaultArgs> = $Result.GetResult<Prisma.$AutosenderLogPayload, S>
+
+  type AutosenderLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AutosenderLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AutosenderLogCountAggregateInputType | true
+    }
+
+  export interface AutosenderLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AutosenderLog'], meta: { name: 'AutosenderLog' } }
+    /**
+     * Find zero or one AutosenderLog that matches the filter.
+     * @param {AutosenderLogFindUniqueArgs} args - Arguments to find a AutosenderLog
+     * @example
+     * // Get one AutosenderLog
+     * const autosenderLog = await prisma.autosenderLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AutosenderLogFindUniqueArgs>(args: SelectSubset<T, AutosenderLogFindUniqueArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AutosenderLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AutosenderLogFindUniqueOrThrowArgs} args - Arguments to find a AutosenderLog
+     * @example
+     * // Get one AutosenderLog
+     * const autosenderLog = await prisma.autosenderLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AutosenderLogFindUniqueOrThrowArgs>(args: SelectSubset<T, AutosenderLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AutosenderLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogFindFirstArgs} args - Arguments to find a AutosenderLog
+     * @example
+     * // Get one AutosenderLog
+     * const autosenderLog = await prisma.autosenderLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AutosenderLogFindFirstArgs>(args?: SelectSubset<T, AutosenderLogFindFirstArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AutosenderLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogFindFirstOrThrowArgs} args - Arguments to find a AutosenderLog
+     * @example
+     * // Get one AutosenderLog
+     * const autosenderLog = await prisma.autosenderLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AutosenderLogFindFirstOrThrowArgs>(args?: SelectSubset<T, AutosenderLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AutosenderLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AutosenderLogs
+     * const autosenderLogs = await prisma.autosenderLog.findMany()
+     * 
+     * // Get first 10 AutosenderLogs
+     * const autosenderLogs = await prisma.autosenderLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const autosenderLogWithIdOnly = await prisma.autosenderLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AutosenderLogFindManyArgs>(args?: SelectSubset<T, AutosenderLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AutosenderLog.
+     * @param {AutosenderLogCreateArgs} args - Arguments to create a AutosenderLog.
+     * @example
+     * // Create one AutosenderLog
+     * const AutosenderLog = await prisma.autosenderLog.create({
+     *   data: {
+     *     // ... data to create a AutosenderLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AutosenderLogCreateArgs>(args: SelectSubset<T, AutosenderLogCreateArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AutosenderLogs.
+     * @param {AutosenderLogCreateManyArgs} args - Arguments to create many AutosenderLogs.
+     * @example
+     * // Create many AutosenderLogs
+     * const autosenderLog = await prisma.autosenderLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AutosenderLogCreateManyArgs>(args?: SelectSubset<T, AutosenderLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AutosenderLogs and returns the data saved in the database.
+     * @param {AutosenderLogCreateManyAndReturnArgs} args - Arguments to create many AutosenderLogs.
+     * @example
+     * // Create many AutosenderLogs
+     * const autosenderLog = await prisma.autosenderLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AutosenderLogs and only return the `id`
+     * const autosenderLogWithIdOnly = await prisma.autosenderLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AutosenderLogCreateManyAndReturnArgs>(args?: SelectSubset<T, AutosenderLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AutosenderLog.
+     * @param {AutosenderLogDeleteArgs} args - Arguments to delete one AutosenderLog.
+     * @example
+     * // Delete one AutosenderLog
+     * const AutosenderLog = await prisma.autosenderLog.delete({
+     *   where: {
+     *     // ... filter to delete one AutosenderLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AutosenderLogDeleteArgs>(args: SelectSubset<T, AutosenderLogDeleteArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AutosenderLog.
+     * @param {AutosenderLogUpdateArgs} args - Arguments to update one AutosenderLog.
+     * @example
+     * // Update one AutosenderLog
+     * const autosenderLog = await prisma.autosenderLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AutosenderLogUpdateArgs>(args: SelectSubset<T, AutosenderLogUpdateArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AutosenderLogs.
+     * @param {AutosenderLogDeleteManyArgs} args - Arguments to filter AutosenderLogs to delete.
+     * @example
+     * // Delete a few AutosenderLogs
+     * const { count } = await prisma.autosenderLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AutosenderLogDeleteManyArgs>(args?: SelectSubset<T, AutosenderLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AutosenderLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AutosenderLogs
+     * const autosenderLog = await prisma.autosenderLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AutosenderLogUpdateManyArgs>(args: SelectSubset<T, AutosenderLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AutosenderLogs and returns the data updated in the database.
+     * @param {AutosenderLogUpdateManyAndReturnArgs} args - Arguments to update many AutosenderLogs.
+     * @example
+     * // Update many AutosenderLogs
+     * const autosenderLog = await prisma.autosenderLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AutosenderLogs and only return the `id`
+     * const autosenderLogWithIdOnly = await prisma.autosenderLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AutosenderLogUpdateManyAndReturnArgs>(args: SelectSubset<T, AutosenderLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AutosenderLog.
+     * @param {AutosenderLogUpsertArgs} args - Arguments to update or create a AutosenderLog.
+     * @example
+     * // Update or create a AutosenderLog
+     * const autosenderLog = await prisma.autosenderLog.upsert({
+     *   create: {
+     *     // ... data to create a AutosenderLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AutosenderLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AutosenderLogUpsertArgs>(args: SelectSubset<T, AutosenderLogUpsertArgs<ExtArgs>>): Prisma__AutosenderLogClient<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AutosenderLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogCountArgs} args - Arguments to filter AutosenderLogs to count.
+     * @example
+     * // Count the number of AutosenderLogs
+     * const count = await prisma.autosenderLog.count({
+     *   where: {
+     *     // ... the filter for the AutosenderLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AutosenderLogCountArgs>(
+      args?: Subset<T, AutosenderLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AutosenderLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AutosenderLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AutosenderLogAggregateArgs>(args: Subset<T, AutosenderLogAggregateArgs>): Prisma.PrismaPromise<GetAutosenderLogAggregateType<T>>
+
+    /**
+     * Group by AutosenderLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AutosenderLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AutosenderLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AutosenderLogGroupByArgs['orderBy'] }
+        : { orderBy?: AutosenderLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AutosenderLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAutosenderLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AutosenderLog model
+   */
+  readonly fields: AutosenderLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AutosenderLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AutosenderLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    business<T extends BusinessDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BusinessDefaultArgs<ExtArgs>>): Prisma__BusinessClient<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AutosenderLog model
+   */
+  interface AutosenderLogFieldRefs {
+    readonly id: FieldRef<"AutosenderLog", 'Int'>
+    readonly businessId: FieldRef<"AutosenderLog", 'Int'>
+    readonly userId: FieldRef<"AutosenderLog", 'Int'>
+    readonly phone: FieldRef<"AutosenderLog", 'String'>
+    readonly message: FieldRef<"AutosenderLog", 'String'>
+    readonly status: FieldRef<"AutosenderLog", 'String'>
+    readonly error: FieldRef<"AutosenderLog", 'String'>
+    readonly createdAt: FieldRef<"AutosenderLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AutosenderLog findUnique
+   */
+  export type AutosenderLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderLog to fetch.
+     */
+    where: AutosenderLogWhereUniqueInput
+  }
+
+  /**
+   * AutosenderLog findUniqueOrThrow
+   */
+  export type AutosenderLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderLog to fetch.
+     */
+    where: AutosenderLogWhereUniqueInput
+  }
+
+  /**
+   * AutosenderLog findFirst
+   */
+  export type AutosenderLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderLog to fetch.
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderLogs to fetch.
+     */
+    orderBy?: AutosenderLogOrderByWithRelationInput | AutosenderLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AutosenderLogs.
+     */
+    cursor?: AutosenderLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AutosenderLogs.
+     */
+    distinct?: AutosenderLogScalarFieldEnum | AutosenderLogScalarFieldEnum[]
+  }
+
+  /**
+   * AutosenderLog findFirstOrThrow
+   */
+  export type AutosenderLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderLog to fetch.
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderLogs to fetch.
+     */
+    orderBy?: AutosenderLogOrderByWithRelationInput | AutosenderLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AutosenderLogs.
+     */
+    cursor?: AutosenderLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AutosenderLogs.
+     */
+    distinct?: AutosenderLogScalarFieldEnum | AutosenderLogScalarFieldEnum[]
+  }
+
+  /**
+   * AutosenderLog findMany
+   */
+  export type AutosenderLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AutosenderLogs to fetch.
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AutosenderLogs to fetch.
+     */
+    orderBy?: AutosenderLogOrderByWithRelationInput | AutosenderLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AutosenderLogs.
+     */
+    cursor?: AutosenderLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AutosenderLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AutosenderLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AutosenderLogs.
+     */
+    distinct?: AutosenderLogScalarFieldEnum | AutosenderLogScalarFieldEnum[]
+  }
+
+  /**
+   * AutosenderLog create
+   */
+  export type AutosenderLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AutosenderLog.
+     */
+    data: XOR<AutosenderLogCreateInput, AutosenderLogUncheckedCreateInput>
+  }
+
+  /**
+   * AutosenderLog createMany
+   */
+  export type AutosenderLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AutosenderLogs.
+     */
+    data: AutosenderLogCreateManyInput | AutosenderLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AutosenderLog createManyAndReturn
+   */
+  export type AutosenderLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many AutosenderLogs.
+     */
+    data: AutosenderLogCreateManyInput | AutosenderLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AutosenderLog update
+   */
+  export type AutosenderLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AutosenderLog.
+     */
+    data: XOR<AutosenderLogUpdateInput, AutosenderLogUncheckedUpdateInput>
+    /**
+     * Choose, which AutosenderLog to update.
+     */
+    where: AutosenderLogWhereUniqueInput
+  }
+
+  /**
+   * AutosenderLog updateMany
+   */
+  export type AutosenderLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AutosenderLogs.
+     */
+    data: XOR<AutosenderLogUpdateManyMutationInput, AutosenderLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AutosenderLogs to update
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * Limit how many AutosenderLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AutosenderLog updateManyAndReturn
+   */
+  export type AutosenderLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * The data used to update AutosenderLogs.
+     */
+    data: XOR<AutosenderLogUpdateManyMutationInput, AutosenderLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AutosenderLogs to update
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * Limit how many AutosenderLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AutosenderLog upsert
+   */
+  export type AutosenderLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AutosenderLog to update in case it exists.
+     */
+    where: AutosenderLogWhereUniqueInput
+    /**
+     * In case the AutosenderLog found by the `where` argument doesn't exist, create a new AutosenderLog with this data.
+     */
+    create: XOR<AutosenderLogCreateInput, AutosenderLogUncheckedCreateInput>
+    /**
+     * In case the AutosenderLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AutosenderLogUpdateInput, AutosenderLogUncheckedUpdateInput>
+  }
+
+  /**
+   * AutosenderLog delete
+   */
+  export type AutosenderLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+    /**
+     * Filter which AutosenderLog to delete.
+     */
+    where: AutosenderLogWhereUniqueInput
+  }
+
+  /**
+   * AutosenderLog deleteMany
+   */
+  export type AutosenderLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AutosenderLogs to delete
+     */
+    where?: AutosenderLogWhereInput
+    /**
+     * Limit how many AutosenderLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AutosenderLog without action
+   */
+  export type AutosenderLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AutosenderLog
+     */
+    select?: AutosenderLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AutosenderLog
+     */
+    omit?: AutosenderLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AutosenderLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -7964,7 +10613,11 @@ export namespace Prisma {
     websiteScreenshot: 'websiteScreenshot',
     screenshotDesktop: 'screenshotDesktop',
     screenshotTablet: 'screenshotTablet',
-    screenshotMobile: 'screenshotMobile'
+    screenshotMobile: 'screenshotMobile',
+    businessType: 'businessType',
+    demoUrl: 'demoUrl',
+    messageSent: 'messageSent',
+    lastMessageAt: 'lastMessageAt'
   };
 
   export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
@@ -8027,6 +10680,36 @@ export namespace Prisma {
   };
 
   export type TimelineScalarFieldEnum = (typeof TimelineScalarFieldEnum)[keyof typeof TimelineScalarFieldEnum]
+
+
+  export const AutosenderConfigScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    channelId: 'channelId',
+    apiToken: 'apiToken',
+    messageTemplate: 'messageTemplate',
+    businessType: 'businessType',
+    demoUrl: 'demoUrl',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AutosenderConfigScalarFieldEnum = (typeof AutosenderConfigScalarFieldEnum)[keyof typeof AutosenderConfigScalarFieldEnum]
+
+
+  export const AutosenderLogScalarFieldEnum: {
+    id: 'id',
+    businessId: 'businessId',
+    userId: 'userId',
+    phone: 'phone',
+    message: 'message',
+    status: 'status',
+    error: 'error',
+    createdAt: 'createdAt'
+  };
+
+  export type AutosenderLogScalarFieldEnum = (typeof AutosenderLogScalarFieldEnum)[keyof typeof AutosenderLogScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -8233,9 +10916,14 @@ export namespace Prisma {
     screenshotDesktop?: StringNullableFilter<"Business"> | string | null
     screenshotTablet?: StringNullableFilter<"Business"> | string | null
     screenshotMobile?: StringNullableFilter<"Business"> | string | null
+    businessType?: StringNullableFilter<"Business"> | string | null
+    demoUrl?: StringNullableFilter<"Business"> | string | null
+    messageSent?: BoolFilter<"Business"> | boolean
+    lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    autoLogs?: AutosenderLogListRelationFilter
   }
 
   export type BusinessOrderByWithRelationInput = {
@@ -8288,9 +10976,14 @@ export namespace Prisma {
     screenshotDesktop?: SortOrderInput | SortOrder
     screenshotTablet?: SortOrderInput | SortOrder
     screenshotMobile?: SortOrderInput | SortOrder
+    businessType?: SortOrderInput | SortOrder
+    demoUrl?: SortOrderInput | SortOrder
+    messageSent?: SortOrder
+    lastMessageAt?: SortOrderInput | SortOrder
     reviews?: BusinessReviewOrderByRelationAggregateInput
     timelines?: TimelineOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
+    autoLogs?: AutosenderLogOrderByRelationAggregateInput
   }
 
   export type BusinessWhereUniqueInput = Prisma.AtLeast<{
@@ -8349,9 +11042,14 @@ export namespace Prisma {
     screenshotDesktop?: StringNullableFilter<"Business"> | string | null
     screenshotTablet?: StringNullableFilter<"Business"> | string | null
     screenshotMobile?: StringNullableFilter<"Business"> | string | null
+    businessType?: StringNullableFilter<"Business"> | string | null
+    demoUrl?: StringNullableFilter<"Business"> | string | null
+    messageSent?: BoolFilter<"Business"> | boolean
+    lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    autoLogs?: AutosenderLogListRelationFilter
   }, "id" | "userId_slug" | "userId_sourceUrl" | "userId_fingerprint">
 
   export type BusinessOrderByWithAggregationInput = {
@@ -8404,6 +11102,10 @@ export namespace Prisma {
     screenshotDesktop?: SortOrderInput | SortOrder
     screenshotTablet?: SortOrderInput | SortOrder
     screenshotMobile?: SortOrderInput | SortOrder
+    businessType?: SortOrderInput | SortOrder
+    demoUrl?: SortOrderInput | SortOrder
+    messageSent?: SortOrder
+    lastMessageAt?: SortOrderInput | SortOrder
     _count?: BusinessCountOrderByAggregateInput
     _avg?: BusinessAvgOrderByAggregateInput
     _max?: BusinessMaxOrderByAggregateInput
@@ -8464,6 +11166,10 @@ export namespace Prisma {
     screenshotDesktop?: StringNullableWithAggregatesFilter<"Business"> | string | null
     screenshotTablet?: StringNullableWithAggregatesFilter<"Business"> | string | null
     screenshotMobile?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    businessType?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    demoUrl?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    messageSent?: BoolWithAggregatesFilter<"Business"> | boolean
+    lastMessageAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
   }
 
   export type BusinessReviewWhereInput = {
@@ -8656,6 +11362,8 @@ export namespace Prisma {
     jobs?: ScrapeJobListRelationFilter
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
+    autoLogs?: AutosenderLogListRelationFilter
+    autosenderConfig?: XOR<AutosenderConfigNullableScalarRelationFilter, AutosenderConfigWhereInput> | null
   }
 
   export type UserOrderByWithRelationInput = {
@@ -8668,6 +11376,8 @@ export namespace Prisma {
     jobs?: ScrapeJobOrderByRelationAggregateInput
     reviews?: BusinessReviewOrderByRelationAggregateInput
     timelines?: TimelineOrderByRelationAggregateInput
+    autoLogs?: AutosenderLogOrderByRelationAggregateInput
+    autosenderConfig?: AutosenderConfigOrderByWithRelationInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -8683,6 +11393,8 @@ export namespace Prisma {
     jobs?: ScrapeJobListRelationFilter
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
+    autoLogs?: AutosenderLogListRelationFilter
+    autosenderConfig?: XOR<AutosenderConfigNullableScalarRelationFilter, AutosenderConfigWhereInput> | null
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -8784,6 +11496,163 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Timeline"> | Date | string
   }
 
+  export type AutosenderConfigWhereInput = {
+    AND?: AutosenderConfigWhereInput | AutosenderConfigWhereInput[]
+    OR?: AutosenderConfigWhereInput[]
+    NOT?: AutosenderConfigWhereInput | AutosenderConfigWhereInput[]
+    id?: IntFilter<"AutosenderConfig"> | number
+    userId?: IntFilter<"AutosenderConfig"> | number
+    channelId?: StringFilter<"AutosenderConfig"> | string
+    apiToken?: StringFilter<"AutosenderConfig"> | string
+    messageTemplate?: StringNullableFilter<"AutosenderConfig"> | string | null
+    businessType?: StringNullableFilter<"AutosenderConfig"> | string | null
+    demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
+    isActive?: BoolFilter<"AutosenderConfig"> | boolean
+    createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AutosenderConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    channelId?: SortOrder
+    apiToken?: SortOrder
+    messageTemplate?: SortOrderInput | SortOrder
+    businessType?: SortOrderInput | SortOrder
+    demoUrl?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AutosenderConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    userId?: number
+    AND?: AutosenderConfigWhereInput | AutosenderConfigWhereInput[]
+    OR?: AutosenderConfigWhereInput[]
+    NOT?: AutosenderConfigWhereInput | AutosenderConfigWhereInput[]
+    channelId?: StringFilter<"AutosenderConfig"> | string
+    apiToken?: StringFilter<"AutosenderConfig"> | string
+    messageTemplate?: StringNullableFilter<"AutosenderConfig"> | string | null
+    businessType?: StringNullableFilter<"AutosenderConfig"> | string | null
+    demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
+    isActive?: BoolFilter<"AutosenderConfig"> | boolean
+    createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId">
+
+  export type AutosenderConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    channelId?: SortOrder
+    apiToken?: SortOrder
+    messageTemplate?: SortOrderInput | SortOrder
+    businessType?: SortOrderInput | SortOrder
+    demoUrl?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AutosenderConfigCountOrderByAggregateInput
+    _avg?: AutosenderConfigAvgOrderByAggregateInput
+    _max?: AutosenderConfigMaxOrderByAggregateInput
+    _min?: AutosenderConfigMinOrderByAggregateInput
+    _sum?: AutosenderConfigSumOrderByAggregateInput
+  }
+
+  export type AutosenderConfigScalarWhereWithAggregatesInput = {
+    AND?: AutosenderConfigScalarWhereWithAggregatesInput | AutosenderConfigScalarWhereWithAggregatesInput[]
+    OR?: AutosenderConfigScalarWhereWithAggregatesInput[]
+    NOT?: AutosenderConfigScalarWhereWithAggregatesInput | AutosenderConfigScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"AutosenderConfig"> | number
+    userId?: IntWithAggregatesFilter<"AutosenderConfig"> | number
+    channelId?: StringWithAggregatesFilter<"AutosenderConfig"> | string
+    apiToken?: StringWithAggregatesFilter<"AutosenderConfig"> | string
+    messageTemplate?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
+    businessType?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
+    demoUrl?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
+    isActive?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
+  }
+
+  export type AutosenderLogWhereInput = {
+    AND?: AutosenderLogWhereInput | AutosenderLogWhereInput[]
+    OR?: AutosenderLogWhereInput[]
+    NOT?: AutosenderLogWhereInput | AutosenderLogWhereInput[]
+    id?: IntFilter<"AutosenderLog"> | number
+    businessId?: IntFilter<"AutosenderLog"> | number
+    userId?: IntFilter<"AutosenderLog"> | number
+    phone?: StringFilter<"AutosenderLog"> | string
+    message?: StringFilter<"AutosenderLog"> | string
+    status?: StringFilter<"AutosenderLog"> | string
+    error?: StringNullableFilter<"AutosenderLog"> | string | null
+    createdAt?: DateTimeFilter<"AutosenderLog"> | Date | string
+    business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AutosenderLogOrderByWithRelationInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+    phone?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    error?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    business?: BusinessOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AutosenderLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: AutosenderLogWhereInput | AutosenderLogWhereInput[]
+    OR?: AutosenderLogWhereInput[]
+    NOT?: AutosenderLogWhereInput | AutosenderLogWhereInput[]
+    businessId?: IntFilter<"AutosenderLog"> | number
+    userId?: IntFilter<"AutosenderLog"> | number
+    phone?: StringFilter<"AutosenderLog"> | string
+    message?: StringFilter<"AutosenderLog"> | string
+    status?: StringFilter<"AutosenderLog"> | string
+    error?: StringNullableFilter<"AutosenderLog"> | string | null
+    createdAt?: DateTimeFilter<"AutosenderLog"> | Date | string
+    business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AutosenderLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+    phone?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    error?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AutosenderLogCountOrderByAggregateInput
+    _avg?: AutosenderLogAvgOrderByAggregateInput
+    _max?: AutosenderLogMaxOrderByAggregateInput
+    _min?: AutosenderLogMinOrderByAggregateInput
+    _sum?: AutosenderLogSumOrderByAggregateInput
+  }
+
+  export type AutosenderLogScalarWhereWithAggregatesInput = {
+    AND?: AutosenderLogScalarWhereWithAggregatesInput | AutosenderLogScalarWhereWithAggregatesInput[]
+    OR?: AutosenderLogScalarWhereWithAggregatesInput[]
+    NOT?: AutosenderLogScalarWhereWithAggregatesInput | AutosenderLogScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"AutosenderLog"> | number
+    businessId?: IntWithAggregatesFilter<"AutosenderLog"> | number
+    userId?: IntWithAggregatesFilter<"AutosenderLog"> | number
+    phone?: StringWithAggregatesFilter<"AutosenderLog"> | string
+    message?: StringWithAggregatesFilter<"AutosenderLog"> | string
+    status?: StringWithAggregatesFilter<"AutosenderLog"> | string
+    error?: StringNullableWithAggregatesFilter<"AutosenderLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AutosenderLog"> | Date | string
+  }
+
   export type BusinessCreateInput = {
     jobId?: string | null
     name: string
@@ -8832,9 +11701,14 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateInput = {
@@ -8887,8 +11761,13 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUpdateInput = {
@@ -8939,9 +11818,14 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateInput = {
@@ -8994,8 +11878,13 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessCreateManyInput = {
@@ -9048,6 +11937,10 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
   }
 
   export type BusinessUpdateManyMutationInput = {
@@ -9098,6 +11991,10 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BusinessUncheckedUpdateManyInput = {
@@ -9150,6 +12047,10 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BusinessReviewCreateInput = {
@@ -9351,6 +12252,8 @@ export namespace Prisma {
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
     timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -9363,6 +12266,8 @@ export namespace Prisma {
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -9374,6 +12279,8 @@ export namespace Prisma {
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
     timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -9386,6 +12293,8 @@ export namespace Prisma {
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -9480,6 +12389,165 @@ export namespace Prisma {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     nextFollowUp?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderConfigCreateInput = {
+    channelId?: string
+    apiToken?: string
+    messageTemplate?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAutosenderConfigInput
+  }
+
+  export type AutosenderConfigUncheckedCreateInput = {
+    id?: number
+    userId: number
+    channelId?: string
+    apiToken?: string
+    messageTemplate?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AutosenderConfigUpdateInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    apiToken?: StringFieldUpdateOperationsInput | string
+    messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAutosenderConfigNestedInput
+  }
+
+  export type AutosenderConfigUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    channelId?: StringFieldUpdateOperationsInput | string
+    apiToken?: StringFieldUpdateOperationsInput | string
+    messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderConfigCreateManyInput = {
+    id?: number
+    userId: number
+    channelId?: string
+    apiToken?: string
+    messageTemplate?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AutosenderConfigUpdateManyMutationInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    apiToken?: StringFieldUpdateOperationsInput | string
+    messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderConfigUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    channelId?: StringFieldUpdateOperationsInput | string
+    apiToken?: StringFieldUpdateOperationsInput | string
+    messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderLogCreateInput = {
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+    business: BusinessCreateNestedOneWithoutAutoLogsInput
+    user: UserCreateNestedOneWithoutAutoLogsInput
+  }
+
+  export type AutosenderLogUncheckedCreateInput = {
+    id?: number
+    businessId: number
+    userId: number
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AutosenderLogUpdateInput = {
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    business?: BusinessUpdateOneRequiredWithoutAutoLogsNestedInput
+    user?: UserUpdateOneRequiredWithoutAutoLogsNestedInput
+  }
+
+  export type AutosenderLogUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    businessId?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderLogCreateManyInput = {
+    id?: number
+    businessId: number
+    userId: number
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AutosenderLogUpdateManyMutationInput = {
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderLogUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    businessId?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9595,6 +12663,11 @@ export namespace Prisma {
     not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type BusinessReviewListRelationFilter = {
     every?: BusinessReviewWhereInput
     some?: BusinessReviewWhereInput
@@ -9612,6 +12685,12 @@ export namespace Prisma {
     isNot?: UserWhereInput
   }
 
+  export type AutosenderLogListRelationFilter = {
+    every?: AutosenderLogWhereInput
+    some?: AutosenderLogWhereInput
+    none?: AutosenderLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -9622,6 +12701,10 @@ export namespace Prisma {
   }
 
   export type TimelineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AutosenderLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -9690,6 +12773,10 @@ export namespace Prisma {
     screenshotDesktop?: SortOrder
     screenshotTablet?: SortOrder
     screenshotMobile?: SortOrder
+    businessType?: SortOrder
+    demoUrl?: SortOrder
+    messageSent?: SortOrder
+    lastMessageAt?: SortOrder
   }
 
   export type BusinessAvgOrderByAggregateInput = {
@@ -9756,6 +12843,10 @@ export namespace Prisma {
     screenshotDesktop?: SortOrder
     screenshotTablet?: SortOrder
     screenshotMobile?: SortOrder
+    businessType?: SortOrder
+    demoUrl?: SortOrder
+    messageSent?: SortOrder
+    lastMessageAt?: SortOrder
   }
 
   export type BusinessMinOrderByAggregateInput = {
@@ -9807,6 +12898,10 @@ export namespace Prisma {
     screenshotDesktop?: SortOrder
     screenshotTablet?: SortOrder
     screenshotMobile?: SortOrder
+    businessType?: SortOrder
+    demoUrl?: SortOrder
+    messageSent?: SortOrder
+    lastMessageAt?: SortOrder
   }
 
   export type BusinessSumOrderByAggregateInput = {
@@ -9964,6 +13059,14 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type BusinessScalarRelationFilter = {
     is?: BusinessWhereInput
     isNot?: BusinessWhereInput
@@ -10103,6 +13206,11 @@ export namespace Prisma {
     none?: ScrapeJobWhereInput
   }
 
+  export type AutosenderConfigNullableScalarRelationFilter = {
+    is?: AutosenderConfigWhereInput | null
+    isNot?: AutosenderConfigWhereInput | null
+  }
+
   export type BusinessOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -10215,6 +13323,100 @@ export namespace Prisma {
     _max?: NestedEnumTimelineTypeFilter<$PrismaModel>
   }
 
+  export type AutosenderConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    channelId?: SortOrder
+    apiToken?: SortOrder
+    messageTemplate?: SortOrder
+    businessType?: SortOrder
+    demoUrl?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AutosenderConfigAvgOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type AutosenderConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    channelId?: SortOrder
+    apiToken?: SortOrder
+    messageTemplate?: SortOrder
+    businessType?: SortOrder
+    demoUrl?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AutosenderConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    channelId?: SortOrder
+    apiToken?: SortOrder
+    messageTemplate?: SortOrder
+    businessType?: SortOrder
+    demoUrl?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AutosenderConfigSumOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type AutosenderLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+    phone?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AutosenderLogAvgOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type AutosenderLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+    phone?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AutosenderLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+    phone?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AutosenderLogSumOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    userId?: SortOrder
+  }
+
   export type BusinessCreateimagesInput = {
     set: string[]
   }
@@ -10239,6 +13441,13 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type AutosenderLogCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<AutosenderLogCreateWithoutBusinessInput, AutosenderLogUncheckedCreateWithoutBusinessInput> | AutosenderLogCreateWithoutBusinessInput[] | AutosenderLogUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutBusinessInput | AutosenderLogCreateOrConnectWithoutBusinessInput[]
+    createMany?: AutosenderLogCreateManyBusinessInputEnvelope
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+  }
+
   export type BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput = {
     create?: XOR<BusinessReviewCreateWithoutBusinessInput, BusinessReviewUncheckedCreateWithoutBusinessInput> | BusinessReviewCreateWithoutBusinessInput[] | BusinessReviewUncheckedCreateWithoutBusinessInput[]
     connectOrCreate?: BusinessReviewCreateOrConnectWithoutBusinessInput | BusinessReviewCreateOrConnectWithoutBusinessInput[]
@@ -10251,6 +13460,13 @@ export namespace Prisma {
     connectOrCreate?: TimelineCreateOrConnectWithoutBusinessInput | TimelineCreateOrConnectWithoutBusinessInput[]
     createMany?: TimelineCreateManyBusinessInputEnvelope
     connect?: TimelineWhereUniqueInput | TimelineWhereUniqueInput[]
+  }
+
+  export type AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<AutosenderLogCreateWithoutBusinessInput, AutosenderLogUncheckedCreateWithoutBusinessInput> | AutosenderLogCreateWithoutBusinessInput[] | AutosenderLogUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutBusinessInput | AutosenderLogCreateOrConnectWithoutBusinessInput[]
+    createMany?: AutosenderLogCreateManyBusinessInputEnvelope
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -10302,6 +13518,10 @@ export namespace Prisma {
     set?: boolean | null
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type BusinessReviewUpdateManyWithoutBusinessNestedInput = {
     create?: XOR<BusinessReviewCreateWithoutBusinessInput, BusinessReviewUncheckedCreateWithoutBusinessInput> | BusinessReviewCreateWithoutBusinessInput[] | BusinessReviewUncheckedCreateWithoutBusinessInput[]
     connectOrCreate?: BusinessReviewCreateOrConnectWithoutBusinessInput | BusinessReviewCreateOrConnectWithoutBusinessInput[]
@@ -10338,6 +13558,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutBusinessesInput, UserUpdateWithoutBusinessesInput>, UserUncheckedUpdateWithoutBusinessesInput>
   }
 
+  export type AutosenderLogUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<AutosenderLogCreateWithoutBusinessInput, AutosenderLogUncheckedCreateWithoutBusinessInput> | AutosenderLogCreateWithoutBusinessInput[] | AutosenderLogUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutBusinessInput | AutosenderLogCreateOrConnectWithoutBusinessInput[]
+    upsert?: AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput | AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: AutosenderLogCreateManyBusinessInputEnvelope
+    set?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    disconnect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    delete?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    update?: AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput | AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: AutosenderLogUpdateManyWithWhereWithoutBusinessInput | AutosenderLogUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -10372,6 +13606,20 @@ export namespace Prisma {
     update?: TimelineUpdateWithWhereUniqueWithoutBusinessInput | TimelineUpdateWithWhereUniqueWithoutBusinessInput[]
     updateMany?: TimelineUpdateManyWithWhereWithoutBusinessInput | TimelineUpdateManyWithWhereWithoutBusinessInput[]
     deleteMany?: TimelineScalarWhereInput | TimelineScalarWhereInput[]
+  }
+
+  export type AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<AutosenderLogCreateWithoutBusinessInput, AutosenderLogUncheckedCreateWithoutBusinessInput> | AutosenderLogCreateWithoutBusinessInput[] | AutosenderLogUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutBusinessInput | AutosenderLogCreateOrConnectWithoutBusinessInput[]
+    upsert?: AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput | AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: AutosenderLogCreateManyBusinessInputEnvelope
+    set?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    disconnect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    delete?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    update?: AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput | AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: AutosenderLogUpdateManyWithWhereWithoutBusinessInput | AutosenderLogUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
   }
 
   export type BusinessReviewCreateimagesInput = {
@@ -10455,6 +13703,19 @@ export namespace Prisma {
     connect?: TimelineWhereUniqueInput | TimelineWhereUniqueInput[]
   }
 
+  export type AutosenderLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<AutosenderLogCreateWithoutUserInput, AutosenderLogUncheckedCreateWithoutUserInput> | AutosenderLogCreateWithoutUserInput[] | AutosenderLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutUserInput | AutosenderLogCreateOrConnectWithoutUserInput[]
+    createMany?: AutosenderLogCreateManyUserInputEnvelope
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+  }
+
+  export type AutosenderConfigCreateNestedOneWithoutUserInput = {
+    create?: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+    connectOrCreate?: AutosenderConfigCreateOrConnectWithoutUserInput
+    connect?: AutosenderConfigWhereUniqueInput
+  }
+
   export type BusinessUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<BusinessCreateWithoutUserInput, BusinessUncheckedCreateWithoutUserInput> | BusinessCreateWithoutUserInput[] | BusinessUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BusinessCreateOrConnectWithoutUserInput | BusinessCreateOrConnectWithoutUserInput[]
@@ -10481,6 +13742,19 @@ export namespace Prisma {
     connectOrCreate?: TimelineCreateOrConnectWithoutUserInput | TimelineCreateOrConnectWithoutUserInput[]
     createMany?: TimelineCreateManyUserInputEnvelope
     connect?: TimelineWhereUniqueInput | TimelineWhereUniqueInput[]
+  }
+
+  export type AutosenderLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AutosenderLogCreateWithoutUserInput, AutosenderLogUncheckedCreateWithoutUserInput> | AutosenderLogCreateWithoutUserInput[] | AutosenderLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutUserInput | AutosenderLogCreateOrConnectWithoutUserInput[]
+    createMany?: AutosenderLogCreateManyUserInputEnvelope
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+  }
+
+  export type AutosenderConfigUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+    connectOrCreate?: AutosenderConfigCreateOrConnectWithoutUserInput
+    connect?: AutosenderConfigWhereUniqueInput
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -10543,6 +13817,30 @@ export namespace Prisma {
     deleteMany?: TimelineScalarWhereInput | TimelineScalarWhereInput[]
   }
 
+  export type AutosenderLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AutosenderLogCreateWithoutUserInput, AutosenderLogUncheckedCreateWithoutUserInput> | AutosenderLogCreateWithoutUserInput[] | AutosenderLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutUserInput | AutosenderLogCreateOrConnectWithoutUserInput[]
+    upsert?: AutosenderLogUpsertWithWhereUniqueWithoutUserInput | AutosenderLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AutosenderLogCreateManyUserInputEnvelope
+    set?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    disconnect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    delete?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    update?: AutosenderLogUpdateWithWhereUniqueWithoutUserInput | AutosenderLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AutosenderLogUpdateManyWithWhereWithoutUserInput | AutosenderLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
+  }
+
+  export type AutosenderConfigUpdateOneWithoutUserNestedInput = {
+    create?: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+    connectOrCreate?: AutosenderConfigCreateOrConnectWithoutUserInput
+    upsert?: AutosenderConfigUpsertWithoutUserInput
+    disconnect?: AutosenderConfigWhereInput | boolean
+    delete?: AutosenderConfigWhereInput | boolean
+    connect?: AutosenderConfigWhereUniqueInput
+    update?: XOR<XOR<AutosenderConfigUpdateToOneWithWhereWithoutUserInput, AutosenderConfigUpdateWithoutUserInput>, AutosenderConfigUncheckedUpdateWithoutUserInput>
+  }
+
   export type BusinessUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<BusinessCreateWithoutUserInput, BusinessUncheckedCreateWithoutUserInput> | BusinessCreateWithoutUserInput[] | BusinessUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BusinessCreateOrConnectWithoutUserInput | BusinessCreateOrConnectWithoutUserInput[]
@@ -10599,6 +13897,30 @@ export namespace Prisma {
     deleteMany?: TimelineScalarWhereInput | TimelineScalarWhereInput[]
   }
 
+  export type AutosenderLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AutosenderLogCreateWithoutUserInput, AutosenderLogUncheckedCreateWithoutUserInput> | AutosenderLogCreateWithoutUserInput[] | AutosenderLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AutosenderLogCreateOrConnectWithoutUserInput | AutosenderLogCreateOrConnectWithoutUserInput[]
+    upsert?: AutosenderLogUpsertWithWhereUniqueWithoutUserInput | AutosenderLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AutosenderLogCreateManyUserInputEnvelope
+    set?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    disconnect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    delete?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+    update?: AutosenderLogUpdateWithWhereUniqueWithoutUserInput | AutosenderLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AutosenderLogUpdateManyWithWhereWithoutUserInput | AutosenderLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
+  }
+
+  export type AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+    connectOrCreate?: AutosenderConfigCreateOrConnectWithoutUserInput
+    upsert?: AutosenderConfigUpsertWithoutUserInput
+    disconnect?: AutosenderConfigWhereInput | boolean
+    delete?: AutosenderConfigWhereInput | boolean
+    connect?: AutosenderConfigWhereUniqueInput
+    update?: XOR<XOR<AutosenderConfigUpdateToOneWithWhereWithoutUserInput, AutosenderConfigUpdateWithoutUserInput>, AutosenderConfigUncheckedUpdateWithoutUserInput>
+  }
+
   export type BusinessCreateNestedOneWithoutTimelinesInput = {
     create?: XOR<BusinessCreateWithoutTimelinesInput, BusinessUncheckedCreateWithoutTimelinesInput>
     connectOrCreate?: BusinessCreateOrConnectWithoutTimelinesInput
@@ -10629,6 +13951,48 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutTimelinesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTimelinesInput, UserUpdateWithoutTimelinesInput>, UserUncheckedUpdateWithoutTimelinesInput>
+  }
+
+  export type UserCreateNestedOneWithoutAutosenderConfigInput = {
+    create?: XOR<UserCreateWithoutAutosenderConfigInput, UserUncheckedCreateWithoutAutosenderConfigInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAutosenderConfigInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAutosenderConfigNestedInput = {
+    create?: XOR<UserCreateWithoutAutosenderConfigInput, UserUncheckedCreateWithoutAutosenderConfigInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAutosenderConfigInput
+    upsert?: UserUpsertWithoutAutosenderConfigInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAutosenderConfigInput, UserUpdateWithoutAutosenderConfigInput>, UserUncheckedUpdateWithoutAutosenderConfigInput>
+  }
+
+  export type BusinessCreateNestedOneWithoutAutoLogsInput = {
+    create?: XOR<BusinessCreateWithoutAutoLogsInput, BusinessUncheckedCreateWithoutAutoLogsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutAutoLogsInput
+    connect?: BusinessWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAutoLogsInput = {
+    create?: XOR<UserCreateWithoutAutoLogsInput, UserUncheckedCreateWithoutAutoLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAutoLogsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type BusinessUpdateOneRequiredWithoutAutoLogsNestedInput = {
+    create?: XOR<BusinessCreateWithoutAutoLogsInput, BusinessUncheckedCreateWithoutAutoLogsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutAutoLogsInput
+    upsert?: BusinessUpsertWithoutAutoLogsInput
+    connect?: BusinessWhereUniqueInput
+    update?: XOR<XOR<BusinessUpdateToOneWithWhereWithoutAutoLogsInput, BusinessUpdateWithoutAutoLogsInput>, BusinessUncheckedUpdateWithoutAutoLogsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutAutoLogsNestedInput = {
+    create?: XOR<UserCreateWithoutAutoLogsInput, UserUncheckedCreateWithoutAutoLogsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAutoLogsInput
+    upsert?: UserUpsertWithoutAutoLogsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAutoLogsInput, UserUpdateWithoutAutoLogsInput>, UserUncheckedUpdateWithoutAutoLogsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -10731,6 +14095,11 @@ export namespace Prisma {
   export type NestedBoolNullableFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
     not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -10882,6 +14251,14 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
     in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
@@ -10990,6 +14367,8 @@ export namespace Prisma {
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
     timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutBusinessesInput = {
@@ -11001,11 +14380,42 @@ export namespace Prisma {
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutBusinessesInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutBusinessesInput, UserUncheckedCreateWithoutBusinessesInput>
+  }
+
+  export type AutosenderLogCreateWithoutBusinessInput = {
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutAutoLogsInput
+  }
+
+  export type AutosenderLogUncheckedCreateWithoutBusinessInput = {
+    id?: number
+    userId: number
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AutosenderLogCreateOrConnectWithoutBusinessInput = {
+    where: AutosenderLogWhereUniqueInput
+    create: XOR<AutosenderLogCreateWithoutBusinessInput, AutosenderLogUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type AutosenderLogCreateManyBusinessInputEnvelope = {
+    data: AutosenderLogCreateManyBusinessInput | AutosenderLogCreateManyBusinessInput[]
+    skipDuplicates?: boolean
   }
 
   export type BusinessReviewUpsertWithWhereUniqueWithoutBusinessInput = {
@@ -11091,6 +14501,8 @@ export namespace Prisma {
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
     timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBusinessesInput = {
@@ -11102,6 +14514,38 @@ export namespace Prisma {
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput = {
+    where: AutosenderLogWhereUniqueInput
+    update: XOR<AutosenderLogUpdateWithoutBusinessInput, AutosenderLogUncheckedUpdateWithoutBusinessInput>
+    create: XOR<AutosenderLogCreateWithoutBusinessInput, AutosenderLogUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput = {
+    where: AutosenderLogWhereUniqueInput
+    data: XOR<AutosenderLogUpdateWithoutBusinessInput, AutosenderLogUncheckedUpdateWithoutBusinessInput>
+  }
+
+  export type AutosenderLogUpdateManyWithWhereWithoutBusinessInput = {
+    where: AutosenderLogScalarWhereInput
+    data: XOR<AutosenderLogUpdateManyMutationInput, AutosenderLogUncheckedUpdateManyWithoutBusinessInput>
+  }
+
+  export type AutosenderLogScalarWhereInput = {
+    AND?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
+    OR?: AutosenderLogScalarWhereInput[]
+    NOT?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
+    id?: IntFilter<"AutosenderLog"> | number
+    businessId?: IntFilter<"AutosenderLog"> | number
+    userId?: IntFilter<"AutosenderLog"> | number
+    phone?: StringFilter<"AutosenderLog"> | string
+    message?: StringFilter<"AutosenderLog"> | string
+    status?: StringFilter<"AutosenderLog"> | string
+    error?: StringNullableFilter<"AutosenderLog"> | string | null
+    createdAt?: DateTimeFilter<"AutosenderLog"> | Date | string
   }
 
   export type BusinessCreateWithoutReviewsInput = {
@@ -11152,8 +14596,13 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutReviewsInput = {
@@ -11206,7 +14655,12 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutReviewsInput = {
@@ -11222,6 +14676,8 @@ export namespace Prisma {
     businesses?: BusinessCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
     timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -11233,6 +14689,8 @@ export namespace Prisma {
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -11299,8 +14757,13 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutReviewsInput = {
@@ -11353,7 +14816,12 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type UserUpsertWithoutReviewsInput = {
@@ -11375,6 +14843,8 @@ export namespace Prisma {
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
     timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -11386,6 +14856,8 @@ export namespace Prisma {
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type UserCreateWithoutJobsInput = {
@@ -11396,6 +14868,8 @@ export namespace Prisma {
     businesses?: BusinessCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
     timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutJobsInput = {
@@ -11407,6 +14881,8 @@ export namespace Prisma {
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutJobsInput = {
@@ -11433,6 +14909,8 @@ export namespace Prisma {
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
     timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJobsInput = {
@@ -11444,6 +14922,8 @@ export namespace Prisma {
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type BusinessCreateWithoutUserInput = {
@@ -11494,8 +14974,13 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutUserInput = {
@@ -11547,8 +15032,13 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutUserInput = {
@@ -11661,6 +15151,63 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AutosenderLogCreateWithoutUserInput = {
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+    business: BusinessCreateNestedOneWithoutAutoLogsInput
+  }
+
+  export type AutosenderLogUncheckedCreateWithoutUserInput = {
+    id?: number
+    businessId: number
+    phone: string
+    message: string
+    status: string
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AutosenderLogCreateOrConnectWithoutUserInput = {
+    where: AutosenderLogWhereUniqueInput
+    create: XOR<AutosenderLogCreateWithoutUserInput, AutosenderLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type AutosenderLogCreateManyUserInputEnvelope = {
+    data: AutosenderLogCreateManyUserInput | AutosenderLogCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AutosenderConfigCreateWithoutUserInput = {
+    channelId?: string
+    apiToken?: string
+    messageTemplate?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AutosenderConfigUncheckedCreateWithoutUserInput = {
+    id?: number
+    channelId?: string
+    apiToken?: string
+    messageTemplate?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AutosenderConfigCreateOrConnectWithoutUserInput = {
+    where: AutosenderConfigWhereUniqueInput
+    create: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+  }
+
   export type BusinessUpsertWithWhereUniqueWithoutUserInput = {
     where: BusinessWhereUniqueInput
     update: XOR<BusinessUpdateWithoutUserInput, BusinessUncheckedUpdateWithoutUserInput>
@@ -11730,6 +15277,10 @@ export namespace Prisma {
     screenshotDesktop?: StringNullableFilter<"Business"> | string | null
     screenshotTablet?: StringNullableFilter<"Business"> | string | null
     screenshotMobile?: StringNullableFilter<"Business"> | string | null
+    businessType?: StringNullableFilter<"Business"> | string | null
+    demoUrl?: StringNullableFilter<"Business"> | string | null
+    messageSent?: BoolFilter<"Business"> | boolean
+    lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
   }
 
   export type ScrapeJobUpsertWithWhereUniqueWithoutUserInput = {
@@ -11796,6 +15347,56 @@ export namespace Prisma {
     data: XOR<TimelineUpdateManyMutationInput, TimelineUncheckedUpdateManyWithoutUserInput>
   }
 
+  export type AutosenderLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: AutosenderLogWhereUniqueInput
+    update: XOR<AutosenderLogUpdateWithoutUserInput, AutosenderLogUncheckedUpdateWithoutUserInput>
+    create: XOR<AutosenderLogCreateWithoutUserInput, AutosenderLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type AutosenderLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: AutosenderLogWhereUniqueInput
+    data: XOR<AutosenderLogUpdateWithoutUserInput, AutosenderLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AutosenderLogUpdateManyWithWhereWithoutUserInput = {
+    where: AutosenderLogScalarWhereInput
+    data: XOR<AutosenderLogUpdateManyMutationInput, AutosenderLogUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AutosenderConfigUpsertWithoutUserInput = {
+    update: XOR<AutosenderConfigUpdateWithoutUserInput, AutosenderConfigUncheckedUpdateWithoutUserInput>
+    create: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+    where?: AutosenderConfigWhereInput
+  }
+
+  export type AutosenderConfigUpdateToOneWithWhereWithoutUserInput = {
+    where?: AutosenderConfigWhereInput
+    data: XOR<AutosenderConfigUpdateWithoutUserInput, AutosenderConfigUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AutosenderConfigUpdateWithoutUserInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    apiToken?: StringFieldUpdateOperationsInput | string
+    messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderConfigUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    channelId?: StringFieldUpdateOperationsInput | string
+    apiToken?: StringFieldUpdateOperationsInput | string
+    messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BusinessCreateWithoutTimelinesInput = {
     jobId?: string | null
     name: string
@@ -11844,8 +15445,13 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutTimelinesInput = {
@@ -11898,7 +15504,12 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutTimelinesInput = {
@@ -11914,6 +15525,8 @@ export namespace Prisma {
     businesses?: BusinessCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTimelinesInput = {
@@ -11925,6 +15538,8 @@ export namespace Prisma {
     businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
     jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTimelinesInput = {
@@ -11991,8 +15606,13 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutTimelinesInput = {
@@ -12045,7 +15665,12 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type UserUpsertWithoutTimelinesInput = {
@@ -12067,6 +15692,8 @@ export namespace Prisma {
     businesses?: BusinessUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTimelinesInput = {
@@ -12078,6 +15705,386 @@ export namespace Prisma {
     businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAutosenderConfigInput = {
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAutosenderConfigInput = {
+    id?: number
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAutosenderConfigInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAutosenderConfigInput, UserUncheckedCreateWithoutAutosenderConfigInput>
+  }
+
+  export type UserUpsertWithoutAutosenderConfigInput = {
+    update: XOR<UserUpdateWithoutAutosenderConfigInput, UserUncheckedUpdateWithoutAutosenderConfigInput>
+    create: XOR<UserCreateWithoutAutosenderConfigInput, UserUncheckedCreateWithoutAutosenderConfigInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAutosenderConfigInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAutosenderConfigInput, UserUncheckedUpdateWithoutAutosenderConfigInput>
+  }
+
+  export type UserUpdateWithoutAutosenderConfigInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAutosenderConfigInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type BusinessCreateWithoutAutoLogsInput = {
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: BusinessCreateimagesInput | string[]
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineCreateNestedManyWithoutBusinessInput
+    user: UserCreateNestedOneWithoutBusinessesInput
+  }
+
+  export type BusinessUncheckedCreateWithoutAutoLogsInput = {
+    id?: number
+    userId: number
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: BusinessCreateimagesInput | string[]
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessCreateOrConnectWithoutAutoLogsInput = {
+    where: BusinessWhereUniqueInput
+    create: XOR<BusinessCreateWithoutAutoLogsInput, BusinessUncheckedCreateWithoutAutoLogsInput>
+  }
+
+  export type UserCreateWithoutAutoLogsInput = {
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    timelines?: TimelineCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAutoLogsInput = {
+    id?: number
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAutoLogsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAutoLogsInput, UserUncheckedCreateWithoutAutoLogsInput>
+  }
+
+  export type BusinessUpsertWithoutAutoLogsInput = {
+    update: XOR<BusinessUpdateWithoutAutoLogsInput, BusinessUncheckedUpdateWithoutAutoLogsInput>
+    create: XOR<BusinessCreateWithoutAutoLogsInput, BusinessUncheckedCreateWithoutAutoLogsInput>
+    where?: BusinessWhereInput
+  }
+
+  export type BusinessUpdateToOneWithWhereWithoutAutoLogsInput = {
+    where?: BusinessWhereInput
+    data: XOR<BusinessUpdateWithoutAutoLogsInput, BusinessUncheckedUpdateWithoutAutoLogsInput>
+  }
+
+  export type BusinessUpdateWithoutAutoLogsInput = {
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: BusinessUpdateimagesInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUpdateManyWithoutBusinessNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+  }
+
+  export type BusinessUncheckedUpdateWithoutAutoLogsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: BusinessUpdateimagesInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type UserUpsertWithoutAutoLogsInput = {
+    update: XOR<UserUpdateWithoutAutoLogsInput, UserUncheckedUpdateWithoutAutoLogsInput>
+    create: XOR<UserCreateWithoutAutoLogsInput, UserUncheckedCreateWithoutAutoLogsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAutoLogsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAutoLogsInput, UserUncheckedUpdateWithoutAutoLogsInput>
+  }
+
+  export type UserUpdateWithoutAutoLogsInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAutoLogsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type BusinessReviewCreateManyBusinessInput = {
@@ -12101,6 +16108,16 @@ export namespace Prisma {
     content?: string | null
     source?: string | null
     nextFollowUp?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AutosenderLogCreateManyBusinessInput = {
+    id?: number
+    userId: number
+    phone: string
+    message: string
+    status: string
+    error?: string | null
     createdAt?: Date | string
   }
 
@@ -12174,6 +16191,35 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AutosenderLogUpdateWithoutBusinessInput = {
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAutoLogsNestedInput
+  }
+
+  export type AutosenderLogUncheckedUpdateWithoutBusinessInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderLogUncheckedUpdateManyWithoutBusinessInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BusinessCreateManyUserInput = {
     id?: number
     jobId?: string | null
@@ -12223,6 +16269,10 @@ export namespace Prisma {
     screenshotDesktop?: string | null
     screenshotTablet?: string | null
     screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
   }
 
   export type ScrapeJobCreateManyUserInput = {
@@ -12258,6 +16308,16 @@ export namespace Prisma {
     content?: string | null
     source?: string | null
     nextFollowUp?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AutosenderLogCreateManyUserInput = {
+    id?: number
+    businessId: number
+    phone: string
+    message: string
+    status: string
+    error?: string | null
     createdAt?: Date | string
   }
 
@@ -12309,8 +16369,13 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutUserInput = {
@@ -12362,8 +16427,13 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateManyWithoutUserInput = {
@@ -12415,6 +16485,10 @@ export namespace Prisma {
     screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
     screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ScrapeJobUpdateWithoutUserInput = {
@@ -12520,6 +16594,35 @@ export namespace Prisma {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     nextFollowUp?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderLogUpdateWithoutUserInput = {
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    business?: BusinessUpdateOneRequiredWithoutAutoLogsNestedInput
+  }
+
+  export type AutosenderLogUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    businessId?: IntFieldUpdateOperationsInput | number
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AutosenderLogUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    businessId?: IntFieldUpdateOperationsInput | number
+    phone?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    error?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
