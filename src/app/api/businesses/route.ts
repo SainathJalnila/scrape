@@ -145,6 +145,9 @@ export async function GET(request: NextRequest) {
         });
     } catch (error: any) {
         console.error('[API] Error fetching businesses:', error);
-        return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 });
+        return NextResponse.json({ 
+            error: 'Failed to fetch data', 
+            details: error?.message || error?.toString() || 'Unknown error' 
+        }, { status: 500 });
     }
 }
