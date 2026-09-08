@@ -57,6 +57,7 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/amqplib": "^0.10.8",
     "@types/bcryptjs": "^2.4.6",

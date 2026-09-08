@@ -2,6 +2,7 @@ import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { NovaBackground } from '@/components/ui/nova-background';
 import { Card } from '@/components/ui/card';
 import { Settings } from 'lucide-react';
+import { SeedButton } from './seed-button';
 
 export default function SettingsPage() {
     return (
@@ -26,10 +27,9 @@ export default function SettingsPage() {
                         <p className="text-zinc-500 dark:text-zinc-400 max-w-md mx-auto text-sm leading-relaxed font-medium">
                             Configure API keys, adjust global scrape behaviors, and modify the core UI intelligence configurations here.
                         </p>
-                        <div className="pt-4">
-                            <span className="px-4 py-2 rounded-full border border-rose-500/20 bg-rose-500 text-[10px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-500">
-                                Coming Soon
-                            </span>
+                        <div className="pt-8 w-full border-t border-zinc-200 dark:border-zinc-800 mt-8">
+                            <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6">Database Tools</h3>
+                            <SeedButton />
                         </div>
                     </div>
                 </Card>
