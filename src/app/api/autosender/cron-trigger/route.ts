@@ -52,15 +52,16 @@ export async function POST(req: NextRequest) {
 async function runAutomationInBackground(userId: number, config: any, jobId: string) {
   try {
     const targetType = config.businessType || 'restaurant';
+    const targetLocation = config.location || 'Pune';
 
     // A. Start Scraper
     await startScrapeJob(jobId, {
       userId: userId,
       category: targetType,
-      location: 'Pune',
+      location: targetLocation,
       limit: 5,
       source: 'google-maps',
-      requireWebsite: true,
+      requireWebsite: config.onlyWithWebsite ?? true,
       scrapeReviews: false,
       autoAnalyze: false, // Handle analysis step-by-step next
     });
@@ -111,19 +112,64 @@ async function runAutomationInBackground(userId: number, config: any, jobId: str
       }
     }
 
-    // D. WhatsApp Sending Phase
-    const toMessage = await prisma.business.findMany({
-      where: {
-        id: { in: scraped.map((b) => b.id) },
+    // D. WhatsApp Sending Phase (Filtered by Rating & Targeting Criteria)
+    const sendWhere: any = {
+      id: { in: scraped.map((b) => b.id) },
+      messageSent: false,
+      phone: { not: null },
+    };
+
+    if (config.minRating !== null && config.minRating !== undefined) {
+      sendWhere.rating = { ...(sendWhere.rating || {}), gte: Number(config.minRating) };
+    }
+    if (config.maxRating !== null && config.maxRating !== undefined) {
+      sendWhere.rating = { ...(sendWhere.rating || {}), lte: Number(config.maxRating) };
+    }
+    if (config.minReviews !== null && config.minReviews !== undefined) {
+      sendWhere.reviewCount = { gte: Number(config.minReviews) };
+    }
+    if (config.onlyWithWebsite) {
+      sendWhere.website = { not: null };
+    }
+    if (config.onlyHotLeads) {
+      sendWhere.isHotLead = true;
+    }
+
+    let toMessage = await prisma.business.findMany({
+      where: sendWhere,
+    });
+
+    if (toMessage.length === 0) {
+      const fallbackWhere: any = {
+        userId,
         messageSent: false,
         phone: { not: null },
-      },
-    });
+      };
+      if (config.minRating !== null && config.minRating !== undefined) {
+        fallbackWhere.rating = { ...(fallbackWhere.rating || {}), gte: Number(config.minRating) };
+      }
+      if (config.maxRating !== null && config.maxRating !== undefined) {
+        fallbackWhere.rating = { ...(fallbackWhere.rating || {}), lte: Number(config.maxRating) };
+      }
+      if (config.minReviews !== null && config.minReviews !== undefined) {
+        fallbackWhere.reviewCount = { gte: Number(config.minReviews) };
+      }
+      if (config.onlyWithWebsite) {
+        fallbackWhere.website = { not: null };
+      }
+      if (config.onlyHotLeads) {
+        fallbackWhere.isHotLead = true;
+      }
+      toMessage = await prisma.business.findMany({
+        where: fallbackWhere,
+        take: 5,
+      });
+    }
 
     if (toMessage.length === 0) {
       await (prisma as any).scrapeJob.update({
         where: { id: jobId },
-        data: { status: 'done', current: 'Finished. No businesses with valid phone numbers to message.' },
+        data: { status: 'done', current: 'Finished. All scraped and existing businesses in your criteria have already received messages.' },
       });
       return;
     }
@@ -167,7 +213,15 @@ async function runAutomationInBackground(userId: number, config: any, jobId: str
           business.phone || '',
           aiMessage,
           config.channelId,
-          config.apiToken || ''
+          config.apiToken || '',
+          {
+            name: business.name,
+            city: business.city,
+            state: business.state,
+            country: (business as any).country,
+            address: business.address,
+            location: config.location,
+          }
         );
 
         await (prisma as any).autosenderLog.create({

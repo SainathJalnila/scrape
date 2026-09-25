@@ -73,6 +73,7 @@ export function Sidebar() {
             { label: 'Tech Scanner', icon: Cpu, href: '/tech-scanner' },
             { label: 'SEO Intelligence', icon: BarChart3, href: '/seo-report' },
             { label: 'Lead Pipeline', icon: Activity, href: '/pipeline' },
+            { label: 'Message Room', icon: MessageSquare, href: '/messages' },
             { label: 'AutoSender', icon: Zap, href: '/autosender' },
             { label: 'Upcoming Follow-ups', icon: PhoneCall, href: '/follow-ups' },
             { label: 'Timeline', icon: History, href: '/timeline' },

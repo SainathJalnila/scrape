@@ -3,8 +3,11 @@
 import './autosender.css';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { Search } from 'lucide-react';
+import { DirectWhatsAppModal } from '@/components/dashboard/direct-whatsapp-modal';
+import { normalizePhoneNumberSync, formatPhoneDisplay } from '@/lib/phone-normalizer';
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 interface AutosenderConfig {
@@ -13,6 +16,12 @@ interface AutosenderConfig {
   apiToken: string;
   messageTemplate: string;
   businessType: string;
+  location: string;
+  minRating: number;
+  maxRating: number;
+  minReviews: number;
+  onlyWithWebsite: boolean;
+  onlyHotLeads: boolean;
   demoUrl: string;
   isActive: boolean;
 }
@@ -60,6 +69,12 @@ export default function AutoSenderPage() {
     apiToken: '76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e',
     messageTemplate: DEFAULT_TEMPLATE,
     businessType: '',
+    location: 'Pune',
+    minRating: 3.5,
+    maxRating: 5.0,
+    minReviews: 5,
+    onlyWithWebsite: false,
+    onlyHotLeads: false,
     demoUrl: '',
     isActive: true,
   });
@@ -79,6 +94,20 @@ export default function AutoSenderPage() {
   const [activeJob, setActiveJob] = useState<any | null>(null);
   const [triggeringJob, setTriggeringJob] = useState(false);
   const [stoppingJob, setStoppingJob] = useState(false);
+  const [sandeshConnection, setSandeshConnection] = useState<any | null>(null);
+  const [activeDirectWhatsApp, setActiveDirectWhatsApp] = useState<{ id: number; name: string; phone: string; city?: string; category?: string } | null>(null);
+
+  const fetchSandeshConnection = useCallback(async () => {
+    try {
+      const res = await fetch('/api/sandesh/connections');
+      const data = await res.json();
+      if (data.activeConnection) {
+        setSandeshConnection(data.activeConnection);
+      }
+    } catch (e) {
+      console.error('Failed to fetch Sandesh WhatsApp connection status', e);
+    }
+  }, []);
 
   // ─── Quick Send Search ───────────────────────────────────────────────────
   useEffect(() => {
@@ -99,7 +128,9 @@ export default function AutoSenderPage() {
   }, [qsSearch, tab]);
 
   const handleQsSelect = async (b: any) => {
-    setQsSelected(b);
+    const cleanPhone = normalizePhoneNumberSync(b.phone || '', { city: b.city, location: config.location });
+    const displayPhone = formatPhoneDisplay(cleanPhone);
+    setQsSelected({ ...b, phone: cleanPhone, rawPhone: b.phone, displayPhone });
     setQsSearch('');
     setQsBusinesses([]);
     setQsLoading(true);
@@ -156,6 +187,12 @@ export default function AutoSenderPage() {
           apiToken: data.config.apiToken || '',
           messageTemplate: data.config.messageTemplate || DEFAULT_TEMPLATE,
           businessType: data.config.businessType || '',
+          location: data.config.location || 'Pune',
+          minRating: data.config.minRating ?? 3.5,
+          maxRating: data.config.maxRating ?? 5.0,
+          minReviews: data.config.minReviews ?? 5,
+          onlyWithWebsite: data.config.onlyWithWebsite ?? false,
+          onlyHotLeads: data.config.onlyHotLeads ?? false,
           demoUrl: data.config.demoUrl || '',
           isActive: data.config.isActive ?? true,
         });
@@ -246,8 +283,8 @@ export default function AutoSenderPage() {
 
   useEffect(() => {
     setLoading(true);
-    Promise.all([fetchConfig(), fetchLogs(), fetchPendingCount(), checkJobStatus()]).finally(() => setLoading(false));
-  }, [fetchConfig, fetchLogs, fetchPendingCount, checkJobStatus]);
+    Promise.all([fetchConfig(), fetchLogs(), fetchPendingCount(), checkJobStatus(), fetchSandeshConnection()]).finally(() => setLoading(false));
+  }, [fetchConfig, fetchLogs, fetchPendingCount, checkJobStatus, fetchSandeshConnection]);
 
   useEffect(() => {
     // Poll status every 4 seconds
@@ -384,6 +421,42 @@ export default function AutoSenderPage() {
         </div>
       </div>
 
+      {/* ── Sandesh WhatsApp Engine Connection Bar ── */}
+      <div style={{ marginBottom: 20, padding: '16px 20px', borderRadius: 14, background: '#111', border: '1px solid #222', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ width: 42, height: 42, borderRadius: 12, background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#22c55e', fontSize: 20 }}>
+            💬
+          </div>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 14, fontWeight: 700, color: '#f8fafc', letterSpacing: '0.02em' }}>Sandesh WhatsApp Engine</span>
+              {sandeshConnection?.status === 'CONNECTED' ? (
+                <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', border: '1px solid rgba(34, 197, 94, 0.3)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80' }} />
+                  Live Connected ({sandeshConnection.phoneNumber || '+917057393983'})
+                </span>
+              ) : (
+                <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'rgba(234, 179, 8, 0.15)', color: '#facc15', border: '1px solid rgba(234, 179, 8, 0.3)' }}>
+                  Active Engine
+                </span>
+              )}
+            </div>
+            <p style={{ fontSize: 11, color: '#94a3b8', margin: '3px 0 0' }}>
+              Integrated Sandesh Baileys gateway · Direct 1-to-1 messaging, automated campaign dispatches, & unified Message Room
+            </p>
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Link
+            href="/messages"
+            className="as-btn as-btn-secondary text-xs"
+            style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 10 }}
+          >
+            <span>💬</span> Open Message Room
+          </Link>
+        </div>
+      </div>
+
       {/* ── Stats Bar ── */}
       <div className="as-stats-bar">
         <div className="as-stat-card as-stat-green">
@@ -484,8 +557,10 @@ export default function AutoSenderPage() {
                       onClick={() => handleQsSelect(b)}
                     >
                       <div className="font-medium text-zinc-200">{b.name}</div>
-                      <div className="text-xs text-zinc-500 flex gap-2 mt-1">
-                        <span>{b.phone || 'No phone'}</span>
+                      <div className="text-xs text-zinc-500 flex items-center gap-2 mt-1">
+                        <span className="font-mono text-emerald-400">
+                          {b.phone ? formatPhoneDisplay(normalizePhoneNumberSync(b.phone, { city: b.city, location: config.location })) : 'No phone'}
+                        </span>
                         <span>•</span>
                         <span>{b.city || 'Unknown city'}</span>
                       </div>
@@ -499,7 +574,10 @@ export default function AutoSenderPage() {
               <div className="flex items-center justify-between p-4 bg-[#111] rounded-lg border border-[#222]">
                 <div>
                   <h3 className="font-medium text-zinc-200">{qsSelected.name}</h3>
-                  <p className="text-sm text-zinc-500">{qsSelected.phone} • {qsSelected.city}</p>
+                  <div className="flex items-center gap-2 text-sm text-zinc-400 mt-0.5">
+                    <span className="font-mono text-emerald-400 font-semibold">{qsSelected.displayPhone || qsSelected.phone}</span>
+                    {qsSelected.city && <span>• {qsSelected.city}</span>}
+                  </div>
                 </div>
                 <button 
                   className="as-btn as-btn-ghost text-xs py-1.5 px-3"
@@ -522,13 +600,34 @@ export default function AutoSenderPage() {
                     onChange={(e) => setQsMessage(e.target.value)}
                     placeholder="AI is writing your message..."
                   />
-                  <div className="flex justify-end">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10, marginTop: 16 }}>
+                    <Link
+                      href={`/messages?phone=${encodeURIComponent(qsSelected.phone || '')}&name=${encodeURIComponent(qsSelected.name || '')}`}
+                      className="as-btn as-btn-ghost text-xs"
+                      style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    >
+                      💬 Open in Message Room
+                    </Link>
+                    <button
+                      type="button"
+                      className="as-btn as-btn-secondary text-xs"
+                      onClick={() => setActiveDirectWhatsApp({
+                        id: qsSelected.id,
+                        name: qsSelected.name,
+                        phone: qsSelected.phone || '',
+                        city: qsSelected.city,
+                        category: qsSelected.category,
+                      })}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    >
+                      <span>⚡</span> Direct Send Dialog
+                    </button>
                     <button 
                       className="as-btn as-btn-primary" 
                       onClick={handleQsSend} 
                       disabled={qsSending || !qsMessage || !qsSelected.phone}
                     >
-                      {qsSending ? <><span className="as-spinner-sm" /> Sending...</> : '🚀 Send via WhatsApp'}
+                      {qsSending ? <><span className="as-spinner-sm" /> Sending...</> : '🚀 Send via AutoSender'}
                     </button>
                   </div>
                 </div>
@@ -541,6 +640,56 @@ export default function AutoSenderPage() {
       {/* ──────────────────────────── DASHBOARD TAB ──────────────────────────── */}
       {tab === 'dashboard' && (
         <div className="as-panel">
+          {/* 🎯 Active Persistent Targeting Criteria Card */}
+          <div style={{ marginBottom: 24, padding: 18, background: '#111', borderRadius: 12, border: '1px solid #222' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ fontSize: 18 }}>🎯</span>
+                <div>
+                  <h3 style={{ fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#f1f5f9', margin: 0 }}>Active Lead Targeting Filters</h3>
+                  <p style={{ fontSize: 11, color: '#64748b', margin: '2px 0 0' }}>Permanent criteria used for all automated campaigns and Send Now runs until you change them</p>
+                </div>
+              </div>
+              <button 
+                onClick={() => setTab('config')}
+                className="as-btn as-btn-ghost text-xs"
+                style={{ padding: '6px 12px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+              >
+                <span>⚙️</span> Configure Filters
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
+              <div style={{ padding: '10px 14px', background: '#161616', borderRadius: 10, border: '1px solid #262626' }}>
+                <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#71717a', fontWeight: 700 }}>Target Location</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#f4f4f5', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span>📍</span> {config.location || 'Pune'}
+                </div>
+              </div>
+
+              <div style={{ padding: '10px 14px', background: '#161616', borderRadius: 10, border: '1px solid #262626' }}>
+                <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#71717a', fontWeight: 700 }}>Business Category</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#f4f4f5', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span>🏢</span> {config.businessType ? config.businessType.toUpperCase() : 'All Business Types'}
+                </div>
+              </div>
+
+              <div style={{ padding: '10px 14px', background: '#161616', borderRadius: 10, border: '1px solid #262626' }}>
+                <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#71717a', fontWeight: 700 }}>Rating Threshold</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#f4f4f5', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span>⭐</span> {config.minRating || 3.5} - {config.maxRating || 5.0} Stars
+                </div>
+              </div>
+
+              <div style={{ padding: '10px 14px', background: '#161616', borderRadius: 10, border: '1px solid #262626' }}>
+                <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#71717a', fontWeight: 700 }}>Min Reviews / Quality</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#f4f4f5', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span>📊</span> {config.minReviews ? `${config.minReviews}+ Reviews` : 'Any'} {config.onlyWithWebsite ? '· Web req.' : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* ⚡ Campaign Controller (Start / Stop / Status) */}
           <div className="as-campaign-controller" style={{ marginBottom: 24, padding: 18, background: '#111', borderRadius: 12, border: '1px dashed #2a2a2a' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
@@ -660,73 +809,153 @@ export default function AutoSenderPage() {
       {/* ──────────────────────────── CONFIG TAB ──────────────────────────── */}
       {tab === 'config' && (
         <div className="as-panel">
-          <div className="as-section-title">⚙️ AutoSender Configuration</div>
+          <div className="as-section-title">⚙️ AutoSender Persistent Configuration</div>
+          <p style={{ fontSize: 13, color: '#94a3b8', marginBottom: 24, marginTop: 4 }}>
+            Configure your target location, industry, and rating thresholds. These rules remain permanently active for all background automation crons and manual "Send Now" runs until you change them.
+          </p>
 
-          <div className="as-form-grid">
-            {/* Channel ID */}
-            <div className="as-field">
-              <label className="as-label">MessageAutoSender Channel ID</label>
-              <input
-                className="as-input"
-                value={config.channelId}
-                onChange={e => setConfig(p => ({ ...p, channelId: e.target.value }))}
-                placeholder="e.g. 48303"
-              />
-              <span className="as-hint">Your channel/sender ID from MessageAutoSender dashboard</span>
-            </div>
+          {/* ── Section 1: Lead Targeting & Quality Thresholds ── */}
+          <div style={{ marginBottom: 28, padding: 20, background: '#111', borderRadius: 14, border: '1px solid #222' }}>
+            <h4 style={{ fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#38bdf8', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span>🎯</span> 1. Targeting & Quality Thresholds
+            </h4>
 
-            {/* API Token */}
-            <div className="as-field">
-              <label className="as-label">API Token</label>
-              <input
-                className="as-input as-input-mono"
-                type="password"
-                value={config.apiToken}
-                onChange={e => setConfig(p => ({ ...p, apiToken: e.target.value }))}
-                placeholder="Your MessageAutoSender API token"
-              />
-              <span className="as-hint">Found in your MessageAutoSender account settings</span>
-            </div>
+            <div className="as-form-grid">
+              {/* Location */}
+              <div className="as-field">
+                <label className="as-label">Target Location / City</label>
+                <input
+                  className="as-input"
+                  value={config.location || ''}
+                  onChange={e => setConfig(p => ({ ...p, location: e.target.value }))}
+                  placeholder="e.g. Pune, Mumbai, Bangalore"
+                />
+                <span className="as-hint">Scraping & messaging will exclusively target businesses in this city/region</span>
+              </div>
 
-            {/* Business Type */}
-            <div className="as-field">
-              <label className="as-label">Target Business Type</label>
-              <select
-                className="as-input as-select"
-                value={config.businessType}
-                onChange={e => setConfig(p => ({ ...p, businessType: e.target.value }))}
-              >
-                <option value="">— All business types —</option>
-                {BUSINESS_TYPES.map(t => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
-              </select>
-              <span className="as-hint">Only message businesses of this type (leave blank for all)</span>
-            </div>
-
-            {/* Demo URL */}
-            <div className="as-field">
-              <label className="as-label">Product Demo URL</label>
-              <input
-                className="as-input"
-                value={config.demoUrl}
-                onChange={e => setConfig(p => ({ ...p, demoUrl: e.target.value }))}
-                placeholder="https://yoursite.ai/demo"
-              />
-              <span className="as-hint">This link will be included in every AI-generated message</span>
-            </div>
-
-            {/* Active Toggle */}
-            <div className="as-field as-field-inline">
-              <label className="as-label">Campaign Status</label>
-              <div className="as-toggle-wrap">
-                <button
-                  className={`as-toggle ${config.isActive ? 'as-toggle-on' : 'as-toggle-off'}`}
-                  onClick={() => setConfig(p => ({ ...p, isActive: !p.isActive }))}
+              {/* Business Type */}
+              <div className="as-field">
+                <label className="as-label">Target Business Industry / Category</label>
+                <select
+                  className="as-input as-select"
+                  value={config.businessType}
+                  onChange={e => setConfig(p => ({ ...p, businessType: e.target.value }))}
                 >
-                  <span className="as-toggle-thumb" />
-                </button>
-                <span className="as-toggle-label">{config.isActive ? 'Active — cron will fire' : 'Paused — cron won\'t run'}</span>
+                  <option value="">— All Business Types —</option>
+                  {BUSINESS_TYPES.map(t => (
+                    <option key={t} value={t}>{t.toUpperCase()}</option>
+                  ))}
+                </select>
+                <span className="as-hint">Leave blank to target all categorized leads</span>
+              </div>
+
+              {/* Rating Range */}
+              <div className="as-field">
+                <label className="as-label">Google Rating Range (★)</label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="1.0"
+                    max="5.0"
+                    className="as-input"
+                    value={config.minRating ?? ''}
+                    onChange={e => setConfig(p => ({ ...p, minRating: parseFloat(e.target.value) || 0 }))}
+                    placeholder="Min (e.g. 3.5)"
+                  />
+                  <span style={{ color: '#64748b', fontSize: 13 }}>to</span>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="1.0"
+                    max="5.0"
+                    className="as-input"
+                    value={config.maxRating ?? ''}
+                    onChange={e => setConfig(p => ({ ...p, maxRating: parseFloat(e.target.value) || 5.0 }))}
+                    placeholder="Max (e.g. 5.0)"
+                  />
+                </div>
+                <span className="as-hint">Only message businesses within this star rating range</span>
+              </div>
+
+              {/* Min Reviews */}
+              <div className="as-field">
+                <label className="as-label">Minimum Review Count</label>
+                <input
+                  type="number"
+                  min="0"
+                  className="as-input"
+                  value={config.minReviews ?? ''}
+                  onChange={e => setConfig(p => ({ ...p, minReviews: parseInt(e.target.value, 10) || 0 }))}
+                  placeholder="e.g. 5"
+                />
+                <span className="as-hint">Filters out brand new or inactive business listings</span>
+              </div>
+
+              {/* Only With Website */}
+              <div className="as-field as-field-inline">
+                <label className="as-label">Require Verified Website</label>
+                <div className="as-toggle-wrap">
+                  <button
+                    type="button"
+                    className={`as-toggle ${config.onlyWithWebsite ? 'as-toggle-on' : 'as-toggle-off'}`}
+                    onClick={() => setConfig(p => ({ ...p, onlyWithWebsite: !p.onlyWithWebsite }))}
+                  >
+                    <span className="as-toggle-thumb" />
+                  </button>
+                  <span className="as-toggle-label">{config.onlyWithWebsite ? 'Yes — must have website' : 'No — message all with phone'}</span>
+                </div>
+              </div>
+
+              {/* Only Hot Leads */}
+              <div className="as-field as-field-inline">
+                <label className="as-label">Hot Leads Priority Only</label>
+                <div className="as-toggle-wrap">
+                  <button
+                    type="button"
+                    className={`as-toggle ${config.onlyHotLeads ? 'as-toggle-on' : 'as-toggle-off'}`}
+                    onClick={() => setConfig(p => ({ ...p, onlyHotLeads: !p.onlyHotLeads }))}
+                  >
+                    <span className="as-toggle-thumb" />
+                  </button>
+                  <span className="as-toggle-label">{config.onlyHotLeads ? 'Only high-opportunity leads' : 'Standard outreach across all'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Section 2: Campaign & Product Setup ── */}
+          <div style={{ marginBottom: 28, padding: 20, background: '#111', borderRadius: 14, border: '1px solid #222' }}>
+            <h4 style={{ fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#4ade80', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span>🚀</span> 2. Campaign & Demo Settings
+            </h4>
+
+            <div className="as-form-grid">
+              {/* Demo URL */}
+              <div className="as-field">
+                <label className="as-label">Product Demo URL</label>
+                <input
+                  className="as-input"
+                  value={config.demoUrl}
+                  onChange={e => setConfig(p => ({ ...p, demoUrl: e.target.value }))}
+                  placeholder="https://yoursite.ai/demo"
+                />
+                <span className="as-hint">This link will be dynamically inserted into AI messages ({'{{demoUrl}}'})</span>
+              </div>
+
+              {/* Active Toggle */}
+              <div className="as-field as-field-inline">
+                <label className="as-label">Campaign Automation Status</label>
+                <div className="as-toggle-wrap">
+                  <button
+                    type="button"
+                    className={`as-toggle ${config.isActive ? 'as-toggle-on' : 'as-toggle-off'}`}
+                    onClick={() => setConfig(p => ({ ...p, isActive: !p.isActive }))}
+                  >
+                    <span className="as-toggle-thumb" />
+                  </button>
+                  <span className="as-toggle-label">{config.isActive ? 'Active — automated cron will run' : 'Paused — cron suspended'}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -844,6 +1073,18 @@ export default function AutoSenderPage() {
         </div>
       )}
       </div>
+
+      {activeDirectWhatsApp && (
+        <DirectWhatsAppModal
+          isOpen={!!activeDirectWhatsApp}
+          onClose={() => setActiveDirectWhatsApp(null)}
+          businessId={activeDirectWhatsApp.id}
+          businessName={activeDirectWhatsApp.name}
+          phone={activeDirectWhatsApp.phone}
+          city={activeDirectWhatsApp.city}
+          category={activeDirectWhatsApp.category}
+        />
+      )}
     </DashboardLayout>
   );
 }

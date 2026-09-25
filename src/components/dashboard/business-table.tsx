@@ -33,6 +33,7 @@ import { cn } from '@/lib/utils';
 import * as XLSX from 'xlsx';
 import { format } from 'date-fns';
 import { Modal } from '@/components/ui/modal';
+import { DirectWhatsAppModal } from '@/components/dashboard/direct-whatsapp-modal';
 import { BusinessTimeline } from './business-timeline';
 import { useBusinessTable } from '@/context/business-table-context';
 import { BusinessContactActions } from './business-actions';
@@ -86,6 +87,7 @@ export function BusinessTable() {
   const [users, setUsers] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [timelineBusinessId, setTimelineBusinessId] = useState<number | null>(null);
+  const [whatsAppModalData, setWhatsAppModalData] = useState<{ id: number; name: string; phone: string; city?: string; category?: string } | null>(null);
   const observerTarget = useRef(null);
   const scrollRestored = useRef(false);
 
@@ -355,15 +357,24 @@ export function BusinessTable() {
           <a href={`tel:${row.original.phone}`} onClick={() => logActivity(row.original.id, 'CALL', 'SYSTEM', 'Calling initiate')} className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-primary block font-mono">
             {row.original.phone}
           </a>
-          <a 
-            href={`https://wa.me/${row.original.phone?.replace(/\D/g, '')}`} 
-            target="_blank" 
-            onClick={() => logActivity(row.original.id, 'WHATSAPP', 'SYSTEM', 'WhatsApp message sent')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border border-emerald-500/20 text-[8px] font-semibold uppercase tracking-widest transition-all hover:bg-emerald-500 hover:text-white shadow-sm"
-          >
-            <MessageSquare className="h-2.5 w-2.5" />
-            WhatsApp Direct
-          </a>
+          {row.original.phone && (
+            <button 
+              onClick={() => {
+                logActivity(row.original.id, 'WHATSAPP', 'SYSTEM', 'WhatsApp direct send initiated');
+                setWhatsAppModalData({
+                  id: row.original.id,
+                  name: row.original.name,
+                  phone: row.original.phone || '',
+                  city: row.original.city || undefined,
+                  category: row.original.category || undefined,
+                });
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border border-emerald-500/20 text-[8px] font-semibold uppercase tracking-widest transition-all hover:bg-emerald-500 hover:text-white shadow-sm cursor-pointer"
+            >
+              <MessageSquare className="h-2.5 w-2.5" />
+              WhatsApp Direct
+            </button>
+          )}
         </div>
       ),
     },
@@ -749,6 +760,18 @@ export function BusinessTable() {
       >
         {timelineBusinessId && <BusinessTimeline businessId={timelineBusinessId} />}
       </Modal>
+
+      {whatsAppModalData && (
+        <DirectWhatsAppModal
+          isOpen={!!whatsAppModalData}
+          onClose={() => setWhatsAppModalData(null)}
+          businessId={whatsAppModalData.id}
+          businessName={whatsAppModalData.name}
+          phone={whatsAppModalData.phone}
+          city={whatsAppModalData.city}
+          category={whatsAppModalData.category}
+        />
+      )}
     </div>
   );
 }

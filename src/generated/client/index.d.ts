@@ -796,10 +796,6 @@ export namespace Prisma {
             args: Prisma.BusinessCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.BusinessCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BusinessPayload>[]
-          }
           delete: {
             args: Prisma.BusinessDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$BusinessPayload>
@@ -815,10 +811,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.BusinessUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.BusinessUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BusinessPayload>[]
           }
           upsert: {
             args: Prisma.BusinessUpsertArgs<ExtArgs>
@@ -870,10 +862,6 @@ export namespace Prisma {
             args: Prisma.BusinessReviewCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.BusinessReviewCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BusinessReviewPayload>[]
-          }
           delete: {
             args: Prisma.BusinessReviewDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$BusinessReviewPayload>
@@ -889,10 +877,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.BusinessReviewUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.BusinessReviewUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BusinessReviewPayload>[]
           }
           upsert: {
             args: Prisma.BusinessReviewUpsertArgs<ExtArgs>
@@ -944,10 +928,6 @@ export namespace Prisma {
             args: Prisma.ScrapeJobCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.ScrapeJobCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ScrapeJobPayload>[]
-          }
           delete: {
             args: Prisma.ScrapeJobDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$ScrapeJobPayload>
@@ -963,10 +943,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.ScrapeJobUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.ScrapeJobUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ScrapeJobPayload>[]
           }
           upsert: {
             args: Prisma.ScrapeJobUpsertArgs<ExtArgs>
@@ -1018,10 +994,6 @@ export namespace Prisma {
             args: Prisma.UserCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.UserCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
-          }
           delete: {
             args: Prisma.UserDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$UserPayload>
@@ -1037,10 +1009,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.UserUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.UserUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
           }
           upsert: {
             args: Prisma.UserUpsertArgs<ExtArgs>
@@ -1092,10 +1060,6 @@ export namespace Prisma {
             args: Prisma.TimelineCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.TimelineCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimelinePayload>[]
-          }
           delete: {
             args: Prisma.TimelineDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$TimelinePayload>
@@ -1111,10 +1075,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.TimelineUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.TimelineUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimelinePayload>[]
           }
           upsert: {
             args: Prisma.TimelineUpsertArgs<ExtArgs>
@@ -1166,10 +1126,6 @@ export namespace Prisma {
             args: Prisma.AutosenderConfigCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.AutosenderConfigCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>[]
-          }
           delete: {
             args: Prisma.AutosenderConfigDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>
@@ -1185,10 +1141,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.AutosenderConfigUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.AutosenderConfigUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AutosenderConfigPayload>[]
           }
           upsert: {
             args: Prisma.AutosenderConfigUpsertArgs<ExtArgs>
@@ -1240,10 +1192,6 @@ export namespace Prisma {
             args: Prisma.AutosenderLogCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
-          createManyAndReturn: {
-            args: Prisma.AutosenderLogCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>[]
-          }
           delete: {
             args: Prisma.AutosenderLogDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>
@@ -1259,10 +1207,6 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.AutosenderLogUpdateManyArgs<ExtArgs>
             result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.AutosenderLogUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AutosenderLogPayload>[]
           }
           upsert: {
             args: Prisma.AutosenderLogUpsertArgs<ExtArgs>
@@ -2105,7 +2049,7 @@ export namespace Prisma {
     location: string | null
     source: string | null
     sourceUrl: string | null
-    images: string[]
+    images: JsonValue | null
     createdAt: Date
     fingerprint: string
     status: $Enums.BusinessStatus
@@ -2221,119 +2165,7 @@ export namespace Prisma {
     _count?: boolean | BusinessCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
-  export type BusinessSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    jobId?: boolean
-    name?: boolean
-    slug?: boolean
-    phone?: boolean
-    address?: boolean
-    city?: boolean
-    state?: boolean
-    zip?: boolean
-    country?: boolean
-    website?: boolean
-    email?: boolean
-    rating?: boolean
-    reviewCount?: boolean
-    category?: boolean
-    location?: boolean
-    source?: boolean
-    sourceUrl?: boolean
-    images?: boolean
-    createdAt?: boolean
-    fingerprint?: boolean
-    status?: boolean
-    leadStatus?: boolean
-    leadValue?: boolean
-    priority?: boolean
-    leadConvertedAt?: boolean
-    sentimentScore?: boolean
-    positiveReviews?: boolean
-    negativeReviews?: boolean
-    websiteStatus?: boolean
-    language?: boolean
-    techStack?: boolean
-    hasSSL?: boolean
-    hasTitle?: boolean
-    hasMeta?: boolean
-    h1Count?: boolean
-    seoScore?: boolean
-    loadTime?: boolean
-    businessScore?: boolean
-    opportunity?: boolean
-    message?: boolean
-    isHotLead?: boolean
-    leadReason?: boolean
-    lastAnalyzedAt?: boolean
-    websiteScreenshot?: boolean
-    screenshotDesktop?: boolean
-    screenshotTablet?: boolean
-    screenshotMobile?: boolean
-    businessType?: boolean
-    demoUrl?: boolean
-    messageSent?: boolean
-    lastMessageAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["business"]>
 
-  export type BusinessSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    jobId?: boolean
-    name?: boolean
-    slug?: boolean
-    phone?: boolean
-    address?: boolean
-    city?: boolean
-    state?: boolean
-    zip?: boolean
-    country?: boolean
-    website?: boolean
-    email?: boolean
-    rating?: boolean
-    reviewCount?: boolean
-    category?: boolean
-    location?: boolean
-    source?: boolean
-    sourceUrl?: boolean
-    images?: boolean
-    createdAt?: boolean
-    fingerprint?: boolean
-    status?: boolean
-    leadStatus?: boolean
-    leadValue?: boolean
-    priority?: boolean
-    leadConvertedAt?: boolean
-    sentimentScore?: boolean
-    positiveReviews?: boolean
-    negativeReviews?: boolean
-    websiteStatus?: boolean
-    language?: boolean
-    techStack?: boolean
-    hasSSL?: boolean
-    hasTitle?: boolean
-    hasMeta?: boolean
-    h1Count?: boolean
-    seoScore?: boolean
-    loadTime?: boolean
-    businessScore?: boolean
-    opportunity?: boolean
-    message?: boolean
-    isHotLead?: boolean
-    leadReason?: boolean
-    lastAnalyzedAt?: boolean
-    websiteScreenshot?: boolean
-    screenshotDesktop?: boolean
-    screenshotTablet?: boolean
-    screenshotMobile?: boolean
-    businessType?: boolean
-    demoUrl?: boolean
-    messageSent?: boolean
-    lastMessageAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["business"]>
 
   export type BusinessSelectScalar = {
     id?: boolean
@@ -2399,12 +2231,6 @@ export namespace Prisma {
     autoLogs?: boolean | Business$autoLogsArgs<ExtArgs>
     _count?: boolean | BusinessCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type BusinessIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type BusinessIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
 
   export type $BusinessPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Business"
@@ -2434,7 +2260,7 @@ export namespace Prisma {
       location: string | null
       source: string | null
       sourceUrl: string | null
-      images: string[]
+      images: Prisma.JsonValue | null
       createdAt: Date
       fingerprint: string
       status: $Enums.BusinessStatus
@@ -2586,30 +2412,6 @@ export namespace Prisma {
     createMany<T extends BusinessCreateManyArgs>(args?: SelectSubset<T, BusinessCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Businesses and returns the data saved in the database.
-     * @param {BusinessCreateManyAndReturnArgs} args - Arguments to create many Businesses.
-     * @example
-     * // Create many Businesses
-     * const business = await prisma.business.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Businesses and only return the `id`
-     * const businessWithIdOnly = await prisma.business.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends BusinessCreateManyAndReturnArgs>(args?: SelectSubset<T, BusinessCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a Business.
      * @param {BusinessDeleteArgs} args - Arguments to delete one Business.
      * @example
@@ -2672,36 +2474,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends BusinessUpdateManyArgs>(args: SelectSubset<T, BusinessUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Businesses and returns the data updated in the database.
-     * @param {BusinessUpdateManyAndReturnArgs} args - Arguments to update many Businesses.
-     * @example
-     * // Update many Businesses
-     * const business = await prisma.business.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Businesses and only return the `id`
-     * const businessWithIdOnly = await prisma.business.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends BusinessUpdateManyAndReturnArgs>(args: SelectSubset<T, BusinessUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one Business.
@@ -2914,7 +2686,7 @@ export namespace Prisma {
     readonly location: FieldRef<"Business", 'String'>
     readonly source: FieldRef<"Business", 'String'>
     readonly sourceUrl: FieldRef<"Business", 'String'>
-    readonly images: FieldRef<"Business", 'String[]'>
+    readonly images: FieldRef<"Business", 'Json'>
     readonly createdAt: FieldRef<"Business", 'DateTime'>
     readonly fingerprint: FieldRef<"Business", 'String'>
     readonly status: FieldRef<"Business", 'BusinessStatus'>
@@ -3186,29 +2958,6 @@ export namespace Prisma {
   }
 
   /**
-   * Business createManyAndReturn
-   */
-  export type BusinessCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Business
-     */
-    select?: BusinessSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Business
-     */
-    omit?: BusinessOmit<ExtArgs> | null
-    /**
-     * The data used to create many Businesses.
-     */
-    data: BusinessCreateManyInput | BusinessCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BusinessIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
    * Business update
    */
   export type BusinessUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3250,36 +2999,6 @@ export namespace Prisma {
      * Limit how many Businesses to update.
      */
     limit?: number
-  }
-
-  /**
-   * Business updateManyAndReturn
-   */
-  export type BusinessUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Business
-     */
-    select?: BusinessSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Business
-     */
-    omit?: BusinessOmit<ExtArgs> | null
-    /**
-     * The data used to update Businesses.
-     */
-    data: XOR<BusinessUpdateManyMutationInput, BusinessUncheckedUpdateManyInput>
-    /**
-     * Filter which Businesses to update
-     */
-    where?: BusinessWhereInput
-    /**
-     * Limit how many Businesses to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BusinessIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -3665,7 +3384,7 @@ export namespace Prisma {
     reviewDate: string | null
     profileLink: string | null
     source: string | null
-    images: string[]
+    images: JsonValue | null
     createdAt: Date
     _count: BusinessReviewCountAggregateOutputType | null
     _avg: BusinessReviewAvgAggregateOutputType | null
@@ -3705,39 +3424,7 @@ export namespace Prisma {
     user?: boolean | BusinessReview$userArgs<ExtArgs>
   }, ExtArgs["result"]["businessReview"]>
 
-  export type BusinessReviewSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    businessId?: boolean
-    reviewerName?: boolean
-    reviewerImage?: boolean
-    rating?: boolean
-    reviewText?: boolean
-    reviewDate?: boolean
-    profileLink?: boolean
-    source?: boolean
-    images?: boolean
-    createdAt?: boolean
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | BusinessReview$userArgs<ExtArgs>
-  }, ExtArgs["result"]["businessReview"]>
 
-  export type BusinessReviewSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    businessId?: boolean
-    reviewerName?: boolean
-    reviewerImage?: boolean
-    rating?: boolean
-    reviewText?: boolean
-    reviewDate?: boolean
-    profileLink?: boolean
-    source?: boolean
-    images?: boolean
-    createdAt?: boolean
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | BusinessReview$userArgs<ExtArgs>
-  }, ExtArgs["result"]["businessReview"]>
 
   export type BusinessReviewSelectScalar = {
     id?: boolean
@@ -3759,14 +3446,6 @@ export namespace Prisma {
     business?: boolean | BusinessDefaultArgs<ExtArgs>
     user?: boolean | BusinessReview$userArgs<ExtArgs>
   }
-  export type BusinessReviewIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | BusinessReview$userArgs<ExtArgs>
-  }
-  export type BusinessReviewIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | BusinessReview$userArgs<ExtArgs>
-  }
 
   export type $BusinessReviewPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "BusinessReview"
@@ -3785,7 +3464,7 @@ export namespace Prisma {
       reviewDate: string | null
       profileLink: string | null
       source: string | null
-      images: string[]
+      images: Prisma.JsonValue | null
       createdAt: Date
     }, ExtArgs["result"]["businessReview"]>
     composites: {}
@@ -3905,30 +3584,6 @@ export namespace Prisma {
     createMany<T extends BusinessReviewCreateManyArgs>(args?: SelectSubset<T, BusinessReviewCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many BusinessReviews and returns the data saved in the database.
-     * @param {BusinessReviewCreateManyAndReturnArgs} args - Arguments to create many BusinessReviews.
-     * @example
-     * // Create many BusinessReviews
-     * const businessReview = await prisma.businessReview.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many BusinessReviews and only return the `id`
-     * const businessReviewWithIdOnly = await prisma.businessReview.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends BusinessReviewCreateManyAndReturnArgs>(args?: SelectSubset<T, BusinessReviewCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessReviewPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a BusinessReview.
      * @param {BusinessReviewDeleteArgs} args - Arguments to delete one BusinessReview.
      * @example
@@ -3991,36 +3646,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends BusinessReviewUpdateManyArgs>(args: SelectSubset<T, BusinessReviewUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more BusinessReviews and returns the data updated in the database.
-     * @param {BusinessReviewUpdateManyAndReturnArgs} args - Arguments to update many BusinessReviews.
-     * @example
-     * // Update many BusinessReviews
-     * const businessReview = await prisma.businessReview.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more BusinessReviews and only return the `id`
-     * const businessReviewWithIdOnly = await prisma.businessReview.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends BusinessReviewUpdateManyAndReturnArgs>(args: SelectSubset<T, BusinessReviewUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessReviewPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one BusinessReview.
@@ -4222,7 +3847,7 @@ export namespace Prisma {
     readonly reviewDate: FieldRef<"BusinessReview", 'String'>
     readonly profileLink: FieldRef<"BusinessReview", 'String'>
     readonly source: FieldRef<"BusinessReview", 'String'>
-    readonly images: FieldRef<"BusinessReview", 'String[]'>
+    readonly images: FieldRef<"BusinessReview", 'Json'>
     readonly createdAt: FieldRef<"BusinessReview", 'DateTime'>
   }
     
@@ -4462,29 +4087,6 @@ export namespace Prisma {
   }
 
   /**
-   * BusinessReview createManyAndReturn
-   */
-  export type BusinessReviewCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the BusinessReview
-     */
-    select?: BusinessReviewSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the BusinessReview
-     */
-    omit?: BusinessReviewOmit<ExtArgs> | null
-    /**
-     * The data used to create many BusinessReviews.
-     */
-    data: BusinessReviewCreateManyInput | BusinessReviewCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BusinessReviewIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
    * BusinessReview update
    */
   export type BusinessReviewUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4526,36 +4128,6 @@ export namespace Prisma {
      * Limit how many BusinessReviews to update.
      */
     limit?: number
-  }
-
-  /**
-   * BusinessReview updateManyAndReturn
-   */
-  export type BusinessReviewUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the BusinessReview
-     */
-    select?: BusinessReviewSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the BusinessReview
-     */
-    omit?: BusinessReviewOmit<ExtArgs> | null
-    /**
-     * The data used to update BusinessReviews.
-     */
-    data: XOR<BusinessReviewUpdateManyMutationInput, BusinessReviewUncheckedUpdateManyInput>
-    /**
-     * Filter which BusinessReviews to update
-     */
-    where?: BusinessReviewWhereInput
-    /**
-     * Limit how many BusinessReviews to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BusinessReviewIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -4915,33 +4487,7 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["scrapeJob"]>
 
-  export type ScrapeJobSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    total?: boolean
-    saved?: boolean
-    duplicates?: boolean
-    current?: boolean
-    status?: boolean
-    error?: boolean
-    updatedAt?: boolean
-    createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["scrapeJob"]>
 
-  export type ScrapeJobSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    total?: boolean
-    saved?: boolean
-    duplicates?: boolean
-    current?: boolean
-    status?: boolean
-    error?: boolean
-    updatedAt?: boolean
-    createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["scrapeJob"]>
 
   export type ScrapeJobSelectScalar = {
     id?: boolean
@@ -4958,12 +4504,6 @@ export namespace Prisma {
 
   export type ScrapeJobOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "total" | "saved" | "duplicates" | "current" | "status" | "error" | "updatedAt" | "createdAt", ExtArgs["result"]["scrapeJob"]>
   export type ScrapeJobInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type ScrapeJobIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type ScrapeJobIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
@@ -5101,30 +4641,6 @@ export namespace Prisma {
     createMany<T extends ScrapeJobCreateManyArgs>(args?: SelectSubset<T, ScrapeJobCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many ScrapeJobs and returns the data saved in the database.
-     * @param {ScrapeJobCreateManyAndReturnArgs} args - Arguments to create many ScrapeJobs.
-     * @example
-     * // Create many ScrapeJobs
-     * const scrapeJob = await prisma.scrapeJob.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many ScrapeJobs and only return the `id`
-     * const scrapeJobWithIdOnly = await prisma.scrapeJob.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends ScrapeJobCreateManyAndReturnArgs>(args?: SelectSubset<T, ScrapeJobCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapeJobPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a ScrapeJob.
      * @param {ScrapeJobDeleteArgs} args - Arguments to delete one ScrapeJob.
      * @example
@@ -5187,36 +4703,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends ScrapeJobUpdateManyArgs>(args: SelectSubset<T, ScrapeJobUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more ScrapeJobs and returns the data updated in the database.
-     * @param {ScrapeJobUpdateManyAndReturnArgs} args - Arguments to update many ScrapeJobs.
-     * @example
-     * // Update many ScrapeJobs
-     * const scrapeJob = await prisma.scrapeJob.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more ScrapeJobs and only return the `id`
-     * const scrapeJobWithIdOnly = await prisma.scrapeJob.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends ScrapeJobUpdateManyAndReturnArgs>(args: SelectSubset<T, ScrapeJobUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapeJobPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one ScrapeJob.
@@ -5655,29 +5141,6 @@ export namespace Prisma {
   }
 
   /**
-   * ScrapeJob createManyAndReturn
-   */
-  export type ScrapeJobCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ScrapeJob
-     */
-    select?: ScrapeJobSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the ScrapeJob
-     */
-    omit?: ScrapeJobOmit<ExtArgs> | null
-    /**
-     * The data used to create many ScrapeJobs.
-     */
-    data: ScrapeJobCreateManyInput | ScrapeJobCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ScrapeJobIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
    * ScrapeJob update
    */
   export type ScrapeJobUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5719,36 +5182,6 @@ export namespace Prisma {
      * Limit how many ScrapeJobs to update.
      */
     limit?: number
-  }
-
-  /**
-   * ScrapeJob updateManyAndReturn
-   */
-  export type ScrapeJobUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ScrapeJob
-     */
-    select?: ScrapeJobSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the ScrapeJob
-     */
-    omit?: ScrapeJobOmit<ExtArgs> | null
-    /**
-     * The data used to update ScrapeJobs.
-     */
-    data: XOR<ScrapeJobUpdateManyMutationInput, ScrapeJobUncheckedUpdateManyInput>
-    /**
-     * Filter which ScrapeJobs to update
-     */
-    where?: ScrapeJobWhereInput
-    /**
-     * Limit how many ScrapeJobs to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ScrapeJobIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -6043,21 +5476,7 @@ export namespace Prisma {
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
-  export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    email?: boolean
-    password?: boolean
-    role?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["user"]>
 
-  export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    email?: boolean
-    password?: boolean
-    role?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
     id?: boolean
@@ -6077,8 +5496,6 @@ export namespace Prisma {
     autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -6214,30 +5631,6 @@ export namespace Prisma {
     createMany<T extends UserCreateManyArgs>(args?: SelectSubset<T, UserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Users and returns the data saved in the database.
-     * @param {UserCreateManyAndReturnArgs} args - Arguments to create many Users.
-     * @example
-     * // Create many Users
-     * const user = await prisma.user.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Users and only return the `id`
-     * const userWithIdOnly = await prisma.user.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a User.
      * @param {UserDeleteArgs} args - Arguments to delete one User.
      * @example
@@ -6300,36 +5693,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends UserUpdateManyArgs>(args: SelectSubset<T, UserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Users and returns the data updated in the database.
-     * @param {UserUpdateManyAndReturnArgs} args - Arguments to update many Users.
-     * @example
-     * // Update many Users
-     * const user = await prisma.user.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Users and only return the `id`
-     * const userWithIdOnly = await prisma.user.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends UserUpdateManyAndReturnArgs>(args: SelectSubset<T, UserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one User.
@@ -6768,25 +6131,6 @@ export namespace Prisma {
   }
 
   /**
-   * User createManyAndReturn
-   */
-  export type UserCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * The data used to create many Users.
-     */
-    data: UserCreateManyInput | UserCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
    * User update
    */
   export type UserUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6816,32 +6160,6 @@ export namespace Prisma {
    * User updateMany
    */
   export type UserUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Users.
-     */
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyInput>
-    /**
-     * Filter which Users to update
-     */
-    where?: UserWhereInput
-    /**
-     * Limit how many Users to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * User updateManyAndReturn
-   */
-  export type UserUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
     /**
      * The data used to update Users.
      */
@@ -7314,31 +6632,7 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["timeline"]>
 
-  export type TimelineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    businessId?: boolean
-    userId?: boolean
-    type?: boolean
-    content?: boolean
-    source?: boolean
-    nextFollowUp?: boolean
-    createdAt?: boolean
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["timeline"]>
 
-  export type TimelineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    businessId?: boolean
-    userId?: boolean
-    type?: boolean
-    content?: boolean
-    source?: boolean
-    nextFollowUp?: boolean
-    createdAt?: boolean
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["timeline"]>
 
   export type TimelineSelectScalar = {
     id?: boolean
@@ -7353,14 +6647,6 @@ export namespace Prisma {
 
   export type TimelineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "businessId" | "userId" | "type" | "content" | "source" | "nextFollowUp" | "createdAt", ExtArgs["result"]["timeline"]>
   export type TimelineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type TimelineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type TimelineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     business?: boolean | BusinessDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -7498,30 +6784,6 @@ export namespace Prisma {
     createMany<T extends TimelineCreateManyArgs>(args?: SelectSubset<T, TimelineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Timelines and returns the data saved in the database.
-     * @param {TimelineCreateManyAndReturnArgs} args - Arguments to create many Timelines.
-     * @example
-     * // Create many Timelines
-     * const timeline = await prisma.timeline.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Timelines and only return the `id`
-     * const timelineWithIdOnly = await prisma.timeline.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends TimelineCreateManyAndReturnArgs>(args?: SelectSubset<T, TimelineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimelinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a Timeline.
      * @param {TimelineDeleteArgs} args - Arguments to delete one Timeline.
      * @example
@@ -7584,36 +6846,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends TimelineUpdateManyArgs>(args: SelectSubset<T, TimelineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Timelines and returns the data updated in the database.
-     * @param {TimelineUpdateManyAndReturnArgs} args - Arguments to update many Timelines.
-     * @example
-     * // Update many Timelines
-     * const timeline = await prisma.timeline.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Timelines and only return the `id`
-     * const timelineWithIdOnly = await prisma.timeline.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends TimelineUpdateManyAndReturnArgs>(args: SelectSubset<T, TimelineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimelinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one Timeline.
@@ -8051,29 +7283,6 @@ export namespace Prisma {
   }
 
   /**
-   * Timeline createManyAndReturn
-   */
-  export type TimelineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Timeline
-     */
-    select?: TimelineSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Timeline
-     */
-    omit?: TimelineOmit<ExtArgs> | null
-    /**
-     * The data used to create many Timelines.
-     */
-    data: TimelineCreateManyInput | TimelineCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TimelineIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
    * Timeline update
    */
   export type TimelineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8115,36 +7324,6 @@ export namespace Prisma {
      * Limit how many Timelines to update.
      */
     limit?: number
-  }
-
-  /**
-   * Timeline updateManyAndReturn
-   */
-  export type TimelineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Timeline
-     */
-    select?: TimelineSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Timeline
-     */
-    omit?: TimelineOmit<ExtArgs> | null
-    /**
-     * The data used to update Timelines.
-     */
-    data: XOR<TimelineUpdateManyMutationInput, TimelineUncheckedUpdateManyInput>
-    /**
-     * Filter which Timelines to update
-     */
-    where?: TimelineWhereInput
-    /**
-     * Limit how many Timelines to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TimelineIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -8247,11 +7426,17 @@ export namespace Prisma {
   export type AutosenderConfigAvgAggregateOutputType = {
     id: number | null
     userId: number | null
+    minRating: number | null
+    maxRating: number | null
+    minReviews: number | null
   }
 
   export type AutosenderConfigSumAggregateOutputType = {
     id: number | null
     userId: number | null
+    minRating: number | null
+    maxRating: number | null
+    minReviews: number | null
   }
 
   export type AutosenderConfigMinAggregateOutputType = {
@@ -8261,6 +7446,12 @@ export namespace Prisma {
     apiToken: string | null
     messageTemplate: string | null
     businessType: string | null
+    location: string | null
+    minRating: number | null
+    maxRating: number | null
+    minReviews: number | null
+    onlyWithWebsite: boolean | null
+    onlyHotLeads: boolean | null
     demoUrl: string | null
     isActive: boolean | null
     createdAt: Date | null
@@ -8274,6 +7465,12 @@ export namespace Prisma {
     apiToken: string | null
     messageTemplate: string | null
     businessType: string | null
+    location: string | null
+    minRating: number | null
+    maxRating: number | null
+    minReviews: number | null
+    onlyWithWebsite: boolean | null
+    onlyHotLeads: boolean | null
     demoUrl: string | null
     isActive: boolean | null
     createdAt: Date | null
@@ -8287,6 +7484,12 @@ export namespace Prisma {
     apiToken: number
     messageTemplate: number
     businessType: number
+    location: number
+    minRating: number
+    maxRating: number
+    minReviews: number
+    onlyWithWebsite: number
+    onlyHotLeads: number
     demoUrl: number
     isActive: number
     createdAt: number
@@ -8298,11 +7501,17 @@ export namespace Prisma {
   export type AutosenderConfigAvgAggregateInputType = {
     id?: true
     userId?: true
+    minRating?: true
+    maxRating?: true
+    minReviews?: true
   }
 
   export type AutosenderConfigSumAggregateInputType = {
     id?: true
     userId?: true
+    minRating?: true
+    maxRating?: true
+    minReviews?: true
   }
 
   export type AutosenderConfigMinAggregateInputType = {
@@ -8312,6 +7521,12 @@ export namespace Prisma {
     apiToken?: true
     messageTemplate?: true
     businessType?: true
+    location?: true
+    minRating?: true
+    maxRating?: true
+    minReviews?: true
+    onlyWithWebsite?: true
+    onlyHotLeads?: true
     demoUrl?: true
     isActive?: true
     createdAt?: true
@@ -8325,6 +7540,12 @@ export namespace Prisma {
     apiToken?: true
     messageTemplate?: true
     businessType?: true
+    location?: true
+    minRating?: true
+    maxRating?: true
+    minReviews?: true
+    onlyWithWebsite?: true
+    onlyHotLeads?: true
     demoUrl?: true
     isActive?: true
     createdAt?: true
@@ -8338,6 +7559,12 @@ export namespace Prisma {
     apiToken?: true
     messageTemplate?: true
     businessType?: true
+    location?: true
+    minRating?: true
+    maxRating?: true
+    minReviews?: true
+    onlyWithWebsite?: true
+    onlyHotLeads?: true
     demoUrl?: true
     isActive?: true
     createdAt?: true
@@ -8438,6 +7665,12 @@ export namespace Prisma {
     apiToken: string
     messageTemplate: string | null
     businessType: string | null
+    location: string | null
+    minRating: number | null
+    maxRating: number | null
+    minReviews: number | null
+    onlyWithWebsite: boolean
+    onlyHotLeads: boolean
     demoUrl: string | null
     isActive: boolean
     createdAt: Date
@@ -8470,6 +7703,12 @@ export namespace Prisma {
     apiToken?: boolean
     messageTemplate?: boolean
     businessType?: boolean
+    location?: boolean
+    minRating?: boolean
+    maxRating?: boolean
+    minReviews?: boolean
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: boolean
     isActive?: boolean
     createdAt?: boolean
@@ -8477,33 +7716,7 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["autosenderConfig"]>
 
-  export type AutosenderConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    channelId?: boolean
-    apiToken?: boolean
-    messageTemplate?: boolean
-    businessType?: boolean
-    demoUrl?: boolean
-    isActive?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["autosenderConfig"]>
 
-  export type AutosenderConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    channelId?: boolean
-    apiToken?: boolean
-    messageTemplate?: boolean
-    businessType?: boolean
-    demoUrl?: boolean
-    isActive?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["autosenderConfig"]>
 
   export type AutosenderConfigSelectScalar = {
     id?: boolean
@@ -8512,20 +7725,20 @@ export namespace Prisma {
     apiToken?: boolean
     messageTemplate?: boolean
     businessType?: boolean
+    location?: boolean
+    minRating?: boolean
+    maxRating?: boolean
+    minReviews?: boolean
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "demoUrl" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
+  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "location" | "minRating" | "maxRating" | "minReviews" | "onlyWithWebsite" | "onlyHotLeads" | "demoUrl" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
   export type AutosenderConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type AutosenderConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type AutosenderConfigIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
@@ -8541,6 +7754,12 @@ export namespace Prisma {
       apiToken: string
       messageTemplate: string | null
       businessType: string | null
+      location: string | null
+      minRating: number | null
+      maxRating: number | null
+      minReviews: number | null
+      onlyWithWebsite: boolean
+      onlyHotLeads: boolean
       demoUrl: string | null
       isActive: boolean
       createdAt: Date
@@ -8663,30 +7882,6 @@ export namespace Prisma {
     createMany<T extends AutosenderConfigCreateManyArgs>(args?: SelectSubset<T, AutosenderConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many AutosenderConfigs and returns the data saved in the database.
-     * @param {AutosenderConfigCreateManyAndReturnArgs} args - Arguments to create many AutosenderConfigs.
-     * @example
-     * // Create many AutosenderConfigs
-     * const autosenderConfig = await prisma.autosenderConfig.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many AutosenderConfigs and only return the `id`
-     * const autosenderConfigWithIdOnly = await prisma.autosenderConfig.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends AutosenderConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, AutosenderConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a AutosenderConfig.
      * @param {AutosenderConfigDeleteArgs} args - Arguments to delete one AutosenderConfig.
      * @example
@@ -8749,36 +7944,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends AutosenderConfigUpdateManyArgs>(args: SelectSubset<T, AutosenderConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AutosenderConfigs and returns the data updated in the database.
-     * @param {AutosenderConfigUpdateManyAndReturnArgs} args - Arguments to update many AutosenderConfigs.
-     * @example
-     * // Update many AutosenderConfigs
-     * const autosenderConfig = await prisma.autosenderConfig.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more AutosenderConfigs and only return the `id`
-     * const autosenderConfigWithIdOnly = await prisma.autosenderConfig.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends AutosenderConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, AutosenderConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one AutosenderConfig.
@@ -8975,6 +8140,12 @@ export namespace Prisma {
     readonly apiToken: FieldRef<"AutosenderConfig", 'String'>
     readonly messageTemplate: FieldRef<"AutosenderConfig", 'String'>
     readonly businessType: FieldRef<"AutosenderConfig", 'String'>
+    readonly location: FieldRef<"AutosenderConfig", 'String'>
+    readonly minRating: FieldRef<"AutosenderConfig", 'Float'>
+    readonly maxRating: FieldRef<"AutosenderConfig", 'Float'>
+    readonly minReviews: FieldRef<"AutosenderConfig", 'Int'>
+    readonly onlyWithWebsite: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly onlyHotLeads: FieldRef<"AutosenderConfig", 'Boolean'>
     readonly demoUrl: FieldRef<"AutosenderConfig", 'String'>
     readonly isActive: FieldRef<"AutosenderConfig", 'Boolean'>
     readonly createdAt: FieldRef<"AutosenderConfig", 'DateTime'>
@@ -9217,29 +8388,6 @@ export namespace Prisma {
   }
 
   /**
-   * AutosenderConfig createManyAndReturn
-   */
-  export type AutosenderConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AutosenderConfig
-     */
-    select?: AutosenderConfigSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AutosenderConfig
-     */
-    omit?: AutosenderConfigOmit<ExtArgs> | null
-    /**
-     * The data used to create many AutosenderConfigs.
-     */
-    data: AutosenderConfigCreateManyInput | AutosenderConfigCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AutosenderConfigIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
    * AutosenderConfig update
    */
   export type AutosenderConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9281,36 +8429,6 @@ export namespace Prisma {
      * Limit how many AutosenderConfigs to update.
      */
     limit?: number
-  }
-
-  /**
-   * AutosenderConfig updateManyAndReturn
-   */
-  export type AutosenderConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AutosenderConfig
-     */
-    select?: AutosenderConfigSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AutosenderConfig
-     */
-    omit?: AutosenderConfigOmit<ExtArgs> | null
-    /**
-     * The data used to update AutosenderConfigs.
-     */
-    data: XOR<AutosenderConfigUpdateManyMutationInput, AutosenderConfigUncheckedUpdateManyInput>
-    /**
-     * Filter which AutosenderConfigs to update
-     */
-    where?: AutosenderConfigWhereInput
-    /**
-     * Limit how many AutosenderConfigs to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AutosenderConfigIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -9632,31 +8750,7 @@ export namespace Prisma {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["autosenderLog"]>
 
-  export type AutosenderLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    businessId?: boolean
-    userId?: boolean
-    phone?: boolean
-    message?: boolean
-    status?: boolean
-    error?: boolean
-    createdAt?: boolean
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["autosenderLog"]>
 
-  export type AutosenderLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    businessId?: boolean
-    userId?: boolean
-    phone?: boolean
-    message?: boolean
-    status?: boolean
-    error?: boolean
-    createdAt?: boolean
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["autosenderLog"]>
 
   export type AutosenderLogSelectScalar = {
     id?: boolean
@@ -9671,14 +8765,6 @@ export namespace Prisma {
 
   export type AutosenderLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "businessId" | "userId" | "phone" | "message" | "status" | "error" | "createdAt", ExtArgs["result"]["autosenderLog"]>
   export type AutosenderLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type AutosenderLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    business?: boolean | BusinessDefaultArgs<ExtArgs>
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type AutosenderLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     business?: boolean | BusinessDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -9816,30 +8902,6 @@ export namespace Prisma {
     createMany<T extends AutosenderLogCreateManyArgs>(args?: SelectSubset<T, AutosenderLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many AutosenderLogs and returns the data saved in the database.
-     * @param {AutosenderLogCreateManyAndReturnArgs} args - Arguments to create many AutosenderLogs.
-     * @example
-     * // Create many AutosenderLogs
-     * const autosenderLog = await prisma.autosenderLog.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many AutosenderLogs and only return the `id`
-     * const autosenderLogWithIdOnly = await prisma.autosenderLog.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends AutosenderLogCreateManyAndReturnArgs>(args?: SelectSubset<T, AutosenderLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
      * Delete a AutosenderLog.
      * @param {AutosenderLogDeleteArgs} args - Arguments to delete one AutosenderLog.
      * @example
@@ -9902,36 +8964,6 @@ export namespace Prisma {
      * 
      */
     updateMany<T extends AutosenderLogUpdateManyArgs>(args: SelectSubset<T, AutosenderLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AutosenderLogs and returns the data updated in the database.
-     * @param {AutosenderLogUpdateManyAndReturnArgs} args - Arguments to update many AutosenderLogs.
-     * @example
-     * // Update many AutosenderLogs
-     * const autosenderLog = await prisma.autosenderLog.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more AutosenderLogs and only return the `id`
-     * const autosenderLogWithIdOnly = await prisma.autosenderLog.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends AutosenderLogUpdateManyAndReturnArgs>(args: SelectSubset<T, AutosenderLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Create or update one AutosenderLog.
@@ -10369,29 +9401,6 @@ export namespace Prisma {
   }
 
   /**
-   * AutosenderLog createManyAndReturn
-   */
-  export type AutosenderLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AutosenderLog
-     */
-    select?: AutosenderLogSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AutosenderLog
-     */
-    omit?: AutosenderLogOmit<ExtArgs> | null
-    /**
-     * The data used to create many AutosenderLogs.
-     */
-    data: AutosenderLogCreateManyInput | AutosenderLogCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AutosenderLogIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
    * AutosenderLog update
    */
   export type AutosenderLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10433,36 +9442,6 @@ export namespace Prisma {
      * Limit how many AutosenderLogs to update.
      */
     limit?: number
-  }
-
-  /**
-   * AutosenderLog updateManyAndReturn
-   */
-  export type AutosenderLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AutosenderLog
-     */
-    select?: AutosenderLogSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AutosenderLog
-     */
-    omit?: AutosenderLogOmit<ExtArgs> | null
-    /**
-     * The data used to update AutosenderLogs.
-     */
-    data: XOR<AutosenderLogUpdateManyMutationInput, AutosenderLogUncheckedUpdateManyInput>
-    /**
-     * Filter which AutosenderLogs to update
-     */
-    where?: AutosenderLogWhereInput
-    /**
-     * Limit how many AutosenderLogs to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AutosenderLogIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -10689,6 +9668,12 @@ export namespace Prisma {
     apiToken: 'apiToken',
     messageTemplate: 'messageTemplate',
     businessType: 'businessType',
+    location: 'location',
+    minRating: 'minRating',
+    maxRating: 'maxRating',
+    minReviews: 'minReviews',
+    onlyWithWebsite: 'onlyWithWebsite',
+    onlyHotLeads: 'onlyHotLeads',
     demoUrl: 'demoUrl',
     isActive: 'isActive',
     createdAt: 'createdAt',
@@ -10720,6 +9705,23 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
@@ -10736,6 +9738,101 @@ export namespace Prisma {
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
+  export const BusinessOrderByRelevanceFieldEnum: {
+    jobId: 'jobId',
+    name: 'name',
+    slug: 'slug',
+    phone: 'phone',
+    address: 'address',
+    city: 'city',
+    state: 'state',
+    zip: 'zip',
+    country: 'country',
+    website: 'website',
+    email: 'email',
+    category: 'category',
+    location: 'location',
+    source: 'source',
+    sourceUrl: 'sourceUrl',
+    fingerprint: 'fingerprint',
+    priority: 'priority',
+    websiteStatus: 'websiteStatus',
+    language: 'language',
+    techStack: 'techStack',
+    opportunity: 'opportunity',
+    message: 'message',
+    leadReason: 'leadReason',
+    websiteScreenshot: 'websiteScreenshot',
+    screenshotDesktop: 'screenshotDesktop',
+    screenshotTablet: 'screenshotTablet',
+    screenshotMobile: 'screenshotMobile',
+    businessType: 'businessType',
+    demoUrl: 'demoUrl'
+  };
+
+  export type BusinessOrderByRelevanceFieldEnum = (typeof BusinessOrderByRelevanceFieldEnum)[keyof typeof BusinessOrderByRelevanceFieldEnum]
+
+
+  export const BusinessReviewOrderByRelevanceFieldEnum: {
+    reviewerName: 'reviewerName',
+    reviewerImage: 'reviewerImage',
+    reviewText: 'reviewText',
+    reviewDate: 'reviewDate',
+    profileLink: 'profileLink',
+    source: 'source'
+  };
+
+  export type BusinessReviewOrderByRelevanceFieldEnum = (typeof BusinessReviewOrderByRelevanceFieldEnum)[keyof typeof BusinessReviewOrderByRelevanceFieldEnum]
+
+
+  export const ScrapeJobOrderByRelevanceFieldEnum: {
+    id: 'id',
+    current: 'current',
+    status: 'status',
+    error: 'error'
+  };
+
+  export type ScrapeJobOrderByRelevanceFieldEnum = (typeof ScrapeJobOrderByRelevanceFieldEnum)[keyof typeof ScrapeJobOrderByRelevanceFieldEnum]
+
+
+  export const UserOrderByRelevanceFieldEnum: {
+    email: 'email',
+    password: 'password'
+  };
+
+  export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+  export const TimelineOrderByRelevanceFieldEnum: {
+    content: 'content',
+    source: 'source'
+  };
+
+  export type TimelineOrderByRelevanceFieldEnum = (typeof TimelineOrderByRelevanceFieldEnum)[keyof typeof TimelineOrderByRelevanceFieldEnum]
+
+
+  export const AutosenderConfigOrderByRelevanceFieldEnum: {
+    channelId: 'channelId',
+    apiToken: 'apiToken',
+    messageTemplate: 'messageTemplate',
+    businessType: 'businessType',
+    location: 'location',
+    demoUrl: 'demoUrl'
+  };
+
+  export type AutosenderConfigOrderByRelevanceFieldEnum = (typeof AutosenderConfigOrderByRelevanceFieldEnum)[keyof typeof AutosenderConfigOrderByRelevanceFieldEnum]
+
+
+  export const AutosenderLogOrderByRelevanceFieldEnum: {
+    phone: 'phone',
+    message: 'message',
+    status: 'status',
+    error: 'error'
+  };
+
+  export type AutosenderLogOrderByRelevanceFieldEnum = (typeof AutosenderLogOrderByRelevanceFieldEnum)[keyof typeof AutosenderLogOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -10749,23 +9846,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
-
-
-  /**
-   * Reference to a field of type 'String[]'
-   */
-  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
     
 
 
@@ -10777,9 +9860,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Float[]'
+   * Reference to a field of type 'Json'
    */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -10791,13 +9881,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime[]'
-   */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
    * Reference to a field of type 'BusinessStatus'
    */
   export type EnumBusinessStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BusinessStatus'>
@@ -10805,23 +9888,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'BusinessStatus[]'
-   */
-  export type ListEnumBusinessStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BusinessStatus[]'>
-    
-
-
-  /**
    * Reference to a field of type 'LeadStatus'
    */
   export type EnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus'>
-    
-
-
-  /**
-   * Reference to a field of type 'LeadStatus[]'
-   */
-  export type ListEnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus[]'>
     
 
 
@@ -10840,23 +9909,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'UserRole[]'
-   */
-  export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
-    
-
-
-  /**
    * Reference to a field of type 'TimelineType'
    */
   export type EnumTimelineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimelineType'>
-    
-
-
-  /**
-   * Reference to a field of type 'TimelineType[]'
-   */
-  export type ListEnumTimelineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimelineType[]'>
     
   /**
    * Deep Input Types
@@ -10886,7 +9941,7 @@ export namespace Prisma {
     location?: StringNullableFilter<"Business"> | string | null
     source?: StringNullableFilter<"Business"> | string | null
     sourceUrl?: StringNullableFilter<"Business"> | string | null
-    images?: StringNullableListFilter<"Business">
+    images?: JsonNullableFilter<"Business">
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
     status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
@@ -10946,7 +10001,7 @@ export namespace Prisma {
     location?: SortOrderInput | SortOrder
     source?: SortOrderInput | SortOrder
     sourceUrl?: SortOrderInput | SortOrder
-    images?: SortOrder
+    images?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
@@ -10984,6 +10039,7 @@ export namespace Prisma {
     timelines?: TimelineOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
     autoLogs?: AutosenderLogOrderByRelationAggregateInput
+    _relevance?: BusinessOrderByRelevanceInput
   }
 
   export type BusinessWhereUniqueInput = Prisma.AtLeast<{
@@ -11012,7 +10068,7 @@ export namespace Prisma {
     location?: StringNullableFilter<"Business"> | string | null
     source?: StringNullableFilter<"Business"> | string | null
     sourceUrl?: StringNullableFilter<"Business"> | string | null
-    images?: StringNullableListFilter<"Business">
+    images?: JsonNullableFilter<"Business">
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
     status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
@@ -11072,7 +10128,7 @@ export namespace Prisma {
     location?: SortOrderInput | SortOrder
     source?: SortOrderInput | SortOrder
     sourceUrl?: SortOrderInput | SortOrder
-    images?: SortOrder
+    images?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
@@ -11136,7 +10192,7 @@ export namespace Prisma {
     location?: StringNullableWithAggregatesFilter<"Business"> | string | null
     source?: StringNullableWithAggregatesFilter<"Business"> | string | null
     sourceUrl?: StringNullableWithAggregatesFilter<"Business"> | string | null
-    images?: StringNullableListFilter<"Business">
+    images?: JsonNullableWithAggregatesFilter<"Business">
     createdAt?: DateTimeWithAggregatesFilter<"Business"> | Date | string
     fingerprint?: StringWithAggregatesFilter<"Business"> | string
     status?: EnumBusinessStatusWithAggregatesFilter<"Business"> | $Enums.BusinessStatus
@@ -11186,7 +10242,7 @@ export namespace Prisma {
     reviewDate?: StringNullableFilter<"BusinessReview"> | string | null
     profileLink?: StringNullableFilter<"BusinessReview"> | string | null
     source?: StringNullableFilter<"BusinessReview"> | string | null
-    images?: StringNullableListFilter<"BusinessReview">
+    images?: JsonNullableFilter<"BusinessReview">
     createdAt?: DateTimeFilter<"BusinessReview"> | Date | string
     business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -11203,10 +10259,11 @@ export namespace Prisma {
     reviewDate?: SortOrderInput | SortOrder
     profileLink?: SortOrderInput | SortOrder
     source?: SortOrderInput | SortOrder
-    images?: SortOrder
+    images?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     business?: BusinessOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
+    _relevance?: BusinessReviewOrderByRelevanceInput
   }
 
   export type BusinessReviewWhereUniqueInput = Prisma.AtLeast<{
@@ -11223,7 +10280,7 @@ export namespace Prisma {
     reviewDate?: StringNullableFilter<"BusinessReview"> | string | null
     profileLink?: StringNullableFilter<"BusinessReview"> | string | null
     source?: StringNullableFilter<"BusinessReview"> | string | null
-    images?: StringNullableListFilter<"BusinessReview">
+    images?: JsonNullableFilter<"BusinessReview">
     createdAt?: DateTimeFilter<"BusinessReview"> | Date | string
     business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -11240,7 +10297,7 @@ export namespace Prisma {
     reviewDate?: SortOrderInput | SortOrder
     profileLink?: SortOrderInput | SortOrder
     source?: SortOrderInput | SortOrder
-    images?: SortOrder
+    images?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: BusinessReviewCountOrderByAggregateInput
     _avg?: BusinessReviewAvgOrderByAggregateInput
@@ -11263,7 +10320,7 @@ export namespace Prisma {
     reviewDate?: StringNullableWithAggregatesFilter<"BusinessReview"> | string | null
     profileLink?: StringNullableWithAggregatesFilter<"BusinessReview"> | string | null
     source?: StringNullableWithAggregatesFilter<"BusinessReview"> | string | null
-    images?: StringNullableListFilter<"BusinessReview">
+    images?: JsonNullableWithAggregatesFilter<"BusinessReview">
     createdAt?: DateTimeWithAggregatesFilter<"BusinessReview"> | Date | string
   }
 
@@ -11296,6 +10353,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    _relevance?: ScrapeJobOrderByRelevanceInput
   }
 
   export type ScrapeJobWhereUniqueInput = Prisma.AtLeast<{
@@ -11378,6 +10436,7 @@ export namespace Prisma {
     timelines?: TimelineOrderByRelationAggregateInput
     autoLogs?: AutosenderLogOrderByRelationAggregateInput
     autosenderConfig?: AutosenderConfigOrderByWithRelationInput
+    _relevance?: UserOrderByRelevanceInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -11448,6 +10507,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     business?: BusinessOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
+    _relevance?: TimelineOrderByRelevanceInput
   }
 
   export type TimelineWhereUniqueInput = Prisma.AtLeast<{
@@ -11506,6 +10566,12 @@ export namespace Prisma {
     apiToken?: StringFilter<"AutosenderConfig"> | string
     messageTemplate?: StringNullableFilter<"AutosenderConfig"> | string | null
     businessType?: StringNullableFilter<"AutosenderConfig"> | string | null
+    location?: StringNullableFilter<"AutosenderConfig"> | string | null
+    minRating?: FloatNullableFilter<"AutosenderConfig"> | number | null
+    maxRating?: FloatNullableFilter<"AutosenderConfig"> | number | null
+    minReviews?: IntNullableFilter<"AutosenderConfig"> | number | null
+    onlyWithWebsite?: BoolFilter<"AutosenderConfig"> | boolean
+    onlyHotLeads?: BoolFilter<"AutosenderConfig"> | boolean
     demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
     isActive?: BoolFilter<"AutosenderConfig"> | boolean
     createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
@@ -11520,11 +10586,18 @@ export namespace Prisma {
     apiToken?: SortOrder
     messageTemplate?: SortOrderInput | SortOrder
     businessType?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    minRating?: SortOrderInput | SortOrder
+    maxRating?: SortOrderInput | SortOrder
+    minReviews?: SortOrderInput | SortOrder
+    onlyWithWebsite?: SortOrder
+    onlyHotLeads?: SortOrder
     demoUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    _relevance?: AutosenderConfigOrderByRelevanceInput
   }
 
   export type AutosenderConfigWhereUniqueInput = Prisma.AtLeast<{
@@ -11537,6 +10610,12 @@ export namespace Prisma {
     apiToken?: StringFilter<"AutosenderConfig"> | string
     messageTemplate?: StringNullableFilter<"AutosenderConfig"> | string | null
     businessType?: StringNullableFilter<"AutosenderConfig"> | string | null
+    location?: StringNullableFilter<"AutosenderConfig"> | string | null
+    minRating?: FloatNullableFilter<"AutosenderConfig"> | number | null
+    maxRating?: FloatNullableFilter<"AutosenderConfig"> | number | null
+    minReviews?: IntNullableFilter<"AutosenderConfig"> | number | null
+    onlyWithWebsite?: BoolFilter<"AutosenderConfig"> | boolean
+    onlyHotLeads?: BoolFilter<"AutosenderConfig"> | boolean
     demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
     isActive?: BoolFilter<"AutosenderConfig"> | boolean
     createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
@@ -11551,6 +10630,12 @@ export namespace Prisma {
     apiToken?: SortOrder
     messageTemplate?: SortOrderInput | SortOrder
     businessType?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    minRating?: SortOrderInput | SortOrder
+    maxRating?: SortOrderInput | SortOrder
+    minReviews?: SortOrderInput | SortOrder
+    onlyWithWebsite?: SortOrder
+    onlyHotLeads?: SortOrder
     demoUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -11572,6 +10657,12 @@ export namespace Prisma {
     apiToken?: StringWithAggregatesFilter<"AutosenderConfig"> | string
     messageTemplate?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
     businessType?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
+    location?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
+    minRating?: FloatNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    maxRating?: FloatNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    minReviews?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    onlyWithWebsite?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    onlyHotLeads?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
     demoUrl?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
     isActive?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
@@ -11605,6 +10696,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     business?: BusinessOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
+    _relevance?: AutosenderLogOrderByRelevanceInput
   }
 
   export type AutosenderLogWhereUniqueInput = Prisma.AtLeast<{
@@ -11671,7 +10763,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -11731,7 +10823,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -11788,7 +10880,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -11848,7 +10940,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -11907,7 +10999,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -11961,7 +11053,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -12017,7 +11109,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -12061,7 +11153,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     business: BusinessCreateNestedOneWithoutReviewsInput
     user?: UserCreateNestedOneWithoutReviewsInput
@@ -12078,7 +11170,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -12090,7 +11182,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     business?: BusinessUpdateOneRequiredWithoutReviewsNestedInput
     user?: UserUpdateOneWithoutReviewsNestedInput
@@ -12107,7 +11199,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12122,7 +11214,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -12134,7 +11226,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12149,7 +11241,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12397,6 +11489,12 @@ export namespace Prisma {
     apiToken?: string
     messageTemplate?: string | null
     businessType?: string | null
+    location?: string | null
+    minRating?: number | null
+    maxRating?: number | null
+    minReviews?: number | null
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -12411,6 +11509,12 @@ export namespace Prisma {
     apiToken?: string
     messageTemplate?: string | null
     businessType?: string | null
+    location?: string | null
+    minRating?: number | null
+    maxRating?: number | null
+    minReviews?: number | null
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -12422,6 +11526,12 @@ export namespace Prisma {
     apiToken?: StringFieldUpdateOperationsInput | string
     messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    minRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    minReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    onlyWithWebsite?: BoolFieldUpdateOperationsInput | boolean
+    onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12436,6 +11546,12 @@ export namespace Prisma {
     apiToken?: StringFieldUpdateOperationsInput | string
     messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    minRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    minReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    onlyWithWebsite?: BoolFieldUpdateOperationsInput | boolean
+    onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12449,6 +11565,12 @@ export namespace Prisma {
     apiToken?: string
     messageTemplate?: string | null
     businessType?: string | null
+    location?: string | null
+    minRating?: number | null
+    maxRating?: number | null
+    minReviews?: number | null
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -12460,6 +11582,12 @@ export namespace Prisma {
     apiToken?: StringFieldUpdateOperationsInput | string
     messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    minRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    minReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    onlyWithWebsite?: BoolFieldUpdateOperationsInput | boolean
+    onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12473,6 +11601,12 @@ export namespace Prisma {
     apiToken?: StringFieldUpdateOperationsInput | string
     messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    minRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    minReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    onlyWithWebsite?: BoolFieldUpdateOperationsInput | boolean
+    onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12553,8 +11687,8 @@ export namespace Prisma {
 
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -12564,8 +11698,8 @@ export namespace Prisma {
 
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12573,14 +11707,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
+    search?: string
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12588,14 +11722,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
+    search?: string
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type FloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -12605,27 +11739,42 @@ export namespace Prisma {
 
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
 
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -12635,22 +11784,22 @@ export namespace Prisma {
 
   export type EnumBusinessStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[]
+    notIn?: $Enums.BusinessStatus[]
     not?: NestedEnumBusinessStatusFilter<$PrismaModel> | $Enums.BusinessStatus
   }
 
   export type EnumLeadStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | null
+    notIn?: $Enums.LeadStatus[] | null
     not?: NestedEnumLeadStatusNullableFilter<$PrismaModel> | $Enums.LeadStatus | null
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -12706,6 +11855,12 @@ export namespace Prisma {
 
   export type AutosenderLogOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type BusinessOrderByRelevanceInput = {
+    fields: BusinessOrderByRelevanceFieldEnum | BusinessOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type BusinessUserIdSlugCompoundUniqueInput = {
@@ -12921,8 +12076,8 @@ export namespace Prisma {
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -12937,8 +12092,8 @@ export namespace Prisma {
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12946,7 +12101,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
+    search?: string
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -12955,8 +12110,8 @@ export namespace Prisma {
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -12964,7 +12119,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
+    search?: string
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -12973,8 +12128,8 @@ export namespace Prisma {
 
   export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -12989,8 +12144,8 @@ export namespace Prisma {
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -13002,11 +12157,37 @@ export namespace Prisma {
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -13019,8 +12200,8 @@ export namespace Prisma {
 
   export type EnumBusinessStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[]
+    notIn?: $Enums.BusinessStatus[]
     not?: NestedEnumBusinessStatusWithAggregatesFilter<$PrismaModel> | $Enums.BusinessStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumBusinessStatusFilter<$PrismaModel>
@@ -13029,8 +12210,8 @@ export namespace Prisma {
 
   export type EnumLeadStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | null
+    notIn?: $Enums.LeadStatus[] | null
     not?: NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.LeadStatus | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
@@ -13039,8 +12220,8 @@ export namespace Prisma {
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -13075,6 +12256,12 @@ export namespace Prisma {
   export type UserNullableScalarRelationFilter = {
     is?: UserWhereInput | null
     isNot?: UserWhereInput | null
+  }
+
+  export type BusinessReviewOrderByRelevanceInput = {
+    fields: BusinessReviewOrderByRelevanceFieldEnum | BusinessReviewOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type BusinessReviewCountOrderByAggregateInput = {
@@ -13134,6 +12321,12 @@ export namespace Prisma {
     rating?: SortOrder
   }
 
+  export type ScrapeJobOrderByRelevanceInput = {
+    fields: ScrapeJobOrderByRelevanceFieldEnum | ScrapeJobOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type ScrapeJobCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -13189,8 +12382,8 @@ export namespace Prisma {
 
   export type EnumUserRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
@@ -13217,6 +12410,12 @@ export namespace Prisma {
 
   export type ScrapeJobOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type UserOrderByRelevanceInput = {
+    fields: UserOrderByRelevanceFieldEnum | UserOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type UserCountOrderByAggregateInput = {
@@ -13253,8 +12452,8 @@ export namespace Prisma {
 
   export type EnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
     not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
@@ -13263,9 +12462,15 @@ export namespace Prisma {
 
   export type EnumTimelineTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TimelineType[]
+    notIn?: $Enums.TimelineType[]
     not?: NestedEnumTimelineTypeFilter<$PrismaModel> | $Enums.TimelineType
+  }
+
+  export type TimelineOrderByRelevanceInput = {
+    fields: TimelineOrderByRelevanceFieldEnum | TimelineOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type TimelineCountOrderByAggregateInput = {
@@ -13315,12 +12520,18 @@ export namespace Prisma {
 
   export type EnumTimelineTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TimelineType[]
+    notIn?: $Enums.TimelineType[]
     not?: NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel> | $Enums.TimelineType
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTimelineTypeFilter<$PrismaModel>
     _max?: NestedEnumTimelineTypeFilter<$PrismaModel>
+  }
+
+  export type AutosenderConfigOrderByRelevanceInput = {
+    fields: AutosenderConfigOrderByRelevanceFieldEnum | AutosenderConfigOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type AutosenderConfigCountOrderByAggregateInput = {
@@ -13330,6 +12541,12 @@ export namespace Prisma {
     apiToken?: SortOrder
     messageTemplate?: SortOrder
     businessType?: SortOrder
+    location?: SortOrder
+    minRating?: SortOrder
+    maxRating?: SortOrder
+    minReviews?: SortOrder
+    onlyWithWebsite?: SortOrder
+    onlyHotLeads?: SortOrder
     demoUrl?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -13339,6 +12556,9 @@ export namespace Prisma {
   export type AutosenderConfigAvgOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    minRating?: SortOrder
+    maxRating?: SortOrder
+    minReviews?: SortOrder
   }
 
   export type AutosenderConfigMaxOrderByAggregateInput = {
@@ -13348,6 +12568,12 @@ export namespace Prisma {
     apiToken?: SortOrder
     messageTemplate?: SortOrder
     businessType?: SortOrder
+    location?: SortOrder
+    minRating?: SortOrder
+    maxRating?: SortOrder
+    minReviews?: SortOrder
+    onlyWithWebsite?: SortOrder
+    onlyHotLeads?: SortOrder
     demoUrl?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -13361,6 +12587,12 @@ export namespace Prisma {
     apiToken?: SortOrder
     messageTemplate?: SortOrder
     businessType?: SortOrder
+    location?: SortOrder
+    minRating?: SortOrder
+    maxRating?: SortOrder
+    minReviews?: SortOrder
+    onlyWithWebsite?: SortOrder
+    onlyHotLeads?: SortOrder
     demoUrl?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -13370,6 +12602,15 @@ export namespace Prisma {
   export type AutosenderConfigSumOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    minRating?: SortOrder
+    maxRating?: SortOrder
+    minReviews?: SortOrder
+  }
+
+  export type AutosenderLogOrderByRelevanceInput = {
+    fields: AutosenderLogOrderByRelevanceFieldEnum | AutosenderLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type AutosenderLogCountOrderByAggregateInput = {
@@ -13415,10 +12656,6 @@ export namespace Prisma {
     id?: SortOrder
     businessId?: SortOrder
     userId?: SortOrder
-  }
-
-  export type BusinessCreateimagesInput = {
-    set: string[]
   }
 
   export type BusinessReviewCreateNestedManyWithoutBusinessInput = {
@@ -13491,11 +12728,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type BusinessUpdateimagesInput = {
-    set?: string[]
-    push?: string | string[]
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -13622,10 +12854,6 @@ export namespace Prisma {
     deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
   }
 
-  export type BusinessReviewCreateimagesInput = {
-    set: string[]
-  }
-
   export type BusinessCreateNestedOneWithoutReviewsInput = {
     create?: XOR<BusinessCreateWithoutReviewsInput, BusinessUncheckedCreateWithoutReviewsInput>
     connectOrCreate?: BusinessCreateOrConnectWithoutReviewsInput
@@ -13636,11 +12864,6 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutReviewsInput, UserUncheckedCreateWithoutReviewsInput>
     connectOrCreate?: UserCreateOrConnectWithoutReviewsInput
     connect?: UserWhereUniqueInput
-  }
-
-  export type BusinessReviewUpdateimagesInput = {
-    set?: string[]
-    push?: string | string[]
   }
 
   export type BusinessUpdateOneRequiredWithoutReviewsNestedInput = {
@@ -13997,8 +13220,8 @@ export namespace Prisma {
 
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -14008,8 +13231,8 @@ export namespace Prisma {
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -14017,13 +13240,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -14031,13 +13255,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -14047,8 +13272,8 @@ export namespace Prisma {
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -14058,8 +13283,8 @@ export namespace Prisma {
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -14069,22 +13294,22 @@ export namespace Prisma {
 
   export type NestedEnumBusinessStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[]
+    notIn?: $Enums.BusinessStatus[]
     not?: NestedEnumBusinessStatusFilter<$PrismaModel> | $Enums.BusinessStatus
   }
 
   export type NestedEnumLeadStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | null
+    notIn?: $Enums.LeadStatus[] | null
     not?: NestedEnumLeadStatusNullableFilter<$PrismaModel> | $Enums.LeadStatus | null
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -14104,8 +13329,8 @@ export namespace Prisma {
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -14120,8 +13345,8 @@ export namespace Prisma {
 
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -14131,8 +13356,8 @@ export namespace Prisma {
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -14140,6 +13365,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -14148,8 +13374,8 @@ export namespace Prisma {
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -14157,6 +13383,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -14165,8 +13392,8 @@ export namespace Prisma {
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -14181,8 +13408,8 @@ export namespace Prisma {
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -14194,11 +13421,34 @@ export namespace Prisma {
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -14211,8 +13461,8 @@ export namespace Prisma {
 
   export type NestedEnumBusinessStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.BusinessStatus | EnumBusinessStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BusinessStatus[] | ListEnumBusinessStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BusinessStatus[]
+    notIn?: $Enums.BusinessStatus[]
     not?: NestedEnumBusinessStatusWithAggregatesFilter<$PrismaModel> | $Enums.BusinessStatus
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumBusinessStatusFilter<$PrismaModel>
@@ -14221,8 +13471,8 @@ export namespace Prisma {
 
   export type NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadStatus[] | null
+    notIn?: $Enums.LeadStatus[] | null
     not?: NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.LeadStatus | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
@@ -14231,8 +13481,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -14261,15 +13511,15 @@ export namespace Prisma {
 
   export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
   export type NestedEnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[]
+    notIn?: $Enums.UserRole[]
     not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
@@ -14278,15 +13528,15 @@ export namespace Prisma {
 
   export type NestedEnumTimelineTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TimelineType[]
+    notIn?: $Enums.TimelineType[]
     not?: NestedEnumTimelineTypeFilter<$PrismaModel> | $Enums.TimelineType
   }
 
   export type NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TimelineType | EnumTimelineTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TimelineType[] | ListEnumTimelineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TimelineType[]
+    notIn?: $Enums.TimelineType[]
     not?: NestedEnumTimelineTypeWithAggregatesFilter<$PrismaModel> | $Enums.TimelineType
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTimelineTypeFilter<$PrismaModel>
@@ -14301,7 +13551,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutReviewsInput
   }
@@ -14316,7 +13566,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -14448,7 +13698,7 @@ export namespace Prisma {
     reviewDate?: StringNullableFilter<"BusinessReview"> | string | null
     profileLink?: StringNullableFilter<"BusinessReview"> | string | null
     source?: StringNullableFilter<"BusinessReview"> | string | null
-    images?: StringNullableListFilter<"BusinessReview">
+    images?: JsonNullableFilter<"BusinessReview">
     createdAt?: DateTimeFilter<"BusinessReview"> | Date | string
   }
 
@@ -14566,7 +13816,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -14625,7 +13875,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -14727,7 +13977,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -14786,7 +14036,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -14944,7 +14194,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -15002,7 +14252,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -15093,7 +14343,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     business: BusinessCreateNestedOneWithoutReviewsInput
   }
@@ -15108,7 +14358,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -15185,6 +14435,12 @@ export namespace Prisma {
     apiToken?: string
     messageTemplate?: string | null
     businessType?: string | null
+    location?: string | null
+    minRating?: number | null
+    maxRating?: number | null
+    minReviews?: number | null
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -15197,6 +14453,12 @@ export namespace Prisma {
     apiToken?: string
     messageTemplate?: string | null
     businessType?: string | null
+    location?: string | null
+    minRating?: number | null
+    maxRating?: number | null
+    minReviews?: number | null
+    onlyWithWebsite?: boolean
+    onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -15247,7 +14509,7 @@ export namespace Prisma {
     location?: StringNullableFilter<"Business"> | string | null
     source?: StringNullableFilter<"Business"> | string | null
     sourceUrl?: StringNullableFilter<"Business"> | string | null
-    images?: StringNullableListFilter<"Business">
+    images?: JsonNullableFilter<"Business">
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
     status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
@@ -15379,6 +14641,12 @@ export namespace Prisma {
     apiToken?: StringFieldUpdateOperationsInput | string
     messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    minRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    minReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    onlyWithWebsite?: BoolFieldUpdateOperationsInput | boolean
+    onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -15391,6 +14659,12 @@ export namespace Prisma {
     apiToken?: StringFieldUpdateOperationsInput | string
     messageTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    minRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxRating?: NullableFloatFieldUpdateOperationsInput | number | null
+    minReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    onlyWithWebsite?: BoolFieldUpdateOperationsInput | boolean
+    onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -15415,7 +14689,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -15474,7 +14748,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -15576,7 +14850,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -15635,7 +14909,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -15793,7 +15067,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -15852,7 +15126,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -15954,7 +15228,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -16013,7 +15287,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -16097,7 +15371,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -16129,7 +15403,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutReviewsNestedInput
   }
@@ -16144,7 +15418,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16158,7 +15432,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16239,7 +15513,7 @@ export namespace Prisma {
     location?: string | null
     source?: string | null
     sourceUrl?: string | null
-    images?: BusinessCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
@@ -16297,7 +15571,7 @@ export namespace Prisma {
     reviewDate?: string | null
     profileLink?: string | null
     source?: string | null
-    images?: BusinessReviewCreateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -16339,7 +15613,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -16397,7 +15671,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -16455,7 +15729,7 @@ export namespace Prisma {
     location?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
     sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
@@ -16535,7 +15809,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     business?: BusinessUpdateOneRequiredWithoutReviewsNestedInput
   }
@@ -16550,7 +15824,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16564,7 +15838,7 @@ export namespace Prisma {
     reviewDate?: NullableStringFieldUpdateOperationsInput | string | null
     profileLink?: NullableStringFieldUpdateOperationsInput | string | null
     source?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: BusinessReviewUpdateimagesInput | string[]
+    images?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

@@ -195,38 +195,50 @@ const CATEGORY_EXPANSIONS: Record<string, string[]> = {
 async function scrapeGoogleMapsImages(page: any, jobId: string): Promise<string[]> {
     const images: string[] = [];
     try {
-        // Attempt to find more images by waiting a bit and searching broadly
-        await new Promise(r => setTimeout(r, 1000));
+        await new Promise(r => setTimeout(r, 600));
         
         const extracted: string[] = await page.evaluate(() => {
+            if (typeof (window as any).__name === 'undefined') {
+                (window as any).__name = (fn: any) => fn;
+            }
             const imgs: Set<string> = new Set();
-            const processSrc = (src: string) => {
-                if (src && src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
-                    // Force high resolution
-                    return src.replace(/=w\d+-h\d+/, '=w1000-h800').split('=')[0] + '=w1000-h800';
-                }
-                return src;
-            };
 
             // 1. All images in the main panel that look like business photos
             document.querySelectorAll(
                 'button[aria-label*="Photo"] img, .Uf0tqf img, .RZ66Rb img, img.V37fqd, img.YQ4gaf, .m6QErb img'
             ).forEach(img => {
                 const src = (img as HTMLImageElement).src;
-                if (src) imgs.add(processSrc(src));
+                if (src && src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
+                    imgs.add(src.replace(/=w\d+-h\d+/, '=w1000-h800').split('=')[0] + '=w1000-h800');
+                } else if (src && src.startsWith('http')) {
+                    imgs.add(src);
+                }
             });
 
             // 2. Background images of divs in the media section
             document.querySelectorAll('div[style*="background-image"]').forEach(div => {
                 const style = (div as HTMLElement).style.backgroundImage;
-                const match = style.match(/url\$$"(.*?)"\$$/);
-                if (match && match[1]) imgs.add(processSrc(match[1]));
+                const match = style.match(/url\(['"]?(.*?)['"]?\)/);
+                if (match && match[1]) {
+                    const src = match[1];
+                    if (src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
+                        imgs.add(src.replace(/=w\d+-h\d+/, '=w1000-h800').split('=')[0] + '=w1000-h800');
+                    } else if (src.startsWith('http')) {
+                        imgs.add(src);
+                    }
+                }
             });
 
             // 3. Featured images in the header
             document.querySelectorAll('img[src*="googleusercontent"]').forEach(img => {
                  const src = (img as HTMLImageElement).src;
-                 if (src && !src.includes('profile')) imgs.add(processSrc(src));
+                 if (src && !src.includes('profile')) {
+                     if (src.startsWith('https://lh') && !src.includes('maps.gstatic')) {
+                         imgs.add(src.replace(/=w\d+-h\d+/, '=w1000-h800').split('=')[0] + '=w1000-h800');
+                     } else if (src.startsWith('http')) {
+                         imgs.add(src);
+                     }
+                 }
             });
 
             return Array.from(imgs).filter(s => s && s.startsWith('http')).slice(0, 15);
@@ -593,7 +605,7 @@ async function saveBusinessBatch(
             location,
             source,
             jobId,
-            sourceUrl: data.sourceUrl || `generated-${Date.now()}-${Math.random()}`,
+            sourceUrl: (data.sourceUrl || `generated-${Date.now()}-${Math.random()}`).substring(0, 190),
         }));
 
         let newCount = 0;
@@ -781,8 +793,20 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
             },
         });
 
+        // Global init script for every page created in this browser context
+        await context.addInitScript(() => {
+            try {
+                (window as any).__name = (fn: any) => fn;
+                (globalThis as any).__name = (fn: any) => fn;
+            } catch (_) {}
+        });
+
         const page = await context.newPage();
         await page.addInitScript(() => {
+            try {
+                (window as any).__name = (fn: any) => fn;
+                (globalThis as any).__name = (fn: any) => fn;
+            } catch (_) {}
             Object.defineProperty(navigator, 'webdriver', { get: () => false });
             Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 });
             Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
@@ -869,23 +893,35 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         console.log(`[Job ${jobId}] Processing direct Google Maps single result...`);
                         try {
                             const details = await page.evaluate(() => {
-                                const getProp = (keys: string | string[]) => {
-                                    const kList = Array.isArray(keys) ? keys : [keys];
-                                    for (const k of kList) {
-                                        const el = document.querySelector(`[data-item-id="${k}"]`);
-                                        if (el) return (el as HTMLElement).innerText.trim();
-                                    }
-                                    return null;
-                                };
+                                if (typeof (window as any).__name === 'undefined') {
+                                    (window as any).__name = (fn: any) => fn;
+                                }
                                 const titleEl = document.querySelector('h1.DUwDvf, [role="main"] h1, h1');
                                 const phoneEl = document.querySelector('button[data-tooltip="Copy phone number"], [data-item-id*="phone"]') as HTMLElement;
+                                let phone = phoneEl?.innerText?.trim()?.replace(/\n/g, ' ') || null;
+                                if (phone) {
+                                    phone = phone.replace(/[\uE000-\uF8FF]/g, '').trim();
+                                }
                                 const ratingEl = document.querySelector('.ce_rL, span[aria-label*="stars"]');
                                 const reviewsEl = document.querySelector('.UY7F9, [aria-label*="reviews"]');
+
+                                let address: string | null = null;
+                                for (const k of ['address', 'oloc']) {
+                                    const el = document.querySelector(`[data-item-id="${k}"]`);
+                                    if (el) {
+                                        address = (el as HTMLElement).innerText.trim();
+                                        break;
+                                    }
+                                }
+
+                                const webEl = document.querySelector('[data-item-id="authority"]');
+                                const website = webEl ? (webEl as HTMLElement).innerText.trim() : null;
+
                                 return {
                                     name: titleEl?.textContent?.trim() || 'Unknown',
-                                    address: getProp(['address', 'oloc']),
-                                    phone: phoneEl?.innerText?.trim()?.replace(/\n/g, ' ') || null,
-                                    website: getProp('authority'),
+                                    address,
+                                    phone,
+                                    website,
                                     rating: ratingEl ? parseFloat(ratingEl.textContent || '0') : null,
                                     reviewCount: reviewsEl ? parseInt(reviewsEl.textContent?.replace(/[()]/g, '') || '0') : null,
                                     sourceUrl: window.location.href,
@@ -905,10 +941,8 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                     }
                 }
 
-                // Multi-result: collect URLs, navigate to each
+                // Multi-result: collect URLs, navigate to each using isolated worker tabs
                 const processedUrls = new Set<string>();
-                let resultBatch: any[] = [];
-                const BATCH_SIZE = 10;
                 let noProgressCount = 0;
 
                 while (true) {
@@ -923,6 +957,9 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                     }
 
                     const allUrls: { href: string; name: string }[] = await page.evaluate((sel: string) => {
+                        if (typeof (window as any).__name === 'undefined') {
+                            (window as any).__name = (fn: any) => fn;
+                        }
                         const links = document.querySelectorAll(sel);
                         return Array.from(links).map(link => ({
                             href: (link as HTMLAnchorElement).href,
@@ -954,67 +991,89 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                     for (const item of newUrls) {
                         const s = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
-                        if (!s || s.saved + resultBatch.length >= limit || s.status === 'cancelled') break;
+                        if (!s || s.saved >= limit || s.status === 'cancelled') break;
 
                         processedUrls.add(item.href);
 
+                        let detailPage: any = null;
                         try {
                             const detailStart = Date.now();
                             await recordStep(jobId, `Visiting: ${item.name}`, detailStart);
 
-                            await page.goto(item.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
+                            detailPage = await context.newPage();
+                            await detailPage.addInitScript(() => {
+                                try {
+                                    (window as any).__name = (fn: any) => fn;
+                                    (globalThis as any).__name = (fn: any) => fn;
+                                } catch (_) {}
+                            });
+
+                            await detailPage.goto(item.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
                             const detailSelectorStart = await recordStep(jobId, `Loading Node Details: ${item.name}`, detailStart, `(Link Load: ${((Date.now() - detailStart) / 1000).toFixed(1)}s)`);
 
-                            const titleVisible = await page.waitForSelector('h1.DUwDvf, [role="main"] h1', { timeout: 12000 })
+                            const titleVisible = await detailPage.waitForSelector('h1.DUwDvf, [role="main"] h1', { timeout: 12000 })
                                 .catch(() => null);
                             
                             if (!titleVisible) {
                                 await recordStep(jobId, `Node Missing Data`, detailSelectorStart, `(Check Google maps layouts)`);
                                 console.warn(`[Job ${jobId}] ✗ Title not found for "${item.name}", skipping.`);
+                                await detailPage.close().catch(() => {});
+                                detailPage = null;
                                 continue;
                             }
                             
                             await recordStep(jobId, `Node Data Captured`, detailSelectorStart, `(Latency: OPTIMAL)`);
+                            await new Promise(r => setTimeout(r, 600));
 
-                            await new Promise(r => setTimeout(r, 800));
-
-                            const details = await page.evaluate(() => {
-                                const getProp = (ids: string | string[]) => {
-                                    const idList = Array.isArray(ids) ? ids : [ids];
-                                    for (const id of idList) {
-                                        const el = document.querySelector(
-                                            `button[data-item-id="${id}"], a[data-item-id="${id}"], [data-item-id="${id}"]`
-                                        );
-                                        const text = el?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim()
-                                            || (el as HTMLElement)?.innerText?.trim();
-                                        if (text) return text;
-                                    }
-                                    return null;
-                                };
+                            const details = await detailPage.evaluate(() => {
+                                if (typeof (window as any).__name === 'undefined') {
+                                    (window as any).__name = (fn: any) => fn;
+                                }
 
                                 const titleEl = document.querySelector('h1.DUwDvf, [role="main"] h1, h1');
                                 const phoneEl =
                                     document.querySelector('button[data-item-id^="phone:tel:"]') as HTMLElement ||
                                     document.querySelector('[data-tooltip="Copy phone number"]') as HTMLElement;
-                                const phone = phoneEl?.innerText?.trim()?.replace(/\n/g, ' ') || null;
+                                let phone = phoneEl?.innerText?.trim()?.replace(/\n/g, ' ') || null;
+                                if (phone) {
+                                    phone = phone.replace(/[\uE000-\uF8FF]/g, '').trim();
+                                }
                                 const ratingEl = document.querySelector('div.F7nice span[aria-hidden="true"], .MW47V, .ce_rL');
                                 const rating = ratingEl ? parseFloat(ratingEl.textContent || '0') : null;
                                 const reviewEl = document.querySelector('.UY7F9, button[jsaction*="review"] span');
                                 const reviewCount = reviewEl ? parseInt(reviewEl.textContent?.replace(/\D/g, '') || '0') : null;
 
+                                let address: string | null = null;
+                                for (const k of ['address', 'oloc']) {
+                                    const el = document.querySelector(`button[data-item-id="${k}"], a[data-item-id="${k}"], [data-item-id="${k}"]`);
+                                    const text = el?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim()
+                                        || (el as HTMLElement)?.innerText?.trim();
+                                    if (text) {
+                                        address = text;
+                                        break;
+                                    }
+                                }
+
+                                let website: string | null = null;
+                                const webEl = document.querySelector('button[data-item-id="authority"], a[data-item-id="authority"], [data-item-id="authority"]');
+                                const webText = webEl?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim()
+                                    || (webEl as HTMLElement)?.innerText?.trim();
+                                if (webText) {
+                                    website = webText;
+                                }
+
                                 return {
                                     name: titleEl?.textContent?.trim() || '',
-                                    address: getProp(['address', 'oloc']),
+                                    address,
                                     phone,
-                                    website: getProp('authority'),
+                                    website,
                                     rating,
                                     reviewCount,
                                     sourceUrl: window.location.href.split('?')[0],
                                 };
                             });
 
-                            // NOW scrape images (after details, from same page state)
-                            const bizImages = await scrapeGoogleMapsImages(page, jobId);
+                            const bizImages = await scrapeGoogleMapsImages(detailPage, jobId);
 
                             if (!details.name || details.name.toLowerCase() === 'results') {
                                 details.name = item.name;
@@ -1022,40 +1081,30 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
 
                             if (details.name && details.name.toLowerCase() !== 'results' && details.name !== 'Unknown') {
                                 console.log(`[Job ${jobId}] ✓ Extracted: "${details.name}" | Phone: ${details.phone || 'N/A'} | Images: ${bizImages.length}`);
-                                resultBatch.push({ ...details, images: bizImages });
-
-                                if (resultBatch.length >= BATCH_SIZE) {
-                                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
-                                    resultBatch = [];
-                                }
+                                // Save immediately to database
+                                await saveBusinessBatch(jobId, [{ ...details, images: bizImages }], currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
                             } else {
                                 console.warn(`[Job ${jobId}] ✗ Skipped (no valid name): ${item.href}`);
                             }
 
-                            // If review scraping is on, do it now before navigating away
                             if (scrapeReviews && details.name && details.name !== 'Unknown') {
-                                const saved = await saveBusinessBatch(jobId, [{ ...details, images: bizImages }], currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
-                                if (saved.length > 0 && saved[0].isNew) {
-                                    const reviews = await scrapeGoogleMapsReviews(page, jobId);
-                                    if (reviews.length > 0) await saveReviewBatch(jobId, saved[0].id, reviews, 'google-maps');
+                                const savedRec = await prisma.business.findFirst({
+                                    where: { sourceUrl: details.sourceUrl, userId }
+                                });
+                                if (savedRec) {
+                                    const reviews = await scrapeGoogleMapsReviews(detailPage, jobId);
+                                    if (reviews.length > 0) await saveReviewBatch(jobId, savedRec.id, reviews, 'google-maps');
                                 }
-                                resultBatch = resultBatch.filter(b => b.sourceUrl !== details.sourceUrl);
                             }
                         } catch (err: any) {
                             console.error(`[Job ${jobId}] ✗ Error visiting "${item.name}": ${err.message}`);
+                        } finally {
+                            if (detailPage) {
+                                await detailPage.close().catch(() => {});
+                                detailPage = null;
+                            }
                         }
                     }
-
-                    // Go back to search results
-                    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => { });
-                    await page.waitForSelector('a.hfpxzc', { timeout: 15000 }).catch(() => { });
-                }
-
-                // Flush remaining batch
-                if (resultBatch.length > 0) {
-                    console.log(`[Job ${jobId}] Final flush: ${resultBatch.length} remaining records.`);
-                    await saveBusinessBatch(jobId, resultBatch, currentCat, location, 'google-maps', userId, { requireWebsite, autoAnalyze: opts.autoAnalyze });
-                    resultBatch = [];
                 }
 
             // ================================================================

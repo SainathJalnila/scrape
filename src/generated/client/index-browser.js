@@ -230,6 +230,12 @@ exports.Prisma.AutosenderConfigScalarFieldEnum = {
   apiToken: 'apiToken',
   messageTemplate: 'messageTemplate',
   businessType: 'businessType',
+  location: 'location',
+  minRating: 'minRating',
+  maxRating: 'maxRating',
+  minReviews: 'minReviews',
+  onlyWithWebsite: 'onlyWithWebsite',
+  onlyHotLeads: 'onlyHotLeads',
   demoUrl: 'demoUrl',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -252,6 +258,17 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -260,6 +277,80 @@ exports.Prisma.QueryMode = {
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.BusinessOrderByRelevanceFieldEnum = {
+  jobId: 'jobId',
+  name: 'name',
+  slug: 'slug',
+  phone: 'phone',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  zip: 'zip',
+  country: 'country',
+  website: 'website',
+  email: 'email',
+  category: 'category',
+  location: 'location',
+  source: 'source',
+  sourceUrl: 'sourceUrl',
+  fingerprint: 'fingerprint',
+  priority: 'priority',
+  websiteStatus: 'websiteStatus',
+  language: 'language',
+  techStack: 'techStack',
+  opportunity: 'opportunity',
+  message: 'message',
+  leadReason: 'leadReason',
+  websiteScreenshot: 'websiteScreenshot',
+  screenshotDesktop: 'screenshotDesktop',
+  screenshotTablet: 'screenshotTablet',
+  screenshotMobile: 'screenshotMobile',
+  businessType: 'businessType',
+  demoUrl: 'demoUrl'
+};
+
+exports.Prisma.BusinessReviewOrderByRelevanceFieldEnum = {
+  reviewerName: 'reviewerName',
+  reviewerImage: 'reviewerImage',
+  reviewText: 'reviewText',
+  reviewDate: 'reviewDate',
+  profileLink: 'profileLink',
+  source: 'source'
+};
+
+exports.Prisma.ScrapeJobOrderByRelevanceFieldEnum = {
+  id: 'id',
+  current: 'current',
+  status: 'status',
+  error: 'error'
+};
+
+exports.Prisma.UserOrderByRelevanceFieldEnum = {
+  email: 'email',
+  password: 'password'
+};
+
+exports.Prisma.TimelineOrderByRelevanceFieldEnum = {
+  content: 'content',
+  source: 'source'
+};
+
+exports.Prisma.AutosenderConfigOrderByRelevanceFieldEnum = {
+  channelId: 'channelId',
+  apiToken: 'apiToken',
+  messageTemplate: 'messageTemplate',
+  businessType: 'businessType',
+  location: 'location',
+  demoUrl: 'demoUrl'
+};
+
+exports.Prisma.AutosenderLogOrderByRelevanceFieldEnum = {
+  phone: 'phone',
+  message: 'message',
+  status: 'status',
+  error: 'error'
 };
 exports.BusinessStatus = exports.$Enums.BusinessStatus = {
   POTENTIAL: 'POTENTIAL',

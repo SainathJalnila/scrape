@@ -77,16 +77,17 @@ export async function GET(req: NextRequest) {
         const targetType = config.businessType || 'restaurant';
         const jobId = randomUUID();
 
-        console.log(`[CRON-2] User ${config.userId}: Starting scrape for "${targetType}" in Pune...`);
+        const targetLocation = config.location || 'Pune';
+        console.log(`[CRON-2] User ${config.userId}: Starting scrape for "${targetType}" in ${targetLocation}...`);
         
         // 1. Scrape fresh businesses
         await startScrapeJob(jobId, {
           userId: config.userId,
           category: targetType,
-          location: 'Pune',
+          location: targetLocation,
           limit: BATCH_LIMIT,
           source: 'google-maps',
-          requireWebsite: true,
+          requireWebsite: config.onlyWithWebsite ?? true,
           scrapeReviews: false,
           autoAnalyze: false, // We will run analyze ourselves synchronously next
         });
@@ -113,14 +114,62 @@ export async function GET(req: NextRequest) {
           }
         }
 
-        // 4. Fetch the analyzed businesses that have not been messaged yet
-        const businessesToMessage = await prisma.business.findMany({
-          where: {
-            id: { in: scrapedBusinesses.map(b => b.id) },
+        // 4. Fetch the analyzed businesses that have not been messaged yet and match targeting criteria
+        const messageWhere: any = {
+          id: { in: scrapedBusinesses.map(b => b.id) },
+          messageSent: false,
+          phone: { not: null },
+        };
+
+        if (config.minRating !== null && config.minRating !== undefined) {
+          messageWhere.rating = { ...(messageWhere.rating || {}), gte: Number(config.minRating) };
+        }
+        if (config.maxRating !== null && config.maxRating !== undefined) {
+          messageWhere.rating = { ...(messageWhere.rating || {}), lte: Number(config.maxRating) };
+        }
+        if (config.minReviews !== null && config.minReviews !== undefined) {
+          messageWhere.reviewCount = { gte: Number(config.minReviews) };
+        }
+        if (config.onlyWithWebsite) {
+          messageWhere.website = { not: null };
+        }
+        if (config.onlyHotLeads) {
+          messageWhere.isHotLead = true;
+        }
+
+        let businessesToMessage = await prisma.business.findMany({
+          where: messageWhere,
+        });
+
+        // Fallback: If newly scraped businesses are already messaged, supplement from pending unsent leads in DB
+        if (businessesToMessage.length < BATCH_LIMIT) {
+          const fallbackWhere: any = {
+            userId: config.userId,
             messageSent: false,
             phone: { not: null },
-          },
-        });
+            id: { notIn: businessesToMessage.map(b => b.id) },
+          };
+          if (config.minRating !== null && config.minRating !== undefined) {
+            fallbackWhere.rating = { ...(fallbackWhere.rating || {}), gte: Number(config.minRating) };
+          }
+          if (config.maxRating !== null && config.maxRating !== undefined) {
+            fallbackWhere.rating = { ...(fallbackWhere.rating || {}), lte: Number(config.maxRating) };
+          }
+          if (config.minReviews !== null && config.minReviews !== undefined) {
+            fallbackWhere.reviewCount = { gte: Number(config.minReviews) };
+          }
+          if (config.onlyWithWebsite) {
+            fallbackWhere.website = { not: null };
+          }
+          if (config.onlyHotLeads) {
+            fallbackWhere.isHotLead = true;
+          }
+          const pendingLeads = await prisma.business.findMany({
+            where: fallbackWhere,
+            take: BATCH_LIMIT - businessesToMessage.length,
+          });
+          businessesToMessage = [...businessesToMessage, ...pendingLeads];
+        }
 
         console.log(`[CRON-2] User ${config.userId}: ${businessesToMessage.length} analyzed businesses to message`);
 
@@ -148,12 +197,20 @@ export async function GET(req: NextRequest) {
               config.messageTemplate
             );
 
-            // Send via MessageAutoSender
+            // Send via Sandesh WhatsApp Engine with intelligent country code
             const sendResult = await sendWhatsAppMessage(
               business.phone,
               aiMessage,
               config.channelId,
-              config.apiToken
+              config.apiToken,
+              {
+                name: business.name,
+                city: business.city,
+                state: business.state,
+                country: (business as any).country,
+                address: business.address,
+                location: config.location,
+              }
             );
 
             // Log the result

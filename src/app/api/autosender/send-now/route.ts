@@ -21,12 +21,18 @@ export async function POST(req: NextRequest) {
     const { businessIds, all = false } = body;
 
     // Fetch config
-    const config = await (prisma as any).autosenderConfig.findUnique({
+    let config = await (prisma as any).autosenderConfig.findUnique({
       where: { userId: session.id },
     });
 
     if (!config) {
-      return NextResponse.json({ error: 'No autosender config found. Please configure first.' }, { status: 400 });
+      config = await (prisma as any).autosenderConfig.create({
+        data: {
+          userId: session.id,
+          isActive: true,
+          messageTemplate: `Hi {{name}}! We help businesses like yours grow faster with AI tools. See demo: {{demoUrl}}`,
+        },
+      });
     }
 
     if (!config.isActive) {
@@ -43,8 +49,37 @@ export async function POST(req: NextRequest) {
       if (config.businessType) {
         where.OR = [
           { businessType: config.businessType },
-          { category: { contains: config.businessType, mode: 'insensitive' } },
+          { category: { contains: config.businessType } },
         ];
+      }
+      if (config.location && config.location.trim()) {
+        const loc = config.location.trim();
+        where.AND = [
+          ...(where.AND || []),
+          {
+            OR: [
+              { location: { contains: loc } },
+              { city: { contains: loc } },
+              { address: { contains: loc } },
+              { state: { contains: loc } },
+            ],
+          },
+        ];
+      }
+      if (config.minRating !== null && config.minRating !== undefined) {
+        where.rating = { ...(where.rating || {}), gte: Number(config.minRating) };
+      }
+      if (config.maxRating !== null && config.maxRating !== undefined) {
+        where.rating = { ...(where.rating || {}), lte: Number(config.maxRating) };
+      }
+      if (config.minReviews !== null && config.minReviews !== undefined) {
+        where.reviewCount = { gte: Number(config.minReviews) };
+      }
+      if (config.onlyWithWebsite) {
+        where.website = { not: null };
+      }
+      if (config.onlyHotLeads) {
+        where.isHotLead = true;
       }
     } else {
       return NextResponse.json({ error: 'Provide businessIds array or all=true' }, { status: 400 });
@@ -87,7 +122,15 @@ export async function POST(req: NextRequest) {
           business.phone,
           aiMessage,
           config.channelId,
-          config.apiToken
+          config.apiToken,
+          {
+            name: business.name,
+            city: business.city,
+            state: business.state,
+            country: (business as any).country,
+            address: business.address,
+            location: config.location,
+          }
         );
 
         await (prisma as any).autosenderLog.create({

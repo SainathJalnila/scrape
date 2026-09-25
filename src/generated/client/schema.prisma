@@ -1,10 +1,11 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/generated/client"
+  provider   = "prisma-client-js"
+  output     = "../src/generated/client"
+  engineType = "library"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
 }
 
 model Business {
@@ -27,7 +28,7 @@ model Business {
   location        String?
   source          String?
   sourceUrl       String?
-  images          String[]         @default([])
+  images          Json?
   createdAt       DateTime         @default(now())
   fingerprint     String
   reviews         BusinessReview[]
@@ -45,7 +46,7 @@ model Business {
 
   websiteStatus String?
   language      String?
-  techStack     String?
+  techStack     String?  @db.Text
   hasSSL        Boolean?
   hasTitle      Boolean?
   hasMeta       Boolean?
@@ -55,17 +56,17 @@ model Business {
 
   businessScore Int?
 
-  opportunity String?
-  message     String?
+  opportunity String? @db.Text
+  message     String? @db.Text
 
   isHotLead  Boolean? @default(false)
-  leadReason String?
+  leadReason String?  @db.Text
 
   lastAnalyzedAt    DateTime?
-  websiteScreenshot String?
-  screenshotDesktop String?
-  screenshotTablet  String?
-  screenshotMobile  String?
+  websiteScreenshot String?   @db.Text
+  screenshotDesktop String?   @db.Text
+  screenshotTablet  String?   @db.Text
+  screenshotMobile  String?   @db.Text
 
   // Autosender fields
   businessType  String? // e.g. restaurant, hotel, ecommerce
@@ -96,11 +97,11 @@ model BusinessReview {
   reviewerName  String?
   reviewerImage String?
   rating        Float?
-  reviewText    String?
+  reviewText    String?  @db.Text
   reviewDate    String?
-  profileLink   String?
+  profileLink   String?  @db.Text
   source        String?
-  images        String[] @default([])
+  images        Json?
   createdAt     DateTime @default(now())
   business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
   user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
@@ -176,7 +177,7 @@ model Timeline {
   businessId   Int
   userId       Int
   type         TimelineType @default(CUSTOM)
-  content      String?
+  content      String?      @db.Text
   source       String? // CALL, WHATSAPP, SYSTEM, etc.
   nextFollowUp DateTime?
   createdAt    DateTime     @default(now())
@@ -194,6 +195,12 @@ model AutosenderConfig {
   apiToken        String   @default("76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e")
   messageTemplate String?  @db.Text
   businessType    String?
+  location        String?  @default("Pune")
+  minRating       Float?   @default(3.5)
+  maxRating       Float?   @default(5.0)
+  minReviews      Int?     @default(5)
+  onlyWithWebsite Boolean  @default(false)
+  onlyHotLeads    Boolean  @default(false)
   demoUrl         String?
   isActive        Boolean  @default(true)
   createdAt       DateTime @default(now())

@@ -13,15 +13,15 @@ export async function GET() {
 
     // 1. Time-based Activity Distribution (What time was scraped the most - approximated by creation hour)
     const timeDistQuery = await prisma.$queryRaw`
-      SELECT EXTRACT(HOUR FROM "createdAt") as hour, COUNT(*) as count 
-      FROM "Business" 
-      WHERE "userId" = ${userId}
-      GROUP BY EXTRACT(HOUR FROM "createdAt")
+      SELECT HOUR(createdAt) as hour, COUNT(*) as count 
+      FROM Business 
+      WHERE userId = ${userId}
+      GROUP BY HOUR(createdAt)
       ORDER BY hour ASC
     `;
     const timeDistribution = (timeDistQuery as any[]).map(row => ({
-      hour: String(row.hour).padStart(2, '0') + ':00',
-      count: Number(row.count)
+      hour: String(row.hour ?? 0).padStart(2, '0') + ':00',
+      count: Number(row.count ?? 0)
     }));
 
     // 2. Top Scraped Categories

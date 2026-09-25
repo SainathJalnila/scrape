@@ -32,20 +32,23 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Business has no phone number' }, { status: 400 });
     }
 
-    // Fetch config for channel ID and token
+    // Fetch config for channel ID and token (optional, falls back to Sandesh API)
     const config = await (prisma as any).autosenderConfig.findUnique({
       where: { userId: session.id },
     });
 
-    if (!config) {
-      return NextResponse.json({ error: 'AutoSender config not found' }, { status: 400 });
-    }
-
     const result = await sendWhatsAppMessage(
       business.phone,
       message,
-      config.channelId,
-      config.apiToken
+      config?.channelId,
+      config?.apiToken,
+      {
+        name: business.name,
+        city: business.city,
+        state: business.state,
+        country: (business as any).country,
+        address: business.address,
+      }
     );
 
     // Log the result

@@ -8,6 +8,8 @@ import { useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { DirectWhatsAppModal } from "@/components/dashboard/direct-whatsapp-modal";
+import { normalizePhoneNumberSync } from "@/lib/phone-normalizer";
 
 interface BusinessContactActionsProps {
     businessId: number;
@@ -25,6 +27,7 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
     const [isMarkingLost, setIsMarkingLost] = useState(false);
     const [showLeadModal, setShowLeadModal] = useState(false);
     const [showQuickSendModal, setShowQuickSendModal] = useState(false);
+    const [showDirectWhatsApp, setShowDirectWhatsApp] = useState(false);
     const [qsMessage, setQsMessage] = useState('');
     const [qsLoading, setQsLoading] = useState(false);
     const [qsSending, setQsSending] = useState(false);
@@ -110,7 +113,8 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
     };
     
     const normalizeWhatsAppPhone = (p: string): string => {
-        return p.replace(/\D/g, '');
+        const normalized = normalizePhoneNumberSync(p || '');
+        return normalized.replace(/^\+/, '');
     };
 
     const generateWhatsAppUrl = (p: string, name: string): string => {
@@ -228,20 +232,17 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                     >
                         <Zap className="h-4 w-4" /> AutoSend
                     </Button>
-                    <Link 
-                        href={generateWhatsAppUrl(phone, businessName)} 
-                        target="_blank" 
-                        onClick={() => logActivity('WHATSAPP', 'WHATSAPP', 'WhatsApp message sent')}
-                        className="w-full"
-                    >
-                        <Button className={cn(
+                    <Button 
+                        onClick={() => setShowDirectWhatsApp(true)}
+                        className={cn(
                             "w-full bg-[#25D366] text-white hover:bg-[#20bd5a] font-bold uppercase tracking-widest flex items-center justify-center gap-3 shadow-md border-0 transition-colors",
                             variant === 'compact' ? "h-10 rounded-lg text-[10px]" : "h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl text-xs"
-                        )}>
-                            <MessageSquare className="h-4 w-4 text-white" />
-                            WhatsApp
-                        </Button>
-                    </Link>
+                        )}
+                        title="Send Direct WhatsApp Message"
+                    >
+                        <MessageSquare className="h-4 w-4 text-white" />
+                        WhatsApp
+                    </Button>
                     <a 
                         href={`tel:${phone}`}
                         onClick={() => logActivity('CALL', 'CALL', 'Calling initiate')}
@@ -389,6 +390,16 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                     </div>
                 </div>
             </Modal>
+
+            {phone && (
+                <DirectWhatsAppModal
+                    isOpen={showDirectWhatsApp}
+                    onClose={() => setShowDirectWhatsApp(false)}
+                    businessId={businessId}
+                    businessName={businessName}
+                    phone={phone}
+                />
+            )}
         </div>
     );
 }

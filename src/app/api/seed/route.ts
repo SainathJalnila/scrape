@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
 
         // Create Businesses
         const categories = ['Plumber', 'Electrician', 'HVAC', 'Roofing', 'Landscaping', 'Cleaning', 'Pest Control'];
-        const locations = ['New York, NY', 'Los Angeles, CA', 'Chicago, IL', 'Houston, TX', 'Phoenix, AZ', 'Philadelphia, PA'];
+        const locations = ['Camden, London', 'Greenwich, London', 'Hackney, London', 'Islington, London', 'Kensington, London', 'Westminster, London'];
         const sources = ['Google Maps', 'Yelp', 'Yellow Pages'];
 
         const businesses = [];
@@ -61,11 +61,11 @@ export async function POST(request: NextRequest) {
                     jobId: faker.helpers.arrayElement(scrapeJobs).id,
                     name: faker.company.name(),
                     slug: faker.helpers.slugify(faker.company.name()).toLowerCase() + '-' + faker.string.numeric(4),
-                    phone: faker.phone.number(),
+                    phone: '+44 20 ' + faker.string.numeric(4) + ' ' + faker.string.numeric(4),
                     address: faker.location.streetAddress(),
                     city: faker.helpers.arrayElement(locations).split(',')[0],
-                    state: faker.location.state({ abbreviated: true }),
-                    zip: faker.location.zipCode(),
+                    state: 'Greater London',
+                    zip: faker.location.zipCode('??# #??').toUpperCase(),
                     website: faker.internet.url(),
                     email: faker.internet.email(),
                     rating: faker.number.float({ min: 1, max: 5, fractionDigits: 1 }),

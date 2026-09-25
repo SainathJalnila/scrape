@@ -39,10 +39,33 @@ export function AnalyticsView() {
     async function fetchData() {
       try {
         const res = await fetch('/api/analytics');
+        if (!res.ok) {
+          throw new Error(`Analytics request failed: ${res.status}`);
+        }
         const d = await res.json();
-        setData(d);
+        if (d.error) {
+          throw new Error(d.error);
+        }
+        setData({
+          timeDistribution: d.timeDistribution || [],
+          categories: d.categories || [],
+          locations: d.locations || [],
+          mostResponsive: d.mostResponsive || [],
+          activeMethods: d.activeMethods || [],
+          leadsByCategory: d.leadsByCategory || [],
+          leadsByLocation: d.leadsByLocation || [],
+        });
       } catch (e) {
         console.error('Analytics fetch failed:', e);
+        setData({
+          timeDistribution: [],
+          categories: [],
+          locations: [],
+          mostResponsive: [],
+          activeMethods: [],
+          leadsByCategory: [],
+          leadsByLocation: [],
+        });
       } finally {
         setLoading(false);
       }
@@ -75,6 +98,12 @@ export function AnalyticsView() {
     return null;
   };
 
+  const timeDistribution = data.timeDistribution || [];
+  const mostResponsive = data.mostResponsive || [];
+  const activeMethods = data.activeMethods || [];
+  const leadsByCategory = data.leadsByCategory || [];
+  const leadsByLocation = data.leadsByLocation || [];
+
   return (
     <div className="space-y-8 animate-in fade-in duration-1000">
 
@@ -91,7 +120,7 @@ export function AnalyticsView() {
         </CardHeader>
         <CardContent className="px-8 pb-8 h-[350px]">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data.timeDistribution}>
+            <AreaChart data={timeDistribution}>
               <defs>
                 <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.8}/>
@@ -122,7 +151,7 @@ export function AnalyticsView() {
            </CardHeader>
            <CardContent className="px-8 pb-8">
               <div className="space-y-4">
-                 {data.mostResponsive.length > 0 ? data.mostResponsive.map((target: any, idx: number) => (
+                 {mostResponsive.length > 0 ? mostResponsive.map((target: any, idx: number) => (
                     <div key={idx} className="flex items-center justify-between p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
                        <div className="flex flex-col gap-1 overflow-hidden pr-4">
                           <span className="text-sm font-semibold truncate">{target.name}</span>
@@ -155,11 +184,11 @@ export function AnalyticsView() {
                 <ResponsiveContainer width="100%" height="100%">
                  <PieChart>
                     <Pie
-                      data={data.activeMethods}
+                      data={activeMethods}
                       cx="50%" cy="50%" innerRadius={70} outerRadius={110} paddingAngle={8}
                       dataKey="count" nameKey="method" stroke="none"
                     >
-                      {data.activeMethods.map((_: any, index: number) => (
+                      {activeMethods.map((_: any, index: number) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}
                     </Pie>
@@ -168,7 +197,7 @@ export function AnalyticsView() {
               </ResponsiveContainer>
               </div>
               <div className="flex justify-center gap-4 flex-wrap mt-4 shrink-0">
-                 {data.activeMethods.map((m: any, idx: number) => (
+                 {activeMethods.map((m: any, idx: number) => (
                     <span key={idx} className="text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
                        <span className="w-2 h-2 rounded-full shrink-0" style={{ background: COLORS[idx % COLORS.length] }}></span>
                        <span className="truncate">{m.method}: {m.count}</span>
@@ -194,12 +223,12 @@ export function AnalyticsView() {
              </CardHeader>
             <CardContent className="px-8 pb-8 h-[300px]">
                <ResponsiveContainer width="100%" height="100%">
-                 <BarChart data={data.leadsByCategory} layout="vertical" margin={{ left: -20 }}>
+                 <BarChart data={leadsByCategory} layout="vertical" margin={{ left: -20 }}>
                    <XAxis type="number" axisLine={false} tickLine={false} tick={false} />
                    <YAxis type="category" dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 900, fill: '#71717a' }} width={120} />
                    <Tooltip content={<CustomTooltip />} />
                    <Bar dataKey="count" radius={[0, 8, 8, 0]} barSize={24}>
-                     {data.leadsByCategory.map((_: any, index: number) => (
+                     {leadsByCategory.map((_: any, index: number) => (
                         <Cell key={`cell-${index}`} fill="#6366f1" />
                      ))}
                    </Bar>
@@ -221,19 +250,19 @@ export function AnalyticsView() {
              </CardHeader>
             <CardContent className="px-8 pb-8 h-[300px]">
                <ResponsiveContainer width="100%" height="100%">
-                 <BarChart data={data.leadsByLocation} layout="vertical" margin={{ left: -20 }}>
+                 <BarChart data={leadsByLocation} layout="vertical" margin={{ left: -20 }}>
                    <XAxis type="number" axisLine={false} tickLine={false} tick={false} />
                    <YAxis type="category" dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 900, fill: '#71717a' }} width={120} />
                    <Tooltip content={<CustomTooltip />} />
                    <Bar dataKey="count" radius={[0, 8, 8, 0]} barSize={24}>
-                     {data.leadsByLocation.map((_: any, index: number) => (
+                     {leadsByLocation.map((_: any, index: number) => (
                         <Cell key={`cell-${index}`} fill="#f43f5e" />
                      ))}
                    </Bar>
                  </BarChart>
                </ResponsiveContainer>
             </CardContent>
-        </Card>
+         </Card>
       </div>
 
     </div>

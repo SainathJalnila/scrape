@@ -104,57 +104,69 @@ Reply YES to learn more or STOP to opt out.`;
   }
 }
 
-// ─────────────────────────────────────────────
-//  MessageAutoSender API — Send WhatsApp Message
-// ─────────────────────────────────────────────
+import { findOrCreateSandeshContact, getSandeshConnections, sendSandeshMessage } from '@/lib/sandesh';
+
 export interface SendMessageResult {
   success: boolean;
   messageId?: string;
   error?: string;
+  warning?: string;
 }
+
+import { resolvePhoneWithAI, PhoneContext } from '@/lib/phone-normalizer';
 
 export async function sendWhatsAppMessage(
   phone: string,
   message: string,
   channelId?: string,
-  apiToken?: string
+  apiToken?: string,
+  context?: PhoneContext
 ): Promise<SendMessageResult> {
-  const token = apiToken || AUTOSENDER_TOKEN;
-  const channel = channelId || AUTOSENDER_CHANNEL;
-  console.log("This token: ", token, AUTOSENDER_BASE);
-  // Clean phone number: remove spaces, dashes, ensure no leading +
-  const cleanPhone = phone.replace(/[\s\-\(\)]/g, '').replace(/^\+/, '');
+  const cleanPhone = await resolvePhoneWithAI(phone, context);
+  if (!cleanPhone) {
+    return { success: false, error: 'Invalid phone number' };
+  }
 
   try {
-    // Try MessageAutoSender v1 send-message endpoint
-    const res = await fetch(
-      `${AUTOSENDER_BASE}/message/create?api_key=f665d5dede0da36dcc32570ba54543db20622a76db0b00022a`,
-      {
-        method: 'POST',
-        headers: {
-          'accept': 'application/json',
-          'x-api-key': 'f665d5dede0da36dcc32570ba54543db20622a76db0b00022a',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          receiverMobileNo: cleanPhone,
-          message: [message],
-        }),
-      }
-    );
+    // 1. Resolve or create contact in Sandesh Public API with proper country code
+    const contact = await findOrCreateSandeshContact({
+      phoneNumber: cleanPhone,
+      firstName: context?.name || 'Lead',
+    });
 
-    const data = await res.json().catch(() => ({}));
-
-    if (res.ok && (data.success !== false)) {
-      return { success: true, messageId: data.id || data.message_id || 'sent' };
+    if (!contact) {
+      return { success: false, error: 'Could not resolve contact in Sandesh WhatsApp API' };
     }
-    console.log("This Data: ", data, res);
-    // Some APIs return 200 with error in body
-    const errMsg = data.message || data.error || `HTTP ${res.status}`;
-    return { success: false, error: errMsg };
+
+    // 2. Resolve active WhatsApp connection in Sandesh
+    const connections = await getSandeshConnections();
+    const activeConnection = connections.find(c => c.status === 'CONNECTED') || connections[0];
+
+    if (!activeConnection) {
+      return { 
+        success: false, 
+        warning: 'NO_ACTIVE_CONNECTION',
+        error: 'No active WhatsApp connection found in Sandesh. Please scan the QR code in your Sandesh dashboard to connect WhatsApp.' 
+      };
+    }
+
+    // 3. Dispatch via Sandesh Public API
+    const idempotencyKey = `auto-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+    const sendRes = await sendSandeshMessage({
+      connectionId: activeConnection.id,
+      contactId: contact.id,
+      content: message,
+      idempotencyKey,
+    });
+
+    if (sendRes.success) {
+      return { success: true, messageId: sendRes.data?.id || 'sent' };
+    } else {
+      return { success: false, error: sendRes.message || 'WhatsApp sending failed on Sandesh platform' };
+    }
   } catch (err: any) {
-    console.log("this err: ", err);
-    return { success: false, error: err.message };
+    console.error('[AutoSender] Sandesh dispatch error:', err);
+    return { success: false, error: err.message || 'Failed to dispatch via Sandesh API' };
   }
 }
 
