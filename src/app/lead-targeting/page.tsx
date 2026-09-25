@@ -60,6 +60,7 @@ interface BIBusiness {
   techStack: string | null;
   phone: string | null;
   status: string;
+  pipelineStage?: string | null;
   leadStatus: string | null;
   leadValue: number | null;
   latestTimeline?: {
@@ -71,7 +72,7 @@ interface BIBusiness {
   } | null;
 }
 
-type FilterType = 'all' | 'hot_leads' | 'high_priority' | 'seo_issues' | 'no_website' | 'low_rating';
+type FilterType = 'all' | 'outreach_ready' | 'qualified' | 'hot_leads' | 'high_priority' | 'seo_issues' | 'no_website' | 'low_rating';
 
 function ScoreBadge({ score, size = 'md' }: { score: number | null; size?: 'sm' | 'md' }) {
   if (score === null) return <span className="text-zinc-500 text-xs">—</span>;
@@ -249,6 +250,8 @@ export default function LeadTargetingPage() {
       if (!(b.name.toLowerCase().includes(q) || (b.city ?? '').toLowerCase().includes(q) || (b.category ?? '').toLowerCase().includes(q) || b.id.toString().includes(q))) return false;
     }
     if (filter === 'all') return true;
+    if (filter === 'outreach_ready') return b.pipelineStage === 'OUTREACH_READY' || b.leadStatus === 'OUTREACH_READY';
+    if (filter === 'qualified') return b.pipelineStage === 'QUALIFIED' || b.pipelineStage === 'OUTREACH_READY' || b.leadStatus === 'QUALIFIED' || b.isHotLead;
     if (filter === 'hot_leads') return b.isHotLead;
     if (filter === 'high_priority') return b.priority === 'HIGH';
     if (filter === 'seo_issues') return (b.seoScore ?? 100) < 50;
@@ -260,6 +263,32 @@ export default function LeadTargetingPage() {
   const [batchProgress, setBatchProgress] = useState<{ current: number; total: number } | null>(null);
   const [stopBatch, setStopBatch] = useState(false);
   const [markingLostIds, setMarkingLostIds] = useState<Set<number>>(new Set());
+  const [qualifyingIds, setQualifyingIds] = useState<Set<number>>(new Set());
+
+  const handleQualifyLead = async (businessId: number) => {
+    setQualifyingIds(prev => new Set(prev).add(businessId));
+    try {
+      const res = await axios.post<{ success?: boolean; currentStage?: string; business?: { leadStatus?: string } }>('/api/business/qualify', { businessId });
+      if (res.data?.success) {
+        await fetchData();
+        window.dispatchEvent(new CustomEvent('lead-updated', { 
+          detail: { 
+            businessId,
+            pipelineStage: res.data.currentStage,
+            leadStatus: res.data.business?.leadStatus,
+          } 
+        }));
+      }
+    } catch (err) {
+      console.error('Failed to qualify lead:', err);
+    } finally {
+      setQualifyingIds(prev => {
+        const next = new Set(prev);
+        next.delete(businessId);
+        return next;
+      });
+    }
+  };
 
   const handleMarkAsLost = async (businessId: number) => {
     setMarkingLostIds(prev => new Set(prev).add(businessId));
@@ -338,6 +367,8 @@ export default function LeadTargetingPage() {
 
   const FILTERS: { key: FilterType; label: string }[] = [
     { label: 'Unified Inbox (All)', key: 'all' },
+    { label: 'Outreach-Ready 🚀', key: 'outreach_ready' },
+    { label: 'Qualified Leads 🎯', key: 'qualified' },
     { label: 'Hot Leads 🔥', key: 'hot_leads' },
     { label: 'High Priority', key: 'high_priority' },
     { label: 'SEO Flaws', key: 'seo_issues' },
@@ -515,6 +546,19 @@ export default function LeadTargetingPage() {
                         <span className="text-sm font-bold text-white truncate uppercase tracking-tight italic">
                           {biz.name}
                         </span>
+                        {biz.pipelineStage === 'OUTREACH_READY' ? (
+                          <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-400 border-emerald-500/30 shrink-0">
+                            Outreach-Ready 🚀
+                          </span>
+                        ) : biz.pipelineStage === 'QUALIFIED' ? (
+                          <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border bg-amber-500/20 text-amber-400 border-amber-500/30 shrink-0">
+                            Qualified Lead 🎯
+                          </span>
+                        ) : biz.pipelineStage === 'ENRICHED' ? (
+                          <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border bg-sky-500/20 text-sky-400 border-sky-500/30 shrink-0">
+                            Enriched
+                          </span>
+                        ) : null}
                         {/* Timeline Badge */}
                         {biz.latestTimeline && (() => {
                           const event = biz.latestTimeline;
@@ -802,6 +846,74 @@ export default function LeadTargetingPage() {
                         </div>
                       </div>
 
+                      {/* Lead Qualification & Outreach Readiness Overview */}
+                      <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4 space-y-3 shadow-inner">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-2.5">
+                          <div className="flex items-center gap-2">
+                            <Target className="h-4 w-4 text-amber-400" />
+                            <span className="text-[11px] font-black uppercase tracking-wider text-white">
+                              Lead Intelligence & Qualification
+                            </span>
+                            {biz.pipelineStage === 'OUTREACH_READY' ? (
+                              <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+                                Outreach-Ready 🚀
+                              </span>
+                            ) : biz.pipelineStage === 'QUALIFIED' ? (
+                              <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-400 border-amber-500/30">
+                                Target Qualified 🎯
+                              </span>
+                            ) : biz.pipelineStage === 'ENRICHED' ? (
+                              <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border bg-sky-500/15 text-sky-400 border-sky-500/30">
+                                Enriched Prospect ⚡
+                              </span>
+                            ) : (
+                              <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border bg-zinc-800 text-zinc-400 border-zinc-700">
+                                Raw Business
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-3 text-[10px] font-mono">
+                            <span className="text-zinc-500">SCORE: <strong className="text-white font-bold">{biz.businessScore ?? 0}/100</strong></span>
+                            <span className="text-zinc-500">PRIORITY: <strong className={biz.priority === 'HIGH' ? 'text-rose-400 font-bold' : 'text-amber-400 font-bold'}>{biz.priority ?? 'MEDIUM'}</strong></span>
+                          </div>
+                        </div>
+
+                        {/* Why Qualified / Evidence */}
+                        <div className="space-y-1">
+                          <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block">Qualification Evidence & Opportunity</span>
+                          <p className="text-zinc-300 text-xs leading-relaxed bg-zinc-900/80 p-3 rounded-lg border border-zinc-800/60 font-sans">
+                            {biz.leadReason || biz.opportunity || 'Standard business discovery profile. Click Qualify Lead to execute formal qualification engine.'}
+                          </p>
+                        </div>
+
+                        {/* Readiness Checklist */}
+                        <div className="space-y-1.5 pt-1">
+                          <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block">Outreach Readiness Checklist</span>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div className={cn("px-2.5 py-1.5 rounded-lg border text-[10px] font-semibold flex items-center gap-1.5",
+                              biz.phone ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-900 text-zinc-500 border-zinc-800"
+                            )}>
+                              {biz.phone ? "✓ Contact Verified" : "✗ Missing Phone"}
+                            </div>
+                            <div className={cn("px-2.5 py-1.5 rounded-lg border text-[10px] font-semibold flex items-center gap-1.5",
+                              biz.pipelineStage === 'QUALIFIED' || biz.pipelineStage === 'OUTREACH_READY' || biz.isHotLead ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-900 text-zinc-500 border-zinc-800"
+                            )}>
+                              {biz.pipelineStage === 'QUALIFIED' || biz.pipelineStage === 'OUTREACH_READY' || biz.isHotLead ? "✓ Criteria Qualified" : "○ Not Yet Qualified"}
+                            </div>
+                            <div className={cn("px-2.5 py-1.5 rounded-lg border text-[10px] font-semibold flex items-center gap-1.5",
+                              biz.opportunity ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-900 text-zinc-500 border-zinc-800"
+                            )}>
+                              {biz.opportunity ? "✓ Opportunity Identified" : "✗ Missing Opportunity"}
+                            </div>
+                            <div className={cn("px-2.5 py-1.5 rounded-lg border text-[10px] font-semibold flex items-center gap-1.5",
+                              biz.message ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-zinc-900 text-zinc-500 border-zinc-800"
+                            )}>
+                              {biz.message ? "✓ Outreach Pitch Ready" : "○ Pitch Awaiting"}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* Outreach Message */}
                       <div className="space-y-4">
                         <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
@@ -828,6 +940,14 @@ export default function LeadTargetingPage() {
                             />
                           </div>
                           <div className="flex items-end gap-2 shrink-0">
+                            <Button
+                              onClick={() => handleQualifyLead(biz.id)}
+                              disabled={qualifyingIds.has(biz.id)}
+                              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider h-12 md:h-14 px-5 rounded-xl md:rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all shadow-sm"
+                            >
+                              <Target className={cn("h-3.5 w-3.5", qualifyingIds.has(biz.id) && "animate-spin")} />
+                              {qualifyingIds.has(biz.id) ? "Qualifying..." : "Qualify Lead"}
+                            </Button>
                             <AnalyzeButton businessId={biz.id} onDone={fetchData} />
                             <Link href={`/business/${biz.slug}`} className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider h-12 md:h-14 px-6 rounded-xl md:rounded-2xl border border-zinc-800 text-zinc-400 hover:border-zinc-500 transition-all">
                               <ArrowUpRight className="h-3.5 w-3.5" /> Profile

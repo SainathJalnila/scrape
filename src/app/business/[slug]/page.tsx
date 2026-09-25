@@ -63,6 +63,7 @@ interface Business {
     images: string[];
     createdAt: string;
     status: string;
+    pipelineStage?: string | null;
     leadStatus: string | null;
     leadValue: number | null;
     priority: string | null;
@@ -88,8 +89,8 @@ async function getBusiness(slug: string): Promise<Business | null> {
             business = await (prisma as any).business.findFirst({
                 where: {
                     OR: [
-                        { slug: { equals: slug, mode: 'insensitive' } },
-                        { slug: { equals: normalizedSlug, mode: 'insensitive' } }
+                        { slug: { equals: slug } },
+                        { slug: { equals: normalizedSlug } }
                     ]
                 },
                 include: {
@@ -272,6 +273,19 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                                 <div className="flex flex-wrap items-center gap-3">
                                     <SourceBadge source={biz.source} />
                                     <span className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-500 uppercase tracking-widest border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 rounded">ID: #{biz.id}</span>
+                                    {biz.pipelineStage === 'OUTREACH_READY' ? (
+                                        <span className="text-[10px] font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                                            Outreach-Ready 🚀
+                                        </span>
+                                    ) : biz.pipelineStage === 'QUALIFIED' ? (
+                                        <span className="text-[10px] font-bold uppercase tracking-widest bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
+                                            Qualified Lead 🎯
+                                        </span>
+                                    ) : biz.pipelineStage === 'ENRICHED' ? (
+                                        <span className="text-[10px] font-bold uppercase tracking-widest bg-sky-500/20 text-sky-400 border border-sky-500/30 px-2.5 py-0.5 rounded-full">
+                                            Enriched Prospect
+                                        </span>
+                                    ) : null}
                                 </div>
                                 <div className="text-2xl md:text-3xl font-bold text-zinc-950 dark:text-white tracking-tighter leading-tight break-words">
                                     {biz.name}

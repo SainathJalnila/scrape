@@ -27,10 +27,10 @@ export interface BAScoringResult {
 }
 
 export function computeBusinessScore(input: BAScoringInput): BAScoringResult {
-  const { rating = 0, reviewCount = 0, category = '', websiteAnalysis, reviewAnalysis } = input;
+  const { rating = 0, reviewCount = 0, category = '', websiteAnalysis, reviewAnalysis: _reviewAnalysis } = input;
   let score = 0;
-  let opportunities: string[] = [];
-  let reasons: string[] = [];
+  const opportunities: string[] = [];
+  const reasons: string[] = [];
 
   // 1. DIGITAL PRESENCE
   const hasNoWebsite = websiteAnalysis.websiteStatus !== 'ACTIVE';
@@ -107,7 +107,7 @@ export function computeBusinessScore(input: BAScoringInput): BAScoringResult {
   };
 }
 
-function generateOutreachMessage({ name, opportunity, score, hasWebsite }: { name: string, opportunity: string, score: number, hasWebsite: boolean }): string {
+function generateOutreachMessage({ name: _name, opportunity, score, hasWebsite }: { name: string, opportunity: string, score: number, hasWebsite: boolean }): string {
   if (!hasWebsite) {
     return `Hi! We noticed your local business has a strong offline presence but lacks a dedicated website. In today's landscape, a professional site can dramatically increase your visibility. We'd love to help you launch a conversion-optimized hub in just days. Would you be open to a 10-minute strategy call?`;
   }

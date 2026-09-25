@@ -34,6 +34,7 @@ model Business {
   reviews         BusinessReview[]
   timelines       Timeline[]
   status          BusinessStatus   @default(POTENTIAL)
+  pipelineStage   PipelineStage    @default(BUSINESS)
   leadStatus      LeadStatus?
   leadValue       Float?
   priority        String?          @default("MEDIUM")
@@ -88,6 +89,7 @@ model Business {
   @@index([priority])
   @@index([businessScore])
   @@index([isHotLead])
+  @@index([pipelineStage])
 }
 
 model BusinessReview {
@@ -156,10 +158,18 @@ enum LeadStatus {
   NEW
   CONTACTED
   QUALIFIED
+  OUTREACH_READY
   PROPOSAL
   NEGOTIATION
   WON
   LOST
+}
+
+enum PipelineStage {
+  BUSINESS
+  ENRICHED
+  QUALIFIED
+  OUTREACH_READY
 }
 
 enum TimelineType {

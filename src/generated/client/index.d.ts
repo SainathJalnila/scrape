@@ -75,6 +75,7 @@ export const LeadStatus: {
   NEW: 'NEW',
   CONTACTED: 'CONTACTED',
   QUALIFIED: 'QUALIFIED',
+  OUTREACH_READY: 'OUTREACH_READY',
   PROPOSAL: 'PROPOSAL',
   NEGOTIATION: 'NEGOTIATION',
   WON: 'WON',
@@ -82,6 +83,16 @@ export const LeadStatus: {
 };
 
 export type LeadStatus = (typeof LeadStatus)[keyof typeof LeadStatus]
+
+
+export const PipelineStage: {
+  BUSINESS: 'BUSINESS',
+  ENRICHED: 'ENRICHED',
+  QUALIFIED: 'QUALIFIED',
+  OUTREACH_READY: 'OUTREACH_READY'
+};
+
+export type PipelineStage = (typeof PipelineStage)[keyof typeof PipelineStage]
 
 
 export const TimelineType: {
@@ -109,6 +120,10 @@ export const BusinessStatus: typeof $Enums.BusinessStatus
 export type LeadStatus = $Enums.LeadStatus
 
 export const LeadStatus: typeof $Enums.LeadStatus
+
+export type PipelineStage = $Enums.PipelineStage
+
+export const PipelineStage: typeof $Enums.PipelineStage
 
 export type TimelineType = $Enums.TimelineType
 
@@ -1601,6 +1616,7 @@ export namespace Prisma {
     createdAt: Date | null
     fingerprint: string | null
     status: $Enums.BusinessStatus | null
+    pipelineStage: $Enums.PipelineStage | null
     leadStatus: $Enums.LeadStatus | null
     leadValue: number | null
     priority: string | null
@@ -1656,6 +1672,7 @@ export namespace Prisma {
     createdAt: Date | null
     fingerprint: string | null
     status: $Enums.BusinessStatus | null
+    pipelineStage: $Enums.PipelineStage | null
     leadStatus: $Enums.LeadStatus | null
     leadValue: number | null
     priority: string | null
@@ -1712,6 +1729,7 @@ export namespace Prisma {
     createdAt: number
     fingerprint: number
     status: number
+    pipelineStage: number
     leadStatus: number
     leadValue: number
     priority: number
@@ -1799,6 +1817,7 @@ export namespace Prisma {
     createdAt?: true
     fingerprint?: true
     status?: true
+    pipelineStage?: true
     leadStatus?: true
     leadValue?: true
     priority?: true
@@ -1854,6 +1873,7 @@ export namespace Prisma {
     createdAt?: true
     fingerprint?: true
     status?: true
+    pipelineStage?: true
     leadStatus?: true
     leadValue?: true
     priority?: true
@@ -1910,6 +1930,7 @@ export namespace Prisma {
     createdAt?: true
     fingerprint?: true
     status?: true
+    pipelineStage?: true
     leadStatus?: true
     leadValue?: true
     priority?: true
@@ -2053,6 +2074,7 @@ export namespace Prisma {
     createdAt: Date
     fingerprint: string
     status: $Enums.BusinessStatus
+    pipelineStage: $Enums.PipelineStage
     leadStatus: $Enums.LeadStatus | null
     leadValue: number | null
     priority: string | null
@@ -2128,6 +2150,7 @@ export namespace Prisma {
     createdAt?: boolean
     fingerprint?: boolean
     status?: boolean
+    pipelineStage?: boolean
     leadStatus?: boolean
     leadValue?: boolean
     priority?: boolean
@@ -2191,6 +2214,7 @@ export namespace Prisma {
     createdAt?: boolean
     fingerprint?: boolean
     status?: boolean
+    pipelineStage?: boolean
     leadStatus?: boolean
     leadValue?: boolean
     priority?: boolean
@@ -2223,7 +2247,7 @@ export namespace Prisma {
     lastMessageAt?: boolean
   }
 
-  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt", ExtArgs["result"]["business"]>
+  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "pipelineStage" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt", ExtArgs["result"]["business"]>
   export type BusinessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
@@ -2264,6 +2288,7 @@ export namespace Prisma {
       createdAt: Date
       fingerprint: string
       status: $Enums.BusinessStatus
+      pipelineStage: $Enums.PipelineStage
       leadStatus: $Enums.LeadStatus | null
       leadValue: number | null
       priority: string | null
@@ -2690,6 +2715,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Business", 'DateTime'>
     readonly fingerprint: FieldRef<"Business", 'String'>
     readonly status: FieldRef<"Business", 'BusinessStatus'>
+    readonly pipelineStage: FieldRef<"Business", 'PipelineStage'>
     readonly leadStatus: FieldRef<"Business", 'LeadStatus'>
     readonly leadValue: FieldRef<"Business", 'Float'>
     readonly priority: FieldRef<"Business", 'String'>
@@ -9567,6 +9593,7 @@ export namespace Prisma {
     createdAt: 'createdAt',
     fingerprint: 'fingerprint',
     status: 'status',
+    pipelineStage: 'pipelineStage',
     leadStatus: 'leadStatus',
     leadValue: 'leadValue',
     priority: 'priority',
@@ -9888,6 +9915,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PipelineStage'
+   */
+  export type EnumPipelineStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PipelineStage'>
+    
+
+
+  /**
    * Reference to a field of type 'LeadStatus'
    */
   export type EnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus'>
@@ -9945,6 +9979,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
     status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFilter<"Business"> | $Enums.PipelineStage
     leadStatus?: EnumLeadStatusNullableFilter<"Business"> | $Enums.LeadStatus | null
     leadValue?: FloatNullableFilter<"Business"> | number | null
     priority?: StringNullableFilter<"Business"> | string | null
@@ -10005,6 +10040,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
+    pipelineStage?: SortOrder
     leadStatus?: SortOrderInput | SortOrder
     leadValue?: SortOrderInput | SortOrder
     priority?: SortOrderInput | SortOrder
@@ -10072,6 +10108,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
     status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFilter<"Business"> | $Enums.PipelineStage
     leadStatus?: EnumLeadStatusNullableFilter<"Business"> | $Enums.LeadStatus | null
     leadValue?: FloatNullableFilter<"Business"> | number | null
     priority?: StringNullableFilter<"Business"> | string | null
@@ -10132,6 +10169,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
+    pipelineStage?: SortOrder
     leadStatus?: SortOrderInput | SortOrder
     leadValue?: SortOrderInput | SortOrder
     priority?: SortOrderInput | SortOrder
@@ -10196,6 +10234,7 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Business"> | Date | string
     fingerprint?: StringWithAggregatesFilter<"Business"> | string
     status?: EnumBusinessStatusWithAggregatesFilter<"Business"> | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageWithAggregatesFilter<"Business"> | $Enums.PipelineStage
     leadStatus?: EnumLeadStatusNullableWithAggregatesFilter<"Business"> | $Enums.LeadStatus | null
     leadValue?: FloatNullableWithAggregatesFilter<"Business"> | number | null
     priority?: StringNullableWithAggregatesFilter<"Business"> | string | null
@@ -10767,6 +10806,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -10827,6 +10867,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -10884,6 +10925,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -10944,6 +10986,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -11003,6 +11046,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -11057,6 +11101,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -11113,6 +11158,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -11789,6 +11835,13 @@ export namespace Prisma {
     not?: NestedEnumBusinessStatusFilter<$PrismaModel> | $Enums.BusinessStatus
   }
 
+  export type EnumPipelineStageFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineStage | EnumPipelineStageFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineStage[]
+    notIn?: $Enums.PipelineStage[]
+    not?: NestedEnumPipelineStageFilter<$PrismaModel> | $Enums.PipelineStage
+  }
+
   export type EnumLeadStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
     in?: $Enums.LeadStatus[] | null
@@ -11902,6 +11955,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
+    pipelineStage?: SortOrder
     leadStatus?: SortOrder
     leadValue?: SortOrder
     priority?: SortOrder
@@ -11972,6 +12026,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
+    pipelineStage?: SortOrder
     leadStatus?: SortOrder
     leadValue?: SortOrder
     priority?: SortOrder
@@ -12027,6 +12082,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     fingerprint?: SortOrder
     status?: SortOrder
+    pipelineStage?: SortOrder
     leadStatus?: SortOrder
     leadValue?: SortOrder
     priority?: SortOrder
@@ -12206,6 +12262,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumBusinessStatusFilter<$PrismaModel>
     _max?: NestedEnumBusinessStatusFilter<$PrismaModel>
+  }
+
+  export type EnumPipelineStageWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineStage | EnumPipelineStageFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineStage[]
+    notIn?: $Enums.PipelineStage[]
+    not?: NestedEnumPipelineStageWithAggregatesFilter<$PrismaModel> | $Enums.PipelineStage
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPipelineStageFilter<$PrismaModel>
+    _max?: NestedEnumPipelineStageFilter<$PrismaModel>
   }
 
   export type EnumLeadStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -12736,6 +12802,10 @@ export namespace Prisma {
 
   export type EnumBusinessStatusFieldUpdateOperationsInput = {
     set?: $Enums.BusinessStatus
+  }
+
+  export type EnumPipelineStageFieldUpdateOperationsInput = {
+    set?: $Enums.PipelineStage
   }
 
   export type NullableEnumLeadStatusFieldUpdateOperationsInput = {
@@ -13299,6 +13369,13 @@ export namespace Prisma {
     not?: NestedEnumBusinessStatusFilter<$PrismaModel> | $Enums.BusinessStatus
   }
 
+  export type NestedEnumPipelineStageFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineStage | EnumPipelineStageFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineStage[]
+    notIn?: $Enums.PipelineStage[]
+    not?: NestedEnumPipelineStageFilter<$PrismaModel> | $Enums.PipelineStage
+  }
+
   export type NestedEnumLeadStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadStatus | EnumLeadStatusFieldRefInput<$PrismaModel> | null
     in?: $Enums.LeadStatus[] | null
@@ -13467,6 +13544,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumBusinessStatusFilter<$PrismaModel>
     _max?: NestedEnumBusinessStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPipelineStageWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineStage | EnumPipelineStageFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineStage[]
+    notIn?: $Enums.PipelineStage[]
+    not?: NestedEnumPipelineStageWithAggregatesFilter<$PrismaModel> | $Enums.PipelineStage
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPipelineStageFilter<$PrismaModel>
+    _max?: NestedEnumPipelineStageFilter<$PrismaModel>
   }
 
   export type NestedEnumLeadStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -13820,6 +13907,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -13879,6 +13967,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -13981,6 +14070,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14040,6 +14130,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14198,6 +14289,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -14256,6 +14348,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -14513,6 +14606,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Business"> | Date | string
     fingerprint?: StringFilter<"Business"> | string
     status?: EnumBusinessStatusFilter<"Business"> | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFilter<"Business"> | $Enums.PipelineStage
     leadStatus?: EnumLeadStatusNullableFilter<"Business"> | $Enums.LeadStatus | null
     leadValue?: FloatNullableFilter<"Business"> | number | null
     priority?: StringNullableFilter<"Business"> | string | null
@@ -14693,6 +14787,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -14752,6 +14847,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -14854,6 +14950,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14913,6 +15010,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15071,6 +15169,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -15130,6 +15229,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -15232,6 +15332,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15291,6 +15392,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15517,6 +15619,7 @@ export namespace Prisma {
     createdAt?: Date | string
     fingerprint: string
     status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
     leadStatus?: $Enums.LeadStatus | null
     leadValue?: number | null
     priority?: string | null
@@ -15617,6 +15720,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15675,6 +15779,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15733,6 +15838,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fingerprint?: StringFieldUpdateOperationsInput | string
     status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
     leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
     leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
     priority?: NullableStringFieldUpdateOperationsInput | string | null

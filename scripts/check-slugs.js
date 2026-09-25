@@ -6,8 +6,7 @@ async function main() {
     const businesses = await prisma.business.findMany({
       where: {
         name: {
-          contains: 'Plastic',
-          mode: 'insensitive'
+          contains: 'Plastic'
         }
       },
       select: {

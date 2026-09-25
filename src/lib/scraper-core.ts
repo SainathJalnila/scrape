@@ -670,7 +670,12 @@ async function saveBusinessBatch(
                 // Global check: Trigger auto-analysis if active (for both NEW and UPDATED businesses)
                 if (opts.autoAnalyze) {
                     const bizId = isNew ? result.id : existingRecord!.id;
-                    enqueueAnalysis(bizId).catch(async () => {
+                    enqueueAnalysis(bizId).then(async (enqueuedId) => {
+                        if (!enqueuedId) {
+                            const { runFullAnalysis } = await import('../services/business-analyzer.service');
+                            runFullAnalysis(bizId).catch(() => {});
+                        }
+                    }).catch(async () => {
                         // Fallback to direct call if queue fails (e.g. Redis down)
                         const { runFullAnalysis } = await import('../services/business-analyzer.service');
                         runFullAnalysis(bizId).catch(() => {});
@@ -764,7 +769,10 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
             chromium.use(UserPreferences());
         }
 
-        if (browser) await browser.close();
+        if (browser) {
+            try { await browser.close(); } catch {}
+            browser = null;
+        }
 
         const proxyUrl = PROXIES.length > 0 ? PROXIES[Math.floor(Math.random() * PROXIES.length)] : null;
         browser = await chromium.launch({
@@ -1581,7 +1589,14 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
             where: { id: jobId },
             data: { updatedAt: new Date() },
         }).catch(() => { });
-        if (browser) await browser.close();
+        if (context) {
+            try { await context.close(); } catch {}
+            context = null;
+        }
+        if (browser) {
+            try { await browser.close(); } catch {}
+            browser = null;
+        }
     }
 }
 

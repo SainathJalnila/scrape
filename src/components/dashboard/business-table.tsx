@@ -61,6 +61,7 @@ interface Business {
   status: string;
   location: string | null;
   leadStatus: string | null;
+  pipelineStage?: string | null;
   leadValue: number | null;
   priority: string | null;
   images?: string[];
@@ -381,28 +382,39 @@ export function BusinessTable() {
     {
       accessorKey: "status",
       header: "Status",
-      cell: ({ row }) => (
-        <div className="flex flex-col gap-1.5 min-w-[100px]">
-          <span className={cn(
-            "px-2 py-0.5 rounded-md text-[8px] font-bold uppercase tracking-widest whitespace-nowrap italic border text-center shadow-inner",
-            row.original.status === 'LEAD' 
-              ? "bg-amber-400/10 text-amber-500 border-amber-400/20" 
-              : "bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-400"
-          )}>
-            {row.original.status === 'LEAD' ? `ALPHA: ${row.original.leadStatus || 'NEW'}` : 'GAMMA: DISCOVERY'}
-          </span>
-          {row.original.status === 'LEAD' && row.original.priority && (
+      cell: ({ row }) => {
+        const stage = row.original.pipelineStage;
+        const isLead = row.original.status === 'LEAD';
+        const stageLabel = stage === 'OUTREACH_READY' ? 'OUTREACH-READY' :
+                           stage === 'QUALIFIED' ? 'QUALIFIED LEAD' :
+                           stage === 'ENRICHED' ? 'ENRICHED' :
+                           isLead ? `LEAD: ${row.original.leadStatus || 'NEW'}` : 'BUSINESS';
+        const stageColor = stage === 'OUTREACH_READY' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' :
+                           stage === 'QUALIFIED' ? 'bg-amber-400/15 text-amber-400 border-amber-400/30' :
+                           stage === 'ENRICHED' ? 'bg-sky-500/15 text-sky-400 border-sky-500/30' :
+                           isLead ? 'bg-amber-400/10 text-amber-500 border-amber-400/20' :
+                           'bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-400';
+        return (
+          <div className="flex flex-col gap-1.5 min-w-[105px]">
             <span className={cn(
-              "text-[7px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full w-fit border shadow-sm mx-auto",
-              row.original.priority === 'HIGH' ? "bg-rose-500/10 text-rose-500 border-rose-500/20 animate-pulse" :
-              row.original.priority === 'MEDIUM' ? "bg-blue-500/10 text-blue-500 border-blue-500/20" :
-              "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+              "px-2 py-0.5 rounded-md text-[8px] font-bold uppercase tracking-widest whitespace-nowrap italic border text-center shadow-inner",
+              stageColor
             )}>
-              {row.original.priority} PRIORITY
+              {stageLabel}
             </span>
-          )}
-        </div>
-      ),
+            {row.original.priority && (
+              <span className={cn(
+                "text-[7px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full w-fit border shadow-sm mx-auto",
+                row.original.priority === 'HIGH' ? "bg-rose-500/10 text-rose-500 border-rose-500/20 animate-pulse" :
+                row.original.priority === 'MEDIUM' ? "bg-blue-500/10 text-blue-500 border-blue-500/20" :
+                "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+              )}>
+                {row.original.priority} PRIORITY
+              </span>
+            )}
+          </div>
+        );
+      },
     },
     {
       accessorKey: "website",

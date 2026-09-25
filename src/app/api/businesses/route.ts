@@ -18,6 +18,7 @@ export async function GET(request: NextRequest) {
         const jobId = searchParams.get('jobId');
         const search = searchParams.get('search');
         const status = searchParams.get('status');
+        const stage = searchParams.get('stage') || searchParams.get('pipelineStage');
         const filterUserId = searchParams.get('userId');
         const page = parseInt(searchParams.get('page') || '1');
         const pageSize = parseInt(searchParams.get('limit') || '10');
@@ -37,11 +38,12 @@ export async function GET(request: NextRequest) {
         if (source) where.source = source;
         if (jobId) where.jobId = jobId;
         if (status) where.status = status;
+        if (stage) where.pipelineStage = stage;
         if (search) {
             const orConditions: any[] = [
-                { name: { contains: search, mode: 'insensitive' } },
-                { city: { contains: search, mode: 'insensitive' } },
-                { address: { contains: search, mode: 'insensitive' } },
+                { name: { contains: search } },
+                { city: { contains: search } },
+                { address: { contains: search } },
             ];
 
             const numSearch = Number(search);

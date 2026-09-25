@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
-import { Phone, MessageSquare, ExternalLink, Activity, ArrowRight, Zap, Target, History } from "lucide-react";
+import { Activity, Target, History } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { BusinessContactActions } from "@/components/dashboard/business-actions";
 
 interface Lead {
@@ -14,13 +13,14 @@ interface Lead {
   name: string;
   phone: string | null;
   status: string;
+  pipelineStage?: string | null;
   leadStatus: string | null;
   leadValue: number | null;
   priority: string | null;
   leadConvertedAt: string | null;
 }
 
-const PIPELINE_STAGES = ['NEW', 'CONTACTED', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION', 'WON', 'LOST'];
+const PIPELINE_STAGES = ['NEW', 'QUALIFIED', 'OUTREACH_READY', 'CONTACTED', 'PROPOSAL', 'NEGOTIATION', 'WON', 'LOST'];
 
 export function PipelineBoard() {
   const [leads, setLeads] = useState<Lead[]>([]);

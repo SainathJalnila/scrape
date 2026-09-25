@@ -268,22 +268,22 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                     <div className="space-y-4">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Pipeline Stage</Label>
                         <div className="grid grid-cols-2 gap-2">
-                            {['NEW', 'CONTACTED', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION', 'LOST', 'WON'].map((s) => (
+                            {['NEW', 'QUALIFIED', 'OUTREACH_READY', 'CONTACTED', 'PROPOSAL', 'NEGOTIATION', 'LOST', 'WON'].map((s) => (
                                 <button
                                     key={s}
                                     onClick={() => setLeadData({ ...leadData, leadStatus: s })}
                                     className={cn(
                                         "px-4 py-3 rounded-xl border-2 text-[10px] font-black uppercase tracking-widest transition-all",
                                         leadData.leadStatus === s 
-                                            ? s === 'WON' ? "border-emerald-500 bg-emerald-500/5 text-emerald-600" :
+                                            ? s === 'WON' || s === 'OUTREACH_READY' ? "border-emerald-500 bg-emerald-500/5 text-emerald-600" :
                                               s === 'LOST' ? "border-red-500 bg-red-500/5 text-red-600" :
                                               "border-amber-400 bg-amber-400/5 text-amber-600" 
-                                            : s === 'WON' ? "border-emerald-200 dark:border-emerald-800 text-emerald-400" :
+                                            : s === 'WON' || s === 'OUTREACH_READY' ? "border-emerald-200 dark:border-emerald-800 text-emerald-400" :
                                               s === 'LOST' ? "border-red-200 dark:border-red-800 text-red-400" :
                                               "border-zinc-100 dark:border-zinc-900 text-zinc-400"
                                     )}
                                 >
-                                    {s}
+                                    {s === 'OUTREACH_READY' ? 'OUTREACH READY' : s}
                                 </button>
                             ))}
                         </div>

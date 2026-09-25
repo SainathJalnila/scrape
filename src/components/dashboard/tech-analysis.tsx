@@ -10,79 +10,15 @@ import {
 import { 
   Globe, Shield, ShieldCheck, ShieldAlert, Server, Layers, Code2,
   BarChart2, ShoppingCart, CreditCard, Lock, Mail, Type, Zap,
-  Smartphone, Activity, FileText, CheckCircle2, XCircle,
-  RefreshCw, AlertTriangle, Tag, Cpu, ExternalLink, Search,
+  Activity, FileText, CheckCircle2, XCircle,
+  RefreshCw, AlertTriangle, Cpu, ExternalLink, Search,
   Database, Cloud, TrendingUp, MonitorSmartphone, Download,
   FileCode, FileJson, FileText as FileTextIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// ─── Types ───────────────────────────────────────────────────────────────────
-
-interface TechAnalysisResult {
-  url: string;
-  domain: string;
-  status: string;
-  ssl: boolean;
-  platform: string | null;
-  cms: string | null;
-  server: string | null;
-  hosting: string | null;
-  cdn: string[];
-  categories: {
-    frontend: string[];
-    backend: string[];
-    database: string[];
-    cms: string[];
-    ecommerce: string[];
-    analytics: string[];
-    advertising: string[];
-    email: string[];
-    payment: string[];
-    security: string[];
-    social: string[];
-    tracking: string[];
-    frameworks: string[];
-    libraries: string[];
-    fonts: string[];
-    other: string[];
-  };
-  seo: {
-    title: string | null;
-    description: string | null;
-    hasStructuredData: boolean;
-    hasOpenGraph: boolean;
-    hasCanonical: boolean;
-    hasSitemap: boolean;
-    hasRobotsTxt: boolean;
-    signals: string[];
-  };
-  mobile: {
-    responsive: boolean;
-    pwa: boolean;
-    appStore: boolean;
-    playStore: boolean;
-  };
-  performance: {
-    grade: 'A' | 'B' | 'C';
-    notes: string[];
-  };
-  compliance: {
-    gdpr: boolean;
-    cookieNotice: boolean;
-    privacyPolicy: boolean;
-    hsts: boolean;
-  };
-  metadata: {
-    copyright: string | null;
-    developer: string | null;
-    externalLinks: string[];
-  };
-  summary: string;
-  confidence: number;
-  fetchFailed: boolean;
-  signalCount: number;
-}
+import type { FullTechAnalysisResult as TechAnalysisResult } from '@/services/tech-detector.service';
+export type { TechAnalysisResult };
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
@@ -223,8 +159,8 @@ export function TechAnalysis({ url, businessName, autoLoad = false, className }:
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json: TechAnalysisResult = await res.json();
       setData(json);
-    } catch (e: any) {
-      setError(e.message || 'Analysis failed');
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Analysis failed');
     } finally {
       setLoading(false);
     }

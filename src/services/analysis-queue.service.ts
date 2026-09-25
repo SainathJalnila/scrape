@@ -23,6 +23,7 @@ function createRedisConnection(): IORedis {
   const options: RedisOptions = {
     maxRetriesPerRequest: null,   // BullMQ mandatory
     enableReadyCheck: false,      // BullMQ mandatory
+    connectTimeout: 10000,        // 10s connection timeout
     retryStrategy(times) {
       const delay = Math.min(times * 50, 2000);
       return delay;
@@ -42,6 +43,8 @@ function createRedisConnection(): IORedis {
 
   conn.on('connect', () => console.log('[Redis] ✅ Connected'));
   conn.on('ready', () => console.log('[Redis] 🚀 Ready'));
+  conn.on('reconnecting', (delay: number) => console.log(`[Redis] 🔄 Reconnecting in ${delay}ms...`));
+  conn.on('close', () => console.log('[Redis] 🔌 Connection closed'));
   conn.on('error', (err) => console.error('[Redis] ❌ Error:', err.message));
 
   return conn;
@@ -62,10 +65,17 @@ export function getRedisConnection(): IORedis {
 
 export async function checkRedisHealth(): Promise<boolean> {
   try {
-    const status = await getRedisConnection().ping();
-    return status === 'PONG';
+    const conn = getRedisConnection();
+    const pong = await Promise.race([
+      conn.ping(),
+      new Promise<string>((_, reject) =>
+        setTimeout(() => reject(new Error('Redis ping timeout (5000ms)')), 5000)
+      ),
+    ]);
+    return pong === 'PONG';
   } catch (err) {
-    console.error('[Redis] 💓 Health check failed:', err);
+    const message = err instanceof Error ? err.message : String(err);
+    console.error('[Redis] 💓 Health check failed:', message);
     return false;
   }
 }
@@ -105,23 +115,53 @@ export function getAnalysisQueue(): Queue {
 
 export async function enqueueAnalysis(
   businessId: number,
-  force = false
+  force = false,
+  campaignId?: number
 ): Promise<string | null> {
+  const timeoutMs = 8000;
   try {
-    const queue = getAnalysisQueue();
+    const enqueuePromise = (async () => {
+      const queue = getAnalysisQueue();
+      const jobId = `analyze-${businessId}`;
 
-    const job = await queue.add(
-      'analyze',
-      { businessId, force },
-      {
-        jobId: `analyze-${businessId}`, // Prevents duplicate pending jobs
+      // Check for existing job to prevent duplicate pending execution
+      try {
+        const existingJob = await queue.getJob(jobId);
+        if (existingJob) {
+          const state = await existingJob.getState();
+          if (state === 'active' || state === 'waiting' || state === 'delayed') {
+            console.log(`[Queue] ℹ️ Job ${jobId} is already pending (state: ${state}). Skipping duplicate enqueue.`);
+            return existingJob.id ?? null;
+          }
+          // If completed or failed, remove old job so fresh execution can proceed
+          await existingJob.remove().catch(() => {});
+        }
+      } catch (checkErr) {
+        const msg = checkErr instanceof Error ? checkErr.message : String(checkErr);
+        console.warn(`[Queue] ⚠️ Could not inspect existing job ${jobId}:`, msg);
       }
-    );
 
-    console.log(`[Queue] ✅ Enqueued job ${job.id} for business ${businessId}`);
-    return job.id ?? null;
+      const job = await queue.add(
+        'analyze',
+        { businessId, force, campaignId },
+        {
+          jobId,
+        }
+      );
+
+      console.log(`[Queue] ✅ Enqueued job ${job.id} for business ${businessId}${campaignId ? ` (campaign: ${campaignId})` : ''}`);
+      return job.id ?? null;
+    })();
+
+    return await Promise.race([
+      enqueuePromise,
+      new Promise<null>((_, reject) =>
+        setTimeout(() => reject(new Error('Enqueue operation timed out')), timeoutMs)
+      ),
+    ]);
   } catch (err) {
-    console.error('[Queue] ❌ Failed to enqueue business', businessId, err);
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error('[Queue] ❌ Failed to enqueue business', businessId, msg);
     return null;
   }
 }
@@ -161,37 +201,79 @@ export function startAnalysisWorker(concurrency = 3): Worker {
   workerInstance = new Worker(
     QUEUE_NAME,
     async (job: Job) => {
-      const { businessId, force } = job.data as {
+      const { businessId, force, campaignId } = job.data as {
         businessId: number;
         force: boolean;
+        campaignId?: number;
       };
 
-      console.log(`[Worker] 🚀 Processing Job ${job.id} for business ${businessId}`);
+      const start = Date.now();
+      console.log(`[Worker] 🚀 Processing Job ${job.id} (Attempt ${job.attemptsMade + 1}/${job.opts.attempts || 3}) for business ${businessId}`);
 
-      const result = await runFullAnalysis(businessId, force);
+      try {
+        const timeoutMs = 120000; // 2-minute maximum execution timeout per job
+        const result = await Promise.race([
+          runFullAnalysis(businessId, force),
+          new Promise<null>((_, reject) =>
+            setTimeout(() => reject(new Error(`Analysis job timed out after ${timeoutMs}ms`)), timeoutMs)
+          ),
+        ]);
 
-      if (!result) {
-        throw new Error(`Business ${businessId} not found or analysis failed`);
+        if (!result) {
+          console.warn(`[Worker] ⚠️ Business ${businessId} not found in database. Skipping without failing/retrying.`);
+          return { skipped: true, reason: 'business_not_found', businessId };
+        }
+
+        const duration = Date.now() - start;
+        console.log(`[Worker] ✨ Analysis finished for business ${businessId} in ${duration}ms`);
+        return result;
+      } catch (err) {
+        const duration = Date.now() - start;
+        const errObj = err instanceof Error ? err : new Error(String(err));
+        console.error(`[Worker] 💥 Error in runFullAnalysis for business ${businessId} after ${duration}ms:`, {
+          jobId: job.id,
+          queue: QUEUE_NAME,
+          businessId,
+          campaignId: campaignId ?? null,
+          errorType: errObj.name || 'Error',
+          errorMessage: errObj.message,
+          attempt: job.attemptsMade + 1,
+        });
+        throw err;
       }
-
-      return result;
     },
     {
-      connection: createRedisConnection(), // fresh connection — THIS was the bug
+      connection: createRedisConnection(),
       concurrency,
     }
   );
 
-  workerInstance.on('completed', (job) => {
-    console.log(`[Worker] ✅ Job ${job.id} completed successfully`);
+  workerInstance.on('completed', (job: Job) => {
+    const duration = job.processedOn ? Date.now() - job.processedOn : undefined;
+    console.log(`[Worker] ✅ Job ${job.id} (Business #${job.data?.businessId}) completed successfully (${duration ? `${duration}ms` : 'done'})`);
   });
 
-  workerInstance.on('failed', (job, err) => {
-    console.error(`[Worker] ❌ Job ${job?.id} failed:`, err.message);
+  workerInstance.on('failed', (job: Job | undefined, err: Error) => {
+    const duration = job?.processedOn ? Date.now() - job.processedOn : undefined;
+    console.error('[Worker] ❌ Job execution failed:', {
+      jobId: job?.id,
+      queue: QUEUE_NAME,
+      jobType: job?.name,
+      businessId: job?.data?.businessId,
+      campaignId: job?.data?.campaignId ?? null,
+      errorType: err?.name || 'Error',
+      errorMessage: err?.message,
+      durationMs: duration,
+      attemptNumber: (job?.attemptsMade ?? 0) + 1,
+      maxAttempts: job?.opts?.attempts ?? 3,
+    });
   });
 
-  workerInstance.on('error', (err) => {
-    console.error('[Worker] 🚨 Internal Error:', err);
+  workerInstance.on('error', (err: Error) => {
+    console.error('[Worker] 🚨 Internal Worker Error:', {
+      errorType: err?.name || 'Error',
+      errorMessage: err?.message,
+    });
   });
 
   return workerInstance;
@@ -202,22 +284,39 @@ export function startAnalysisWorker(concurrency = 3): Worker {
 // ---------------------------------------------------------
 
 export async function shutdownQueue(): Promise<void> {
-  console.log('[Shutdown] 🛑 Closing BullMQ connections...');
+  console.log('[Shutdown] 🛑 Closing BullMQ connections and browser pool...');
 
   if (workerInstance) {
-    await workerInstance.close();
+    try {
+      await workerInstance.close();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn('[Shutdown] Worker close error:', msg);
+    }
     workerInstance = null;
   }
 
   if (analysisQueue) {
-    await analysisQueue.close();
+    try {
+      await analysisQueue.close();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn('[Shutdown] Queue close error:', msg);
+    }
     analysisQueue = null;
   }
 
   if (healthCheckConnection) {
-    healthCheckConnection.disconnect();
+    try {
+      healthCheckConnection.disconnect();
+    } catch {}
     healthCheckConnection = null;
   }
+
+  try {
+    const { closeBrowserPool } = await import('./playwright-analyzer.service');
+    await closeBrowserPool();
+  } catch {}
 
   console.log('[Shutdown] ✅ All connections closed');
 }

@@ -144,6 +144,7 @@ exports.Prisma.BusinessScalarFieldEnum = {
   createdAt: 'createdAt',
   fingerprint: 'fingerprint',
   status: 'status',
+  pipelineStage: 'pipelineStage',
   leadStatus: 'leadStatus',
   leadValue: 'leadValue',
   priority: 'priority',
@@ -359,10 +360,18 @@ exports.BusinessStatus = exports.$Enums.BusinessStatus = {
   ARCHIVED: 'ARCHIVED'
 };
 
+exports.PipelineStage = exports.$Enums.PipelineStage = {
+  BUSINESS: 'BUSINESS',
+  ENRICHED: 'ENRICHED',
+  QUALIFIED: 'QUALIFIED',
+  OUTREACH_READY: 'OUTREACH_READY'
+};
+
 exports.LeadStatus = exports.$Enums.LeadStatus = {
   NEW: 'NEW',
   CONTACTED: 'CONTACTED',
   QUALIFIED: 'QUALIFIED',
+  OUTREACH_READY: 'OUTREACH_READY',
   PROPOSAL: 'PROPOSAL',
   NEGOTIATION: 'NEGOTIATION',
   WON: 'WON',

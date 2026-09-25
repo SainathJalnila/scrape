@@ -34,6 +34,7 @@ export async function POST(req: NextRequest) {
         data: {
           status: "LEAD",
           leadStatus: leadStatus || "NEW",
+          pipelineStage: leadStatus === 'OUTREACH_READY' ? 'OUTREACH_READY' : leadStatus === 'QUALIFIED' ? 'QUALIFIED' : 'QUALIFIED',
           leadValue: leadValue ? Number(leadValue) : null,
           priority: priority || "MEDIUM",
           ...(!isAlreadyLead && { leadConvertedAt: new Date() }), // Only set conversion date if new
@@ -58,6 +59,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result);
   } catch (error) {
     console.error("Lead Conversion Error:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error", details: error instanceof Error ? error.message : String(error) }, { status: 500 });
   }
 }
