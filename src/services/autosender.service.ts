@@ -61,16 +61,19 @@ Keep it concise — WhatsApp messages should be brief and scannable.`;
 The message should be 3-4 short paragraphs max. Mention a specific pain point relevant to their industry.`;
 
   try {
+    const apiKey = process.env.OPENROUTER_API_KEY || OPENROUTER_KEY;
+    const model = process.env.OPENROUTER_MODEL || OPENROUTER_MODEL;
+
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${OPENROUTER_KEY}`,
+        'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
         'HTTP-Referer': 'https://extractly.ai',
         'X-Title': 'Extractly AI AutoSender',
       },
       body: JSON.stringify({
-        model: OPENROUTER_MODEL,
+        model,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
