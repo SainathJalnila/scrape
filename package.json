@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start -p 3000",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prisma:deploy": "prisma db push",
+    "prisma:push": "prisma db push",
+    "prisma:seed": "prisma db seed",
+    "seed": "tsx scripts/seed-all.ts"
+  },
+  "prisma": {
+    "seed": "tsx scripts/seed-all.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -73,6 +80,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
