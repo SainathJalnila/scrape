@@ -256,10 +256,11 @@ docker run -d \
   mysql:8.0
 ```
 
-### 3. Generate Prisma Client & Run Database Migrations
+### 3. Deploy Database Schema & Seed Data
 ```bash
 npx prisma generate
-npx prisma db push
+npm run prisma:deploy
+npm run seed
 ```
 
 ### 4. Install Playwright Headless Browsers
