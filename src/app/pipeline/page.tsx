@@ -1,37 +1,62 @@
-import { Metadata } from 'next';
-import { Target, ArrowRight } from 'lucide-react';
+'use client';
+
+import { Target, ArrowRight, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { PipelineBoard } from '@/components/dashboard/pipeline-board';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
-
-export const metadata: Metadata = {
-  title: 'Lead Pipeline | Extractly',
-  description: 'Manage and track converted leads through the operational pipeline.',
-};
+import { ScreenHeader } from '@/components/explainable';
 
 export default function PipelinePage() {
   return (
     <DashboardLayout>
-      <div className="flex flex-col h-[calc(100vh-4rem)] p-4 md:p-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
-      {/* Header section */}
-      <div className="flex flex-col gap-2 shrink-0">
-        <div className="flex items-center gap-2 text-zinc-500 mb-2">
-          <Target className="h-4 w-4" />
-          <span className="text-[10px] font-black uppercase tracking-widest">Command Center / Pipeline Operations</span>
-        </div>
+      <div className="flex flex-col h-[calc(100vh-4rem)] p-4 md:p-8 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
         
-        <h1 className="text-4xl md:text-5xl font-black text-foreground italic uppercase tracking-tighter leading-none inline-flex items-center gap-4">
-          Lead Pipeline
-        </h1>
-        <p className="text-zinc-500 max-w-2xl font-medium mt-1">
-          Monitor active deployments across all conversion stages. Interact directly with targets via the strategic action matrix.
-        </p>
-      </div>
+        {/* Screen Header in Plain Business Language */}
+        <ScreenHeader
+          title="Lead Pipeline & Sales Stages"
+          subtitle="Visual sales pipeline tracking prospect businesses through each stage of conversion: from Initial Contact to Proposal, Negotiation, and Closed Customer."
+          badge="Conversion Kanban"
+          primaryAction={{
+            label: "Open Message Room",
+            href: "/messages",
+            icon: <MessageSquare className="h-4 w-4" />,
+          }}
+          secondaryAction={{
+            label: "Review Qualified Leads",
+            href: "/lead-targeting?filter=qualified",
+          }}
+          howItWorks={{
+            whatIsThis: "A visual Kanban board organizing interested leads by their sales stage: New, Contacted, In Discussion, Proposal Sent, and Won.",
+            whyImportant: "Gives sales teams clear visibility into deal value, expected close timelines, and prevents high-intent leads from stalling.",
+            steps: [
+              {
+                step: 1,
+                title: "Inbound Engagement",
+                description: "Leads that reply to WhatsApp outreach or express interest automatically land in the pipeline.",
+              },
+              {
+                step: 2,
+                title: "Discovery & Qualification",
+                description: "Sales representatives conduct calls and assess business requirements.",
+              },
+              {
+                step: 3,
+                title: "Proposal & Negotiation",
+                description: "Custom quotes and service contracts are presented and negotiated.",
+              },
+              {
+                step: 4,
+                title: "Closed Won / Lost",
+                description: "Deals close into active recurring revenue or are marked lost with clear reasons for future retraining.",
+              },
+            ],
+            whatToDoNext: "Drag lead cards between stages as conversations advance, or click any card to inspect full activity timeline.",
+          }}
+        />
 
-      <div className="flex-1 overflow-hidden premium-card bg-zinc-50 dark:bg-zinc-950 p-6 md:p-8 border-t-4 border-t-amber-500">
-        <PipelineBoard />
+        <div className="flex-1 overflow-hidden premium-card bg-zinc-50 dark:bg-zinc-950 p-4 md:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+          <PipelineBoard />
+        </div>
       </div>
-    </div>
     </DashboardLayout>
   );
 }

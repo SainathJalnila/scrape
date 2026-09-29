@@ -174,7 +174,8 @@ exports.Prisma.BusinessScalarFieldEnum = {
   businessType: 'businessType',
   demoUrl: 'demoUrl',
   messageSent: 'messageSent',
-  lastMessageAt: 'lastMessageAt'
+  lastMessageAt: 'lastMessageAt',
+  lifecycleStatus: 'lifecycleStatus'
 };
 
 exports.Prisma.BusinessReviewScalarFieldEnum = {
@@ -239,6 +240,7 @@ exports.Prisma.AutosenderConfigScalarFieldEnum = {
   onlyHotLeads: 'onlyHotLeads',
   demoUrl: 'demoUrl',
   isActive: 'isActive',
+  dailyOutreachTarget: 'dailyOutreachTarget',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -251,6 +253,271 @@ exports.Prisma.AutosenderLogScalarFieldEnum = {
   message: 'message',
   status: 'status',
   error: 'error',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LeadLifecycleEventScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  leadId: 'leadId',
+  tenantId: 'tenantId',
+  campaignId: 'campaignId',
+  messageId: 'messageId',
+  correlationId: 'correlationId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  source: 'source',
+  reason: 'reason',
+  metadata: 'metadata',
+  timestamp: 'timestamp',
+  processedAt: 'processedAt'
+};
+
+exports.Prisma.DailyPipelineRunScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  date: 'date',
+  status: 'status',
+  currentStage: 'currentStage',
+  checkpoints: 'checkpoints',
+  target: 'target',
+  discovered: 'discovered',
+  scraped: 'scraped',
+  analyzed: 'analyzed',
+  qualified: 'qualified',
+  selected: 'selected',
+  generated: 'generated',
+  queued: 'queued',
+  sent: 'sent',
+  delivered: 'delivered',
+  read: 'read',
+  replied: 'replied',
+  opportunities: 'opportunities',
+  customers: 'customers',
+  revenue: 'revenue',
+  failed: 'failed',
+  blocked: 'blocked',
+  skipped: 'skipped',
+  campaignId: 'campaignId',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  lastHeartbeatAt: 'lastHeartbeatAt',
+  error: 'error',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DailyLeadSelectionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  pipelineRunId: 'pipelineRunId',
+  businessId: 'businessId',
+  campaignId: 'campaignId',
+  selectionStatus: 'selectionStatus',
+  rank: 'rank',
+  qualificationScore: 'qualificationScore',
+  selectionReason: 'selectionReason',
+  channel: 'channel',
+  selectedAt: 'selectedAt',
+  metadata: 'metadata'
+};
+
+exports.Prisma.ConversationDecisionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  leadId: 'leadId',
+  inboundMessageId: 'inboundMessageId',
+  state: 'state',
+  previousState: 'previousState',
+  nextAction: 'nextAction',
+  automationAllowed: 'automationAllowed',
+  requiresHuman: 'requiresHuman',
+  reason: 'reason',
+  priority: 'priority',
+  suggestedFollowUpDate: 'suggestedFollowUpDate',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ConversationResponseScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  leadId: 'leadId',
+  decisionId: 'decisionId',
+  inboundMessageId: 'inboundMessageId',
+  response: 'response',
+  intent: 'intent',
+  cta: 'cta',
+  requiresHuman: 'requiresHuman',
+  status: 'status',
+  promptVersion: 'promptVersion',
+  responseVersion: 'responseVersion',
+  language: 'language',
+  tone: 'tone',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  totalTokens: 'totalTokens',
+  estimatedCostUsd: 'estimatedCostUsd',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ResponseValidationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  leadId: 'leadId',
+  responseId: 'responseId',
+  decisionId: 'decisionId',
+  status: 'status',
+  issues: 'issues',
+  checks: 'checks',
+  validationVersion: 'validationVersion',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ScheduledActionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  leadId: 'leadId',
+  conversationId: 'conversationId',
+  campaignId: 'campaignId',
+  messageId: 'messageId',
+  responseId: 'responseId',
+  decisionId: 'decisionId',
+  actionType: 'actionType',
+  scheduleType: 'scheduleType',
+  scheduledFor: 'scheduledFor',
+  timezone: 'timezone',
+  status: 'status',
+  attempts: 'attempts',
+  maxAttempts: 'maxAttempts',
+  priority: 'priority',
+  payload: 'payload',
+  idempotencyKey: 'idempotencyKey',
+  cancelReason: 'cancelReason',
+  failureReason: 'failureReason',
+  lockedAt: 'lockedAt',
+  lockedBy: 'lockedBy',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SalesTaskScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  leadId: 'leadId',
+  conversationId: 'conversationId',
+  campaignId: 'campaignId',
+  assignedUserId: 'assignedUserId',
+  assignedTeamId: 'assignedTeamId',
+  type: 'type',
+  priority: 'priority',
+  reason: 'reason',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  dueAt: 'dueAt',
+  resumedAutomation: 'resumedAutomation',
+  manualOnly: 'manualOnly',
+  completedAt: 'completedAt',
+  completedBy: 'completedBy',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SalesHandoffActivityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  taskId: 'taskId',
+  leadId: 'leadId',
+  conversationId: 'conversationId',
+  action: 'action',
+  actor: 'actor',
+  actorId: 'actorId',
+  details: 'details',
+  metadata: 'metadata',
+  timestamp: 'timestamp'
+};
+
+exports.Prisma.TaskNotificationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  taskId: 'taskId',
+  userId: 'userId',
+  notificationType: 'notificationType',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  sentAt: 'sentAt',
+  metadata: 'metadata'
+};
+
+exports.Prisma.ConversationControlScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  leadId: 'leadId',
+  ownership: 'ownership',
+  automationStatus: 'automationStatus',
+  activeTaskId: 'activeTaskId',
+  handoffReason: 'handoffReason',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WhatsAppExecutionLogScalarFieldEnum = {
+  id: 'id',
+  executionId: 'executionId',
+  messageId: 'messageId',
+  responseId: 'responseId',
+  scheduledActionId: 'scheduledActionId',
+  tenantId: 'tenantId',
+  leadId: 'leadId',
+  conversationId: 'conversationId',
+  campaignId: 'campaignId',
+  providerMessageId: 'providerMessageId',
+  recipientPhone: 'recipientPhone',
+  recipientJid: 'recipientJid',
+  messageType: 'messageType',
+  content: 'content',
+  mediaUrl: 'mediaUrl',
+  status: 'status',
+  attempt: 'attempt',
+  maxAttempts: 'maxAttempts',
+  scheduledAt: 'scheduledAt',
+  processingAt: 'processingAt',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt',
+  failedAt: 'failedAt',
+  cancelledAt: 'cancelledAt',
+  cancelReason: 'cancelReason',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  latencyMs: 'latencyMs',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WhatsAppSecurityLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  leadId: 'leadId',
+  eventType: 'eventType',
+  details: 'details',
+  metadata: 'metadata',
   createdAt: 'createdAt'
 };
 
@@ -309,7 +576,8 @@ exports.Prisma.BusinessOrderByRelevanceFieldEnum = {
   screenshotTablet: 'screenshotTablet',
   screenshotMobile: 'screenshotMobile',
   businessType: 'businessType',
-  demoUrl: 'demoUrl'
+  demoUrl: 'demoUrl',
+  lifecycleStatus: 'lifecycleStatus'
 };
 
 exports.Prisma.BusinessReviewOrderByRelevanceFieldEnum = {
@@ -353,6 +621,162 @@ exports.Prisma.AutosenderLogOrderByRelevanceFieldEnum = {
   status: 'status',
   error: 'error'
 };
+
+exports.Prisma.LeadLifecycleEventOrderByRelevanceFieldEnum = {
+  eventId: 'eventId',
+  tenantId: 'tenantId',
+  campaignId: 'campaignId',
+  messageId: 'messageId',
+  correlationId: 'correlationId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  source: 'source',
+  reason: 'reason'
+};
+
+exports.Prisma.DailyPipelineRunOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  date: 'date',
+  currentStage: 'currentStage',
+  campaignId: 'campaignId',
+  error: 'error'
+};
+
+exports.Prisma.DailyLeadSelectionOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  pipelineRunId: 'pipelineRunId',
+  campaignId: 'campaignId',
+  selectionStatus: 'selectionStatus',
+  selectionReason: 'selectionReason',
+  channel: 'channel'
+};
+
+exports.Prisma.ConversationDecisionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  inboundMessageId: 'inboundMessageId',
+  state: 'state',
+  previousState: 'previousState',
+  nextAction: 'nextAction',
+  reason: 'reason'
+};
+
+exports.Prisma.ConversationResponseOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  decisionId: 'decisionId',
+  inboundMessageId: 'inboundMessageId',
+  response: 'response',
+  intent: 'intent',
+  cta: 'cta',
+  status: 'status',
+  promptVersion: 'promptVersion',
+  responseVersion: 'responseVersion',
+  language: 'language',
+  tone: 'tone'
+};
+
+exports.Prisma.ResponseValidationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  responseId: 'responseId',
+  decisionId: 'decisionId',
+  status: 'status',
+  validationVersion: 'validationVersion'
+};
+
+exports.Prisma.ScheduledActionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  campaignId: 'campaignId',
+  messageId: 'messageId',
+  responseId: 'responseId',
+  decisionId: 'decisionId',
+  actionType: 'actionType',
+  timezone: 'timezone',
+  idempotencyKey: 'idempotencyKey',
+  cancelReason: 'cancelReason',
+  failureReason: 'failureReason',
+  lockedBy: 'lockedBy'
+};
+
+exports.Prisma.SalesTaskOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  campaignId: 'campaignId',
+  assignedTeamId: 'assignedTeamId',
+  type: 'type',
+  priority: 'priority',
+  reason: 'reason',
+  title: 'title',
+  description: 'description',
+  status: 'status'
+};
+
+exports.Prisma.SalesHandoffActivityOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  taskId: 'taskId',
+  conversationId: 'conversationId',
+  action: 'action',
+  actor: 'actor',
+  details: 'details'
+};
+
+exports.Prisma.TaskNotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  taskId: 'taskId',
+  notificationType: 'notificationType',
+  title: 'title',
+  message: 'message'
+};
+
+exports.Prisma.ConversationControlOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  ownership: 'ownership',
+  automationStatus: 'automationStatus',
+  activeTaskId: 'activeTaskId',
+  handoffReason: 'handoffReason',
+  updatedBy: 'updatedBy'
+};
+
+exports.Prisma.WhatsAppExecutionLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  executionId: 'executionId',
+  messageId: 'messageId',
+  responseId: 'responseId',
+  scheduledActionId: 'scheduledActionId',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  campaignId: 'campaignId',
+  providerMessageId: 'providerMessageId',
+  recipientPhone: 'recipientPhone',
+  recipientJid: 'recipientJid',
+  messageType: 'messageType',
+  content: 'content',
+  mediaUrl: 'mediaUrl',
+  status: 'status',
+  cancelReason: 'cancelReason',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage'
+};
+
+exports.Prisma.WhatsAppSecurityLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  conversationId: 'conversationId',
+  eventType: 'eventType',
+  details: 'details'
+};
 exports.BusinessStatus = exports.$Enums.BusinessStatus = {
   POTENTIAL: 'POTENTIAL',
   LEAD: 'LEAD',
@@ -372,6 +796,7 @@ exports.LeadStatus = exports.$Enums.LeadStatus = {
   CONTACTED: 'CONTACTED',
   QUALIFIED: 'QUALIFIED',
   OUTREACH_READY: 'OUTREACH_READY',
+  REPLIED: 'REPLIED',
   PROPOSAL: 'PROPOSAL',
   NEGOTIATION: 'NEGOTIATION',
   WON: 'WON',
@@ -393,6 +818,32 @@ exports.TimelineType = exports.$Enums.TimelineType = {
   LEAD_CONVERSION: 'LEAD_CONVERSION'
 };
 
+exports.PipelineRunStatus = exports.$Enums.PipelineRunStatus = {
+  PENDING: 'PENDING',
+  RUNNING: 'RUNNING',
+  PARTIAL: 'PARTIAL',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  BLOCKED: 'BLOCKED'
+};
+
+exports.ScheduleType = exports.$Enums.ScheduleType = {
+  IMMEDIATE: 'IMMEDIATE',
+  DELAYED: 'DELAYED',
+  LEAD_REQUESTED: 'LEAD_REQUESTED',
+  CAMPAIGN_FOLLOW_UP: 'CAMPAIGN_FOLLOW_UP',
+  RETRY: 'RETRY'
+};
+
+exports.ScheduledActionStatus = exports.$Enums.ScheduledActionStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  FAILED: 'FAILED'
+};
+
 exports.Prisma.ModelName = {
   Business: 'Business',
   BusinessReview: 'BusinessReview',
@@ -400,7 +851,20 @@ exports.Prisma.ModelName = {
   User: 'User',
   Timeline: 'Timeline',
   AutosenderConfig: 'AutosenderConfig',
-  AutosenderLog: 'AutosenderLog'
+  AutosenderLog: 'AutosenderLog',
+  LeadLifecycleEvent: 'LeadLifecycleEvent',
+  DailyPipelineRun: 'DailyPipelineRun',
+  DailyLeadSelection: 'DailyLeadSelection',
+  ConversationDecision: 'ConversationDecision',
+  ConversationResponse: 'ConversationResponse',
+  ResponseValidation: 'ResponseValidation',
+  ScheduledAction: 'ScheduledAction',
+  SalesTask: 'SalesTask',
+  SalesHandoffActivity: 'SalesHandoffActivity',
+  TaskNotification: 'TaskNotification',
+  ConversationControl: 'ConversationControl',
+  WhatsAppExecutionLog: 'WhatsAppExecutionLog',
+  WhatsAppSecurityLog: 'WhatsAppSecurityLog'
 };
 
 /**

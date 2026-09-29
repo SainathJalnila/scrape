@@ -69,12 +69,17 @@ model Business {
   screenshotTablet  String?  @db.Text
   screenshotMobile  String?  @db.Text
 
-  // Autosender fields
-  businessType  String?   // e.g. restaurant, hotel, ecommerce
-  demoUrl       String?   // demo URL of our AI product to pitch
-  messageSent   Boolean   @default(false)
-  lastMessageAt DateTime?
-  autoLogs      AutosenderLog[]
+  // Autosender & Lifecycle fields
+  businessType    String?   // e.g. restaurant, hotel, ecommerce
+  demoUrl         String?   // demo URL of our AI product to pitch
+  messageSent     Boolean   @default(false)
+  lastMessageAt   DateTime?
+  lifecycleStatus String?   // DISCOVERED, ANALYZED, QUALIFIED, OUTREACH_READY, QUEUED, SENDING, SENT, DELIVERED, READ, REPLIED, INTERESTED, OPPORTUNITY, CUSTOMER, LOST
+  autoLogs        AutosenderLog[]
+  lifecycleEvents LeadLifecycleEvent[]
+  dailySelections DailyLeadSelection[]
+  scheduledActions ScheduledAction[]
+  salesTasks       SalesTask[]
 
   @@unique([userId, slug])
   @@unique([userId, sourceUrl])
@@ -145,6 +150,7 @@ model User {
   timelines       Timeline[]
   autoLogs        AutosenderLog[]
   autosenderConfig AutosenderConfig?
+  salesTasks       SalesTask[]
 }
 
 enum BusinessStatus {
@@ -159,6 +165,7 @@ enum LeadStatus {
   CONTACTED
   QUALIFIED
   OUTREACH_READY
+  REPLIED
   PROPOSAL
   NEGOTIATION
   WON
@@ -213,6 +220,7 @@ model AutosenderConfig {
   onlyHotLeads    Boolean  @default(false)
   demoUrl         String?
   isActive        Boolean  @default(true)
+  dailyOutreachTarget Int? @default(10)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -235,3 +243,399 @@ model AutosenderLog {
   @@index([status])
   @@index([createdAt])
 }
+
+model LeadLifecycleEvent {
+  id             Int      @id @default(autoincrement())
+  eventId        String   @unique
+  leadId         Int
+  tenantId       String?
+  campaignId     String?
+  messageId      String?
+  correlationId  String?
+  previousStatus String?
+  newStatus      String
+  source         String   // EXTRACTLY, SANDESH, WHATSAPP, SALES
+  reason         String?  @db.Text
+  metadata       Json?
+  timestamp      DateTime @default(now())
+  processedAt    DateTime @default(now())
+
+  business       Business @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@index([tenantId])
+  @@index([campaignId])
+  @@index([messageId])
+  @@index([newStatus])
+  @@index([timestamp])
+}
+
+enum PipelineRunStatus {
+  PENDING
+  RUNNING
+  PARTIAL
+  COMPLETED
+  FAILED
+  CANCELLED
+  BLOCKED
+}
+
+model DailyPipelineRun {
+  id              String            @id
+  tenantId        String            @default("default")
+  userId          Int?
+  date            String            // "YYYY-MM-DD"
+  status          PipelineRunStatus @default(PENDING)
+  currentStage    String?           @default("START")
+  checkpoints     Json?
+  target          Int               @default(10)
+  discovered      Int               @default(0)
+  scraped         Int               @default(0)
+  analyzed        Int               @default(0)
+  qualified       Int               @default(0)
+  selected        Int               @default(0)
+  generated       Int               @default(0)
+  queued          Int               @default(0)
+  sent            Int               @default(0)
+  delivered       Int               @default(0)
+  read            Int               @default(0)
+  replied         Int               @default(0)
+  opportunities   Int               @default(0)
+  customers       Int               @default(0)
+  revenue         Float             @default(0.0)
+  failed          Int               @default(0)
+  blocked         Int               @default(0)
+  skipped         Int               @default(0)
+  campaignId      String?
+  startedAt       DateTime          @default(now())
+  completedAt     DateTime?
+  lastHeartbeatAt DateTime?
+  error           String?           @db.Text
+  metadata        Json?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([tenantId, date])
+  @@index([status])
+  @@index([date])
+  @@index([startedAt])
+  @@index([lastHeartbeatAt])
+}
+
+model DailyLeadSelection {
+  id                 Int      @id @default(autoincrement())
+  tenantId           String   @default("default")
+  pipelineRunId      String
+  businessId         Int
+  campaignId         String?
+  selectionStatus    String   // SELECTED, RESERVE, EXCLUDED_ALREADY_CONTACTED, EXCLUDED_NOT_CONTACTABLE, EXCLUDED_OPTED_OUT, EXCLUDED_BLOCKED, EXCLUDED_INELIGIBLE
+  rank               Int
+  qualificationScore Int?
+  selectionReason    String?  @db.Text
+  channel            String   @default("WHATSAPP")
+  selectedAt         DateTime @default(now())
+  metadata           Json?
+
+  business           Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([pipelineRunId, businessId])
+  @@index([pipelineRunId])
+  @@index([tenantId])
+  @@index([businessId])
+  @@index([selectionStatus])
+  @@index([selectedAt])
+}
+
+model ConversationDecision {
+  id                    String    @id @default(uuid())
+  tenantId              String    @default("default")
+  conversationId        String
+  leadId                Int?
+  inboundMessageId      String?
+  state                 String
+  previousState         String?
+  nextAction            String
+  automationAllowed     Boolean   @default(true)
+  requiresHuman         Boolean   @default(false)
+  reason                String?   @db.Text
+  priority              Int       @default(2)
+  suggestedFollowUpDate DateTime?
+  metadata              Json?
+  createdAt             DateTime  @default(now())
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([inboundMessageId])
+  @@index([state])
+  @@index([nextAction])
+  @@index([createdAt])
+}
+
+model ConversationResponse {
+  id                    String    @id @default(uuid())
+  tenantId              String    @default("default")
+  conversationId        String
+  leadId                Int?
+  decisionId            String
+  inboundMessageId      String?
+  response              String    @db.Text
+  intent                String
+  cta                   String?
+  requiresHuman         Boolean   @default(false)
+  status                String    @default("GENERATED")
+  promptVersion         String    @default("v1.0")
+  responseVersion       String    @default("conversation-response-v1")
+  language              String    @default("en")
+  tone                  String    @default("professional")
+  inputTokens           Int       @default(0)
+  outputTokens          Int       @default(0)
+  totalTokens           Int       @default(0)
+  estimatedCostUsd      Float     @default(0.0)
+  metadata              Json?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([decisionId])
+  @@index([inboundMessageId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ResponseValidation {
+  id                String   @id @default(uuid())
+  tenantId          String   @default("default")
+  conversationId    String
+  leadId            Int?
+  responseId        String
+  decisionId        String?
+  status            String   // APPROVED, REGENERATE, HUMAN_REVIEW, BLOCKED
+  issues            Json?
+  checks            Json?
+  validationVersion String   @default("v1.0")
+  metadata          Json?
+  createdAt         DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([responseId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum ScheduledActionStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+enum ScheduleType {
+  IMMEDIATE
+  DELAYED
+  LEAD_REQUESTED
+  CAMPAIGN_FOLLOW_UP
+  RETRY
+}
+
+model ScheduledAction {
+  id             String                @id @default(uuid())
+  tenantId       String                @default("default")
+  leadId         Int?
+  conversationId String
+  campaignId     String?
+  messageId      String?
+  responseId     String?
+  decisionId     String?
+  actionType     String                // SEND_MESSAGE, FOLLOW_UP_STEP, RETRY_SEND
+  scheduleType   ScheduleType          @default(IMMEDIATE)
+  scheduledFor   DateTime
+  timezone       String                @default("Asia/Kolkata")
+  status         ScheduledActionStatus @default(PENDING)
+  attempts       Int                   @default(0)
+  maxAttempts    Int                   @default(3)
+  priority       Int                   @default(2) // 0=P0, 1=P1, 2=P2, 3=P3
+  payload        Json?
+  idempotencyKey String?               @unique
+  cancelReason   String?               @db.Text
+  failureReason  String?               @db.Text
+  lockedAt       DateTime?
+  lockedBy       String?
+  completedAt    DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  business       Business?             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([campaignId])
+  @@index([status])
+  @@index([scheduledFor])
+  @@index([priority])
+  @@index([idempotencyKey])
+}
+
+model SalesTask {
+  id                String    @id @default(uuid())
+  tenantId          String    @default("default")
+  leadId            Int?
+  conversationId    String
+  campaignId        String?
+  assignedUserId    Int?
+  assignedTeamId    String?
+  type              String    // CALL_LEAD, REPLY_TO_LEAD, MEETING_REQUEST, PRICING_DISCUSSION, QUALIFY_LEAD, HUMAN_REVIEW, GENERAL_FOLLOW_UP
+  priority          String    // P0, P1, P2, P3
+  reason            String    // HUMAN_REQUESTED, COMPLEX_QUERY, PRICING_NEGOTIATION, MEETING_REQUEST, PURCHASE_INTENT, COMPLAINT, HIGH_VALUE_LEAD, AI_UNCERTAIN, VALIDATION_FAILED, AUTOMATION_DISABLED, MANUAL_TAKEOVER
+  title             String
+  description       String    @db.Text
+  status            String    @default("OPEN") // OPEN, IN_PROGRESS, WAITING, COMPLETED, CANCELLED
+  dueAt             DateTime?
+  resumedAutomation Boolean   @default(false)
+  manualOnly        Boolean   @default(false)
+  completedAt       DateTime?
+  completedBy       Int?
+  metadata          Json?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  business          Business? @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  assignedUser      User?     @relation(fields: [assignedUserId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([assignedUserId])
+  @@index([status])
+  @@index([priority])
+  @@index([reason])
+  @@index([type])
+  @@index([dueAt])
+  @@index([createdAt])
+}
+
+model SalesHandoffActivity {
+  id             String   @id @default(uuid())
+  tenantId       String   @default("default")
+  taskId         String?
+  leadId         Int?
+  conversationId String
+  action         String   // HUMAN_HANDOFF_CREATED, TASK_ASSIGNED, TASK_STARTED, TASK_COMPLETED, AUTOMATION_PAUSED, AUTOMATION_RESUMED, MANUAL_TAKEOVER
+  actor          String   // SYSTEM, USER, ADMIN, etc.
+  actorId        Int?
+  details        String?  @db.Text
+  metadata       Json?
+  timestamp      DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([taskId])
+  @@index([leadId])
+  @@index([conversationId])
+  @@index([action])
+  @@index([timestamp])
+}
+
+model TaskNotification {
+  id               String   @id @default(uuid())
+  tenantId         String   @default("default")
+  taskId           String
+  userId           Int?
+  notificationType String   // TASK_ASSIGNED, TASK_OVERDUE, TASK_ESCALATION
+  title            String
+  message          String   @db.Text
+  isRead           Boolean  @default(false)
+  sentAt           DateTime @default(now())
+  metadata         Json?
+
+  @@unique([taskId, notificationType])
+  @@index([tenantId])
+  @@index([userId])
+  @@index([taskId])
+}
+
+model ConversationControl {
+  id               String   @id @default(uuid())
+  tenantId         String   @default("default")
+  conversationId   String   @unique
+  leadId           Int?
+  ownership        String   @default("AI") // AI, HUMAN, MANUAL_ONLY
+  automationStatus String   @default("ACTIVE") // ACTIVE, HUMAN_HANDOFF, PAUSED, MANUAL_ONLY, STOPPED
+  activeTaskId     String?
+  handoffReason    String?
+  updatedBy        String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([automationStatus])
+}
+
+model WhatsAppExecutionLog {
+  id                String    @id @default(uuid())
+  executionId       String    @unique
+  messageId         String
+  responseId        String?
+  scheduledActionId String?
+  tenantId          String    @default("default")
+  leadId            Int?
+  conversationId    String
+  campaignId        String?
+  providerMessageId String?
+  recipientPhone    String
+  recipientJid      String?
+  messageType       String    @default("TEXT")
+  content           String    @db.Text
+  mediaUrl          String?   @db.Text
+  status            String    @default("PENDING") // PENDING, PROCESSING, SENT, DELIVERED, READ, FAILED, CANCELLED, BLOCKED
+  attempt           Int       @default(0)
+  maxAttempts       Int       @default(3)
+  scheduledAt       DateTime?
+  processingAt      DateTime?
+  sentAt            DateTime?
+  deliveredAt       DateTime?
+  readAt            DateTime?
+  failedAt          DateTime?
+  cancelledAt       DateTime?
+  cancelReason      String?   @db.Text
+  errorCode         String?
+  errorMessage      String?   @db.Text
+  latencyMs         Int?
+  metadata          Json?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([messageId])
+  @@index([providerMessageId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model WhatsAppSecurityLog {
+  id             String   @id @default(uuid())
+  tenantId       String   @default("default")
+  conversationId String?
+  leadId         Int?
+  eventType      String   // CROSS_TENANT_SESSION, UNAUTHORIZED_SEND, OPT_OUT_BYPASS_ATTEMPT, INVALID_SESSION
+  details        String   @db.Text
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([eventType])
+  @@index([createdAt])
+}
+
+
+
+

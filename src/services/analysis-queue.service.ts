@@ -2,6 +2,7 @@ import { Queue, Worker, Job } from 'bullmq';
 import IORedis, { RedisOptions } from 'ioredis';
 import { runFullAnalysis } from './business-analyzer.service';
 import { prisma } from '@/lib/prisma';
+import { logger } from '@/lib/logger';
 
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
 const QUEUE_NAME = 'business-analysis';
@@ -208,7 +209,24 @@ export function startAnalysisWorker(concurrency = 3): Worker {
       };
 
       const start = Date.now();
-      console.log(`[Worker] 🚀 Processing Job ${job.id} (Attempt ${job.attemptsMade + 1}/${job.opts.attempts || 3}) for business ${businessId}`);
+      const attemptNumber = job.attemptsMade + 1;
+      const maxAttempts = job.opts.attempts || 3;
+
+      if (job.attemptsMade > 0) {
+        logger.warn('JOB_RETRYING', `Retrying analysis job ${job.id} for business ${businessId} (Attempt ${attemptNumber}/${maxAttempts})`, {
+          jobId: job.id,
+          businessId,
+          campaignId,
+          attemptNumber,
+        });
+      }
+
+      logger.info('ANALYSIS_STARTED', `Processing analysis for business ${businessId} (Attempt ${attemptNumber}/${maxAttempts})`, {
+        jobId: job.id,
+        businessId,
+        campaignId,
+        attemptNumber,
+      });
 
       try {
         const timeoutMs = 120000; // 2-minute maximum execution timeout per job
@@ -220,25 +238,38 @@ export function startAnalysisWorker(concurrency = 3): Worker {
         ]);
 
         if (!result) {
-          console.warn(`[Worker] ⚠️ Business ${businessId} not found in database. Skipping without failing/retrying.`);
+          logger.warn('ANALYSIS_FAILED', `Business ${businessId} not found in database. Skipping execution.`, {
+            jobId: job.id,
+            businessId,
+            campaignId,
+          });
           return { skipped: true, reason: 'business_not_found', businessId };
         }
 
         const duration = Date.now() - start;
-        console.log(`[Worker] ✨ Analysis finished for business ${businessId} in ${duration}ms`);
+        logger.info('ANALYSIS_COMPLETED', `Analysis finished successfully for business ${businessId} in ${duration}ms`, {
+          jobId: job.id,
+          businessId,
+          campaignId,
+          durationMs: duration,
+          seoScore: result.seoScore,
+          businessScore: result.businessScore,
+        });
         return result;
       } catch (err) {
         const duration = Date.now() - start;
-        const errObj = err instanceof Error ? err : new Error(String(err));
-        console.error(`[Worker] 💥 Error in runFullAnalysis for business ${businessId} after ${duration}ms:`, {
-          jobId: job.id,
-          queue: QUEUE_NAME,
-          businessId,
-          campaignId: campaignId ?? null,
-          errorType: errObj.name || 'Error',
-          errorMessage: errObj.message,
-          attempt: job.attemptsMade + 1,
-        });
+        logger.error(
+          'ANALYSIS_FAILED',
+          `Error executing analysis for business ${businessId} after ${duration}ms`,
+          err,
+          {
+            jobId: job.id,
+            businessId,
+            campaignId,
+            durationMs: duration,
+            attemptNumber,
+          }
+        );
         throw err;
       }
     },
@@ -250,34 +281,32 @@ export function startAnalysisWorker(concurrency = 3): Worker {
 
   workerInstance.on('completed', (job: Job) => {
     const duration = job.processedOn ? Date.now() - job.processedOn : undefined;
-    console.log(`[Worker] ✅ Job ${job.id} (Business #${job.data?.businessId}) completed successfully (${duration ? `${duration}ms` : 'done'})`);
+    logger.info('JOB_COMPLETED', `Job ${job.id} (Business #${job.data?.businessId}) completed successfully`, {
+      jobId: job.id,
+      businessId: job.data?.businessId,
+      campaignId: job.data?.campaignId,
+      durationMs: duration,
+    });
   });
 
   workerInstance.on('failed', (job: Job | undefined, err: Error) => {
     const duration = job?.processedOn ? Date.now() - job.processedOn : undefined;
-    console.error('[Worker] ❌ Job execution failed:', {
+    logger.error('JOB_FAILED', `Job ${job?.id} execution failed: ${err.message}`, err, {
       jobId: job?.id,
-      queue: QUEUE_NAME,
-      jobType: job?.name,
       businessId: job?.data?.businessId,
-      campaignId: job?.data?.campaignId ?? null,
-      errorType: err?.name || 'Error',
-      errorMessage: err?.message,
+      campaignId: job?.data?.campaignId,
       durationMs: duration,
       attemptNumber: (job?.attemptsMade ?? 0) + 1,
-      maxAttempts: job?.opts?.attempts ?? 3,
     });
   });
 
   workerInstance.on('error', (err: Error) => {
-    console.error('[Worker] 🚨 Internal Worker Error:', {
-      errorType: err?.name || 'Error',
-      errorMessage: err?.message,
-    });
+    logger.error('JOB_FAILED', `Internal Queue Worker Error: ${err.message}`, err);
   });
 
   return workerInstance;
 }
+
 
 // ---------------------------------------------------------
 // Graceful Shutdown

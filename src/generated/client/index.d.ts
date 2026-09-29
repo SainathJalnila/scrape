@@ -48,6 +48,71 @@ export type AutosenderConfig = $Result.DefaultSelection<Prisma.$AutosenderConfig
  * 
  */
 export type AutosenderLog = $Result.DefaultSelection<Prisma.$AutosenderLogPayload>
+/**
+ * Model LeadLifecycleEvent
+ * 
+ */
+export type LeadLifecycleEvent = $Result.DefaultSelection<Prisma.$LeadLifecycleEventPayload>
+/**
+ * Model DailyPipelineRun
+ * 
+ */
+export type DailyPipelineRun = $Result.DefaultSelection<Prisma.$DailyPipelineRunPayload>
+/**
+ * Model DailyLeadSelection
+ * 
+ */
+export type DailyLeadSelection = $Result.DefaultSelection<Prisma.$DailyLeadSelectionPayload>
+/**
+ * Model ConversationDecision
+ * 
+ */
+export type ConversationDecision = $Result.DefaultSelection<Prisma.$ConversationDecisionPayload>
+/**
+ * Model ConversationResponse
+ * 
+ */
+export type ConversationResponse = $Result.DefaultSelection<Prisma.$ConversationResponsePayload>
+/**
+ * Model ResponseValidation
+ * 
+ */
+export type ResponseValidation = $Result.DefaultSelection<Prisma.$ResponseValidationPayload>
+/**
+ * Model ScheduledAction
+ * 
+ */
+export type ScheduledAction = $Result.DefaultSelection<Prisma.$ScheduledActionPayload>
+/**
+ * Model SalesTask
+ * 
+ */
+export type SalesTask = $Result.DefaultSelection<Prisma.$SalesTaskPayload>
+/**
+ * Model SalesHandoffActivity
+ * 
+ */
+export type SalesHandoffActivity = $Result.DefaultSelection<Prisma.$SalesHandoffActivityPayload>
+/**
+ * Model TaskNotification
+ * 
+ */
+export type TaskNotification = $Result.DefaultSelection<Prisma.$TaskNotificationPayload>
+/**
+ * Model ConversationControl
+ * 
+ */
+export type ConversationControl = $Result.DefaultSelection<Prisma.$ConversationControlPayload>
+/**
+ * Model WhatsAppExecutionLog
+ * 
+ */
+export type WhatsAppExecutionLog = $Result.DefaultSelection<Prisma.$WhatsAppExecutionLogPayload>
+/**
+ * Model WhatsAppSecurityLog
+ * 
+ */
+export type WhatsAppSecurityLog = $Result.DefaultSelection<Prisma.$WhatsAppSecurityLogPayload>
 
 /**
  * Enums
@@ -76,6 +141,7 @@ export const LeadStatus: {
   CONTACTED: 'CONTACTED',
   QUALIFIED: 'QUALIFIED',
   OUTREACH_READY: 'OUTREACH_READY',
+  REPLIED: 'REPLIED',
   PROPOSAL: 'PROPOSAL',
   NEGOTIATION: 'NEGOTIATION',
   WON: 'WON',
@@ -107,6 +173,41 @@ export const TimelineType: {
 
 export type TimelineType = (typeof TimelineType)[keyof typeof TimelineType]
 
+
+export const PipelineRunStatus: {
+  PENDING: 'PENDING',
+  RUNNING: 'RUNNING',
+  PARTIAL: 'PARTIAL',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  BLOCKED: 'BLOCKED'
+};
+
+export type PipelineRunStatus = (typeof PipelineRunStatus)[keyof typeof PipelineRunStatus]
+
+
+export const ScheduledActionStatus: {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  FAILED: 'FAILED'
+};
+
+export type ScheduledActionStatus = (typeof ScheduledActionStatus)[keyof typeof ScheduledActionStatus]
+
+
+export const ScheduleType: {
+  IMMEDIATE: 'IMMEDIATE',
+  DELAYED: 'DELAYED',
+  LEAD_REQUESTED: 'LEAD_REQUESTED',
+  CAMPAIGN_FOLLOW_UP: 'CAMPAIGN_FOLLOW_UP',
+  RETRY: 'RETRY'
+};
+
+export type ScheduleType = (typeof ScheduleType)[keyof typeof ScheduleType]
+
 }
 
 export type UserRole = $Enums.UserRole
@@ -128,6 +229,18 @@ export const PipelineStage: typeof $Enums.PipelineStage
 export type TimelineType = $Enums.TimelineType
 
 export const TimelineType: typeof $Enums.TimelineType
+
+export type PipelineRunStatus = $Enums.PipelineRunStatus
+
+export const PipelineRunStatus: typeof $Enums.PipelineRunStatus
+
+export type ScheduledActionStatus = $Enums.ScheduledActionStatus
+
+export const ScheduledActionStatus: typeof $Enums.ScheduledActionStatus
+
+export type ScheduleType = $Enums.ScheduleType
+
+export const ScheduleType: typeof $Enums.ScheduleType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -319,6 +432,136 @@ export class PrismaClient<
     * ```
     */
   get autosenderLog(): Prisma.AutosenderLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leadLifecycleEvent`: Exposes CRUD operations for the **LeadLifecycleEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadLifecycleEvents
+    * const leadLifecycleEvents = await prisma.leadLifecycleEvent.findMany()
+    * ```
+    */
+  get leadLifecycleEvent(): Prisma.LeadLifecycleEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.dailyPipelineRun`: Exposes CRUD operations for the **DailyPipelineRun** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DailyPipelineRuns
+    * const dailyPipelineRuns = await prisma.dailyPipelineRun.findMany()
+    * ```
+    */
+  get dailyPipelineRun(): Prisma.DailyPipelineRunDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.dailyLeadSelection`: Exposes CRUD operations for the **DailyLeadSelection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DailyLeadSelections
+    * const dailyLeadSelections = await prisma.dailyLeadSelection.findMany()
+    * ```
+    */
+  get dailyLeadSelection(): Prisma.DailyLeadSelectionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.conversationDecision`: Exposes CRUD operations for the **ConversationDecision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConversationDecisions
+    * const conversationDecisions = await prisma.conversationDecision.findMany()
+    * ```
+    */
+  get conversationDecision(): Prisma.ConversationDecisionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.conversationResponse`: Exposes CRUD operations for the **ConversationResponse** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConversationResponses
+    * const conversationResponses = await prisma.conversationResponse.findMany()
+    * ```
+    */
+  get conversationResponse(): Prisma.ConversationResponseDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.responseValidation`: Exposes CRUD operations for the **ResponseValidation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ResponseValidations
+    * const responseValidations = await prisma.responseValidation.findMany()
+    * ```
+    */
+  get responseValidation(): Prisma.ResponseValidationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.scheduledAction`: Exposes CRUD operations for the **ScheduledAction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ScheduledActions
+    * const scheduledActions = await prisma.scheduledAction.findMany()
+    * ```
+    */
+  get scheduledAction(): Prisma.ScheduledActionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.salesTask`: Exposes CRUD operations for the **SalesTask** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesTasks
+    * const salesTasks = await prisma.salesTask.findMany()
+    * ```
+    */
+  get salesTask(): Prisma.SalesTaskDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.salesHandoffActivity`: Exposes CRUD operations for the **SalesHandoffActivity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesHandoffActivities
+    * const salesHandoffActivities = await prisma.salesHandoffActivity.findMany()
+    * ```
+    */
+  get salesHandoffActivity(): Prisma.SalesHandoffActivityDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.taskNotification`: Exposes CRUD operations for the **TaskNotification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TaskNotifications
+    * const taskNotifications = await prisma.taskNotification.findMany()
+    * ```
+    */
+  get taskNotification(): Prisma.TaskNotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.conversationControl`: Exposes CRUD operations for the **ConversationControl** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConversationControls
+    * const conversationControls = await prisma.conversationControl.findMany()
+    * ```
+    */
+  get conversationControl(): Prisma.ConversationControlDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.whatsAppExecutionLog`: Exposes CRUD operations for the **WhatsAppExecutionLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WhatsAppExecutionLogs
+    * const whatsAppExecutionLogs = await prisma.whatsAppExecutionLog.findMany()
+    * ```
+    */
+  get whatsAppExecutionLog(): Prisma.WhatsAppExecutionLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.whatsAppSecurityLog`: Exposes CRUD operations for the **WhatsAppSecurityLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WhatsAppSecurityLogs
+    * const whatsAppSecurityLogs = await prisma.whatsAppSecurityLog.findMany()
+    * ```
+    */
+  get whatsAppSecurityLog(): Prisma.WhatsAppSecurityLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -759,7 +1002,20 @@ export namespace Prisma {
     User: 'User',
     Timeline: 'Timeline',
     AutosenderConfig: 'AutosenderConfig',
-    AutosenderLog: 'AutosenderLog'
+    AutosenderLog: 'AutosenderLog',
+    LeadLifecycleEvent: 'LeadLifecycleEvent',
+    DailyPipelineRun: 'DailyPipelineRun',
+    DailyLeadSelection: 'DailyLeadSelection',
+    ConversationDecision: 'ConversationDecision',
+    ConversationResponse: 'ConversationResponse',
+    ResponseValidation: 'ResponseValidation',
+    ScheduledAction: 'ScheduledAction',
+    SalesTask: 'SalesTask',
+    SalesHandoffActivity: 'SalesHandoffActivity',
+    TaskNotification: 'TaskNotification',
+    ConversationControl: 'ConversationControl',
+    WhatsAppExecutionLog: 'WhatsAppExecutionLog',
+    WhatsAppSecurityLog: 'WhatsAppSecurityLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -775,7 +1031,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "business" | "businessReview" | "scrapeJob" | "user" | "timeline" | "autosenderConfig" | "autosenderLog"
+      modelProps: "business" | "businessReview" | "scrapeJob" | "user" | "timeline" | "autosenderConfig" | "autosenderLog" | "leadLifecycleEvent" | "dailyPipelineRun" | "dailyLeadSelection" | "conversationDecision" | "conversationResponse" | "responseValidation" | "scheduledAction" | "salesTask" | "salesHandoffActivity" | "taskNotification" | "conversationControl" | "whatsAppExecutionLog" | "whatsAppSecurityLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1241,6 +1497,864 @@ export namespace Prisma {
           }
         }
       }
+      LeadLifecycleEvent: {
+        payload: Prisma.$LeadLifecycleEventPayload<ExtArgs>
+        fields: Prisma.LeadLifecycleEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadLifecycleEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadLifecycleEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadLifecycleEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadLifecycleEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>
+          }
+          findMany: {
+            args: Prisma.LeadLifecycleEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>[]
+          }
+          create: {
+            args: Prisma.LeadLifecycleEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>
+          }
+          createMany: {
+            args: Prisma.LeadLifecycleEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.LeadLifecycleEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>
+          }
+          update: {
+            args: Prisma.LeadLifecycleEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadLifecycleEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadLifecycleEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LeadLifecycleEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadLifecycleEventPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadLifecycleEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadLifecycleEvent>
+          }
+          groupBy: {
+            args: Prisma.LeadLifecycleEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadLifecycleEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadLifecycleEventCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadLifecycleEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      DailyPipelineRun: {
+        payload: Prisma.$DailyPipelineRunPayload<ExtArgs>
+        fields: Prisma.DailyPipelineRunFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DailyPipelineRunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DailyPipelineRunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>
+          }
+          findFirst: {
+            args: Prisma.DailyPipelineRunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DailyPipelineRunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>
+          }
+          findMany: {
+            args: Prisma.DailyPipelineRunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>[]
+          }
+          create: {
+            args: Prisma.DailyPipelineRunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>
+          }
+          createMany: {
+            args: Prisma.DailyPipelineRunCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.DailyPipelineRunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>
+          }
+          update: {
+            args: Prisma.DailyPipelineRunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>
+          }
+          deleteMany: {
+            args: Prisma.DailyPipelineRunDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DailyPipelineRunUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DailyPipelineRunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyPipelineRunPayload>
+          }
+          aggregate: {
+            args: Prisma.DailyPipelineRunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDailyPipelineRun>
+          }
+          groupBy: {
+            args: Prisma.DailyPipelineRunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DailyPipelineRunGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DailyPipelineRunCountArgs<ExtArgs>
+            result: $Utils.Optional<DailyPipelineRunCountAggregateOutputType> | number
+          }
+        }
+      }
+      DailyLeadSelection: {
+        payload: Prisma.$DailyLeadSelectionPayload<ExtArgs>
+        fields: Prisma.DailyLeadSelectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DailyLeadSelectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DailyLeadSelectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>
+          }
+          findFirst: {
+            args: Prisma.DailyLeadSelectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DailyLeadSelectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>
+          }
+          findMany: {
+            args: Prisma.DailyLeadSelectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>[]
+          }
+          create: {
+            args: Prisma.DailyLeadSelectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>
+          }
+          createMany: {
+            args: Prisma.DailyLeadSelectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.DailyLeadSelectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>
+          }
+          update: {
+            args: Prisma.DailyLeadSelectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.DailyLeadSelectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DailyLeadSelectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DailyLeadSelectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DailyLeadSelectionPayload>
+          }
+          aggregate: {
+            args: Prisma.DailyLeadSelectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDailyLeadSelection>
+          }
+          groupBy: {
+            args: Prisma.DailyLeadSelectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DailyLeadSelectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DailyLeadSelectionCountArgs<ExtArgs>
+            result: $Utils.Optional<DailyLeadSelectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      ConversationDecision: {
+        payload: Prisma.$ConversationDecisionPayload<ExtArgs>
+        fields: Prisma.ConversationDecisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConversationDecisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConversationDecisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>
+          }
+          findFirst: {
+            args: Prisma.ConversationDecisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConversationDecisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>
+          }
+          findMany: {
+            args: Prisma.ConversationDecisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>[]
+          }
+          create: {
+            args: Prisma.ConversationDecisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>
+          }
+          createMany: {
+            args: Prisma.ConversationDecisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ConversationDecisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>
+          }
+          update: {
+            args: Prisma.ConversationDecisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConversationDecisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConversationDecisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ConversationDecisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationDecisionPayload>
+          }
+          aggregate: {
+            args: Prisma.ConversationDecisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConversationDecision>
+          }
+          groupBy: {
+            args: Prisma.ConversationDecisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConversationDecisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConversationDecisionCountArgs<ExtArgs>
+            result: $Utils.Optional<ConversationDecisionCountAggregateOutputType> | number
+          }
+        }
+      }
+      ConversationResponse: {
+        payload: Prisma.$ConversationResponsePayload<ExtArgs>
+        fields: Prisma.ConversationResponseFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConversationResponseFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConversationResponseFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>
+          }
+          findFirst: {
+            args: Prisma.ConversationResponseFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConversationResponseFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>
+          }
+          findMany: {
+            args: Prisma.ConversationResponseFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>[]
+          }
+          create: {
+            args: Prisma.ConversationResponseCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>
+          }
+          createMany: {
+            args: Prisma.ConversationResponseCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ConversationResponseDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>
+          }
+          update: {
+            args: Prisma.ConversationResponseUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>
+          }
+          deleteMany: {
+            args: Prisma.ConversationResponseDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConversationResponseUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ConversationResponseUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationResponsePayload>
+          }
+          aggregate: {
+            args: Prisma.ConversationResponseAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConversationResponse>
+          }
+          groupBy: {
+            args: Prisma.ConversationResponseGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConversationResponseGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConversationResponseCountArgs<ExtArgs>
+            result: $Utils.Optional<ConversationResponseCountAggregateOutputType> | number
+          }
+        }
+      }
+      ResponseValidation: {
+        payload: Prisma.$ResponseValidationPayload<ExtArgs>
+        fields: Prisma.ResponseValidationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ResponseValidationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ResponseValidationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>
+          }
+          findFirst: {
+            args: Prisma.ResponseValidationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ResponseValidationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>
+          }
+          findMany: {
+            args: Prisma.ResponseValidationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>[]
+          }
+          create: {
+            args: Prisma.ResponseValidationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>
+          }
+          createMany: {
+            args: Prisma.ResponseValidationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ResponseValidationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>
+          }
+          update: {
+            args: Prisma.ResponseValidationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>
+          }
+          deleteMany: {
+            args: Prisma.ResponseValidationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ResponseValidationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ResponseValidationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseValidationPayload>
+          }
+          aggregate: {
+            args: Prisma.ResponseValidationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateResponseValidation>
+          }
+          groupBy: {
+            args: Prisma.ResponseValidationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ResponseValidationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ResponseValidationCountArgs<ExtArgs>
+            result: $Utils.Optional<ResponseValidationCountAggregateOutputType> | number
+          }
+        }
+      }
+      ScheduledAction: {
+        payload: Prisma.$ScheduledActionPayload<ExtArgs>
+        fields: Prisma.ScheduledActionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ScheduledActionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ScheduledActionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>
+          }
+          findFirst: {
+            args: Prisma.ScheduledActionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ScheduledActionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>
+          }
+          findMany: {
+            args: Prisma.ScheduledActionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>[]
+          }
+          create: {
+            args: Prisma.ScheduledActionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>
+          }
+          createMany: {
+            args: Prisma.ScheduledActionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ScheduledActionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>
+          }
+          update: {
+            args: Prisma.ScheduledActionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ScheduledActionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ScheduledActionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ScheduledActionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScheduledActionPayload>
+          }
+          aggregate: {
+            args: Prisma.ScheduledActionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateScheduledAction>
+          }
+          groupBy: {
+            args: Prisma.ScheduledActionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ScheduledActionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ScheduledActionCountArgs<ExtArgs>
+            result: $Utils.Optional<ScheduledActionCountAggregateOutputType> | number
+          }
+        }
+      }
+      SalesTask: {
+        payload: Prisma.$SalesTaskPayload<ExtArgs>
+        fields: Prisma.SalesTaskFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesTaskFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesTaskFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesTaskFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesTaskFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>
+          }
+          findMany: {
+            args: Prisma.SalesTaskFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>[]
+          }
+          create: {
+            args: Prisma.SalesTaskCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>
+          }
+          createMany: {
+            args: Prisma.SalesTaskCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.SalesTaskDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>
+          }
+          update: {
+            args: Prisma.SalesTaskUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesTaskDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesTaskUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesTaskUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesTaskPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesTaskAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesTask>
+          }
+          groupBy: {
+            args: Prisma.SalesTaskGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesTaskGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesTaskCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesTaskCountAggregateOutputType> | number
+          }
+        }
+      }
+      SalesHandoffActivity: {
+        payload: Prisma.$SalesHandoffActivityPayload<ExtArgs>
+        fields: Prisma.SalesHandoffActivityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesHandoffActivityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesHandoffActivityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesHandoffActivityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesHandoffActivityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>
+          }
+          findMany: {
+            args: Prisma.SalesHandoffActivityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>[]
+          }
+          create: {
+            args: Prisma.SalesHandoffActivityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>
+          }
+          createMany: {
+            args: Prisma.SalesHandoffActivityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.SalesHandoffActivityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>
+          }
+          update: {
+            args: Prisma.SalesHandoffActivityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesHandoffActivityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesHandoffActivityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesHandoffActivityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesHandoffActivityPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesHandoffActivityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesHandoffActivity>
+          }
+          groupBy: {
+            args: Prisma.SalesHandoffActivityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesHandoffActivityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesHandoffActivityCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesHandoffActivityCountAggregateOutputType> | number
+          }
+        }
+      }
+      TaskNotification: {
+        payload: Prisma.$TaskNotificationPayload<ExtArgs>
+        fields: Prisma.TaskNotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaskNotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaskNotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.TaskNotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaskNotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>
+          }
+          findMany: {
+            args: Prisma.TaskNotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>[]
+          }
+          create: {
+            args: Prisma.TaskNotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>
+          }
+          createMany: {
+            args: Prisma.TaskNotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.TaskNotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>
+          }
+          update: {
+            args: Prisma.TaskNotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaskNotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaskNotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TaskNotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskNotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.TaskNotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTaskNotification>
+          }
+          groupBy: {
+            args: Prisma.TaskNotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaskNotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaskNotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<TaskNotificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      ConversationControl: {
+        payload: Prisma.$ConversationControlPayload<ExtArgs>
+        fields: Prisma.ConversationControlFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConversationControlFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConversationControlFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>
+          }
+          findFirst: {
+            args: Prisma.ConversationControlFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConversationControlFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>
+          }
+          findMany: {
+            args: Prisma.ConversationControlFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>[]
+          }
+          create: {
+            args: Prisma.ConversationControlCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>
+          }
+          createMany: {
+            args: Prisma.ConversationControlCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ConversationControlDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>
+          }
+          update: {
+            args: Prisma.ConversationControlUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConversationControlDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConversationControlUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ConversationControlUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationControlPayload>
+          }
+          aggregate: {
+            args: Prisma.ConversationControlAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConversationControl>
+          }
+          groupBy: {
+            args: Prisma.ConversationControlGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConversationControlGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConversationControlCountArgs<ExtArgs>
+            result: $Utils.Optional<ConversationControlCountAggregateOutputType> | number
+          }
+        }
+      }
+      WhatsAppExecutionLog: {
+        payload: Prisma.$WhatsAppExecutionLogPayload<ExtArgs>
+        fields: Prisma.WhatsAppExecutionLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WhatsAppExecutionLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WhatsAppExecutionLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>
+          }
+          findFirst: {
+            args: Prisma.WhatsAppExecutionLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WhatsAppExecutionLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>
+          }
+          findMany: {
+            args: Prisma.WhatsAppExecutionLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>[]
+          }
+          create: {
+            args: Prisma.WhatsAppExecutionLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>
+          }
+          createMany: {
+            args: Prisma.WhatsAppExecutionLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.WhatsAppExecutionLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>
+          }
+          update: {
+            args: Prisma.WhatsAppExecutionLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.WhatsAppExecutionLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WhatsAppExecutionLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.WhatsAppExecutionLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppExecutionLogPayload>
+          }
+          aggregate: {
+            args: Prisma.WhatsAppExecutionLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWhatsAppExecutionLog>
+          }
+          groupBy: {
+            args: Prisma.WhatsAppExecutionLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppExecutionLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WhatsAppExecutionLogCountArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppExecutionLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      WhatsAppSecurityLog: {
+        payload: Prisma.$WhatsAppSecurityLogPayload<ExtArgs>
+        fields: Prisma.WhatsAppSecurityLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WhatsAppSecurityLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WhatsAppSecurityLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>
+          }
+          findFirst: {
+            args: Prisma.WhatsAppSecurityLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WhatsAppSecurityLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>
+          }
+          findMany: {
+            args: Prisma.WhatsAppSecurityLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>[]
+          }
+          create: {
+            args: Prisma.WhatsAppSecurityLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>
+          }
+          createMany: {
+            args: Prisma.WhatsAppSecurityLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.WhatsAppSecurityLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>
+          }
+          update: {
+            args: Prisma.WhatsAppSecurityLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.WhatsAppSecurityLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WhatsAppSecurityLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.WhatsAppSecurityLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppSecurityLogPayload>
+          }
+          aggregate: {
+            args: Prisma.WhatsAppSecurityLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWhatsAppSecurityLog>
+          }
+          groupBy: {
+            args: Prisma.WhatsAppSecurityLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppSecurityLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WhatsAppSecurityLogCountArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppSecurityLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1356,6 +2470,19 @@ export namespace Prisma {
     timeline?: TimelineOmit
     autosenderConfig?: AutosenderConfigOmit
     autosenderLog?: AutosenderLogOmit
+    leadLifecycleEvent?: LeadLifecycleEventOmit
+    dailyPipelineRun?: DailyPipelineRunOmit
+    dailyLeadSelection?: DailyLeadSelectionOmit
+    conversationDecision?: ConversationDecisionOmit
+    conversationResponse?: ConversationResponseOmit
+    responseValidation?: ResponseValidationOmit
+    scheduledAction?: ScheduledActionOmit
+    salesTask?: SalesTaskOmit
+    salesHandoffActivity?: SalesHandoffActivityOmit
+    taskNotification?: TaskNotificationOmit
+    conversationControl?: ConversationControlOmit
+    whatsAppExecutionLog?: WhatsAppExecutionLogOmit
+    whatsAppSecurityLog?: WhatsAppSecurityLogOmit
   }
 
   /* Types for Logging */
@@ -1439,12 +2566,20 @@ export namespace Prisma {
     reviews: number
     timelines: number
     autoLogs: number
+    lifecycleEvents: number
+    dailySelections: number
+    scheduledActions: number
+    salesTasks: number
   }
 
   export type BusinessCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | BusinessCountOutputTypeCountReviewsArgs
     timelines?: boolean | BusinessCountOutputTypeCountTimelinesArgs
     autoLogs?: boolean | BusinessCountOutputTypeCountAutoLogsArgs
+    lifecycleEvents?: boolean | BusinessCountOutputTypeCountLifecycleEventsArgs
+    dailySelections?: boolean | BusinessCountOutputTypeCountDailySelectionsArgs
+    scheduledActions?: boolean | BusinessCountOutputTypeCountScheduledActionsArgs
+    salesTasks?: boolean | BusinessCountOutputTypeCountSalesTasksArgs
   }
 
   // Custom InputTypes
@@ -1479,6 +2614,34 @@ export namespace Prisma {
     where?: AutosenderLogWhereInput
   }
 
+  /**
+   * BusinessCountOutputType without action
+   */
+  export type BusinessCountOutputTypeCountLifecycleEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadLifecycleEventWhereInput
+  }
+
+  /**
+   * BusinessCountOutputType without action
+   */
+  export type BusinessCountOutputTypeCountDailySelectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DailyLeadSelectionWhereInput
+  }
+
+  /**
+   * BusinessCountOutputType without action
+   */
+  export type BusinessCountOutputTypeCountScheduledActionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ScheduledActionWhereInput
+  }
+
+  /**
+   * BusinessCountOutputType without action
+   */
+  export type BusinessCountOutputTypeCountSalesTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesTaskWhereInput
+  }
+
 
   /**
    * Count Type UserCountOutputType
@@ -1490,6 +2653,7 @@ export namespace Prisma {
     reviews: number
     timelines: number
     autoLogs: number
+    salesTasks: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1498,6 +2662,7 @@ export namespace Prisma {
     reviews?: boolean | UserCountOutputTypeCountReviewsArgs
     timelines?: boolean | UserCountOutputTypeCountTimelinesArgs
     autoLogs?: boolean | UserCountOutputTypeCountAutoLogsArgs
+    salesTasks?: boolean | UserCountOutputTypeCountSalesTasksArgs
   }
 
   // Custom InputTypes
@@ -1544,6 +2709,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAutoLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AutosenderLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSalesTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesTaskWhereInput
   }
 
 
@@ -1647,6 +2819,7 @@ export namespace Prisma {
     demoUrl: string | null
     messageSent: boolean | null
     lastMessageAt: Date | null
+    lifecycleStatus: string | null
   }
 
   export type BusinessMaxAggregateOutputType = {
@@ -1703,6 +2876,7 @@ export namespace Prisma {
     demoUrl: string | null
     messageSent: boolean | null
     lastMessageAt: Date | null
+    lifecycleStatus: string | null
   }
 
   export type BusinessCountAggregateOutputType = {
@@ -1760,6 +2934,7 @@ export namespace Prisma {
     demoUrl: number
     messageSent: number
     lastMessageAt: number
+    lifecycleStatus: number
     _all: number
   }
 
@@ -1848,6 +3023,7 @@ export namespace Prisma {
     demoUrl?: true
     messageSent?: true
     lastMessageAt?: true
+    lifecycleStatus?: true
   }
 
   export type BusinessMaxAggregateInputType = {
@@ -1904,6 +3080,7 @@ export namespace Prisma {
     demoUrl?: true
     messageSent?: true
     lastMessageAt?: true
+    lifecycleStatus?: true
   }
 
   export type BusinessCountAggregateInputType = {
@@ -1961,6 +3138,7 @@ export namespace Prisma {
     demoUrl?: true
     messageSent?: true
     lastMessageAt?: true
+    lifecycleStatus?: true
     _all?: true
   }
 
@@ -2105,6 +3283,7 @@ export namespace Prisma {
     demoUrl: string | null
     messageSent: boolean
     lastMessageAt: Date | null
+    lifecycleStatus: string | null
     _count: BusinessCountAggregateOutputType | null
     _avg: BusinessAvgAggregateOutputType | null
     _sum: BusinessSumAggregateOutputType | null
@@ -2181,10 +3360,15 @@ export namespace Prisma {
     demoUrl?: boolean
     messageSent?: boolean
     lastMessageAt?: boolean
+    lifecycleStatus?: boolean
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     autoLogs?: boolean | Business$autoLogsArgs<ExtArgs>
+    lifecycleEvents?: boolean | Business$lifecycleEventsArgs<ExtArgs>
+    dailySelections?: boolean | Business$dailySelectionsArgs<ExtArgs>
+    scheduledActions?: boolean | Business$scheduledActionsArgs<ExtArgs>
+    salesTasks?: boolean | Business$salesTasksArgs<ExtArgs>
     _count?: boolean | BusinessCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["business"]>
 
@@ -2245,14 +3429,19 @@ export namespace Prisma {
     demoUrl?: boolean
     messageSent?: boolean
     lastMessageAt?: boolean
+    lifecycleStatus?: boolean
   }
 
-  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "pipelineStage" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt", ExtArgs["result"]["business"]>
+  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "pipelineStage" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt" | "lifecycleStatus", ExtArgs["result"]["business"]>
   export type BusinessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     autoLogs?: boolean | Business$autoLogsArgs<ExtArgs>
+    lifecycleEvents?: boolean | Business$lifecycleEventsArgs<ExtArgs>
+    dailySelections?: boolean | Business$dailySelectionsArgs<ExtArgs>
+    scheduledActions?: boolean | Business$scheduledActionsArgs<ExtArgs>
+    salesTasks?: boolean | Business$salesTasksArgs<ExtArgs>
     _count?: boolean | BusinessCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -2263,6 +3452,10 @@ export namespace Prisma {
       timelines: Prisma.$TimelinePayload<ExtArgs>[]
       user: Prisma.$UserPayload<ExtArgs>
       autoLogs: Prisma.$AutosenderLogPayload<ExtArgs>[]
+      lifecycleEvents: Prisma.$LeadLifecycleEventPayload<ExtArgs>[]
+      dailySelections: Prisma.$DailyLeadSelectionPayload<ExtArgs>[]
+      scheduledActions: Prisma.$ScheduledActionPayload<ExtArgs>[]
+      salesTasks: Prisma.$SalesTaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -2319,6 +3512,7 @@ export namespace Prisma {
       demoUrl: string | null
       messageSent: boolean
       lastMessageAt: Date | null
+      lifecycleStatus: string | null
     }, ExtArgs["result"]["business"]>
     composites: {}
   }
@@ -2663,6 +3857,10 @@ export namespace Prisma {
     timelines<T extends Business$timelinesArgs<ExtArgs> = {}>(args?: Subset<T, Business$timelinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimelinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     autoLogs<T extends Business$autoLogsArgs<ExtArgs> = {}>(args?: Subset<T, Business$autoLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    lifecycleEvents<T extends Business$lifecycleEventsArgs<ExtArgs> = {}>(args?: Subset<T, Business$lifecycleEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    dailySelections<T extends Business$dailySelectionsArgs<ExtArgs> = {}>(args?: Subset<T, Business$dailySelectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    scheduledActions<T extends Business$scheduledActionsArgs<ExtArgs> = {}>(args?: Subset<T, Business$scheduledActionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    salesTasks<T extends Business$salesTasksArgs<ExtArgs> = {}>(args?: Subset<T, Business$salesTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2746,6 +3944,7 @@ export namespace Prisma {
     readonly demoUrl: FieldRef<"Business", 'String'>
     readonly messageSent: FieldRef<"Business", 'Boolean'>
     readonly lastMessageAt: FieldRef<"Business", 'DateTime'>
+    readonly lifecycleStatus: FieldRef<"Business", 'String'>
   }
     
 
@@ -3163,6 +4362,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AutosenderLogScalarFieldEnum | AutosenderLogScalarFieldEnum[]
+  }
+
+  /**
+   * Business.lifecycleEvents
+   */
+  export type Business$lifecycleEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    where?: LeadLifecycleEventWhereInput
+    orderBy?: LeadLifecycleEventOrderByWithRelationInput | LeadLifecycleEventOrderByWithRelationInput[]
+    cursor?: LeadLifecycleEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeadLifecycleEventScalarFieldEnum | LeadLifecycleEventScalarFieldEnum[]
+  }
+
+  /**
+   * Business.dailySelections
+   */
+  export type Business$dailySelectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    where?: DailyLeadSelectionWhereInput
+    orderBy?: DailyLeadSelectionOrderByWithRelationInput | DailyLeadSelectionOrderByWithRelationInput[]
+    cursor?: DailyLeadSelectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DailyLeadSelectionScalarFieldEnum | DailyLeadSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * Business.scheduledActions
+   */
+  export type Business$scheduledActionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    where?: ScheduledActionWhereInput
+    orderBy?: ScheduledActionOrderByWithRelationInput | ScheduledActionOrderByWithRelationInput[]
+    cursor?: ScheduledActionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ScheduledActionScalarFieldEnum | ScheduledActionScalarFieldEnum[]
+  }
+
+  /**
+   * Business.salesTasks
+   */
+  export type Business$salesTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    where?: SalesTaskWhereInput
+    orderBy?: SalesTaskOrderByWithRelationInput | SalesTaskOrderByWithRelationInput[]
+    cursor?: SalesTaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesTaskScalarFieldEnum | SalesTaskScalarFieldEnum[]
   }
 
   /**
@@ -5499,6 +6794,7 @@ export namespace Prisma {
     timelines?: boolean | User$timelinesArgs<ExtArgs>
     autoLogs?: boolean | User$autoLogsArgs<ExtArgs>
     autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
+    salesTasks?: boolean | User$salesTasksArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5520,6 +6816,7 @@ export namespace Prisma {
     timelines?: boolean | User$timelinesArgs<ExtArgs>
     autoLogs?: boolean | User$autoLogsArgs<ExtArgs>
     autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
+    salesTasks?: boolean | User$salesTasksArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -5532,6 +6829,7 @@ export namespace Prisma {
       timelines: Prisma.$TimelinePayload<ExtArgs>[]
       autoLogs: Prisma.$AutosenderLogPayload<ExtArgs>[]
       autosenderConfig: Prisma.$AutosenderConfigPayload<ExtArgs> | null
+      salesTasks: Prisma.$SalesTaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -5885,6 +7183,7 @@ export namespace Prisma {
     timelines<T extends User$timelinesArgs<ExtArgs> = {}>(args?: Subset<T, User$timelinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimelinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     autoLogs<T extends User$autoLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$autoLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     autosenderConfig<T extends User$autosenderConfigArgs<ExtArgs> = {}>(args?: Subset<T, User$autosenderConfigArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    salesTasks<T extends User$salesTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$salesTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6403,6 +7702,30 @@ export namespace Prisma {
      */
     include?: AutosenderConfigInclude<ExtArgs> | null
     where?: AutosenderConfigWhereInput
+  }
+
+  /**
+   * User.salesTasks
+   */
+  export type User$salesTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    where?: SalesTaskWhereInput
+    orderBy?: SalesTaskOrderByWithRelationInput | SalesTaskOrderByWithRelationInput[]
+    cursor?: SalesTaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesTaskScalarFieldEnum | SalesTaskScalarFieldEnum[]
   }
 
   /**
@@ -7455,6 +8778,7 @@ export namespace Prisma {
     minRating: number | null
     maxRating: number | null
     minReviews: number | null
+    dailyOutreachTarget: number | null
   }
 
   export type AutosenderConfigSumAggregateOutputType = {
@@ -7463,6 +8787,7 @@ export namespace Prisma {
     minRating: number | null
     maxRating: number | null
     minReviews: number | null
+    dailyOutreachTarget: number | null
   }
 
   export type AutosenderConfigMinAggregateOutputType = {
@@ -7480,6 +8805,7 @@ export namespace Prisma {
     onlyHotLeads: boolean | null
     demoUrl: string | null
     isActive: boolean | null
+    dailyOutreachTarget: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7499,6 +8825,7 @@ export namespace Prisma {
     onlyHotLeads: boolean | null
     demoUrl: string | null
     isActive: boolean | null
+    dailyOutreachTarget: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7518,6 +8845,7 @@ export namespace Prisma {
     onlyHotLeads: number
     demoUrl: number
     isActive: number
+    dailyOutreachTarget: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7530,6 +8858,7 @@ export namespace Prisma {
     minRating?: true
     maxRating?: true
     minReviews?: true
+    dailyOutreachTarget?: true
   }
 
   export type AutosenderConfigSumAggregateInputType = {
@@ -7538,6 +8867,7 @@ export namespace Prisma {
     minRating?: true
     maxRating?: true
     minReviews?: true
+    dailyOutreachTarget?: true
   }
 
   export type AutosenderConfigMinAggregateInputType = {
@@ -7555,6 +8885,7 @@ export namespace Prisma {
     onlyHotLeads?: true
     demoUrl?: true
     isActive?: true
+    dailyOutreachTarget?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7574,6 +8905,7 @@ export namespace Prisma {
     onlyHotLeads?: true
     demoUrl?: true
     isActive?: true
+    dailyOutreachTarget?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7593,6 +8925,7 @@ export namespace Prisma {
     onlyHotLeads?: true
     demoUrl?: true
     isActive?: true
+    dailyOutreachTarget?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7699,6 +9032,7 @@ export namespace Prisma {
     onlyHotLeads: boolean
     demoUrl: string | null
     isActive: boolean
+    dailyOutreachTarget: number | null
     createdAt: Date
     updatedAt: Date
     _count: AutosenderConfigCountAggregateOutputType | null
@@ -7737,6 +9071,7 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: boolean
     isActive?: boolean
+    dailyOutreachTarget?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -7759,11 +9094,12 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: boolean
     isActive?: boolean
+    dailyOutreachTarget?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "location" | "minRating" | "maxRating" | "minReviews" | "onlyWithWebsite" | "onlyHotLeads" | "demoUrl" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
+  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "location" | "minRating" | "maxRating" | "minReviews" | "onlyWithWebsite" | "onlyHotLeads" | "demoUrl" | "isActive" | "dailyOutreachTarget" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
   export type AutosenderConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -7788,6 +9124,7 @@ export namespace Prisma {
       onlyHotLeads: boolean
       demoUrl: string | null
       isActive: boolean
+      dailyOutreachTarget: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["autosenderConfig"]>
@@ -8174,6 +9511,7 @@ export namespace Prisma {
     readonly onlyHotLeads: FieldRef<"AutosenderConfig", 'Boolean'>
     readonly demoUrl: FieldRef<"AutosenderConfig", 'String'>
     readonly isActive: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly dailyOutreachTarget: FieldRef<"AutosenderConfig", 'Int'>
     readonly createdAt: FieldRef<"AutosenderConfig", 'DateTime'>
     readonly updatedAt: FieldRef<"AutosenderConfig", 'DateTime'>
   }
@@ -9556,6 +10894,14083 @@ export namespace Prisma {
 
 
   /**
+   * Model LeadLifecycleEvent
+   */
+
+  export type AggregateLeadLifecycleEvent = {
+    _count: LeadLifecycleEventCountAggregateOutputType | null
+    _avg: LeadLifecycleEventAvgAggregateOutputType | null
+    _sum: LeadLifecycleEventSumAggregateOutputType | null
+    _min: LeadLifecycleEventMinAggregateOutputType | null
+    _max: LeadLifecycleEventMaxAggregateOutputType | null
+  }
+
+  export type LeadLifecycleEventAvgAggregateOutputType = {
+    id: number | null
+    leadId: number | null
+  }
+
+  export type LeadLifecycleEventSumAggregateOutputType = {
+    id: number | null
+    leadId: number | null
+  }
+
+  export type LeadLifecycleEventMinAggregateOutputType = {
+    id: number | null
+    eventId: string | null
+    leadId: number | null
+    tenantId: string | null
+    campaignId: string | null
+    messageId: string | null
+    correlationId: string | null
+    previousStatus: string | null
+    newStatus: string | null
+    source: string | null
+    reason: string | null
+    timestamp: Date | null
+    processedAt: Date | null
+  }
+
+  export type LeadLifecycleEventMaxAggregateOutputType = {
+    id: number | null
+    eventId: string | null
+    leadId: number | null
+    tenantId: string | null
+    campaignId: string | null
+    messageId: string | null
+    correlationId: string | null
+    previousStatus: string | null
+    newStatus: string | null
+    source: string | null
+    reason: string | null
+    timestamp: Date | null
+    processedAt: Date | null
+  }
+
+  export type LeadLifecycleEventCountAggregateOutputType = {
+    id: number
+    eventId: number
+    leadId: number
+    tenantId: number
+    campaignId: number
+    messageId: number
+    correlationId: number
+    previousStatus: number
+    newStatus: number
+    source: number
+    reason: number
+    metadata: number
+    timestamp: number
+    processedAt: number
+    _all: number
+  }
+
+
+  export type LeadLifecycleEventAvgAggregateInputType = {
+    id?: true
+    leadId?: true
+  }
+
+  export type LeadLifecycleEventSumAggregateInputType = {
+    id?: true
+    leadId?: true
+  }
+
+  export type LeadLifecycleEventMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    leadId?: true
+    tenantId?: true
+    campaignId?: true
+    messageId?: true
+    correlationId?: true
+    previousStatus?: true
+    newStatus?: true
+    source?: true
+    reason?: true
+    timestamp?: true
+    processedAt?: true
+  }
+
+  export type LeadLifecycleEventMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    leadId?: true
+    tenantId?: true
+    campaignId?: true
+    messageId?: true
+    correlationId?: true
+    previousStatus?: true
+    newStatus?: true
+    source?: true
+    reason?: true
+    timestamp?: true
+    processedAt?: true
+  }
+
+  export type LeadLifecycleEventCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    leadId?: true
+    tenantId?: true
+    campaignId?: true
+    messageId?: true
+    correlationId?: true
+    previousStatus?: true
+    newStatus?: true
+    source?: true
+    reason?: true
+    metadata?: true
+    timestamp?: true
+    processedAt?: true
+    _all?: true
+  }
+
+  export type LeadLifecycleEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadLifecycleEvent to aggregate.
+     */
+    where?: LeadLifecycleEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadLifecycleEvents to fetch.
+     */
+    orderBy?: LeadLifecycleEventOrderByWithRelationInput | LeadLifecycleEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeadLifecycleEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadLifecycleEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadLifecycleEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeadLifecycleEvents
+    **/
+    _count?: true | LeadLifecycleEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeadLifecycleEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeadLifecycleEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadLifecycleEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadLifecycleEventMaxAggregateInputType
+  }
+
+  export type GetLeadLifecycleEventAggregateType<T extends LeadLifecycleEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadLifecycleEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadLifecycleEvent[P]>
+      : GetScalarType<T[P], AggregateLeadLifecycleEvent[P]>
+  }
+
+
+
+
+  export type LeadLifecycleEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadLifecycleEventWhereInput
+    orderBy?: LeadLifecycleEventOrderByWithAggregationInput | LeadLifecycleEventOrderByWithAggregationInput[]
+    by: LeadLifecycleEventScalarFieldEnum[] | LeadLifecycleEventScalarFieldEnum
+    having?: LeadLifecycleEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadLifecycleEventCountAggregateInputType | true
+    _avg?: LeadLifecycleEventAvgAggregateInputType
+    _sum?: LeadLifecycleEventSumAggregateInputType
+    _min?: LeadLifecycleEventMinAggregateInputType
+    _max?: LeadLifecycleEventMaxAggregateInputType
+  }
+
+  export type LeadLifecycleEventGroupByOutputType = {
+    id: number
+    eventId: string
+    leadId: number
+    tenantId: string | null
+    campaignId: string | null
+    messageId: string | null
+    correlationId: string | null
+    previousStatus: string | null
+    newStatus: string
+    source: string
+    reason: string | null
+    metadata: JsonValue | null
+    timestamp: Date
+    processedAt: Date
+    _count: LeadLifecycleEventCountAggregateOutputType | null
+    _avg: LeadLifecycleEventAvgAggregateOutputType | null
+    _sum: LeadLifecycleEventSumAggregateOutputType | null
+    _min: LeadLifecycleEventMinAggregateOutputType | null
+    _max: LeadLifecycleEventMaxAggregateOutputType | null
+  }
+
+  type GetLeadLifecycleEventGroupByPayload<T extends LeadLifecycleEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadLifecycleEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadLifecycleEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadLifecycleEventGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadLifecycleEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadLifecycleEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    leadId?: boolean
+    tenantId?: boolean
+    campaignId?: boolean
+    messageId?: boolean
+    correlationId?: boolean
+    previousStatus?: boolean
+    newStatus?: boolean
+    source?: boolean
+    reason?: boolean
+    metadata?: boolean
+    timestamp?: boolean
+    processedAt?: boolean
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leadLifecycleEvent"]>
+
+
+
+  export type LeadLifecycleEventSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    leadId?: boolean
+    tenantId?: boolean
+    campaignId?: boolean
+    messageId?: boolean
+    correlationId?: boolean
+    previousStatus?: boolean
+    newStatus?: boolean
+    source?: boolean
+    reason?: boolean
+    metadata?: boolean
+    timestamp?: boolean
+    processedAt?: boolean
+  }
+
+  export type LeadLifecycleEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "leadId" | "tenantId" | "campaignId" | "messageId" | "correlationId" | "previousStatus" | "newStatus" | "source" | "reason" | "metadata" | "timestamp" | "processedAt", ExtArgs["result"]["leadLifecycleEvent"]>
+  export type LeadLifecycleEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+  }
+
+  export type $LeadLifecycleEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadLifecycleEvent"
+    objects: {
+      business: Prisma.$BusinessPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      eventId: string
+      leadId: number
+      tenantId: string | null
+      campaignId: string | null
+      messageId: string | null
+      correlationId: string | null
+      previousStatus: string | null
+      newStatus: string
+      source: string
+      reason: string | null
+      metadata: Prisma.JsonValue | null
+      timestamp: Date
+      processedAt: Date
+    }, ExtArgs["result"]["leadLifecycleEvent"]>
+    composites: {}
+  }
+
+  type LeadLifecycleEventGetPayload<S extends boolean | null | undefined | LeadLifecycleEventDefaultArgs> = $Result.GetResult<Prisma.$LeadLifecycleEventPayload, S>
+
+  type LeadLifecycleEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadLifecycleEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadLifecycleEventCountAggregateInputType | true
+    }
+
+  export interface LeadLifecycleEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadLifecycleEvent'], meta: { name: 'LeadLifecycleEvent' } }
+    /**
+     * Find zero or one LeadLifecycleEvent that matches the filter.
+     * @param {LeadLifecycleEventFindUniqueArgs} args - Arguments to find a LeadLifecycleEvent
+     * @example
+     * // Get one LeadLifecycleEvent
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadLifecycleEventFindUniqueArgs>(args: SelectSubset<T, LeadLifecycleEventFindUniqueArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadLifecycleEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadLifecycleEventFindUniqueOrThrowArgs} args - Arguments to find a LeadLifecycleEvent
+     * @example
+     * // Get one LeadLifecycleEvent
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadLifecycleEventFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadLifecycleEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadLifecycleEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventFindFirstArgs} args - Arguments to find a LeadLifecycleEvent
+     * @example
+     * // Get one LeadLifecycleEvent
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadLifecycleEventFindFirstArgs>(args?: SelectSubset<T, LeadLifecycleEventFindFirstArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadLifecycleEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventFindFirstOrThrowArgs} args - Arguments to find a LeadLifecycleEvent
+     * @example
+     * // Get one LeadLifecycleEvent
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadLifecycleEventFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadLifecycleEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadLifecycleEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadLifecycleEvents
+     * const leadLifecycleEvents = await prisma.leadLifecycleEvent.findMany()
+     * 
+     * // Get first 10 LeadLifecycleEvents
+     * const leadLifecycleEvents = await prisma.leadLifecycleEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leadLifecycleEventWithIdOnly = await prisma.leadLifecycleEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeadLifecycleEventFindManyArgs>(args?: SelectSubset<T, LeadLifecycleEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadLifecycleEvent.
+     * @param {LeadLifecycleEventCreateArgs} args - Arguments to create a LeadLifecycleEvent.
+     * @example
+     * // Create one LeadLifecycleEvent
+     * const LeadLifecycleEvent = await prisma.leadLifecycleEvent.create({
+     *   data: {
+     *     // ... data to create a LeadLifecycleEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeadLifecycleEventCreateArgs>(args: SelectSubset<T, LeadLifecycleEventCreateArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadLifecycleEvents.
+     * @param {LeadLifecycleEventCreateManyArgs} args - Arguments to create many LeadLifecycleEvents.
+     * @example
+     * // Create many LeadLifecycleEvents
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeadLifecycleEventCreateManyArgs>(args?: SelectSubset<T, LeadLifecycleEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a LeadLifecycleEvent.
+     * @param {LeadLifecycleEventDeleteArgs} args - Arguments to delete one LeadLifecycleEvent.
+     * @example
+     * // Delete one LeadLifecycleEvent
+     * const LeadLifecycleEvent = await prisma.leadLifecycleEvent.delete({
+     *   where: {
+     *     // ... filter to delete one LeadLifecycleEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeadLifecycleEventDeleteArgs>(args: SelectSubset<T, LeadLifecycleEventDeleteArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadLifecycleEvent.
+     * @param {LeadLifecycleEventUpdateArgs} args - Arguments to update one LeadLifecycleEvent.
+     * @example
+     * // Update one LeadLifecycleEvent
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeadLifecycleEventUpdateArgs>(args: SelectSubset<T, LeadLifecycleEventUpdateArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadLifecycleEvents.
+     * @param {LeadLifecycleEventDeleteManyArgs} args - Arguments to filter LeadLifecycleEvents to delete.
+     * @example
+     * // Delete a few LeadLifecycleEvents
+     * const { count } = await prisma.leadLifecycleEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeadLifecycleEventDeleteManyArgs>(args?: SelectSubset<T, LeadLifecycleEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadLifecycleEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadLifecycleEvents
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeadLifecycleEventUpdateManyArgs>(args: SelectSubset<T, LeadLifecycleEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LeadLifecycleEvent.
+     * @param {LeadLifecycleEventUpsertArgs} args - Arguments to update or create a LeadLifecycleEvent.
+     * @example
+     * // Update or create a LeadLifecycleEvent
+     * const leadLifecycleEvent = await prisma.leadLifecycleEvent.upsert({
+     *   create: {
+     *     // ... data to create a LeadLifecycleEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadLifecycleEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadLifecycleEventUpsertArgs>(args: SelectSubset<T, LeadLifecycleEventUpsertArgs<ExtArgs>>): Prisma__LeadLifecycleEventClient<$Result.GetResult<Prisma.$LeadLifecycleEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadLifecycleEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventCountArgs} args - Arguments to filter LeadLifecycleEvents to count.
+     * @example
+     * // Count the number of LeadLifecycleEvents
+     * const count = await prisma.leadLifecycleEvent.count({
+     *   where: {
+     *     // ... the filter for the LeadLifecycleEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadLifecycleEventCountArgs>(
+      args?: Subset<T, LeadLifecycleEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadLifecycleEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadLifecycleEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadLifecycleEventAggregateArgs>(args: Subset<T, LeadLifecycleEventAggregateArgs>): Prisma.PrismaPromise<GetLeadLifecycleEventAggregateType<T>>
+
+    /**
+     * Group by LeadLifecycleEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadLifecycleEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeadLifecycleEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadLifecycleEventGroupByArgs['orderBy'] }
+        : { orderBy?: LeadLifecycleEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadLifecycleEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadLifecycleEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadLifecycleEvent model
+   */
+  readonly fields: LeadLifecycleEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadLifecycleEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadLifecycleEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    business<T extends BusinessDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BusinessDefaultArgs<ExtArgs>>): Prisma__BusinessClient<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadLifecycleEvent model
+   */
+  interface LeadLifecycleEventFieldRefs {
+    readonly id: FieldRef<"LeadLifecycleEvent", 'Int'>
+    readonly eventId: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly leadId: FieldRef<"LeadLifecycleEvent", 'Int'>
+    readonly tenantId: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly campaignId: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly messageId: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly correlationId: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly previousStatus: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly newStatus: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly source: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly reason: FieldRef<"LeadLifecycleEvent", 'String'>
+    readonly metadata: FieldRef<"LeadLifecycleEvent", 'Json'>
+    readonly timestamp: FieldRef<"LeadLifecycleEvent", 'DateTime'>
+    readonly processedAt: FieldRef<"LeadLifecycleEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeadLifecycleEvent findUnique
+   */
+  export type LeadLifecycleEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * Filter, which LeadLifecycleEvent to fetch.
+     */
+    where: LeadLifecycleEventWhereUniqueInput
+  }
+
+  /**
+   * LeadLifecycleEvent findUniqueOrThrow
+   */
+  export type LeadLifecycleEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * Filter, which LeadLifecycleEvent to fetch.
+     */
+    where: LeadLifecycleEventWhereUniqueInput
+  }
+
+  /**
+   * LeadLifecycleEvent findFirst
+   */
+  export type LeadLifecycleEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * Filter, which LeadLifecycleEvent to fetch.
+     */
+    where?: LeadLifecycleEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadLifecycleEvents to fetch.
+     */
+    orderBy?: LeadLifecycleEventOrderByWithRelationInput | LeadLifecycleEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadLifecycleEvents.
+     */
+    cursor?: LeadLifecycleEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadLifecycleEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadLifecycleEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadLifecycleEvents.
+     */
+    distinct?: LeadLifecycleEventScalarFieldEnum | LeadLifecycleEventScalarFieldEnum[]
+  }
+
+  /**
+   * LeadLifecycleEvent findFirstOrThrow
+   */
+  export type LeadLifecycleEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * Filter, which LeadLifecycleEvent to fetch.
+     */
+    where?: LeadLifecycleEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadLifecycleEvents to fetch.
+     */
+    orderBy?: LeadLifecycleEventOrderByWithRelationInput | LeadLifecycleEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadLifecycleEvents.
+     */
+    cursor?: LeadLifecycleEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadLifecycleEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadLifecycleEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadLifecycleEvents.
+     */
+    distinct?: LeadLifecycleEventScalarFieldEnum | LeadLifecycleEventScalarFieldEnum[]
+  }
+
+  /**
+   * LeadLifecycleEvent findMany
+   */
+  export type LeadLifecycleEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * Filter, which LeadLifecycleEvents to fetch.
+     */
+    where?: LeadLifecycleEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadLifecycleEvents to fetch.
+     */
+    orderBy?: LeadLifecycleEventOrderByWithRelationInput | LeadLifecycleEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeadLifecycleEvents.
+     */
+    cursor?: LeadLifecycleEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadLifecycleEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadLifecycleEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadLifecycleEvents.
+     */
+    distinct?: LeadLifecycleEventScalarFieldEnum | LeadLifecycleEventScalarFieldEnum[]
+  }
+
+  /**
+   * LeadLifecycleEvent create
+   */
+  export type LeadLifecycleEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeadLifecycleEvent.
+     */
+    data: XOR<LeadLifecycleEventCreateInput, LeadLifecycleEventUncheckedCreateInput>
+  }
+
+  /**
+   * LeadLifecycleEvent createMany
+   */
+  export type LeadLifecycleEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadLifecycleEvents.
+     */
+    data: LeadLifecycleEventCreateManyInput | LeadLifecycleEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadLifecycleEvent update
+   */
+  export type LeadLifecycleEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeadLifecycleEvent.
+     */
+    data: XOR<LeadLifecycleEventUpdateInput, LeadLifecycleEventUncheckedUpdateInput>
+    /**
+     * Choose, which LeadLifecycleEvent to update.
+     */
+    where: LeadLifecycleEventWhereUniqueInput
+  }
+
+  /**
+   * LeadLifecycleEvent updateMany
+   */
+  export type LeadLifecycleEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadLifecycleEvents.
+     */
+    data: XOR<LeadLifecycleEventUpdateManyMutationInput, LeadLifecycleEventUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadLifecycleEvents to update
+     */
+    where?: LeadLifecycleEventWhereInput
+    /**
+     * Limit how many LeadLifecycleEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadLifecycleEvent upsert
+   */
+  export type LeadLifecycleEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeadLifecycleEvent to update in case it exists.
+     */
+    where: LeadLifecycleEventWhereUniqueInput
+    /**
+     * In case the LeadLifecycleEvent found by the `where` argument doesn't exist, create a new LeadLifecycleEvent with this data.
+     */
+    create: XOR<LeadLifecycleEventCreateInput, LeadLifecycleEventUncheckedCreateInput>
+    /**
+     * In case the LeadLifecycleEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadLifecycleEventUpdateInput, LeadLifecycleEventUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadLifecycleEvent delete
+   */
+  export type LeadLifecycleEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+    /**
+     * Filter which LeadLifecycleEvent to delete.
+     */
+    where: LeadLifecycleEventWhereUniqueInput
+  }
+
+  /**
+   * LeadLifecycleEvent deleteMany
+   */
+  export type LeadLifecycleEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadLifecycleEvents to delete
+     */
+    where?: LeadLifecycleEventWhereInput
+    /**
+     * Limit how many LeadLifecycleEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadLifecycleEvent without action
+   */
+  export type LeadLifecycleEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadLifecycleEvent
+     */
+    select?: LeadLifecycleEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadLifecycleEvent
+     */
+    omit?: LeadLifecycleEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeadLifecycleEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DailyPipelineRun
+   */
+
+  export type AggregateDailyPipelineRun = {
+    _count: DailyPipelineRunCountAggregateOutputType | null
+    _avg: DailyPipelineRunAvgAggregateOutputType | null
+    _sum: DailyPipelineRunSumAggregateOutputType | null
+    _min: DailyPipelineRunMinAggregateOutputType | null
+    _max: DailyPipelineRunMaxAggregateOutputType | null
+  }
+
+  export type DailyPipelineRunAvgAggregateOutputType = {
+    userId: number | null
+    target: number | null
+    discovered: number | null
+    scraped: number | null
+    analyzed: number | null
+    qualified: number | null
+    selected: number | null
+    generated: number | null
+    queued: number | null
+    sent: number | null
+    delivered: number | null
+    read: number | null
+    replied: number | null
+    opportunities: number | null
+    customers: number | null
+    revenue: number | null
+    failed: number | null
+    blocked: number | null
+    skipped: number | null
+  }
+
+  export type DailyPipelineRunSumAggregateOutputType = {
+    userId: number | null
+    target: number | null
+    discovered: number | null
+    scraped: number | null
+    analyzed: number | null
+    qualified: number | null
+    selected: number | null
+    generated: number | null
+    queued: number | null
+    sent: number | null
+    delivered: number | null
+    read: number | null
+    replied: number | null
+    opportunities: number | null
+    customers: number | null
+    revenue: number | null
+    failed: number | null
+    blocked: number | null
+    skipped: number | null
+  }
+
+  export type DailyPipelineRunMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userId: number | null
+    date: string | null
+    status: $Enums.PipelineRunStatus | null
+    currentStage: string | null
+    target: number | null
+    discovered: number | null
+    scraped: number | null
+    analyzed: number | null
+    qualified: number | null
+    selected: number | null
+    generated: number | null
+    queued: number | null
+    sent: number | null
+    delivered: number | null
+    read: number | null
+    replied: number | null
+    opportunities: number | null
+    customers: number | null
+    revenue: number | null
+    failed: number | null
+    blocked: number | null
+    skipped: number | null
+    campaignId: string | null
+    startedAt: Date | null
+    completedAt: Date | null
+    lastHeartbeatAt: Date | null
+    error: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DailyPipelineRunMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userId: number | null
+    date: string | null
+    status: $Enums.PipelineRunStatus | null
+    currentStage: string | null
+    target: number | null
+    discovered: number | null
+    scraped: number | null
+    analyzed: number | null
+    qualified: number | null
+    selected: number | null
+    generated: number | null
+    queued: number | null
+    sent: number | null
+    delivered: number | null
+    read: number | null
+    replied: number | null
+    opportunities: number | null
+    customers: number | null
+    revenue: number | null
+    failed: number | null
+    blocked: number | null
+    skipped: number | null
+    campaignId: string | null
+    startedAt: Date | null
+    completedAt: Date | null
+    lastHeartbeatAt: Date | null
+    error: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DailyPipelineRunCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    userId: number
+    date: number
+    status: number
+    currentStage: number
+    checkpoints: number
+    target: number
+    discovered: number
+    scraped: number
+    analyzed: number
+    qualified: number
+    selected: number
+    generated: number
+    queued: number
+    sent: number
+    delivered: number
+    read: number
+    replied: number
+    opportunities: number
+    customers: number
+    revenue: number
+    failed: number
+    blocked: number
+    skipped: number
+    campaignId: number
+    startedAt: number
+    completedAt: number
+    lastHeartbeatAt: number
+    error: number
+    metadata: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DailyPipelineRunAvgAggregateInputType = {
+    userId?: true
+    target?: true
+    discovered?: true
+    scraped?: true
+    analyzed?: true
+    qualified?: true
+    selected?: true
+    generated?: true
+    queued?: true
+    sent?: true
+    delivered?: true
+    read?: true
+    replied?: true
+    opportunities?: true
+    customers?: true
+    revenue?: true
+    failed?: true
+    blocked?: true
+    skipped?: true
+  }
+
+  export type DailyPipelineRunSumAggregateInputType = {
+    userId?: true
+    target?: true
+    discovered?: true
+    scraped?: true
+    analyzed?: true
+    qualified?: true
+    selected?: true
+    generated?: true
+    queued?: true
+    sent?: true
+    delivered?: true
+    read?: true
+    replied?: true
+    opportunities?: true
+    customers?: true
+    revenue?: true
+    failed?: true
+    blocked?: true
+    skipped?: true
+  }
+
+  export type DailyPipelineRunMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    date?: true
+    status?: true
+    currentStage?: true
+    target?: true
+    discovered?: true
+    scraped?: true
+    analyzed?: true
+    qualified?: true
+    selected?: true
+    generated?: true
+    queued?: true
+    sent?: true
+    delivered?: true
+    read?: true
+    replied?: true
+    opportunities?: true
+    customers?: true
+    revenue?: true
+    failed?: true
+    blocked?: true
+    skipped?: true
+    campaignId?: true
+    startedAt?: true
+    completedAt?: true
+    lastHeartbeatAt?: true
+    error?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DailyPipelineRunMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    date?: true
+    status?: true
+    currentStage?: true
+    target?: true
+    discovered?: true
+    scraped?: true
+    analyzed?: true
+    qualified?: true
+    selected?: true
+    generated?: true
+    queued?: true
+    sent?: true
+    delivered?: true
+    read?: true
+    replied?: true
+    opportunities?: true
+    customers?: true
+    revenue?: true
+    failed?: true
+    blocked?: true
+    skipped?: true
+    campaignId?: true
+    startedAt?: true
+    completedAt?: true
+    lastHeartbeatAt?: true
+    error?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DailyPipelineRunCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    date?: true
+    status?: true
+    currentStage?: true
+    checkpoints?: true
+    target?: true
+    discovered?: true
+    scraped?: true
+    analyzed?: true
+    qualified?: true
+    selected?: true
+    generated?: true
+    queued?: true
+    sent?: true
+    delivered?: true
+    read?: true
+    replied?: true
+    opportunities?: true
+    customers?: true
+    revenue?: true
+    failed?: true
+    blocked?: true
+    skipped?: true
+    campaignId?: true
+    startedAt?: true
+    completedAt?: true
+    lastHeartbeatAt?: true
+    error?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DailyPipelineRunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DailyPipelineRun to aggregate.
+     */
+    where?: DailyPipelineRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyPipelineRuns to fetch.
+     */
+    orderBy?: DailyPipelineRunOrderByWithRelationInput | DailyPipelineRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DailyPipelineRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyPipelineRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyPipelineRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DailyPipelineRuns
+    **/
+    _count?: true | DailyPipelineRunCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DailyPipelineRunAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DailyPipelineRunSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DailyPipelineRunMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DailyPipelineRunMaxAggregateInputType
+  }
+
+  export type GetDailyPipelineRunAggregateType<T extends DailyPipelineRunAggregateArgs> = {
+        [P in keyof T & keyof AggregateDailyPipelineRun]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDailyPipelineRun[P]>
+      : GetScalarType<T[P], AggregateDailyPipelineRun[P]>
+  }
+
+
+
+
+  export type DailyPipelineRunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DailyPipelineRunWhereInput
+    orderBy?: DailyPipelineRunOrderByWithAggregationInput | DailyPipelineRunOrderByWithAggregationInput[]
+    by: DailyPipelineRunScalarFieldEnum[] | DailyPipelineRunScalarFieldEnum
+    having?: DailyPipelineRunScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DailyPipelineRunCountAggregateInputType | true
+    _avg?: DailyPipelineRunAvgAggregateInputType
+    _sum?: DailyPipelineRunSumAggregateInputType
+    _min?: DailyPipelineRunMinAggregateInputType
+    _max?: DailyPipelineRunMaxAggregateInputType
+  }
+
+  export type DailyPipelineRunGroupByOutputType = {
+    id: string
+    tenantId: string
+    userId: number | null
+    date: string
+    status: $Enums.PipelineRunStatus
+    currentStage: string | null
+    checkpoints: JsonValue | null
+    target: number
+    discovered: number
+    scraped: number
+    analyzed: number
+    qualified: number
+    selected: number
+    generated: number
+    queued: number
+    sent: number
+    delivered: number
+    read: number
+    replied: number
+    opportunities: number
+    customers: number
+    revenue: number
+    failed: number
+    blocked: number
+    skipped: number
+    campaignId: string | null
+    startedAt: Date
+    completedAt: Date | null
+    lastHeartbeatAt: Date | null
+    error: string | null
+    metadata: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DailyPipelineRunCountAggregateOutputType | null
+    _avg: DailyPipelineRunAvgAggregateOutputType | null
+    _sum: DailyPipelineRunSumAggregateOutputType | null
+    _min: DailyPipelineRunMinAggregateOutputType | null
+    _max: DailyPipelineRunMaxAggregateOutputType | null
+  }
+
+  type GetDailyPipelineRunGroupByPayload<T extends DailyPipelineRunGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DailyPipelineRunGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DailyPipelineRunGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DailyPipelineRunGroupByOutputType[P]>
+            : GetScalarType<T[P], DailyPipelineRunGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DailyPipelineRunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    date?: boolean
+    status?: boolean
+    currentStage?: boolean
+    checkpoints?: boolean
+    target?: boolean
+    discovered?: boolean
+    scraped?: boolean
+    analyzed?: boolean
+    qualified?: boolean
+    selected?: boolean
+    generated?: boolean
+    queued?: boolean
+    sent?: boolean
+    delivered?: boolean
+    read?: boolean
+    replied?: boolean
+    opportunities?: boolean
+    customers?: boolean
+    revenue?: boolean
+    failed?: boolean
+    blocked?: boolean
+    skipped?: boolean
+    campaignId?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+    lastHeartbeatAt?: boolean
+    error?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["dailyPipelineRun"]>
+
+
+
+  export type DailyPipelineRunSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    date?: boolean
+    status?: boolean
+    currentStage?: boolean
+    checkpoints?: boolean
+    target?: boolean
+    discovered?: boolean
+    scraped?: boolean
+    analyzed?: boolean
+    qualified?: boolean
+    selected?: boolean
+    generated?: boolean
+    queued?: boolean
+    sent?: boolean
+    delivered?: boolean
+    read?: boolean
+    replied?: boolean
+    opportunities?: boolean
+    customers?: boolean
+    revenue?: boolean
+    failed?: boolean
+    blocked?: boolean
+    skipped?: boolean
+    campaignId?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+    lastHeartbeatAt?: boolean
+    error?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DailyPipelineRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "date" | "status" | "currentStage" | "checkpoints" | "target" | "discovered" | "scraped" | "analyzed" | "qualified" | "selected" | "generated" | "queued" | "sent" | "delivered" | "read" | "replied" | "opportunities" | "customers" | "revenue" | "failed" | "blocked" | "skipped" | "campaignId" | "startedAt" | "completedAt" | "lastHeartbeatAt" | "error" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyPipelineRun"]>
+
+  export type $DailyPipelineRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DailyPipelineRun"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      userId: number | null
+      date: string
+      status: $Enums.PipelineRunStatus
+      currentStage: string | null
+      checkpoints: Prisma.JsonValue | null
+      target: number
+      discovered: number
+      scraped: number
+      analyzed: number
+      qualified: number
+      selected: number
+      generated: number
+      queued: number
+      sent: number
+      delivered: number
+      read: number
+      replied: number
+      opportunities: number
+      customers: number
+      revenue: number
+      failed: number
+      blocked: number
+      skipped: number
+      campaignId: string | null
+      startedAt: Date
+      completedAt: Date | null
+      lastHeartbeatAt: Date | null
+      error: string | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["dailyPipelineRun"]>
+    composites: {}
+  }
+
+  type DailyPipelineRunGetPayload<S extends boolean | null | undefined | DailyPipelineRunDefaultArgs> = $Result.GetResult<Prisma.$DailyPipelineRunPayload, S>
+
+  type DailyPipelineRunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DailyPipelineRunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DailyPipelineRunCountAggregateInputType | true
+    }
+
+  export interface DailyPipelineRunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DailyPipelineRun'], meta: { name: 'DailyPipelineRun' } }
+    /**
+     * Find zero or one DailyPipelineRun that matches the filter.
+     * @param {DailyPipelineRunFindUniqueArgs} args - Arguments to find a DailyPipelineRun
+     * @example
+     * // Get one DailyPipelineRun
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DailyPipelineRunFindUniqueArgs>(args: SelectSubset<T, DailyPipelineRunFindUniqueArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DailyPipelineRun that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DailyPipelineRunFindUniqueOrThrowArgs} args - Arguments to find a DailyPipelineRun
+     * @example
+     * // Get one DailyPipelineRun
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DailyPipelineRunFindUniqueOrThrowArgs>(args: SelectSubset<T, DailyPipelineRunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DailyPipelineRun that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunFindFirstArgs} args - Arguments to find a DailyPipelineRun
+     * @example
+     * // Get one DailyPipelineRun
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DailyPipelineRunFindFirstArgs>(args?: SelectSubset<T, DailyPipelineRunFindFirstArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DailyPipelineRun that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunFindFirstOrThrowArgs} args - Arguments to find a DailyPipelineRun
+     * @example
+     * // Get one DailyPipelineRun
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DailyPipelineRunFindFirstOrThrowArgs>(args?: SelectSubset<T, DailyPipelineRunFindFirstOrThrowArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DailyPipelineRuns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DailyPipelineRuns
+     * const dailyPipelineRuns = await prisma.dailyPipelineRun.findMany()
+     * 
+     * // Get first 10 DailyPipelineRuns
+     * const dailyPipelineRuns = await prisma.dailyPipelineRun.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const dailyPipelineRunWithIdOnly = await prisma.dailyPipelineRun.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DailyPipelineRunFindManyArgs>(args?: SelectSubset<T, DailyPipelineRunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DailyPipelineRun.
+     * @param {DailyPipelineRunCreateArgs} args - Arguments to create a DailyPipelineRun.
+     * @example
+     * // Create one DailyPipelineRun
+     * const DailyPipelineRun = await prisma.dailyPipelineRun.create({
+     *   data: {
+     *     // ... data to create a DailyPipelineRun
+     *   }
+     * })
+     * 
+     */
+    create<T extends DailyPipelineRunCreateArgs>(args: SelectSubset<T, DailyPipelineRunCreateArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DailyPipelineRuns.
+     * @param {DailyPipelineRunCreateManyArgs} args - Arguments to create many DailyPipelineRuns.
+     * @example
+     * // Create many DailyPipelineRuns
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DailyPipelineRunCreateManyArgs>(args?: SelectSubset<T, DailyPipelineRunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a DailyPipelineRun.
+     * @param {DailyPipelineRunDeleteArgs} args - Arguments to delete one DailyPipelineRun.
+     * @example
+     * // Delete one DailyPipelineRun
+     * const DailyPipelineRun = await prisma.dailyPipelineRun.delete({
+     *   where: {
+     *     // ... filter to delete one DailyPipelineRun
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DailyPipelineRunDeleteArgs>(args: SelectSubset<T, DailyPipelineRunDeleteArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DailyPipelineRun.
+     * @param {DailyPipelineRunUpdateArgs} args - Arguments to update one DailyPipelineRun.
+     * @example
+     * // Update one DailyPipelineRun
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DailyPipelineRunUpdateArgs>(args: SelectSubset<T, DailyPipelineRunUpdateArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DailyPipelineRuns.
+     * @param {DailyPipelineRunDeleteManyArgs} args - Arguments to filter DailyPipelineRuns to delete.
+     * @example
+     * // Delete a few DailyPipelineRuns
+     * const { count } = await prisma.dailyPipelineRun.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DailyPipelineRunDeleteManyArgs>(args?: SelectSubset<T, DailyPipelineRunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DailyPipelineRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DailyPipelineRuns
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DailyPipelineRunUpdateManyArgs>(args: SelectSubset<T, DailyPipelineRunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DailyPipelineRun.
+     * @param {DailyPipelineRunUpsertArgs} args - Arguments to update or create a DailyPipelineRun.
+     * @example
+     * // Update or create a DailyPipelineRun
+     * const dailyPipelineRun = await prisma.dailyPipelineRun.upsert({
+     *   create: {
+     *     // ... data to create a DailyPipelineRun
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DailyPipelineRun we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DailyPipelineRunUpsertArgs>(args: SelectSubset<T, DailyPipelineRunUpsertArgs<ExtArgs>>): Prisma__DailyPipelineRunClient<$Result.GetResult<Prisma.$DailyPipelineRunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DailyPipelineRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunCountArgs} args - Arguments to filter DailyPipelineRuns to count.
+     * @example
+     * // Count the number of DailyPipelineRuns
+     * const count = await prisma.dailyPipelineRun.count({
+     *   where: {
+     *     // ... the filter for the DailyPipelineRuns we want to count
+     *   }
+     * })
+    **/
+    count<T extends DailyPipelineRunCountArgs>(
+      args?: Subset<T, DailyPipelineRunCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DailyPipelineRunCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DailyPipelineRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DailyPipelineRunAggregateArgs>(args: Subset<T, DailyPipelineRunAggregateArgs>): Prisma.PrismaPromise<GetDailyPipelineRunAggregateType<T>>
+
+    /**
+     * Group by DailyPipelineRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyPipelineRunGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DailyPipelineRunGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DailyPipelineRunGroupByArgs['orderBy'] }
+        : { orderBy?: DailyPipelineRunGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DailyPipelineRunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDailyPipelineRunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DailyPipelineRun model
+   */
+  readonly fields: DailyPipelineRunFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DailyPipelineRun.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DailyPipelineRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DailyPipelineRun model
+   */
+  interface DailyPipelineRunFieldRefs {
+    readonly id: FieldRef<"DailyPipelineRun", 'String'>
+    readonly tenantId: FieldRef<"DailyPipelineRun", 'String'>
+    readonly userId: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly date: FieldRef<"DailyPipelineRun", 'String'>
+    readonly status: FieldRef<"DailyPipelineRun", 'PipelineRunStatus'>
+    readonly currentStage: FieldRef<"DailyPipelineRun", 'String'>
+    readonly checkpoints: FieldRef<"DailyPipelineRun", 'Json'>
+    readonly target: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly discovered: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly scraped: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly analyzed: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly qualified: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly selected: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly generated: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly queued: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly sent: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly delivered: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly read: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly replied: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly opportunities: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly customers: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly revenue: FieldRef<"DailyPipelineRun", 'Float'>
+    readonly failed: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly blocked: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly skipped: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly campaignId: FieldRef<"DailyPipelineRun", 'String'>
+    readonly startedAt: FieldRef<"DailyPipelineRun", 'DateTime'>
+    readonly completedAt: FieldRef<"DailyPipelineRun", 'DateTime'>
+    readonly lastHeartbeatAt: FieldRef<"DailyPipelineRun", 'DateTime'>
+    readonly error: FieldRef<"DailyPipelineRun", 'String'>
+    readonly metadata: FieldRef<"DailyPipelineRun", 'Json'>
+    readonly createdAt: FieldRef<"DailyPipelineRun", 'DateTime'>
+    readonly updatedAt: FieldRef<"DailyPipelineRun", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DailyPipelineRun findUnique
+   */
+  export type DailyPipelineRunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * Filter, which DailyPipelineRun to fetch.
+     */
+    where: DailyPipelineRunWhereUniqueInput
+  }
+
+  /**
+   * DailyPipelineRun findUniqueOrThrow
+   */
+  export type DailyPipelineRunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * Filter, which DailyPipelineRun to fetch.
+     */
+    where: DailyPipelineRunWhereUniqueInput
+  }
+
+  /**
+   * DailyPipelineRun findFirst
+   */
+  export type DailyPipelineRunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * Filter, which DailyPipelineRun to fetch.
+     */
+    where?: DailyPipelineRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyPipelineRuns to fetch.
+     */
+    orderBy?: DailyPipelineRunOrderByWithRelationInput | DailyPipelineRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DailyPipelineRuns.
+     */
+    cursor?: DailyPipelineRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyPipelineRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyPipelineRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DailyPipelineRuns.
+     */
+    distinct?: DailyPipelineRunScalarFieldEnum | DailyPipelineRunScalarFieldEnum[]
+  }
+
+  /**
+   * DailyPipelineRun findFirstOrThrow
+   */
+  export type DailyPipelineRunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * Filter, which DailyPipelineRun to fetch.
+     */
+    where?: DailyPipelineRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyPipelineRuns to fetch.
+     */
+    orderBy?: DailyPipelineRunOrderByWithRelationInput | DailyPipelineRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DailyPipelineRuns.
+     */
+    cursor?: DailyPipelineRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyPipelineRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyPipelineRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DailyPipelineRuns.
+     */
+    distinct?: DailyPipelineRunScalarFieldEnum | DailyPipelineRunScalarFieldEnum[]
+  }
+
+  /**
+   * DailyPipelineRun findMany
+   */
+  export type DailyPipelineRunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * Filter, which DailyPipelineRuns to fetch.
+     */
+    where?: DailyPipelineRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyPipelineRuns to fetch.
+     */
+    orderBy?: DailyPipelineRunOrderByWithRelationInput | DailyPipelineRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DailyPipelineRuns.
+     */
+    cursor?: DailyPipelineRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyPipelineRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyPipelineRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DailyPipelineRuns.
+     */
+    distinct?: DailyPipelineRunScalarFieldEnum | DailyPipelineRunScalarFieldEnum[]
+  }
+
+  /**
+   * DailyPipelineRun create
+   */
+  export type DailyPipelineRunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * The data needed to create a DailyPipelineRun.
+     */
+    data: XOR<DailyPipelineRunCreateInput, DailyPipelineRunUncheckedCreateInput>
+  }
+
+  /**
+   * DailyPipelineRun createMany
+   */
+  export type DailyPipelineRunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DailyPipelineRuns.
+     */
+    data: DailyPipelineRunCreateManyInput | DailyPipelineRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DailyPipelineRun update
+   */
+  export type DailyPipelineRunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * The data needed to update a DailyPipelineRun.
+     */
+    data: XOR<DailyPipelineRunUpdateInput, DailyPipelineRunUncheckedUpdateInput>
+    /**
+     * Choose, which DailyPipelineRun to update.
+     */
+    where: DailyPipelineRunWhereUniqueInput
+  }
+
+  /**
+   * DailyPipelineRun updateMany
+   */
+  export type DailyPipelineRunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DailyPipelineRuns.
+     */
+    data: XOR<DailyPipelineRunUpdateManyMutationInput, DailyPipelineRunUncheckedUpdateManyInput>
+    /**
+     * Filter which DailyPipelineRuns to update
+     */
+    where?: DailyPipelineRunWhereInput
+    /**
+     * Limit how many DailyPipelineRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DailyPipelineRun upsert
+   */
+  export type DailyPipelineRunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * The filter to search for the DailyPipelineRun to update in case it exists.
+     */
+    where: DailyPipelineRunWhereUniqueInput
+    /**
+     * In case the DailyPipelineRun found by the `where` argument doesn't exist, create a new DailyPipelineRun with this data.
+     */
+    create: XOR<DailyPipelineRunCreateInput, DailyPipelineRunUncheckedCreateInput>
+    /**
+     * In case the DailyPipelineRun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DailyPipelineRunUpdateInput, DailyPipelineRunUncheckedUpdateInput>
+  }
+
+  /**
+   * DailyPipelineRun delete
+   */
+  export type DailyPipelineRunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+    /**
+     * Filter which DailyPipelineRun to delete.
+     */
+    where: DailyPipelineRunWhereUniqueInput
+  }
+
+  /**
+   * DailyPipelineRun deleteMany
+   */
+  export type DailyPipelineRunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DailyPipelineRuns to delete
+     */
+    where?: DailyPipelineRunWhereInput
+    /**
+     * Limit how many DailyPipelineRuns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DailyPipelineRun without action
+   */
+  export type DailyPipelineRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyPipelineRun
+     */
+    select?: DailyPipelineRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyPipelineRun
+     */
+    omit?: DailyPipelineRunOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DailyLeadSelection
+   */
+
+  export type AggregateDailyLeadSelection = {
+    _count: DailyLeadSelectionCountAggregateOutputType | null
+    _avg: DailyLeadSelectionAvgAggregateOutputType | null
+    _sum: DailyLeadSelectionSumAggregateOutputType | null
+    _min: DailyLeadSelectionMinAggregateOutputType | null
+    _max: DailyLeadSelectionMaxAggregateOutputType | null
+  }
+
+  export type DailyLeadSelectionAvgAggregateOutputType = {
+    id: number | null
+    businessId: number | null
+    rank: number | null
+    qualificationScore: number | null
+  }
+
+  export type DailyLeadSelectionSumAggregateOutputType = {
+    id: number | null
+    businessId: number | null
+    rank: number | null
+    qualificationScore: number | null
+  }
+
+  export type DailyLeadSelectionMinAggregateOutputType = {
+    id: number | null
+    tenantId: string | null
+    pipelineRunId: string | null
+    businessId: number | null
+    campaignId: string | null
+    selectionStatus: string | null
+    rank: number | null
+    qualificationScore: number | null
+    selectionReason: string | null
+    channel: string | null
+    selectedAt: Date | null
+  }
+
+  export type DailyLeadSelectionMaxAggregateOutputType = {
+    id: number | null
+    tenantId: string | null
+    pipelineRunId: string | null
+    businessId: number | null
+    campaignId: string | null
+    selectionStatus: string | null
+    rank: number | null
+    qualificationScore: number | null
+    selectionReason: string | null
+    channel: string | null
+    selectedAt: Date | null
+  }
+
+  export type DailyLeadSelectionCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    pipelineRunId: number
+    businessId: number
+    campaignId: number
+    selectionStatus: number
+    rank: number
+    qualificationScore: number
+    selectionReason: number
+    channel: number
+    selectedAt: number
+    metadata: number
+    _all: number
+  }
+
+
+  export type DailyLeadSelectionAvgAggregateInputType = {
+    id?: true
+    businessId?: true
+    rank?: true
+    qualificationScore?: true
+  }
+
+  export type DailyLeadSelectionSumAggregateInputType = {
+    id?: true
+    businessId?: true
+    rank?: true
+    qualificationScore?: true
+  }
+
+  export type DailyLeadSelectionMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    pipelineRunId?: true
+    businessId?: true
+    campaignId?: true
+    selectionStatus?: true
+    rank?: true
+    qualificationScore?: true
+    selectionReason?: true
+    channel?: true
+    selectedAt?: true
+  }
+
+  export type DailyLeadSelectionMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    pipelineRunId?: true
+    businessId?: true
+    campaignId?: true
+    selectionStatus?: true
+    rank?: true
+    qualificationScore?: true
+    selectionReason?: true
+    channel?: true
+    selectedAt?: true
+  }
+
+  export type DailyLeadSelectionCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    pipelineRunId?: true
+    businessId?: true
+    campaignId?: true
+    selectionStatus?: true
+    rank?: true
+    qualificationScore?: true
+    selectionReason?: true
+    channel?: true
+    selectedAt?: true
+    metadata?: true
+    _all?: true
+  }
+
+  export type DailyLeadSelectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DailyLeadSelection to aggregate.
+     */
+    where?: DailyLeadSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyLeadSelections to fetch.
+     */
+    orderBy?: DailyLeadSelectionOrderByWithRelationInput | DailyLeadSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DailyLeadSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyLeadSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyLeadSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DailyLeadSelections
+    **/
+    _count?: true | DailyLeadSelectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DailyLeadSelectionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DailyLeadSelectionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DailyLeadSelectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DailyLeadSelectionMaxAggregateInputType
+  }
+
+  export type GetDailyLeadSelectionAggregateType<T extends DailyLeadSelectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateDailyLeadSelection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDailyLeadSelection[P]>
+      : GetScalarType<T[P], AggregateDailyLeadSelection[P]>
+  }
+
+
+
+
+  export type DailyLeadSelectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DailyLeadSelectionWhereInput
+    orderBy?: DailyLeadSelectionOrderByWithAggregationInput | DailyLeadSelectionOrderByWithAggregationInput[]
+    by: DailyLeadSelectionScalarFieldEnum[] | DailyLeadSelectionScalarFieldEnum
+    having?: DailyLeadSelectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DailyLeadSelectionCountAggregateInputType | true
+    _avg?: DailyLeadSelectionAvgAggregateInputType
+    _sum?: DailyLeadSelectionSumAggregateInputType
+    _min?: DailyLeadSelectionMinAggregateInputType
+    _max?: DailyLeadSelectionMaxAggregateInputType
+  }
+
+  export type DailyLeadSelectionGroupByOutputType = {
+    id: number
+    tenantId: string
+    pipelineRunId: string
+    businessId: number
+    campaignId: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore: number | null
+    selectionReason: string | null
+    channel: string
+    selectedAt: Date
+    metadata: JsonValue | null
+    _count: DailyLeadSelectionCountAggregateOutputType | null
+    _avg: DailyLeadSelectionAvgAggregateOutputType | null
+    _sum: DailyLeadSelectionSumAggregateOutputType | null
+    _min: DailyLeadSelectionMinAggregateOutputType | null
+    _max: DailyLeadSelectionMaxAggregateOutputType | null
+  }
+
+  type GetDailyLeadSelectionGroupByPayload<T extends DailyLeadSelectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DailyLeadSelectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DailyLeadSelectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DailyLeadSelectionGroupByOutputType[P]>
+            : GetScalarType<T[P], DailyLeadSelectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DailyLeadSelectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    pipelineRunId?: boolean
+    businessId?: boolean
+    campaignId?: boolean
+    selectionStatus?: boolean
+    rank?: boolean
+    qualificationScore?: boolean
+    selectionReason?: boolean
+    channel?: boolean
+    selectedAt?: boolean
+    metadata?: boolean
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["dailyLeadSelection"]>
+
+
+
+  export type DailyLeadSelectionSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    pipelineRunId?: boolean
+    businessId?: boolean
+    campaignId?: boolean
+    selectionStatus?: boolean
+    rank?: boolean
+    qualificationScore?: boolean
+    selectionReason?: boolean
+    channel?: boolean
+    selectedAt?: boolean
+    metadata?: boolean
+  }
+
+  export type DailyLeadSelectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "pipelineRunId" | "businessId" | "campaignId" | "selectionStatus" | "rank" | "qualificationScore" | "selectionReason" | "channel" | "selectedAt" | "metadata", ExtArgs["result"]["dailyLeadSelection"]>
+  export type DailyLeadSelectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | BusinessDefaultArgs<ExtArgs>
+  }
+
+  export type $DailyLeadSelectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DailyLeadSelection"
+    objects: {
+      business: Prisma.$BusinessPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      tenantId: string
+      pipelineRunId: string
+      businessId: number
+      campaignId: string | null
+      selectionStatus: string
+      rank: number
+      qualificationScore: number | null
+      selectionReason: string | null
+      channel: string
+      selectedAt: Date
+      metadata: Prisma.JsonValue | null
+    }, ExtArgs["result"]["dailyLeadSelection"]>
+    composites: {}
+  }
+
+  type DailyLeadSelectionGetPayload<S extends boolean | null | undefined | DailyLeadSelectionDefaultArgs> = $Result.GetResult<Prisma.$DailyLeadSelectionPayload, S>
+
+  type DailyLeadSelectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DailyLeadSelectionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DailyLeadSelectionCountAggregateInputType | true
+    }
+
+  export interface DailyLeadSelectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DailyLeadSelection'], meta: { name: 'DailyLeadSelection' } }
+    /**
+     * Find zero or one DailyLeadSelection that matches the filter.
+     * @param {DailyLeadSelectionFindUniqueArgs} args - Arguments to find a DailyLeadSelection
+     * @example
+     * // Get one DailyLeadSelection
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DailyLeadSelectionFindUniqueArgs>(args: SelectSubset<T, DailyLeadSelectionFindUniqueArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DailyLeadSelection that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DailyLeadSelectionFindUniqueOrThrowArgs} args - Arguments to find a DailyLeadSelection
+     * @example
+     * // Get one DailyLeadSelection
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DailyLeadSelectionFindUniqueOrThrowArgs>(args: SelectSubset<T, DailyLeadSelectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DailyLeadSelection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionFindFirstArgs} args - Arguments to find a DailyLeadSelection
+     * @example
+     * // Get one DailyLeadSelection
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DailyLeadSelectionFindFirstArgs>(args?: SelectSubset<T, DailyLeadSelectionFindFirstArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DailyLeadSelection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionFindFirstOrThrowArgs} args - Arguments to find a DailyLeadSelection
+     * @example
+     * // Get one DailyLeadSelection
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DailyLeadSelectionFindFirstOrThrowArgs>(args?: SelectSubset<T, DailyLeadSelectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DailyLeadSelections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DailyLeadSelections
+     * const dailyLeadSelections = await prisma.dailyLeadSelection.findMany()
+     * 
+     * // Get first 10 DailyLeadSelections
+     * const dailyLeadSelections = await prisma.dailyLeadSelection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const dailyLeadSelectionWithIdOnly = await prisma.dailyLeadSelection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DailyLeadSelectionFindManyArgs>(args?: SelectSubset<T, DailyLeadSelectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DailyLeadSelection.
+     * @param {DailyLeadSelectionCreateArgs} args - Arguments to create a DailyLeadSelection.
+     * @example
+     * // Create one DailyLeadSelection
+     * const DailyLeadSelection = await prisma.dailyLeadSelection.create({
+     *   data: {
+     *     // ... data to create a DailyLeadSelection
+     *   }
+     * })
+     * 
+     */
+    create<T extends DailyLeadSelectionCreateArgs>(args: SelectSubset<T, DailyLeadSelectionCreateArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DailyLeadSelections.
+     * @param {DailyLeadSelectionCreateManyArgs} args - Arguments to create many DailyLeadSelections.
+     * @example
+     * // Create many DailyLeadSelections
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DailyLeadSelectionCreateManyArgs>(args?: SelectSubset<T, DailyLeadSelectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a DailyLeadSelection.
+     * @param {DailyLeadSelectionDeleteArgs} args - Arguments to delete one DailyLeadSelection.
+     * @example
+     * // Delete one DailyLeadSelection
+     * const DailyLeadSelection = await prisma.dailyLeadSelection.delete({
+     *   where: {
+     *     // ... filter to delete one DailyLeadSelection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DailyLeadSelectionDeleteArgs>(args: SelectSubset<T, DailyLeadSelectionDeleteArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DailyLeadSelection.
+     * @param {DailyLeadSelectionUpdateArgs} args - Arguments to update one DailyLeadSelection.
+     * @example
+     * // Update one DailyLeadSelection
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DailyLeadSelectionUpdateArgs>(args: SelectSubset<T, DailyLeadSelectionUpdateArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DailyLeadSelections.
+     * @param {DailyLeadSelectionDeleteManyArgs} args - Arguments to filter DailyLeadSelections to delete.
+     * @example
+     * // Delete a few DailyLeadSelections
+     * const { count } = await prisma.dailyLeadSelection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DailyLeadSelectionDeleteManyArgs>(args?: SelectSubset<T, DailyLeadSelectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DailyLeadSelections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DailyLeadSelections
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DailyLeadSelectionUpdateManyArgs>(args: SelectSubset<T, DailyLeadSelectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DailyLeadSelection.
+     * @param {DailyLeadSelectionUpsertArgs} args - Arguments to update or create a DailyLeadSelection.
+     * @example
+     * // Update or create a DailyLeadSelection
+     * const dailyLeadSelection = await prisma.dailyLeadSelection.upsert({
+     *   create: {
+     *     // ... data to create a DailyLeadSelection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DailyLeadSelection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DailyLeadSelectionUpsertArgs>(args: SelectSubset<T, DailyLeadSelectionUpsertArgs<ExtArgs>>): Prisma__DailyLeadSelectionClient<$Result.GetResult<Prisma.$DailyLeadSelectionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DailyLeadSelections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionCountArgs} args - Arguments to filter DailyLeadSelections to count.
+     * @example
+     * // Count the number of DailyLeadSelections
+     * const count = await prisma.dailyLeadSelection.count({
+     *   where: {
+     *     // ... the filter for the DailyLeadSelections we want to count
+     *   }
+     * })
+    **/
+    count<T extends DailyLeadSelectionCountArgs>(
+      args?: Subset<T, DailyLeadSelectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DailyLeadSelectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DailyLeadSelection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DailyLeadSelectionAggregateArgs>(args: Subset<T, DailyLeadSelectionAggregateArgs>): Prisma.PrismaPromise<GetDailyLeadSelectionAggregateType<T>>
+
+    /**
+     * Group by DailyLeadSelection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DailyLeadSelectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DailyLeadSelectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DailyLeadSelectionGroupByArgs['orderBy'] }
+        : { orderBy?: DailyLeadSelectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DailyLeadSelectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDailyLeadSelectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DailyLeadSelection model
+   */
+  readonly fields: DailyLeadSelectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DailyLeadSelection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DailyLeadSelectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    business<T extends BusinessDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BusinessDefaultArgs<ExtArgs>>): Prisma__BusinessClient<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DailyLeadSelection model
+   */
+  interface DailyLeadSelectionFieldRefs {
+    readonly id: FieldRef<"DailyLeadSelection", 'Int'>
+    readonly tenantId: FieldRef<"DailyLeadSelection", 'String'>
+    readonly pipelineRunId: FieldRef<"DailyLeadSelection", 'String'>
+    readonly businessId: FieldRef<"DailyLeadSelection", 'Int'>
+    readonly campaignId: FieldRef<"DailyLeadSelection", 'String'>
+    readonly selectionStatus: FieldRef<"DailyLeadSelection", 'String'>
+    readonly rank: FieldRef<"DailyLeadSelection", 'Int'>
+    readonly qualificationScore: FieldRef<"DailyLeadSelection", 'Int'>
+    readonly selectionReason: FieldRef<"DailyLeadSelection", 'String'>
+    readonly channel: FieldRef<"DailyLeadSelection", 'String'>
+    readonly selectedAt: FieldRef<"DailyLeadSelection", 'DateTime'>
+    readonly metadata: FieldRef<"DailyLeadSelection", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DailyLeadSelection findUnique
+   */
+  export type DailyLeadSelectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which DailyLeadSelection to fetch.
+     */
+    where: DailyLeadSelectionWhereUniqueInput
+  }
+
+  /**
+   * DailyLeadSelection findUniqueOrThrow
+   */
+  export type DailyLeadSelectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which DailyLeadSelection to fetch.
+     */
+    where: DailyLeadSelectionWhereUniqueInput
+  }
+
+  /**
+   * DailyLeadSelection findFirst
+   */
+  export type DailyLeadSelectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which DailyLeadSelection to fetch.
+     */
+    where?: DailyLeadSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyLeadSelections to fetch.
+     */
+    orderBy?: DailyLeadSelectionOrderByWithRelationInput | DailyLeadSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DailyLeadSelections.
+     */
+    cursor?: DailyLeadSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyLeadSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyLeadSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DailyLeadSelections.
+     */
+    distinct?: DailyLeadSelectionScalarFieldEnum | DailyLeadSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * DailyLeadSelection findFirstOrThrow
+   */
+  export type DailyLeadSelectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which DailyLeadSelection to fetch.
+     */
+    where?: DailyLeadSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyLeadSelections to fetch.
+     */
+    orderBy?: DailyLeadSelectionOrderByWithRelationInput | DailyLeadSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DailyLeadSelections.
+     */
+    cursor?: DailyLeadSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyLeadSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyLeadSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DailyLeadSelections.
+     */
+    distinct?: DailyLeadSelectionScalarFieldEnum | DailyLeadSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * DailyLeadSelection findMany
+   */
+  export type DailyLeadSelectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which DailyLeadSelections to fetch.
+     */
+    where?: DailyLeadSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DailyLeadSelections to fetch.
+     */
+    orderBy?: DailyLeadSelectionOrderByWithRelationInput | DailyLeadSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DailyLeadSelections.
+     */
+    cursor?: DailyLeadSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DailyLeadSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DailyLeadSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DailyLeadSelections.
+     */
+    distinct?: DailyLeadSelectionScalarFieldEnum | DailyLeadSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * DailyLeadSelection create
+   */
+  export type DailyLeadSelectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DailyLeadSelection.
+     */
+    data: XOR<DailyLeadSelectionCreateInput, DailyLeadSelectionUncheckedCreateInput>
+  }
+
+  /**
+   * DailyLeadSelection createMany
+   */
+  export type DailyLeadSelectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DailyLeadSelections.
+     */
+    data: DailyLeadSelectionCreateManyInput | DailyLeadSelectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DailyLeadSelection update
+   */
+  export type DailyLeadSelectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DailyLeadSelection.
+     */
+    data: XOR<DailyLeadSelectionUpdateInput, DailyLeadSelectionUncheckedUpdateInput>
+    /**
+     * Choose, which DailyLeadSelection to update.
+     */
+    where: DailyLeadSelectionWhereUniqueInput
+  }
+
+  /**
+   * DailyLeadSelection updateMany
+   */
+  export type DailyLeadSelectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DailyLeadSelections.
+     */
+    data: XOR<DailyLeadSelectionUpdateManyMutationInput, DailyLeadSelectionUncheckedUpdateManyInput>
+    /**
+     * Filter which DailyLeadSelections to update
+     */
+    where?: DailyLeadSelectionWhereInput
+    /**
+     * Limit how many DailyLeadSelections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DailyLeadSelection upsert
+   */
+  export type DailyLeadSelectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DailyLeadSelection to update in case it exists.
+     */
+    where: DailyLeadSelectionWhereUniqueInput
+    /**
+     * In case the DailyLeadSelection found by the `where` argument doesn't exist, create a new DailyLeadSelection with this data.
+     */
+    create: XOR<DailyLeadSelectionCreateInput, DailyLeadSelectionUncheckedCreateInput>
+    /**
+     * In case the DailyLeadSelection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DailyLeadSelectionUpdateInput, DailyLeadSelectionUncheckedUpdateInput>
+  }
+
+  /**
+   * DailyLeadSelection delete
+   */
+  export type DailyLeadSelectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+    /**
+     * Filter which DailyLeadSelection to delete.
+     */
+    where: DailyLeadSelectionWhereUniqueInput
+  }
+
+  /**
+   * DailyLeadSelection deleteMany
+   */
+  export type DailyLeadSelectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DailyLeadSelections to delete
+     */
+    where?: DailyLeadSelectionWhereInput
+    /**
+     * Limit how many DailyLeadSelections to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DailyLeadSelection without action
+   */
+  export type DailyLeadSelectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DailyLeadSelection
+     */
+    select?: DailyLeadSelectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DailyLeadSelection
+     */
+    omit?: DailyLeadSelectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DailyLeadSelectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConversationDecision
+   */
+
+  export type AggregateConversationDecision = {
+    _count: ConversationDecisionCountAggregateOutputType | null
+    _avg: ConversationDecisionAvgAggregateOutputType | null
+    _sum: ConversationDecisionSumAggregateOutputType | null
+    _min: ConversationDecisionMinAggregateOutputType | null
+    _max: ConversationDecisionMaxAggregateOutputType | null
+  }
+
+  export type ConversationDecisionAvgAggregateOutputType = {
+    leadId: number | null
+    priority: number | null
+  }
+
+  export type ConversationDecisionSumAggregateOutputType = {
+    leadId: number | null
+    priority: number | null
+  }
+
+  export type ConversationDecisionMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    inboundMessageId: string | null
+    state: string | null
+    previousState: string | null
+    nextAction: string | null
+    automationAllowed: boolean | null
+    requiresHuman: boolean | null
+    reason: string | null
+    priority: number | null
+    suggestedFollowUpDate: Date | null
+    createdAt: Date | null
+  }
+
+  export type ConversationDecisionMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    inboundMessageId: string | null
+    state: string | null
+    previousState: string | null
+    nextAction: string | null
+    automationAllowed: boolean | null
+    requiresHuman: boolean | null
+    reason: string | null
+    priority: number | null
+    suggestedFollowUpDate: Date | null
+    createdAt: Date | null
+  }
+
+  export type ConversationDecisionCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    conversationId: number
+    leadId: number
+    inboundMessageId: number
+    state: number
+    previousState: number
+    nextAction: number
+    automationAllowed: number
+    requiresHuman: number
+    reason: number
+    priority: number
+    suggestedFollowUpDate: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ConversationDecisionAvgAggregateInputType = {
+    leadId?: true
+    priority?: true
+  }
+
+  export type ConversationDecisionSumAggregateInputType = {
+    leadId?: true
+    priority?: true
+  }
+
+  export type ConversationDecisionMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    inboundMessageId?: true
+    state?: true
+    previousState?: true
+    nextAction?: true
+    automationAllowed?: true
+    requiresHuman?: true
+    reason?: true
+    priority?: true
+    suggestedFollowUpDate?: true
+    createdAt?: true
+  }
+
+  export type ConversationDecisionMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    inboundMessageId?: true
+    state?: true
+    previousState?: true
+    nextAction?: true
+    automationAllowed?: true
+    requiresHuman?: true
+    reason?: true
+    priority?: true
+    suggestedFollowUpDate?: true
+    createdAt?: true
+  }
+
+  export type ConversationDecisionCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    inboundMessageId?: true
+    state?: true
+    previousState?: true
+    nextAction?: true
+    automationAllowed?: true
+    requiresHuman?: true
+    reason?: true
+    priority?: true
+    suggestedFollowUpDate?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ConversationDecisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationDecision to aggregate.
+     */
+    where?: ConversationDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationDecisions to fetch.
+     */
+    orderBy?: ConversationDecisionOrderByWithRelationInput | ConversationDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConversationDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConversationDecisions
+    **/
+    _count?: true | ConversationDecisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ConversationDecisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ConversationDecisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConversationDecisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConversationDecisionMaxAggregateInputType
+  }
+
+  export type GetConversationDecisionAggregateType<T extends ConversationDecisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateConversationDecision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConversationDecision[P]>
+      : GetScalarType<T[P], AggregateConversationDecision[P]>
+  }
+
+
+
+
+  export type ConversationDecisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationDecisionWhereInput
+    orderBy?: ConversationDecisionOrderByWithAggregationInput | ConversationDecisionOrderByWithAggregationInput[]
+    by: ConversationDecisionScalarFieldEnum[] | ConversationDecisionScalarFieldEnum
+    having?: ConversationDecisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConversationDecisionCountAggregateInputType | true
+    _avg?: ConversationDecisionAvgAggregateInputType
+    _sum?: ConversationDecisionSumAggregateInputType
+    _min?: ConversationDecisionMinAggregateInputType
+    _max?: ConversationDecisionMaxAggregateInputType
+  }
+
+  export type ConversationDecisionGroupByOutputType = {
+    id: string
+    tenantId: string
+    conversationId: string
+    leadId: number | null
+    inboundMessageId: string | null
+    state: string
+    previousState: string | null
+    nextAction: string
+    automationAllowed: boolean
+    requiresHuman: boolean
+    reason: string | null
+    priority: number
+    suggestedFollowUpDate: Date | null
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: ConversationDecisionCountAggregateOutputType | null
+    _avg: ConversationDecisionAvgAggregateOutputType | null
+    _sum: ConversationDecisionSumAggregateOutputType | null
+    _min: ConversationDecisionMinAggregateOutputType | null
+    _max: ConversationDecisionMaxAggregateOutputType | null
+  }
+
+  type GetConversationDecisionGroupByPayload<T extends ConversationDecisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConversationDecisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConversationDecisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConversationDecisionGroupByOutputType[P]>
+            : GetScalarType<T[P], ConversationDecisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConversationDecisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    inboundMessageId?: boolean
+    state?: boolean
+    previousState?: boolean
+    nextAction?: boolean
+    automationAllowed?: boolean
+    requiresHuman?: boolean
+    reason?: boolean
+    priority?: boolean
+    suggestedFollowUpDate?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["conversationDecision"]>
+
+
+
+  export type ConversationDecisionSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    inboundMessageId?: boolean
+    state?: boolean
+    previousState?: boolean
+    nextAction?: boolean
+    automationAllowed?: boolean
+    requiresHuman?: boolean
+    reason?: boolean
+    priority?: boolean
+    suggestedFollowUpDate?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type ConversationDecisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "conversationId" | "leadId" | "inboundMessageId" | "state" | "previousState" | "nextAction" | "automationAllowed" | "requiresHuman" | "reason" | "priority" | "suggestedFollowUpDate" | "metadata" | "createdAt", ExtArgs["result"]["conversationDecision"]>
+
+  export type $ConversationDecisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConversationDecision"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      conversationId: string
+      leadId: number | null
+      inboundMessageId: string | null
+      state: string
+      previousState: string | null
+      nextAction: string
+      automationAllowed: boolean
+      requiresHuman: boolean
+      reason: string | null
+      priority: number
+      suggestedFollowUpDate: Date | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["conversationDecision"]>
+    composites: {}
+  }
+
+  type ConversationDecisionGetPayload<S extends boolean | null | undefined | ConversationDecisionDefaultArgs> = $Result.GetResult<Prisma.$ConversationDecisionPayload, S>
+
+  type ConversationDecisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConversationDecisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConversationDecisionCountAggregateInputType | true
+    }
+
+  export interface ConversationDecisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConversationDecision'], meta: { name: 'ConversationDecision' } }
+    /**
+     * Find zero or one ConversationDecision that matches the filter.
+     * @param {ConversationDecisionFindUniqueArgs} args - Arguments to find a ConversationDecision
+     * @example
+     * // Get one ConversationDecision
+     * const conversationDecision = await prisma.conversationDecision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConversationDecisionFindUniqueArgs>(args: SelectSubset<T, ConversationDecisionFindUniqueArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConversationDecision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConversationDecisionFindUniqueOrThrowArgs} args - Arguments to find a ConversationDecision
+     * @example
+     * // Get one ConversationDecision
+     * const conversationDecision = await prisma.conversationDecision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConversationDecisionFindUniqueOrThrowArgs>(args: SelectSubset<T, ConversationDecisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConversationDecision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionFindFirstArgs} args - Arguments to find a ConversationDecision
+     * @example
+     * // Get one ConversationDecision
+     * const conversationDecision = await prisma.conversationDecision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConversationDecisionFindFirstArgs>(args?: SelectSubset<T, ConversationDecisionFindFirstArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConversationDecision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionFindFirstOrThrowArgs} args - Arguments to find a ConversationDecision
+     * @example
+     * // Get one ConversationDecision
+     * const conversationDecision = await prisma.conversationDecision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConversationDecisionFindFirstOrThrowArgs>(args?: SelectSubset<T, ConversationDecisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConversationDecisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConversationDecisions
+     * const conversationDecisions = await prisma.conversationDecision.findMany()
+     * 
+     * // Get first 10 ConversationDecisions
+     * const conversationDecisions = await prisma.conversationDecision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const conversationDecisionWithIdOnly = await prisma.conversationDecision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConversationDecisionFindManyArgs>(args?: SelectSubset<T, ConversationDecisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConversationDecision.
+     * @param {ConversationDecisionCreateArgs} args - Arguments to create a ConversationDecision.
+     * @example
+     * // Create one ConversationDecision
+     * const ConversationDecision = await prisma.conversationDecision.create({
+     *   data: {
+     *     // ... data to create a ConversationDecision
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConversationDecisionCreateArgs>(args: SelectSubset<T, ConversationDecisionCreateArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConversationDecisions.
+     * @param {ConversationDecisionCreateManyArgs} args - Arguments to create many ConversationDecisions.
+     * @example
+     * // Create many ConversationDecisions
+     * const conversationDecision = await prisma.conversationDecision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConversationDecisionCreateManyArgs>(args?: SelectSubset<T, ConversationDecisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ConversationDecision.
+     * @param {ConversationDecisionDeleteArgs} args - Arguments to delete one ConversationDecision.
+     * @example
+     * // Delete one ConversationDecision
+     * const ConversationDecision = await prisma.conversationDecision.delete({
+     *   where: {
+     *     // ... filter to delete one ConversationDecision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConversationDecisionDeleteArgs>(args: SelectSubset<T, ConversationDecisionDeleteArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConversationDecision.
+     * @param {ConversationDecisionUpdateArgs} args - Arguments to update one ConversationDecision.
+     * @example
+     * // Update one ConversationDecision
+     * const conversationDecision = await prisma.conversationDecision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConversationDecisionUpdateArgs>(args: SelectSubset<T, ConversationDecisionUpdateArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConversationDecisions.
+     * @param {ConversationDecisionDeleteManyArgs} args - Arguments to filter ConversationDecisions to delete.
+     * @example
+     * // Delete a few ConversationDecisions
+     * const { count } = await prisma.conversationDecision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConversationDecisionDeleteManyArgs>(args?: SelectSubset<T, ConversationDecisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConversationDecisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConversationDecisions
+     * const conversationDecision = await prisma.conversationDecision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConversationDecisionUpdateManyArgs>(args: SelectSubset<T, ConversationDecisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ConversationDecision.
+     * @param {ConversationDecisionUpsertArgs} args - Arguments to update or create a ConversationDecision.
+     * @example
+     * // Update or create a ConversationDecision
+     * const conversationDecision = await prisma.conversationDecision.upsert({
+     *   create: {
+     *     // ... data to create a ConversationDecision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConversationDecision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConversationDecisionUpsertArgs>(args: SelectSubset<T, ConversationDecisionUpsertArgs<ExtArgs>>): Prisma__ConversationDecisionClient<$Result.GetResult<Prisma.$ConversationDecisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConversationDecisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionCountArgs} args - Arguments to filter ConversationDecisions to count.
+     * @example
+     * // Count the number of ConversationDecisions
+     * const count = await prisma.conversationDecision.count({
+     *   where: {
+     *     // ... the filter for the ConversationDecisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConversationDecisionCountArgs>(
+      args?: Subset<T, ConversationDecisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConversationDecisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConversationDecision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConversationDecisionAggregateArgs>(args: Subset<T, ConversationDecisionAggregateArgs>): Prisma.PrismaPromise<GetConversationDecisionAggregateType<T>>
+
+    /**
+     * Group by ConversationDecision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationDecisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConversationDecisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConversationDecisionGroupByArgs['orderBy'] }
+        : { orderBy?: ConversationDecisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConversationDecisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConversationDecisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConversationDecision model
+   */
+  readonly fields: ConversationDecisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConversationDecision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConversationDecisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConversationDecision model
+   */
+  interface ConversationDecisionFieldRefs {
+    readonly id: FieldRef<"ConversationDecision", 'String'>
+    readonly tenantId: FieldRef<"ConversationDecision", 'String'>
+    readonly conversationId: FieldRef<"ConversationDecision", 'String'>
+    readonly leadId: FieldRef<"ConversationDecision", 'Int'>
+    readonly inboundMessageId: FieldRef<"ConversationDecision", 'String'>
+    readonly state: FieldRef<"ConversationDecision", 'String'>
+    readonly previousState: FieldRef<"ConversationDecision", 'String'>
+    readonly nextAction: FieldRef<"ConversationDecision", 'String'>
+    readonly automationAllowed: FieldRef<"ConversationDecision", 'Boolean'>
+    readonly requiresHuman: FieldRef<"ConversationDecision", 'Boolean'>
+    readonly reason: FieldRef<"ConversationDecision", 'String'>
+    readonly priority: FieldRef<"ConversationDecision", 'Int'>
+    readonly suggestedFollowUpDate: FieldRef<"ConversationDecision", 'DateTime'>
+    readonly metadata: FieldRef<"ConversationDecision", 'Json'>
+    readonly createdAt: FieldRef<"ConversationDecision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConversationDecision findUnique
+   */
+  export type ConversationDecisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationDecision to fetch.
+     */
+    where: ConversationDecisionWhereUniqueInput
+  }
+
+  /**
+   * ConversationDecision findUniqueOrThrow
+   */
+  export type ConversationDecisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationDecision to fetch.
+     */
+    where: ConversationDecisionWhereUniqueInput
+  }
+
+  /**
+   * ConversationDecision findFirst
+   */
+  export type ConversationDecisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationDecision to fetch.
+     */
+    where?: ConversationDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationDecisions to fetch.
+     */
+    orderBy?: ConversationDecisionOrderByWithRelationInput | ConversationDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationDecisions.
+     */
+    cursor?: ConversationDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationDecisions.
+     */
+    distinct?: ConversationDecisionScalarFieldEnum | ConversationDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationDecision findFirstOrThrow
+   */
+  export type ConversationDecisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationDecision to fetch.
+     */
+    where?: ConversationDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationDecisions to fetch.
+     */
+    orderBy?: ConversationDecisionOrderByWithRelationInput | ConversationDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationDecisions.
+     */
+    cursor?: ConversationDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationDecisions.
+     */
+    distinct?: ConversationDecisionScalarFieldEnum | ConversationDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationDecision findMany
+   */
+  export type ConversationDecisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationDecisions to fetch.
+     */
+    where?: ConversationDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationDecisions to fetch.
+     */
+    orderBy?: ConversationDecisionOrderByWithRelationInput | ConversationDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConversationDecisions.
+     */
+    cursor?: ConversationDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationDecisions.
+     */
+    distinct?: ConversationDecisionScalarFieldEnum | ConversationDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationDecision create
+   */
+  export type ConversationDecisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ConversationDecision.
+     */
+    data: XOR<ConversationDecisionCreateInput, ConversationDecisionUncheckedCreateInput>
+  }
+
+  /**
+   * ConversationDecision createMany
+   */
+  export type ConversationDecisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConversationDecisions.
+     */
+    data: ConversationDecisionCreateManyInput | ConversationDecisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConversationDecision update
+   */
+  export type ConversationDecisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ConversationDecision.
+     */
+    data: XOR<ConversationDecisionUpdateInput, ConversationDecisionUncheckedUpdateInput>
+    /**
+     * Choose, which ConversationDecision to update.
+     */
+    where: ConversationDecisionWhereUniqueInput
+  }
+
+  /**
+   * ConversationDecision updateMany
+   */
+  export type ConversationDecisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConversationDecisions.
+     */
+    data: XOR<ConversationDecisionUpdateManyMutationInput, ConversationDecisionUncheckedUpdateManyInput>
+    /**
+     * Filter which ConversationDecisions to update
+     */
+    where?: ConversationDecisionWhereInput
+    /**
+     * Limit how many ConversationDecisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConversationDecision upsert
+   */
+  export type ConversationDecisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ConversationDecision to update in case it exists.
+     */
+    where: ConversationDecisionWhereUniqueInput
+    /**
+     * In case the ConversationDecision found by the `where` argument doesn't exist, create a new ConversationDecision with this data.
+     */
+    create: XOR<ConversationDecisionCreateInput, ConversationDecisionUncheckedCreateInput>
+    /**
+     * In case the ConversationDecision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConversationDecisionUpdateInput, ConversationDecisionUncheckedUpdateInput>
+  }
+
+  /**
+   * ConversationDecision delete
+   */
+  export type ConversationDecisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+    /**
+     * Filter which ConversationDecision to delete.
+     */
+    where: ConversationDecisionWhereUniqueInput
+  }
+
+  /**
+   * ConversationDecision deleteMany
+   */
+  export type ConversationDecisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationDecisions to delete
+     */
+    where?: ConversationDecisionWhereInput
+    /**
+     * Limit how many ConversationDecisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConversationDecision without action
+   */
+  export type ConversationDecisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationDecision
+     */
+    select?: ConversationDecisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationDecision
+     */
+    omit?: ConversationDecisionOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConversationResponse
+   */
+
+  export type AggregateConversationResponse = {
+    _count: ConversationResponseCountAggregateOutputType | null
+    _avg: ConversationResponseAvgAggregateOutputType | null
+    _sum: ConversationResponseSumAggregateOutputType | null
+    _min: ConversationResponseMinAggregateOutputType | null
+    _max: ConversationResponseMaxAggregateOutputType | null
+  }
+
+  export type ConversationResponseAvgAggregateOutputType = {
+    leadId: number | null
+    inputTokens: number | null
+    outputTokens: number | null
+    totalTokens: number | null
+    estimatedCostUsd: number | null
+  }
+
+  export type ConversationResponseSumAggregateOutputType = {
+    leadId: number | null
+    inputTokens: number | null
+    outputTokens: number | null
+    totalTokens: number | null
+    estimatedCostUsd: number | null
+  }
+
+  export type ConversationResponseMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    decisionId: string | null
+    inboundMessageId: string | null
+    response: string | null
+    intent: string | null
+    cta: string | null
+    requiresHuman: boolean | null
+    status: string | null
+    promptVersion: string | null
+    responseVersion: string | null
+    language: string | null
+    tone: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    totalTokens: number | null
+    estimatedCostUsd: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ConversationResponseMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    decisionId: string | null
+    inboundMessageId: string | null
+    response: string | null
+    intent: string | null
+    cta: string | null
+    requiresHuman: boolean | null
+    status: string | null
+    promptVersion: string | null
+    responseVersion: string | null
+    language: string | null
+    tone: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    totalTokens: number | null
+    estimatedCostUsd: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ConversationResponseCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    conversationId: number
+    leadId: number
+    decisionId: number
+    inboundMessageId: number
+    response: number
+    intent: number
+    cta: number
+    requiresHuman: number
+    status: number
+    promptVersion: number
+    responseVersion: number
+    language: number
+    tone: number
+    inputTokens: number
+    outputTokens: number
+    totalTokens: number
+    estimatedCostUsd: number
+    metadata: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ConversationResponseAvgAggregateInputType = {
+    leadId?: true
+    inputTokens?: true
+    outputTokens?: true
+    totalTokens?: true
+    estimatedCostUsd?: true
+  }
+
+  export type ConversationResponseSumAggregateInputType = {
+    leadId?: true
+    inputTokens?: true
+    outputTokens?: true
+    totalTokens?: true
+    estimatedCostUsd?: true
+  }
+
+  export type ConversationResponseMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    decisionId?: true
+    inboundMessageId?: true
+    response?: true
+    intent?: true
+    cta?: true
+    requiresHuman?: true
+    status?: true
+    promptVersion?: true
+    responseVersion?: true
+    language?: true
+    tone?: true
+    inputTokens?: true
+    outputTokens?: true
+    totalTokens?: true
+    estimatedCostUsd?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ConversationResponseMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    decisionId?: true
+    inboundMessageId?: true
+    response?: true
+    intent?: true
+    cta?: true
+    requiresHuman?: true
+    status?: true
+    promptVersion?: true
+    responseVersion?: true
+    language?: true
+    tone?: true
+    inputTokens?: true
+    outputTokens?: true
+    totalTokens?: true
+    estimatedCostUsd?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ConversationResponseCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    decisionId?: true
+    inboundMessageId?: true
+    response?: true
+    intent?: true
+    cta?: true
+    requiresHuman?: true
+    status?: true
+    promptVersion?: true
+    responseVersion?: true
+    language?: true
+    tone?: true
+    inputTokens?: true
+    outputTokens?: true
+    totalTokens?: true
+    estimatedCostUsd?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ConversationResponseAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationResponse to aggregate.
+     */
+    where?: ConversationResponseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationResponses to fetch.
+     */
+    orderBy?: ConversationResponseOrderByWithRelationInput | ConversationResponseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConversationResponseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationResponses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationResponses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConversationResponses
+    **/
+    _count?: true | ConversationResponseCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ConversationResponseAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ConversationResponseSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConversationResponseMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConversationResponseMaxAggregateInputType
+  }
+
+  export type GetConversationResponseAggregateType<T extends ConversationResponseAggregateArgs> = {
+        [P in keyof T & keyof AggregateConversationResponse]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConversationResponse[P]>
+      : GetScalarType<T[P], AggregateConversationResponse[P]>
+  }
+
+
+
+
+  export type ConversationResponseGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationResponseWhereInput
+    orderBy?: ConversationResponseOrderByWithAggregationInput | ConversationResponseOrderByWithAggregationInput[]
+    by: ConversationResponseScalarFieldEnum[] | ConversationResponseScalarFieldEnum
+    having?: ConversationResponseScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConversationResponseCountAggregateInputType | true
+    _avg?: ConversationResponseAvgAggregateInputType
+    _sum?: ConversationResponseSumAggregateInputType
+    _min?: ConversationResponseMinAggregateInputType
+    _max?: ConversationResponseMaxAggregateInputType
+  }
+
+  export type ConversationResponseGroupByOutputType = {
+    id: string
+    tenantId: string
+    conversationId: string
+    leadId: number | null
+    decisionId: string
+    inboundMessageId: string | null
+    response: string
+    intent: string
+    cta: string | null
+    requiresHuman: boolean
+    status: string
+    promptVersion: string
+    responseVersion: string
+    language: string
+    tone: string
+    inputTokens: number
+    outputTokens: number
+    totalTokens: number
+    estimatedCostUsd: number
+    metadata: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ConversationResponseCountAggregateOutputType | null
+    _avg: ConversationResponseAvgAggregateOutputType | null
+    _sum: ConversationResponseSumAggregateOutputType | null
+    _min: ConversationResponseMinAggregateOutputType | null
+    _max: ConversationResponseMaxAggregateOutputType | null
+  }
+
+  type GetConversationResponseGroupByPayload<T extends ConversationResponseGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConversationResponseGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConversationResponseGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConversationResponseGroupByOutputType[P]>
+            : GetScalarType<T[P], ConversationResponseGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConversationResponseSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    decisionId?: boolean
+    inboundMessageId?: boolean
+    response?: boolean
+    intent?: boolean
+    cta?: boolean
+    requiresHuman?: boolean
+    status?: boolean
+    promptVersion?: boolean
+    responseVersion?: boolean
+    language?: boolean
+    tone?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    totalTokens?: boolean
+    estimatedCostUsd?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["conversationResponse"]>
+
+
+
+  export type ConversationResponseSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    decisionId?: boolean
+    inboundMessageId?: boolean
+    response?: boolean
+    intent?: boolean
+    cta?: boolean
+    requiresHuman?: boolean
+    status?: boolean
+    promptVersion?: boolean
+    responseVersion?: boolean
+    language?: boolean
+    tone?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    totalTokens?: boolean
+    estimatedCostUsd?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ConversationResponseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "conversationId" | "leadId" | "decisionId" | "inboundMessageId" | "response" | "intent" | "cta" | "requiresHuman" | "status" | "promptVersion" | "responseVersion" | "language" | "tone" | "inputTokens" | "outputTokens" | "totalTokens" | "estimatedCostUsd" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["conversationResponse"]>
+
+  export type $ConversationResponsePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConversationResponse"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      conversationId: string
+      leadId: number | null
+      decisionId: string
+      inboundMessageId: string | null
+      response: string
+      intent: string
+      cta: string | null
+      requiresHuman: boolean
+      status: string
+      promptVersion: string
+      responseVersion: string
+      language: string
+      tone: string
+      inputTokens: number
+      outputTokens: number
+      totalTokens: number
+      estimatedCostUsd: number
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["conversationResponse"]>
+    composites: {}
+  }
+
+  type ConversationResponseGetPayload<S extends boolean | null | undefined | ConversationResponseDefaultArgs> = $Result.GetResult<Prisma.$ConversationResponsePayload, S>
+
+  type ConversationResponseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConversationResponseFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConversationResponseCountAggregateInputType | true
+    }
+
+  export interface ConversationResponseDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConversationResponse'], meta: { name: 'ConversationResponse' } }
+    /**
+     * Find zero or one ConversationResponse that matches the filter.
+     * @param {ConversationResponseFindUniqueArgs} args - Arguments to find a ConversationResponse
+     * @example
+     * // Get one ConversationResponse
+     * const conversationResponse = await prisma.conversationResponse.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConversationResponseFindUniqueArgs>(args: SelectSubset<T, ConversationResponseFindUniqueArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConversationResponse that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConversationResponseFindUniqueOrThrowArgs} args - Arguments to find a ConversationResponse
+     * @example
+     * // Get one ConversationResponse
+     * const conversationResponse = await prisma.conversationResponse.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConversationResponseFindUniqueOrThrowArgs>(args: SelectSubset<T, ConversationResponseFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConversationResponse that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseFindFirstArgs} args - Arguments to find a ConversationResponse
+     * @example
+     * // Get one ConversationResponse
+     * const conversationResponse = await prisma.conversationResponse.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConversationResponseFindFirstArgs>(args?: SelectSubset<T, ConversationResponseFindFirstArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConversationResponse that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseFindFirstOrThrowArgs} args - Arguments to find a ConversationResponse
+     * @example
+     * // Get one ConversationResponse
+     * const conversationResponse = await prisma.conversationResponse.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConversationResponseFindFirstOrThrowArgs>(args?: SelectSubset<T, ConversationResponseFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConversationResponses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConversationResponses
+     * const conversationResponses = await prisma.conversationResponse.findMany()
+     * 
+     * // Get first 10 ConversationResponses
+     * const conversationResponses = await prisma.conversationResponse.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const conversationResponseWithIdOnly = await prisma.conversationResponse.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConversationResponseFindManyArgs>(args?: SelectSubset<T, ConversationResponseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConversationResponse.
+     * @param {ConversationResponseCreateArgs} args - Arguments to create a ConversationResponse.
+     * @example
+     * // Create one ConversationResponse
+     * const ConversationResponse = await prisma.conversationResponse.create({
+     *   data: {
+     *     // ... data to create a ConversationResponse
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConversationResponseCreateArgs>(args: SelectSubset<T, ConversationResponseCreateArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConversationResponses.
+     * @param {ConversationResponseCreateManyArgs} args - Arguments to create many ConversationResponses.
+     * @example
+     * // Create many ConversationResponses
+     * const conversationResponse = await prisma.conversationResponse.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConversationResponseCreateManyArgs>(args?: SelectSubset<T, ConversationResponseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ConversationResponse.
+     * @param {ConversationResponseDeleteArgs} args - Arguments to delete one ConversationResponse.
+     * @example
+     * // Delete one ConversationResponse
+     * const ConversationResponse = await prisma.conversationResponse.delete({
+     *   where: {
+     *     // ... filter to delete one ConversationResponse
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConversationResponseDeleteArgs>(args: SelectSubset<T, ConversationResponseDeleteArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConversationResponse.
+     * @param {ConversationResponseUpdateArgs} args - Arguments to update one ConversationResponse.
+     * @example
+     * // Update one ConversationResponse
+     * const conversationResponse = await prisma.conversationResponse.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConversationResponseUpdateArgs>(args: SelectSubset<T, ConversationResponseUpdateArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConversationResponses.
+     * @param {ConversationResponseDeleteManyArgs} args - Arguments to filter ConversationResponses to delete.
+     * @example
+     * // Delete a few ConversationResponses
+     * const { count } = await prisma.conversationResponse.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConversationResponseDeleteManyArgs>(args?: SelectSubset<T, ConversationResponseDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConversationResponses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConversationResponses
+     * const conversationResponse = await prisma.conversationResponse.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConversationResponseUpdateManyArgs>(args: SelectSubset<T, ConversationResponseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ConversationResponse.
+     * @param {ConversationResponseUpsertArgs} args - Arguments to update or create a ConversationResponse.
+     * @example
+     * // Update or create a ConversationResponse
+     * const conversationResponse = await prisma.conversationResponse.upsert({
+     *   create: {
+     *     // ... data to create a ConversationResponse
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConversationResponse we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConversationResponseUpsertArgs>(args: SelectSubset<T, ConversationResponseUpsertArgs<ExtArgs>>): Prisma__ConversationResponseClient<$Result.GetResult<Prisma.$ConversationResponsePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConversationResponses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseCountArgs} args - Arguments to filter ConversationResponses to count.
+     * @example
+     * // Count the number of ConversationResponses
+     * const count = await prisma.conversationResponse.count({
+     *   where: {
+     *     // ... the filter for the ConversationResponses we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConversationResponseCountArgs>(
+      args?: Subset<T, ConversationResponseCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConversationResponseCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConversationResponse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConversationResponseAggregateArgs>(args: Subset<T, ConversationResponseAggregateArgs>): Prisma.PrismaPromise<GetConversationResponseAggregateType<T>>
+
+    /**
+     * Group by ConversationResponse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationResponseGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConversationResponseGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConversationResponseGroupByArgs['orderBy'] }
+        : { orderBy?: ConversationResponseGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConversationResponseGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConversationResponseGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConversationResponse model
+   */
+  readonly fields: ConversationResponseFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConversationResponse.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConversationResponseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConversationResponse model
+   */
+  interface ConversationResponseFieldRefs {
+    readonly id: FieldRef<"ConversationResponse", 'String'>
+    readonly tenantId: FieldRef<"ConversationResponse", 'String'>
+    readonly conversationId: FieldRef<"ConversationResponse", 'String'>
+    readonly leadId: FieldRef<"ConversationResponse", 'Int'>
+    readonly decisionId: FieldRef<"ConversationResponse", 'String'>
+    readonly inboundMessageId: FieldRef<"ConversationResponse", 'String'>
+    readonly response: FieldRef<"ConversationResponse", 'String'>
+    readonly intent: FieldRef<"ConversationResponse", 'String'>
+    readonly cta: FieldRef<"ConversationResponse", 'String'>
+    readonly requiresHuman: FieldRef<"ConversationResponse", 'Boolean'>
+    readonly status: FieldRef<"ConversationResponse", 'String'>
+    readonly promptVersion: FieldRef<"ConversationResponse", 'String'>
+    readonly responseVersion: FieldRef<"ConversationResponse", 'String'>
+    readonly language: FieldRef<"ConversationResponse", 'String'>
+    readonly tone: FieldRef<"ConversationResponse", 'String'>
+    readonly inputTokens: FieldRef<"ConversationResponse", 'Int'>
+    readonly outputTokens: FieldRef<"ConversationResponse", 'Int'>
+    readonly totalTokens: FieldRef<"ConversationResponse", 'Int'>
+    readonly estimatedCostUsd: FieldRef<"ConversationResponse", 'Float'>
+    readonly metadata: FieldRef<"ConversationResponse", 'Json'>
+    readonly createdAt: FieldRef<"ConversationResponse", 'DateTime'>
+    readonly updatedAt: FieldRef<"ConversationResponse", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConversationResponse findUnique
+   */
+  export type ConversationResponseFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationResponse to fetch.
+     */
+    where: ConversationResponseWhereUniqueInput
+  }
+
+  /**
+   * ConversationResponse findUniqueOrThrow
+   */
+  export type ConversationResponseFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationResponse to fetch.
+     */
+    where: ConversationResponseWhereUniqueInput
+  }
+
+  /**
+   * ConversationResponse findFirst
+   */
+  export type ConversationResponseFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationResponse to fetch.
+     */
+    where?: ConversationResponseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationResponses to fetch.
+     */
+    orderBy?: ConversationResponseOrderByWithRelationInput | ConversationResponseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationResponses.
+     */
+    cursor?: ConversationResponseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationResponses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationResponses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationResponses.
+     */
+    distinct?: ConversationResponseScalarFieldEnum | ConversationResponseScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationResponse findFirstOrThrow
+   */
+  export type ConversationResponseFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationResponse to fetch.
+     */
+    where?: ConversationResponseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationResponses to fetch.
+     */
+    orderBy?: ConversationResponseOrderByWithRelationInput | ConversationResponseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationResponses.
+     */
+    cursor?: ConversationResponseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationResponses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationResponses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationResponses.
+     */
+    distinct?: ConversationResponseScalarFieldEnum | ConversationResponseScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationResponse findMany
+   */
+  export type ConversationResponseFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationResponses to fetch.
+     */
+    where?: ConversationResponseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationResponses to fetch.
+     */
+    orderBy?: ConversationResponseOrderByWithRelationInput | ConversationResponseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConversationResponses.
+     */
+    cursor?: ConversationResponseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationResponses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationResponses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationResponses.
+     */
+    distinct?: ConversationResponseScalarFieldEnum | ConversationResponseScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationResponse create
+   */
+  export type ConversationResponseCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ConversationResponse.
+     */
+    data: XOR<ConversationResponseCreateInput, ConversationResponseUncheckedCreateInput>
+  }
+
+  /**
+   * ConversationResponse createMany
+   */
+  export type ConversationResponseCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConversationResponses.
+     */
+    data: ConversationResponseCreateManyInput | ConversationResponseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConversationResponse update
+   */
+  export type ConversationResponseUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ConversationResponse.
+     */
+    data: XOR<ConversationResponseUpdateInput, ConversationResponseUncheckedUpdateInput>
+    /**
+     * Choose, which ConversationResponse to update.
+     */
+    where: ConversationResponseWhereUniqueInput
+  }
+
+  /**
+   * ConversationResponse updateMany
+   */
+  export type ConversationResponseUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConversationResponses.
+     */
+    data: XOR<ConversationResponseUpdateManyMutationInput, ConversationResponseUncheckedUpdateManyInput>
+    /**
+     * Filter which ConversationResponses to update
+     */
+    where?: ConversationResponseWhereInput
+    /**
+     * Limit how many ConversationResponses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConversationResponse upsert
+   */
+  export type ConversationResponseUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ConversationResponse to update in case it exists.
+     */
+    where: ConversationResponseWhereUniqueInput
+    /**
+     * In case the ConversationResponse found by the `where` argument doesn't exist, create a new ConversationResponse with this data.
+     */
+    create: XOR<ConversationResponseCreateInput, ConversationResponseUncheckedCreateInput>
+    /**
+     * In case the ConversationResponse was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConversationResponseUpdateInput, ConversationResponseUncheckedUpdateInput>
+  }
+
+  /**
+   * ConversationResponse delete
+   */
+  export type ConversationResponseDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+    /**
+     * Filter which ConversationResponse to delete.
+     */
+    where: ConversationResponseWhereUniqueInput
+  }
+
+  /**
+   * ConversationResponse deleteMany
+   */
+  export type ConversationResponseDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationResponses to delete
+     */
+    where?: ConversationResponseWhereInput
+    /**
+     * Limit how many ConversationResponses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConversationResponse without action
+   */
+  export type ConversationResponseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationResponse
+     */
+    select?: ConversationResponseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationResponse
+     */
+    omit?: ConversationResponseOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ResponseValidation
+   */
+
+  export type AggregateResponseValidation = {
+    _count: ResponseValidationCountAggregateOutputType | null
+    _avg: ResponseValidationAvgAggregateOutputType | null
+    _sum: ResponseValidationSumAggregateOutputType | null
+    _min: ResponseValidationMinAggregateOutputType | null
+    _max: ResponseValidationMaxAggregateOutputType | null
+  }
+
+  export type ResponseValidationAvgAggregateOutputType = {
+    leadId: number | null
+  }
+
+  export type ResponseValidationSumAggregateOutputType = {
+    leadId: number | null
+  }
+
+  export type ResponseValidationMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    responseId: string | null
+    decisionId: string | null
+    status: string | null
+    validationVersion: string | null
+    createdAt: Date | null
+  }
+
+  export type ResponseValidationMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    responseId: string | null
+    decisionId: string | null
+    status: string | null
+    validationVersion: string | null
+    createdAt: Date | null
+  }
+
+  export type ResponseValidationCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    conversationId: number
+    leadId: number
+    responseId: number
+    decisionId: number
+    status: number
+    issues: number
+    checks: number
+    validationVersion: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ResponseValidationAvgAggregateInputType = {
+    leadId?: true
+  }
+
+  export type ResponseValidationSumAggregateInputType = {
+    leadId?: true
+  }
+
+  export type ResponseValidationMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    responseId?: true
+    decisionId?: true
+    status?: true
+    validationVersion?: true
+    createdAt?: true
+  }
+
+  export type ResponseValidationMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    responseId?: true
+    decisionId?: true
+    status?: true
+    validationVersion?: true
+    createdAt?: true
+  }
+
+  export type ResponseValidationCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    responseId?: true
+    decisionId?: true
+    status?: true
+    issues?: true
+    checks?: true
+    validationVersion?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ResponseValidationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResponseValidation to aggregate.
+     */
+    where?: ResponseValidationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseValidations to fetch.
+     */
+    orderBy?: ResponseValidationOrderByWithRelationInput | ResponseValidationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ResponseValidationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseValidations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseValidations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ResponseValidations
+    **/
+    _count?: true | ResponseValidationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ResponseValidationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ResponseValidationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ResponseValidationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ResponseValidationMaxAggregateInputType
+  }
+
+  export type GetResponseValidationAggregateType<T extends ResponseValidationAggregateArgs> = {
+        [P in keyof T & keyof AggregateResponseValidation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateResponseValidation[P]>
+      : GetScalarType<T[P], AggregateResponseValidation[P]>
+  }
+
+
+
+
+  export type ResponseValidationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResponseValidationWhereInput
+    orderBy?: ResponseValidationOrderByWithAggregationInput | ResponseValidationOrderByWithAggregationInput[]
+    by: ResponseValidationScalarFieldEnum[] | ResponseValidationScalarFieldEnum
+    having?: ResponseValidationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ResponseValidationCountAggregateInputType | true
+    _avg?: ResponseValidationAvgAggregateInputType
+    _sum?: ResponseValidationSumAggregateInputType
+    _min?: ResponseValidationMinAggregateInputType
+    _max?: ResponseValidationMaxAggregateInputType
+  }
+
+  export type ResponseValidationGroupByOutputType = {
+    id: string
+    tenantId: string
+    conversationId: string
+    leadId: number | null
+    responseId: string
+    decisionId: string | null
+    status: string
+    issues: JsonValue | null
+    checks: JsonValue | null
+    validationVersion: string
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: ResponseValidationCountAggregateOutputType | null
+    _avg: ResponseValidationAvgAggregateOutputType | null
+    _sum: ResponseValidationSumAggregateOutputType | null
+    _min: ResponseValidationMinAggregateOutputType | null
+    _max: ResponseValidationMaxAggregateOutputType | null
+  }
+
+  type GetResponseValidationGroupByPayload<T extends ResponseValidationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ResponseValidationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ResponseValidationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ResponseValidationGroupByOutputType[P]>
+            : GetScalarType<T[P], ResponseValidationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ResponseValidationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    responseId?: boolean
+    decisionId?: boolean
+    status?: boolean
+    issues?: boolean
+    checks?: boolean
+    validationVersion?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["responseValidation"]>
+
+
+
+  export type ResponseValidationSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    responseId?: boolean
+    decisionId?: boolean
+    status?: boolean
+    issues?: boolean
+    checks?: boolean
+    validationVersion?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type ResponseValidationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "conversationId" | "leadId" | "responseId" | "decisionId" | "status" | "issues" | "checks" | "validationVersion" | "metadata" | "createdAt", ExtArgs["result"]["responseValidation"]>
+
+  export type $ResponseValidationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ResponseValidation"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      conversationId: string
+      leadId: number | null
+      responseId: string
+      decisionId: string | null
+      status: string
+      issues: Prisma.JsonValue | null
+      checks: Prisma.JsonValue | null
+      validationVersion: string
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["responseValidation"]>
+    composites: {}
+  }
+
+  type ResponseValidationGetPayload<S extends boolean | null | undefined | ResponseValidationDefaultArgs> = $Result.GetResult<Prisma.$ResponseValidationPayload, S>
+
+  type ResponseValidationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ResponseValidationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ResponseValidationCountAggregateInputType | true
+    }
+
+  export interface ResponseValidationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ResponseValidation'], meta: { name: 'ResponseValidation' } }
+    /**
+     * Find zero or one ResponseValidation that matches the filter.
+     * @param {ResponseValidationFindUniqueArgs} args - Arguments to find a ResponseValidation
+     * @example
+     * // Get one ResponseValidation
+     * const responseValidation = await prisma.responseValidation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ResponseValidationFindUniqueArgs>(args: SelectSubset<T, ResponseValidationFindUniqueArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ResponseValidation that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ResponseValidationFindUniqueOrThrowArgs} args - Arguments to find a ResponseValidation
+     * @example
+     * // Get one ResponseValidation
+     * const responseValidation = await prisma.responseValidation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ResponseValidationFindUniqueOrThrowArgs>(args: SelectSubset<T, ResponseValidationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ResponseValidation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationFindFirstArgs} args - Arguments to find a ResponseValidation
+     * @example
+     * // Get one ResponseValidation
+     * const responseValidation = await prisma.responseValidation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ResponseValidationFindFirstArgs>(args?: SelectSubset<T, ResponseValidationFindFirstArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ResponseValidation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationFindFirstOrThrowArgs} args - Arguments to find a ResponseValidation
+     * @example
+     * // Get one ResponseValidation
+     * const responseValidation = await prisma.responseValidation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ResponseValidationFindFirstOrThrowArgs>(args?: SelectSubset<T, ResponseValidationFindFirstOrThrowArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ResponseValidations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ResponseValidations
+     * const responseValidations = await prisma.responseValidation.findMany()
+     * 
+     * // Get first 10 ResponseValidations
+     * const responseValidations = await prisma.responseValidation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const responseValidationWithIdOnly = await prisma.responseValidation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ResponseValidationFindManyArgs>(args?: SelectSubset<T, ResponseValidationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ResponseValidation.
+     * @param {ResponseValidationCreateArgs} args - Arguments to create a ResponseValidation.
+     * @example
+     * // Create one ResponseValidation
+     * const ResponseValidation = await prisma.responseValidation.create({
+     *   data: {
+     *     // ... data to create a ResponseValidation
+     *   }
+     * })
+     * 
+     */
+    create<T extends ResponseValidationCreateArgs>(args: SelectSubset<T, ResponseValidationCreateArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ResponseValidations.
+     * @param {ResponseValidationCreateManyArgs} args - Arguments to create many ResponseValidations.
+     * @example
+     * // Create many ResponseValidations
+     * const responseValidation = await prisma.responseValidation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ResponseValidationCreateManyArgs>(args?: SelectSubset<T, ResponseValidationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ResponseValidation.
+     * @param {ResponseValidationDeleteArgs} args - Arguments to delete one ResponseValidation.
+     * @example
+     * // Delete one ResponseValidation
+     * const ResponseValidation = await prisma.responseValidation.delete({
+     *   where: {
+     *     // ... filter to delete one ResponseValidation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ResponseValidationDeleteArgs>(args: SelectSubset<T, ResponseValidationDeleteArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ResponseValidation.
+     * @param {ResponseValidationUpdateArgs} args - Arguments to update one ResponseValidation.
+     * @example
+     * // Update one ResponseValidation
+     * const responseValidation = await prisma.responseValidation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ResponseValidationUpdateArgs>(args: SelectSubset<T, ResponseValidationUpdateArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ResponseValidations.
+     * @param {ResponseValidationDeleteManyArgs} args - Arguments to filter ResponseValidations to delete.
+     * @example
+     * // Delete a few ResponseValidations
+     * const { count } = await prisma.responseValidation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ResponseValidationDeleteManyArgs>(args?: SelectSubset<T, ResponseValidationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ResponseValidations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ResponseValidations
+     * const responseValidation = await prisma.responseValidation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ResponseValidationUpdateManyArgs>(args: SelectSubset<T, ResponseValidationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ResponseValidation.
+     * @param {ResponseValidationUpsertArgs} args - Arguments to update or create a ResponseValidation.
+     * @example
+     * // Update or create a ResponseValidation
+     * const responseValidation = await prisma.responseValidation.upsert({
+     *   create: {
+     *     // ... data to create a ResponseValidation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ResponseValidation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ResponseValidationUpsertArgs>(args: SelectSubset<T, ResponseValidationUpsertArgs<ExtArgs>>): Prisma__ResponseValidationClient<$Result.GetResult<Prisma.$ResponseValidationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ResponseValidations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationCountArgs} args - Arguments to filter ResponseValidations to count.
+     * @example
+     * // Count the number of ResponseValidations
+     * const count = await prisma.responseValidation.count({
+     *   where: {
+     *     // ... the filter for the ResponseValidations we want to count
+     *   }
+     * })
+    **/
+    count<T extends ResponseValidationCountArgs>(
+      args?: Subset<T, ResponseValidationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ResponseValidationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ResponseValidation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ResponseValidationAggregateArgs>(args: Subset<T, ResponseValidationAggregateArgs>): Prisma.PrismaPromise<GetResponseValidationAggregateType<T>>
+
+    /**
+     * Group by ResponseValidation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseValidationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ResponseValidationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ResponseValidationGroupByArgs['orderBy'] }
+        : { orderBy?: ResponseValidationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ResponseValidationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetResponseValidationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ResponseValidation model
+   */
+  readonly fields: ResponseValidationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ResponseValidation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ResponseValidationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ResponseValidation model
+   */
+  interface ResponseValidationFieldRefs {
+    readonly id: FieldRef<"ResponseValidation", 'String'>
+    readonly tenantId: FieldRef<"ResponseValidation", 'String'>
+    readonly conversationId: FieldRef<"ResponseValidation", 'String'>
+    readonly leadId: FieldRef<"ResponseValidation", 'Int'>
+    readonly responseId: FieldRef<"ResponseValidation", 'String'>
+    readonly decisionId: FieldRef<"ResponseValidation", 'String'>
+    readonly status: FieldRef<"ResponseValidation", 'String'>
+    readonly issues: FieldRef<"ResponseValidation", 'Json'>
+    readonly checks: FieldRef<"ResponseValidation", 'Json'>
+    readonly validationVersion: FieldRef<"ResponseValidation", 'String'>
+    readonly metadata: FieldRef<"ResponseValidation", 'Json'>
+    readonly createdAt: FieldRef<"ResponseValidation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ResponseValidation findUnique
+   */
+  export type ResponseValidationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * Filter, which ResponseValidation to fetch.
+     */
+    where: ResponseValidationWhereUniqueInput
+  }
+
+  /**
+   * ResponseValidation findUniqueOrThrow
+   */
+  export type ResponseValidationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * Filter, which ResponseValidation to fetch.
+     */
+    where: ResponseValidationWhereUniqueInput
+  }
+
+  /**
+   * ResponseValidation findFirst
+   */
+  export type ResponseValidationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * Filter, which ResponseValidation to fetch.
+     */
+    where?: ResponseValidationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseValidations to fetch.
+     */
+    orderBy?: ResponseValidationOrderByWithRelationInput | ResponseValidationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResponseValidations.
+     */
+    cursor?: ResponseValidationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseValidations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseValidations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResponseValidations.
+     */
+    distinct?: ResponseValidationScalarFieldEnum | ResponseValidationScalarFieldEnum[]
+  }
+
+  /**
+   * ResponseValidation findFirstOrThrow
+   */
+  export type ResponseValidationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * Filter, which ResponseValidation to fetch.
+     */
+    where?: ResponseValidationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseValidations to fetch.
+     */
+    orderBy?: ResponseValidationOrderByWithRelationInput | ResponseValidationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResponseValidations.
+     */
+    cursor?: ResponseValidationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseValidations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseValidations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResponseValidations.
+     */
+    distinct?: ResponseValidationScalarFieldEnum | ResponseValidationScalarFieldEnum[]
+  }
+
+  /**
+   * ResponseValidation findMany
+   */
+  export type ResponseValidationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * Filter, which ResponseValidations to fetch.
+     */
+    where?: ResponseValidationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseValidations to fetch.
+     */
+    orderBy?: ResponseValidationOrderByWithRelationInput | ResponseValidationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ResponseValidations.
+     */
+    cursor?: ResponseValidationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseValidations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseValidations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResponseValidations.
+     */
+    distinct?: ResponseValidationScalarFieldEnum | ResponseValidationScalarFieldEnum[]
+  }
+
+  /**
+   * ResponseValidation create
+   */
+  export type ResponseValidationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ResponseValidation.
+     */
+    data: XOR<ResponseValidationCreateInput, ResponseValidationUncheckedCreateInput>
+  }
+
+  /**
+   * ResponseValidation createMany
+   */
+  export type ResponseValidationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ResponseValidations.
+     */
+    data: ResponseValidationCreateManyInput | ResponseValidationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ResponseValidation update
+   */
+  export type ResponseValidationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ResponseValidation.
+     */
+    data: XOR<ResponseValidationUpdateInput, ResponseValidationUncheckedUpdateInput>
+    /**
+     * Choose, which ResponseValidation to update.
+     */
+    where: ResponseValidationWhereUniqueInput
+  }
+
+  /**
+   * ResponseValidation updateMany
+   */
+  export type ResponseValidationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ResponseValidations.
+     */
+    data: XOR<ResponseValidationUpdateManyMutationInput, ResponseValidationUncheckedUpdateManyInput>
+    /**
+     * Filter which ResponseValidations to update
+     */
+    where?: ResponseValidationWhereInput
+    /**
+     * Limit how many ResponseValidations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ResponseValidation upsert
+   */
+  export type ResponseValidationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ResponseValidation to update in case it exists.
+     */
+    where: ResponseValidationWhereUniqueInput
+    /**
+     * In case the ResponseValidation found by the `where` argument doesn't exist, create a new ResponseValidation with this data.
+     */
+    create: XOR<ResponseValidationCreateInput, ResponseValidationUncheckedCreateInput>
+    /**
+     * In case the ResponseValidation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ResponseValidationUpdateInput, ResponseValidationUncheckedUpdateInput>
+  }
+
+  /**
+   * ResponseValidation delete
+   */
+  export type ResponseValidationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+    /**
+     * Filter which ResponseValidation to delete.
+     */
+    where: ResponseValidationWhereUniqueInput
+  }
+
+  /**
+   * ResponseValidation deleteMany
+   */
+  export type ResponseValidationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResponseValidations to delete
+     */
+    where?: ResponseValidationWhereInput
+    /**
+     * Limit how many ResponseValidations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ResponseValidation without action
+   */
+  export type ResponseValidationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseValidation
+     */
+    select?: ResponseValidationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseValidation
+     */
+    omit?: ResponseValidationOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ScheduledAction
+   */
+
+  export type AggregateScheduledAction = {
+    _count: ScheduledActionCountAggregateOutputType | null
+    _avg: ScheduledActionAvgAggregateOutputType | null
+    _sum: ScheduledActionSumAggregateOutputType | null
+    _min: ScheduledActionMinAggregateOutputType | null
+    _max: ScheduledActionMaxAggregateOutputType | null
+  }
+
+  export type ScheduledActionAvgAggregateOutputType = {
+    leadId: number | null
+    attempts: number | null
+    maxAttempts: number | null
+    priority: number | null
+  }
+
+  export type ScheduledActionSumAggregateOutputType = {
+    leadId: number | null
+    attempts: number | null
+    maxAttempts: number | null
+    priority: number | null
+  }
+
+  export type ScheduledActionMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    leadId: number | null
+    conversationId: string | null
+    campaignId: string | null
+    messageId: string | null
+    responseId: string | null
+    decisionId: string | null
+    actionType: string | null
+    scheduleType: $Enums.ScheduleType | null
+    scheduledFor: Date | null
+    timezone: string | null
+    status: $Enums.ScheduledActionStatus | null
+    attempts: number | null
+    maxAttempts: number | null
+    priority: number | null
+    idempotencyKey: string | null
+    cancelReason: string | null
+    failureReason: string | null
+    lockedAt: Date | null
+    lockedBy: string | null
+    completedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ScheduledActionMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    leadId: number | null
+    conversationId: string | null
+    campaignId: string | null
+    messageId: string | null
+    responseId: string | null
+    decisionId: string | null
+    actionType: string | null
+    scheduleType: $Enums.ScheduleType | null
+    scheduledFor: Date | null
+    timezone: string | null
+    status: $Enums.ScheduledActionStatus | null
+    attempts: number | null
+    maxAttempts: number | null
+    priority: number | null
+    idempotencyKey: string | null
+    cancelReason: string | null
+    failureReason: string | null
+    lockedAt: Date | null
+    lockedBy: string | null
+    completedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ScheduledActionCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    leadId: number
+    conversationId: number
+    campaignId: number
+    messageId: number
+    responseId: number
+    decisionId: number
+    actionType: number
+    scheduleType: number
+    scheduledFor: number
+    timezone: number
+    status: number
+    attempts: number
+    maxAttempts: number
+    priority: number
+    payload: number
+    idempotencyKey: number
+    cancelReason: number
+    failureReason: number
+    lockedAt: number
+    lockedBy: number
+    completedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ScheduledActionAvgAggregateInputType = {
+    leadId?: true
+    attempts?: true
+    maxAttempts?: true
+    priority?: true
+  }
+
+  export type ScheduledActionSumAggregateInputType = {
+    leadId?: true
+    attempts?: true
+    maxAttempts?: true
+    priority?: true
+  }
+
+  export type ScheduledActionMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    messageId?: true
+    responseId?: true
+    decisionId?: true
+    actionType?: true
+    scheduleType?: true
+    scheduledFor?: true
+    timezone?: true
+    status?: true
+    attempts?: true
+    maxAttempts?: true
+    priority?: true
+    idempotencyKey?: true
+    cancelReason?: true
+    failureReason?: true
+    lockedAt?: true
+    lockedBy?: true
+    completedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ScheduledActionMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    messageId?: true
+    responseId?: true
+    decisionId?: true
+    actionType?: true
+    scheduleType?: true
+    scheduledFor?: true
+    timezone?: true
+    status?: true
+    attempts?: true
+    maxAttempts?: true
+    priority?: true
+    idempotencyKey?: true
+    cancelReason?: true
+    failureReason?: true
+    lockedAt?: true
+    lockedBy?: true
+    completedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ScheduledActionCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    messageId?: true
+    responseId?: true
+    decisionId?: true
+    actionType?: true
+    scheduleType?: true
+    scheduledFor?: true
+    timezone?: true
+    status?: true
+    attempts?: true
+    maxAttempts?: true
+    priority?: true
+    payload?: true
+    idempotencyKey?: true
+    cancelReason?: true
+    failureReason?: true
+    lockedAt?: true
+    lockedBy?: true
+    completedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ScheduledActionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ScheduledAction to aggregate.
+     */
+    where?: ScheduledActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScheduledActions to fetch.
+     */
+    orderBy?: ScheduledActionOrderByWithRelationInput | ScheduledActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ScheduledActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScheduledActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScheduledActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ScheduledActions
+    **/
+    _count?: true | ScheduledActionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ScheduledActionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ScheduledActionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ScheduledActionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ScheduledActionMaxAggregateInputType
+  }
+
+  export type GetScheduledActionAggregateType<T extends ScheduledActionAggregateArgs> = {
+        [P in keyof T & keyof AggregateScheduledAction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateScheduledAction[P]>
+      : GetScalarType<T[P], AggregateScheduledAction[P]>
+  }
+
+
+
+
+  export type ScheduledActionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ScheduledActionWhereInput
+    orderBy?: ScheduledActionOrderByWithAggregationInput | ScheduledActionOrderByWithAggregationInput[]
+    by: ScheduledActionScalarFieldEnum[] | ScheduledActionScalarFieldEnum
+    having?: ScheduledActionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ScheduledActionCountAggregateInputType | true
+    _avg?: ScheduledActionAvgAggregateInputType
+    _sum?: ScheduledActionSumAggregateInputType
+    _min?: ScheduledActionMinAggregateInputType
+    _max?: ScheduledActionMaxAggregateInputType
+  }
+
+  export type ScheduledActionGroupByOutputType = {
+    id: string
+    tenantId: string
+    leadId: number | null
+    conversationId: string
+    campaignId: string | null
+    messageId: string | null
+    responseId: string | null
+    decisionId: string | null
+    actionType: string
+    scheduleType: $Enums.ScheduleType
+    scheduledFor: Date
+    timezone: string
+    status: $Enums.ScheduledActionStatus
+    attempts: number
+    maxAttempts: number
+    priority: number
+    payload: JsonValue | null
+    idempotencyKey: string | null
+    cancelReason: string | null
+    failureReason: string | null
+    lockedAt: Date | null
+    lockedBy: string | null
+    completedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ScheduledActionCountAggregateOutputType | null
+    _avg: ScheduledActionAvgAggregateOutputType | null
+    _sum: ScheduledActionSumAggregateOutputType | null
+    _min: ScheduledActionMinAggregateOutputType | null
+    _max: ScheduledActionMaxAggregateOutputType | null
+  }
+
+  type GetScheduledActionGroupByPayload<T extends ScheduledActionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ScheduledActionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ScheduledActionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ScheduledActionGroupByOutputType[P]>
+            : GetScalarType<T[P], ScheduledActionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ScheduledActionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    campaignId?: boolean
+    messageId?: boolean
+    responseId?: boolean
+    decisionId?: boolean
+    actionType?: boolean
+    scheduleType?: boolean
+    scheduledFor?: boolean
+    timezone?: boolean
+    status?: boolean
+    attempts?: boolean
+    maxAttempts?: boolean
+    priority?: boolean
+    payload?: boolean
+    idempotencyKey?: boolean
+    cancelReason?: boolean
+    failureReason?: boolean
+    lockedAt?: boolean
+    lockedBy?: boolean
+    completedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    business?: boolean | ScheduledAction$businessArgs<ExtArgs>
+  }, ExtArgs["result"]["scheduledAction"]>
+
+
+
+  export type ScheduledActionSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    campaignId?: boolean
+    messageId?: boolean
+    responseId?: boolean
+    decisionId?: boolean
+    actionType?: boolean
+    scheduleType?: boolean
+    scheduledFor?: boolean
+    timezone?: boolean
+    status?: boolean
+    attempts?: boolean
+    maxAttempts?: boolean
+    priority?: boolean
+    payload?: boolean
+    idempotencyKey?: boolean
+    cancelReason?: boolean
+    failureReason?: boolean
+    lockedAt?: boolean
+    lockedBy?: boolean
+    completedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ScheduledActionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "leadId" | "conversationId" | "campaignId" | "messageId" | "responseId" | "decisionId" | "actionType" | "scheduleType" | "scheduledFor" | "timezone" | "status" | "attempts" | "maxAttempts" | "priority" | "payload" | "idempotencyKey" | "cancelReason" | "failureReason" | "lockedAt" | "lockedBy" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["scheduledAction"]>
+  export type ScheduledActionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | ScheduledAction$businessArgs<ExtArgs>
+  }
+
+  export type $ScheduledActionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ScheduledAction"
+    objects: {
+      business: Prisma.$BusinessPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      leadId: number | null
+      conversationId: string
+      campaignId: string | null
+      messageId: string | null
+      responseId: string | null
+      decisionId: string | null
+      actionType: string
+      scheduleType: $Enums.ScheduleType
+      scheduledFor: Date
+      timezone: string
+      status: $Enums.ScheduledActionStatus
+      attempts: number
+      maxAttempts: number
+      priority: number
+      payload: Prisma.JsonValue | null
+      idempotencyKey: string | null
+      cancelReason: string | null
+      failureReason: string | null
+      lockedAt: Date | null
+      lockedBy: string | null
+      completedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["scheduledAction"]>
+    composites: {}
+  }
+
+  type ScheduledActionGetPayload<S extends boolean | null | undefined | ScheduledActionDefaultArgs> = $Result.GetResult<Prisma.$ScheduledActionPayload, S>
+
+  type ScheduledActionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ScheduledActionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ScheduledActionCountAggregateInputType | true
+    }
+
+  export interface ScheduledActionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ScheduledAction'], meta: { name: 'ScheduledAction' } }
+    /**
+     * Find zero or one ScheduledAction that matches the filter.
+     * @param {ScheduledActionFindUniqueArgs} args - Arguments to find a ScheduledAction
+     * @example
+     * // Get one ScheduledAction
+     * const scheduledAction = await prisma.scheduledAction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ScheduledActionFindUniqueArgs>(args: SelectSubset<T, ScheduledActionFindUniqueArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ScheduledAction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ScheduledActionFindUniqueOrThrowArgs} args - Arguments to find a ScheduledAction
+     * @example
+     * // Get one ScheduledAction
+     * const scheduledAction = await prisma.scheduledAction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ScheduledActionFindUniqueOrThrowArgs>(args: SelectSubset<T, ScheduledActionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ScheduledAction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionFindFirstArgs} args - Arguments to find a ScheduledAction
+     * @example
+     * // Get one ScheduledAction
+     * const scheduledAction = await prisma.scheduledAction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ScheduledActionFindFirstArgs>(args?: SelectSubset<T, ScheduledActionFindFirstArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ScheduledAction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionFindFirstOrThrowArgs} args - Arguments to find a ScheduledAction
+     * @example
+     * // Get one ScheduledAction
+     * const scheduledAction = await prisma.scheduledAction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ScheduledActionFindFirstOrThrowArgs>(args?: SelectSubset<T, ScheduledActionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ScheduledActions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ScheduledActions
+     * const scheduledActions = await prisma.scheduledAction.findMany()
+     * 
+     * // Get first 10 ScheduledActions
+     * const scheduledActions = await prisma.scheduledAction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const scheduledActionWithIdOnly = await prisma.scheduledAction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ScheduledActionFindManyArgs>(args?: SelectSubset<T, ScheduledActionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ScheduledAction.
+     * @param {ScheduledActionCreateArgs} args - Arguments to create a ScheduledAction.
+     * @example
+     * // Create one ScheduledAction
+     * const ScheduledAction = await prisma.scheduledAction.create({
+     *   data: {
+     *     // ... data to create a ScheduledAction
+     *   }
+     * })
+     * 
+     */
+    create<T extends ScheduledActionCreateArgs>(args: SelectSubset<T, ScheduledActionCreateArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ScheduledActions.
+     * @param {ScheduledActionCreateManyArgs} args - Arguments to create many ScheduledActions.
+     * @example
+     * // Create many ScheduledActions
+     * const scheduledAction = await prisma.scheduledAction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ScheduledActionCreateManyArgs>(args?: SelectSubset<T, ScheduledActionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ScheduledAction.
+     * @param {ScheduledActionDeleteArgs} args - Arguments to delete one ScheduledAction.
+     * @example
+     * // Delete one ScheduledAction
+     * const ScheduledAction = await prisma.scheduledAction.delete({
+     *   where: {
+     *     // ... filter to delete one ScheduledAction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ScheduledActionDeleteArgs>(args: SelectSubset<T, ScheduledActionDeleteArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ScheduledAction.
+     * @param {ScheduledActionUpdateArgs} args - Arguments to update one ScheduledAction.
+     * @example
+     * // Update one ScheduledAction
+     * const scheduledAction = await prisma.scheduledAction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ScheduledActionUpdateArgs>(args: SelectSubset<T, ScheduledActionUpdateArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ScheduledActions.
+     * @param {ScheduledActionDeleteManyArgs} args - Arguments to filter ScheduledActions to delete.
+     * @example
+     * // Delete a few ScheduledActions
+     * const { count } = await prisma.scheduledAction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ScheduledActionDeleteManyArgs>(args?: SelectSubset<T, ScheduledActionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ScheduledActions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ScheduledActions
+     * const scheduledAction = await prisma.scheduledAction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ScheduledActionUpdateManyArgs>(args: SelectSubset<T, ScheduledActionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ScheduledAction.
+     * @param {ScheduledActionUpsertArgs} args - Arguments to update or create a ScheduledAction.
+     * @example
+     * // Update or create a ScheduledAction
+     * const scheduledAction = await prisma.scheduledAction.upsert({
+     *   create: {
+     *     // ... data to create a ScheduledAction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ScheduledAction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ScheduledActionUpsertArgs>(args: SelectSubset<T, ScheduledActionUpsertArgs<ExtArgs>>): Prisma__ScheduledActionClient<$Result.GetResult<Prisma.$ScheduledActionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ScheduledActions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionCountArgs} args - Arguments to filter ScheduledActions to count.
+     * @example
+     * // Count the number of ScheduledActions
+     * const count = await prisma.scheduledAction.count({
+     *   where: {
+     *     // ... the filter for the ScheduledActions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ScheduledActionCountArgs>(
+      args?: Subset<T, ScheduledActionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ScheduledActionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ScheduledAction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ScheduledActionAggregateArgs>(args: Subset<T, ScheduledActionAggregateArgs>): Prisma.PrismaPromise<GetScheduledActionAggregateType<T>>
+
+    /**
+     * Group by ScheduledAction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScheduledActionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ScheduledActionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ScheduledActionGroupByArgs['orderBy'] }
+        : { orderBy?: ScheduledActionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ScheduledActionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetScheduledActionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ScheduledAction model
+   */
+  readonly fields: ScheduledActionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ScheduledAction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ScheduledActionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    business<T extends ScheduledAction$businessArgs<ExtArgs> = {}>(args?: Subset<T, ScheduledAction$businessArgs<ExtArgs>>): Prisma__BusinessClient<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ScheduledAction model
+   */
+  interface ScheduledActionFieldRefs {
+    readonly id: FieldRef<"ScheduledAction", 'String'>
+    readonly tenantId: FieldRef<"ScheduledAction", 'String'>
+    readonly leadId: FieldRef<"ScheduledAction", 'Int'>
+    readonly conversationId: FieldRef<"ScheduledAction", 'String'>
+    readonly campaignId: FieldRef<"ScheduledAction", 'String'>
+    readonly messageId: FieldRef<"ScheduledAction", 'String'>
+    readonly responseId: FieldRef<"ScheduledAction", 'String'>
+    readonly decisionId: FieldRef<"ScheduledAction", 'String'>
+    readonly actionType: FieldRef<"ScheduledAction", 'String'>
+    readonly scheduleType: FieldRef<"ScheduledAction", 'ScheduleType'>
+    readonly scheduledFor: FieldRef<"ScheduledAction", 'DateTime'>
+    readonly timezone: FieldRef<"ScheduledAction", 'String'>
+    readonly status: FieldRef<"ScheduledAction", 'ScheduledActionStatus'>
+    readonly attempts: FieldRef<"ScheduledAction", 'Int'>
+    readonly maxAttempts: FieldRef<"ScheduledAction", 'Int'>
+    readonly priority: FieldRef<"ScheduledAction", 'Int'>
+    readonly payload: FieldRef<"ScheduledAction", 'Json'>
+    readonly idempotencyKey: FieldRef<"ScheduledAction", 'String'>
+    readonly cancelReason: FieldRef<"ScheduledAction", 'String'>
+    readonly failureReason: FieldRef<"ScheduledAction", 'String'>
+    readonly lockedAt: FieldRef<"ScheduledAction", 'DateTime'>
+    readonly lockedBy: FieldRef<"ScheduledAction", 'String'>
+    readonly completedAt: FieldRef<"ScheduledAction", 'DateTime'>
+    readonly createdAt: FieldRef<"ScheduledAction", 'DateTime'>
+    readonly updatedAt: FieldRef<"ScheduledAction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ScheduledAction findUnique
+   */
+  export type ScheduledActionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ScheduledAction to fetch.
+     */
+    where: ScheduledActionWhereUniqueInput
+  }
+
+  /**
+   * ScheduledAction findUniqueOrThrow
+   */
+  export type ScheduledActionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ScheduledAction to fetch.
+     */
+    where: ScheduledActionWhereUniqueInput
+  }
+
+  /**
+   * ScheduledAction findFirst
+   */
+  export type ScheduledActionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ScheduledAction to fetch.
+     */
+    where?: ScheduledActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScheduledActions to fetch.
+     */
+    orderBy?: ScheduledActionOrderByWithRelationInput | ScheduledActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ScheduledActions.
+     */
+    cursor?: ScheduledActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScheduledActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScheduledActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScheduledActions.
+     */
+    distinct?: ScheduledActionScalarFieldEnum | ScheduledActionScalarFieldEnum[]
+  }
+
+  /**
+   * ScheduledAction findFirstOrThrow
+   */
+  export type ScheduledActionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ScheduledAction to fetch.
+     */
+    where?: ScheduledActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScheduledActions to fetch.
+     */
+    orderBy?: ScheduledActionOrderByWithRelationInput | ScheduledActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ScheduledActions.
+     */
+    cursor?: ScheduledActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScheduledActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScheduledActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScheduledActions.
+     */
+    distinct?: ScheduledActionScalarFieldEnum | ScheduledActionScalarFieldEnum[]
+  }
+
+  /**
+   * ScheduledAction findMany
+   */
+  export type ScheduledActionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * Filter, which ScheduledActions to fetch.
+     */
+    where?: ScheduledActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScheduledActions to fetch.
+     */
+    orderBy?: ScheduledActionOrderByWithRelationInput | ScheduledActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ScheduledActions.
+     */
+    cursor?: ScheduledActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScheduledActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScheduledActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScheduledActions.
+     */
+    distinct?: ScheduledActionScalarFieldEnum | ScheduledActionScalarFieldEnum[]
+  }
+
+  /**
+   * ScheduledAction create
+   */
+  export type ScheduledActionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ScheduledAction.
+     */
+    data: XOR<ScheduledActionCreateInput, ScheduledActionUncheckedCreateInput>
+  }
+
+  /**
+   * ScheduledAction createMany
+   */
+  export type ScheduledActionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ScheduledActions.
+     */
+    data: ScheduledActionCreateManyInput | ScheduledActionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ScheduledAction update
+   */
+  export type ScheduledActionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ScheduledAction.
+     */
+    data: XOR<ScheduledActionUpdateInput, ScheduledActionUncheckedUpdateInput>
+    /**
+     * Choose, which ScheduledAction to update.
+     */
+    where: ScheduledActionWhereUniqueInput
+  }
+
+  /**
+   * ScheduledAction updateMany
+   */
+  export type ScheduledActionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ScheduledActions.
+     */
+    data: XOR<ScheduledActionUpdateManyMutationInput, ScheduledActionUncheckedUpdateManyInput>
+    /**
+     * Filter which ScheduledActions to update
+     */
+    where?: ScheduledActionWhereInput
+    /**
+     * Limit how many ScheduledActions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScheduledAction upsert
+   */
+  export type ScheduledActionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ScheduledAction to update in case it exists.
+     */
+    where: ScheduledActionWhereUniqueInput
+    /**
+     * In case the ScheduledAction found by the `where` argument doesn't exist, create a new ScheduledAction with this data.
+     */
+    create: XOR<ScheduledActionCreateInput, ScheduledActionUncheckedCreateInput>
+    /**
+     * In case the ScheduledAction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ScheduledActionUpdateInput, ScheduledActionUncheckedUpdateInput>
+  }
+
+  /**
+   * ScheduledAction delete
+   */
+  export type ScheduledActionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+    /**
+     * Filter which ScheduledAction to delete.
+     */
+    where: ScheduledActionWhereUniqueInput
+  }
+
+  /**
+   * ScheduledAction deleteMany
+   */
+  export type ScheduledActionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ScheduledActions to delete
+     */
+    where?: ScheduledActionWhereInput
+    /**
+     * Limit how many ScheduledActions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScheduledAction.business
+   */
+  export type ScheduledAction$businessArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Business
+     */
+    select?: BusinessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Business
+     */
+    omit?: BusinessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessInclude<ExtArgs> | null
+    where?: BusinessWhereInput
+  }
+
+  /**
+   * ScheduledAction without action
+   */
+  export type ScheduledActionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScheduledAction
+     */
+    select?: ScheduledActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScheduledAction
+     */
+    omit?: ScheduledActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScheduledActionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesTask
+   */
+
+  export type AggregateSalesTask = {
+    _count: SalesTaskCountAggregateOutputType | null
+    _avg: SalesTaskAvgAggregateOutputType | null
+    _sum: SalesTaskSumAggregateOutputType | null
+    _min: SalesTaskMinAggregateOutputType | null
+    _max: SalesTaskMaxAggregateOutputType | null
+  }
+
+  export type SalesTaskAvgAggregateOutputType = {
+    leadId: number | null
+    assignedUserId: number | null
+    completedBy: number | null
+  }
+
+  export type SalesTaskSumAggregateOutputType = {
+    leadId: number | null
+    assignedUserId: number | null
+    completedBy: number | null
+  }
+
+  export type SalesTaskMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    leadId: number | null
+    conversationId: string | null
+    campaignId: string | null
+    assignedUserId: number | null
+    assignedTeamId: string | null
+    type: string | null
+    priority: string | null
+    reason: string | null
+    title: string | null
+    description: string | null
+    status: string | null
+    dueAt: Date | null
+    resumedAutomation: boolean | null
+    manualOnly: boolean | null
+    completedAt: Date | null
+    completedBy: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SalesTaskMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    leadId: number | null
+    conversationId: string | null
+    campaignId: string | null
+    assignedUserId: number | null
+    assignedTeamId: string | null
+    type: string | null
+    priority: string | null
+    reason: string | null
+    title: string | null
+    description: string | null
+    status: string | null
+    dueAt: Date | null
+    resumedAutomation: boolean | null
+    manualOnly: boolean | null
+    completedAt: Date | null
+    completedBy: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SalesTaskCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    leadId: number
+    conversationId: number
+    campaignId: number
+    assignedUserId: number
+    assignedTeamId: number
+    type: number
+    priority: number
+    reason: number
+    title: number
+    description: number
+    status: number
+    dueAt: number
+    resumedAutomation: number
+    manualOnly: number
+    completedAt: number
+    completedBy: number
+    metadata: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SalesTaskAvgAggregateInputType = {
+    leadId?: true
+    assignedUserId?: true
+    completedBy?: true
+  }
+
+  export type SalesTaskSumAggregateInputType = {
+    leadId?: true
+    assignedUserId?: true
+    completedBy?: true
+  }
+
+  export type SalesTaskMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    assignedUserId?: true
+    assignedTeamId?: true
+    type?: true
+    priority?: true
+    reason?: true
+    title?: true
+    description?: true
+    status?: true
+    dueAt?: true
+    resumedAutomation?: true
+    manualOnly?: true
+    completedAt?: true
+    completedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SalesTaskMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    assignedUserId?: true
+    assignedTeamId?: true
+    type?: true
+    priority?: true
+    reason?: true
+    title?: true
+    description?: true
+    status?: true
+    dueAt?: true
+    resumedAutomation?: true
+    manualOnly?: true
+    completedAt?: true
+    completedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SalesTaskCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    assignedUserId?: true
+    assignedTeamId?: true
+    type?: true
+    priority?: true
+    reason?: true
+    title?: true
+    description?: true
+    status?: true
+    dueAt?: true
+    resumedAutomation?: true
+    manualOnly?: true
+    completedAt?: true
+    completedBy?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SalesTaskAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesTask to aggregate.
+     */
+    where?: SalesTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesTasks to fetch.
+     */
+    orderBy?: SalesTaskOrderByWithRelationInput | SalesTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesTasks
+    **/
+    _count?: true | SalesTaskCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesTaskAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesTaskSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesTaskMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesTaskMaxAggregateInputType
+  }
+
+  export type GetSalesTaskAggregateType<T extends SalesTaskAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesTask]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesTask[P]>
+      : GetScalarType<T[P], AggregateSalesTask[P]>
+  }
+
+
+
+
+  export type SalesTaskGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesTaskWhereInput
+    orderBy?: SalesTaskOrderByWithAggregationInput | SalesTaskOrderByWithAggregationInput[]
+    by: SalesTaskScalarFieldEnum[] | SalesTaskScalarFieldEnum
+    having?: SalesTaskScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesTaskCountAggregateInputType | true
+    _avg?: SalesTaskAvgAggregateInputType
+    _sum?: SalesTaskSumAggregateInputType
+    _min?: SalesTaskMinAggregateInputType
+    _max?: SalesTaskMaxAggregateInputType
+  }
+
+  export type SalesTaskGroupByOutputType = {
+    id: string
+    tenantId: string
+    leadId: number | null
+    conversationId: string
+    campaignId: string | null
+    assignedUserId: number | null
+    assignedTeamId: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status: string
+    dueAt: Date | null
+    resumedAutomation: boolean
+    manualOnly: boolean
+    completedAt: Date | null
+    completedBy: number | null
+    metadata: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SalesTaskCountAggregateOutputType | null
+    _avg: SalesTaskAvgAggregateOutputType | null
+    _sum: SalesTaskSumAggregateOutputType | null
+    _min: SalesTaskMinAggregateOutputType | null
+    _max: SalesTaskMaxAggregateOutputType | null
+  }
+
+  type GetSalesTaskGroupByPayload<T extends SalesTaskGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesTaskGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesTaskGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesTaskGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesTaskGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesTaskSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    campaignId?: boolean
+    assignedUserId?: boolean
+    assignedTeamId?: boolean
+    type?: boolean
+    priority?: boolean
+    reason?: boolean
+    title?: boolean
+    description?: boolean
+    status?: boolean
+    dueAt?: boolean
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: boolean
+    completedBy?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    business?: boolean | SalesTask$businessArgs<ExtArgs>
+    assignedUser?: boolean | SalesTask$assignedUserArgs<ExtArgs>
+  }, ExtArgs["result"]["salesTask"]>
+
+
+
+  export type SalesTaskSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    campaignId?: boolean
+    assignedUserId?: boolean
+    assignedTeamId?: boolean
+    type?: boolean
+    priority?: boolean
+    reason?: boolean
+    title?: boolean
+    description?: boolean
+    status?: boolean
+    dueAt?: boolean
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: boolean
+    completedBy?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SalesTaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "leadId" | "conversationId" | "campaignId" | "assignedUserId" | "assignedTeamId" | "type" | "priority" | "reason" | "title" | "description" | "status" | "dueAt" | "resumedAutomation" | "manualOnly" | "completedAt" | "completedBy" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["salesTask"]>
+  export type SalesTaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    business?: boolean | SalesTask$businessArgs<ExtArgs>
+    assignedUser?: boolean | SalesTask$assignedUserArgs<ExtArgs>
+  }
+
+  export type $SalesTaskPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesTask"
+    objects: {
+      business: Prisma.$BusinessPayload<ExtArgs> | null
+      assignedUser: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      leadId: number | null
+      conversationId: string
+      campaignId: string | null
+      assignedUserId: number | null
+      assignedTeamId: string | null
+      type: string
+      priority: string
+      reason: string
+      title: string
+      description: string
+      status: string
+      dueAt: Date | null
+      resumedAutomation: boolean
+      manualOnly: boolean
+      completedAt: Date | null
+      completedBy: number | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["salesTask"]>
+    composites: {}
+  }
+
+  type SalesTaskGetPayload<S extends boolean | null | undefined | SalesTaskDefaultArgs> = $Result.GetResult<Prisma.$SalesTaskPayload, S>
+
+  type SalesTaskCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SalesTaskFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SalesTaskCountAggregateInputType | true
+    }
+
+  export interface SalesTaskDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesTask'], meta: { name: 'SalesTask' } }
+    /**
+     * Find zero or one SalesTask that matches the filter.
+     * @param {SalesTaskFindUniqueArgs} args - Arguments to find a SalesTask
+     * @example
+     * // Get one SalesTask
+     * const salesTask = await prisma.salesTask.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesTaskFindUniqueArgs>(args: SelectSubset<T, SalesTaskFindUniqueArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SalesTask that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SalesTaskFindUniqueOrThrowArgs} args - Arguments to find a SalesTask
+     * @example
+     * // Get one SalesTask
+     * const salesTask = await prisma.salesTask.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesTaskFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesTaskFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesTask that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskFindFirstArgs} args - Arguments to find a SalesTask
+     * @example
+     * // Get one SalesTask
+     * const salesTask = await prisma.salesTask.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesTaskFindFirstArgs>(args?: SelectSubset<T, SalesTaskFindFirstArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesTask that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskFindFirstOrThrowArgs} args - Arguments to find a SalesTask
+     * @example
+     * // Get one SalesTask
+     * const salesTask = await prisma.salesTask.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesTaskFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesTaskFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SalesTasks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesTasks
+     * const salesTasks = await prisma.salesTask.findMany()
+     * 
+     * // Get first 10 SalesTasks
+     * const salesTasks = await prisma.salesTask.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesTaskWithIdOnly = await prisma.salesTask.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesTaskFindManyArgs>(args?: SelectSubset<T, SalesTaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SalesTask.
+     * @param {SalesTaskCreateArgs} args - Arguments to create a SalesTask.
+     * @example
+     * // Create one SalesTask
+     * const SalesTask = await prisma.salesTask.create({
+     *   data: {
+     *     // ... data to create a SalesTask
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesTaskCreateArgs>(args: SelectSubset<T, SalesTaskCreateArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SalesTasks.
+     * @param {SalesTaskCreateManyArgs} args - Arguments to create many SalesTasks.
+     * @example
+     * // Create many SalesTasks
+     * const salesTask = await prisma.salesTask.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesTaskCreateManyArgs>(args?: SelectSubset<T, SalesTaskCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a SalesTask.
+     * @param {SalesTaskDeleteArgs} args - Arguments to delete one SalesTask.
+     * @example
+     * // Delete one SalesTask
+     * const SalesTask = await prisma.salesTask.delete({
+     *   where: {
+     *     // ... filter to delete one SalesTask
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesTaskDeleteArgs>(args: SelectSubset<T, SalesTaskDeleteArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SalesTask.
+     * @param {SalesTaskUpdateArgs} args - Arguments to update one SalesTask.
+     * @example
+     * // Update one SalesTask
+     * const salesTask = await prisma.salesTask.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesTaskUpdateArgs>(args: SelectSubset<T, SalesTaskUpdateArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SalesTasks.
+     * @param {SalesTaskDeleteManyArgs} args - Arguments to filter SalesTasks to delete.
+     * @example
+     * // Delete a few SalesTasks
+     * const { count } = await prisma.salesTask.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesTaskDeleteManyArgs>(args?: SelectSubset<T, SalesTaskDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesTasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesTasks
+     * const salesTask = await prisma.salesTask.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesTaskUpdateManyArgs>(args: SelectSubset<T, SalesTaskUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesTask.
+     * @param {SalesTaskUpsertArgs} args - Arguments to update or create a SalesTask.
+     * @example
+     * // Update or create a SalesTask
+     * const salesTask = await prisma.salesTask.upsert({
+     *   create: {
+     *     // ... data to create a SalesTask
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesTask we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesTaskUpsertArgs>(args: SelectSubset<T, SalesTaskUpsertArgs<ExtArgs>>): Prisma__SalesTaskClient<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SalesTasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskCountArgs} args - Arguments to filter SalesTasks to count.
+     * @example
+     * // Count the number of SalesTasks
+     * const count = await prisma.salesTask.count({
+     *   where: {
+     *     // ... the filter for the SalesTasks we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesTaskCountArgs>(
+      args?: Subset<T, SalesTaskCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesTaskCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesTask.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesTaskAggregateArgs>(args: Subset<T, SalesTaskAggregateArgs>): Prisma.PrismaPromise<GetSalesTaskAggregateType<T>>
+
+    /**
+     * Group by SalesTask.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesTaskGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesTaskGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesTaskGroupByArgs['orderBy'] }
+        : { orderBy?: SalesTaskGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesTaskGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesTaskGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesTask model
+   */
+  readonly fields: SalesTaskFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesTask.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesTaskClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    business<T extends SalesTask$businessArgs<ExtArgs> = {}>(args?: Subset<T, SalesTask$businessArgs<ExtArgs>>): Prisma__BusinessClient<$Result.GetResult<Prisma.$BusinessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    assignedUser<T extends SalesTask$assignedUserArgs<ExtArgs> = {}>(args?: Subset<T, SalesTask$assignedUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesTask model
+   */
+  interface SalesTaskFieldRefs {
+    readonly id: FieldRef<"SalesTask", 'String'>
+    readonly tenantId: FieldRef<"SalesTask", 'String'>
+    readonly leadId: FieldRef<"SalesTask", 'Int'>
+    readonly conversationId: FieldRef<"SalesTask", 'String'>
+    readonly campaignId: FieldRef<"SalesTask", 'String'>
+    readonly assignedUserId: FieldRef<"SalesTask", 'Int'>
+    readonly assignedTeamId: FieldRef<"SalesTask", 'String'>
+    readonly type: FieldRef<"SalesTask", 'String'>
+    readonly priority: FieldRef<"SalesTask", 'String'>
+    readonly reason: FieldRef<"SalesTask", 'String'>
+    readonly title: FieldRef<"SalesTask", 'String'>
+    readonly description: FieldRef<"SalesTask", 'String'>
+    readonly status: FieldRef<"SalesTask", 'String'>
+    readonly dueAt: FieldRef<"SalesTask", 'DateTime'>
+    readonly resumedAutomation: FieldRef<"SalesTask", 'Boolean'>
+    readonly manualOnly: FieldRef<"SalesTask", 'Boolean'>
+    readonly completedAt: FieldRef<"SalesTask", 'DateTime'>
+    readonly completedBy: FieldRef<"SalesTask", 'Int'>
+    readonly metadata: FieldRef<"SalesTask", 'Json'>
+    readonly createdAt: FieldRef<"SalesTask", 'DateTime'>
+    readonly updatedAt: FieldRef<"SalesTask", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesTask findUnique
+   */
+  export type SalesTaskFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesTask to fetch.
+     */
+    where: SalesTaskWhereUniqueInput
+  }
+
+  /**
+   * SalesTask findUniqueOrThrow
+   */
+  export type SalesTaskFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesTask to fetch.
+     */
+    where: SalesTaskWhereUniqueInput
+  }
+
+  /**
+   * SalesTask findFirst
+   */
+  export type SalesTaskFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesTask to fetch.
+     */
+    where?: SalesTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesTasks to fetch.
+     */
+    orderBy?: SalesTaskOrderByWithRelationInput | SalesTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesTasks.
+     */
+    cursor?: SalesTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesTasks.
+     */
+    distinct?: SalesTaskScalarFieldEnum | SalesTaskScalarFieldEnum[]
+  }
+
+  /**
+   * SalesTask findFirstOrThrow
+   */
+  export type SalesTaskFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesTask to fetch.
+     */
+    where?: SalesTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesTasks to fetch.
+     */
+    orderBy?: SalesTaskOrderByWithRelationInput | SalesTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesTasks.
+     */
+    cursor?: SalesTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesTasks.
+     */
+    distinct?: SalesTaskScalarFieldEnum | SalesTaskScalarFieldEnum[]
+  }
+
+  /**
+   * SalesTask findMany
+   */
+  export type SalesTaskFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesTasks to fetch.
+     */
+    where?: SalesTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesTasks to fetch.
+     */
+    orderBy?: SalesTaskOrderByWithRelationInput | SalesTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesTasks.
+     */
+    cursor?: SalesTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesTasks.
+     */
+    distinct?: SalesTaskScalarFieldEnum | SalesTaskScalarFieldEnum[]
+  }
+
+  /**
+   * SalesTask create
+   */
+  export type SalesTaskCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesTask.
+     */
+    data: XOR<SalesTaskCreateInput, SalesTaskUncheckedCreateInput>
+  }
+
+  /**
+   * SalesTask createMany
+   */
+  export type SalesTaskCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesTasks.
+     */
+    data: SalesTaskCreateManyInput | SalesTaskCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesTask update
+   */
+  export type SalesTaskUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesTask.
+     */
+    data: XOR<SalesTaskUpdateInput, SalesTaskUncheckedUpdateInput>
+    /**
+     * Choose, which SalesTask to update.
+     */
+    where: SalesTaskWhereUniqueInput
+  }
+
+  /**
+   * SalesTask updateMany
+   */
+  export type SalesTaskUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesTasks.
+     */
+    data: XOR<SalesTaskUpdateManyMutationInput, SalesTaskUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesTasks to update
+     */
+    where?: SalesTaskWhereInput
+    /**
+     * Limit how many SalesTasks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesTask upsert
+   */
+  export type SalesTaskUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesTask to update in case it exists.
+     */
+    where: SalesTaskWhereUniqueInput
+    /**
+     * In case the SalesTask found by the `where` argument doesn't exist, create a new SalesTask with this data.
+     */
+    create: XOR<SalesTaskCreateInput, SalesTaskUncheckedCreateInput>
+    /**
+     * In case the SalesTask was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesTaskUpdateInput, SalesTaskUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesTask delete
+   */
+  export type SalesTaskDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+    /**
+     * Filter which SalesTask to delete.
+     */
+    where: SalesTaskWhereUniqueInput
+  }
+
+  /**
+   * SalesTask deleteMany
+   */
+  export type SalesTaskDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesTasks to delete
+     */
+    where?: SalesTaskWhereInput
+    /**
+     * Limit how many SalesTasks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesTask.business
+   */
+  export type SalesTask$businessArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Business
+     */
+    select?: BusinessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Business
+     */
+    omit?: BusinessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BusinessInclude<ExtArgs> | null
+    where?: BusinessWhereInput
+  }
+
+  /**
+   * SalesTask.assignedUser
+   */
+  export type SalesTask$assignedUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * SalesTask without action
+   */
+  export type SalesTaskDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesTask
+     */
+    select?: SalesTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesTask
+     */
+    omit?: SalesTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesTaskInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesHandoffActivity
+   */
+
+  export type AggregateSalesHandoffActivity = {
+    _count: SalesHandoffActivityCountAggregateOutputType | null
+    _avg: SalesHandoffActivityAvgAggregateOutputType | null
+    _sum: SalesHandoffActivitySumAggregateOutputType | null
+    _min: SalesHandoffActivityMinAggregateOutputType | null
+    _max: SalesHandoffActivityMaxAggregateOutputType | null
+  }
+
+  export type SalesHandoffActivityAvgAggregateOutputType = {
+    leadId: number | null
+    actorId: number | null
+  }
+
+  export type SalesHandoffActivitySumAggregateOutputType = {
+    leadId: number | null
+    actorId: number | null
+  }
+
+  export type SalesHandoffActivityMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    taskId: string | null
+    leadId: number | null
+    conversationId: string | null
+    action: string | null
+    actor: string | null
+    actorId: number | null
+    details: string | null
+    timestamp: Date | null
+  }
+
+  export type SalesHandoffActivityMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    taskId: string | null
+    leadId: number | null
+    conversationId: string | null
+    action: string | null
+    actor: string | null
+    actorId: number | null
+    details: string | null
+    timestamp: Date | null
+  }
+
+  export type SalesHandoffActivityCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    taskId: number
+    leadId: number
+    conversationId: number
+    action: number
+    actor: number
+    actorId: number
+    details: number
+    metadata: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type SalesHandoffActivityAvgAggregateInputType = {
+    leadId?: true
+    actorId?: true
+  }
+
+  export type SalesHandoffActivitySumAggregateInputType = {
+    leadId?: true
+    actorId?: true
+  }
+
+  export type SalesHandoffActivityMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    taskId?: true
+    leadId?: true
+    conversationId?: true
+    action?: true
+    actor?: true
+    actorId?: true
+    details?: true
+    timestamp?: true
+  }
+
+  export type SalesHandoffActivityMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    taskId?: true
+    leadId?: true
+    conversationId?: true
+    action?: true
+    actor?: true
+    actorId?: true
+    details?: true
+    timestamp?: true
+  }
+
+  export type SalesHandoffActivityCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    taskId?: true
+    leadId?: true
+    conversationId?: true
+    action?: true
+    actor?: true
+    actorId?: true
+    details?: true
+    metadata?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type SalesHandoffActivityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesHandoffActivity to aggregate.
+     */
+    where?: SalesHandoffActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesHandoffActivities to fetch.
+     */
+    orderBy?: SalesHandoffActivityOrderByWithRelationInput | SalesHandoffActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesHandoffActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesHandoffActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesHandoffActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesHandoffActivities
+    **/
+    _count?: true | SalesHandoffActivityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesHandoffActivityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesHandoffActivitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesHandoffActivityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesHandoffActivityMaxAggregateInputType
+  }
+
+  export type GetSalesHandoffActivityAggregateType<T extends SalesHandoffActivityAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesHandoffActivity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesHandoffActivity[P]>
+      : GetScalarType<T[P], AggregateSalesHandoffActivity[P]>
+  }
+
+
+
+
+  export type SalesHandoffActivityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesHandoffActivityWhereInput
+    orderBy?: SalesHandoffActivityOrderByWithAggregationInput | SalesHandoffActivityOrderByWithAggregationInput[]
+    by: SalesHandoffActivityScalarFieldEnum[] | SalesHandoffActivityScalarFieldEnum
+    having?: SalesHandoffActivityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesHandoffActivityCountAggregateInputType | true
+    _avg?: SalesHandoffActivityAvgAggregateInputType
+    _sum?: SalesHandoffActivitySumAggregateInputType
+    _min?: SalesHandoffActivityMinAggregateInputType
+    _max?: SalesHandoffActivityMaxAggregateInputType
+  }
+
+  export type SalesHandoffActivityGroupByOutputType = {
+    id: string
+    tenantId: string
+    taskId: string | null
+    leadId: number | null
+    conversationId: string
+    action: string
+    actor: string
+    actorId: number | null
+    details: string | null
+    metadata: JsonValue | null
+    timestamp: Date
+    _count: SalesHandoffActivityCountAggregateOutputType | null
+    _avg: SalesHandoffActivityAvgAggregateOutputType | null
+    _sum: SalesHandoffActivitySumAggregateOutputType | null
+    _min: SalesHandoffActivityMinAggregateOutputType | null
+    _max: SalesHandoffActivityMaxAggregateOutputType | null
+  }
+
+  type GetSalesHandoffActivityGroupByPayload<T extends SalesHandoffActivityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesHandoffActivityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesHandoffActivityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesHandoffActivityGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesHandoffActivityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesHandoffActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    taskId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    action?: boolean
+    actor?: boolean
+    actorId?: boolean
+    details?: boolean
+    metadata?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["salesHandoffActivity"]>
+
+
+
+  export type SalesHandoffActivitySelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    taskId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    action?: boolean
+    actor?: boolean
+    actorId?: boolean
+    details?: boolean
+    metadata?: boolean
+    timestamp?: boolean
+  }
+
+  export type SalesHandoffActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "taskId" | "leadId" | "conversationId" | "action" | "actor" | "actorId" | "details" | "metadata" | "timestamp", ExtArgs["result"]["salesHandoffActivity"]>
+
+  export type $SalesHandoffActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesHandoffActivity"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      taskId: string | null
+      leadId: number | null
+      conversationId: string
+      action: string
+      actor: string
+      actorId: number | null
+      details: string | null
+      metadata: Prisma.JsonValue | null
+      timestamp: Date
+    }, ExtArgs["result"]["salesHandoffActivity"]>
+    composites: {}
+  }
+
+  type SalesHandoffActivityGetPayload<S extends boolean | null | undefined | SalesHandoffActivityDefaultArgs> = $Result.GetResult<Prisma.$SalesHandoffActivityPayload, S>
+
+  type SalesHandoffActivityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SalesHandoffActivityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SalesHandoffActivityCountAggregateInputType | true
+    }
+
+  export interface SalesHandoffActivityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesHandoffActivity'], meta: { name: 'SalesHandoffActivity' } }
+    /**
+     * Find zero or one SalesHandoffActivity that matches the filter.
+     * @param {SalesHandoffActivityFindUniqueArgs} args - Arguments to find a SalesHandoffActivity
+     * @example
+     * // Get one SalesHandoffActivity
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesHandoffActivityFindUniqueArgs>(args: SelectSubset<T, SalesHandoffActivityFindUniqueArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SalesHandoffActivity that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SalesHandoffActivityFindUniqueOrThrowArgs} args - Arguments to find a SalesHandoffActivity
+     * @example
+     * // Get one SalesHandoffActivity
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesHandoffActivityFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesHandoffActivityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesHandoffActivity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityFindFirstArgs} args - Arguments to find a SalesHandoffActivity
+     * @example
+     * // Get one SalesHandoffActivity
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesHandoffActivityFindFirstArgs>(args?: SelectSubset<T, SalesHandoffActivityFindFirstArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesHandoffActivity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityFindFirstOrThrowArgs} args - Arguments to find a SalesHandoffActivity
+     * @example
+     * // Get one SalesHandoffActivity
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesHandoffActivityFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesHandoffActivityFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SalesHandoffActivities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesHandoffActivities
+     * const salesHandoffActivities = await prisma.salesHandoffActivity.findMany()
+     * 
+     * // Get first 10 SalesHandoffActivities
+     * const salesHandoffActivities = await prisma.salesHandoffActivity.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesHandoffActivityWithIdOnly = await prisma.salesHandoffActivity.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesHandoffActivityFindManyArgs>(args?: SelectSubset<T, SalesHandoffActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SalesHandoffActivity.
+     * @param {SalesHandoffActivityCreateArgs} args - Arguments to create a SalesHandoffActivity.
+     * @example
+     * // Create one SalesHandoffActivity
+     * const SalesHandoffActivity = await prisma.salesHandoffActivity.create({
+     *   data: {
+     *     // ... data to create a SalesHandoffActivity
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesHandoffActivityCreateArgs>(args: SelectSubset<T, SalesHandoffActivityCreateArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SalesHandoffActivities.
+     * @param {SalesHandoffActivityCreateManyArgs} args - Arguments to create many SalesHandoffActivities.
+     * @example
+     * // Create many SalesHandoffActivities
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesHandoffActivityCreateManyArgs>(args?: SelectSubset<T, SalesHandoffActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a SalesHandoffActivity.
+     * @param {SalesHandoffActivityDeleteArgs} args - Arguments to delete one SalesHandoffActivity.
+     * @example
+     * // Delete one SalesHandoffActivity
+     * const SalesHandoffActivity = await prisma.salesHandoffActivity.delete({
+     *   where: {
+     *     // ... filter to delete one SalesHandoffActivity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesHandoffActivityDeleteArgs>(args: SelectSubset<T, SalesHandoffActivityDeleteArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SalesHandoffActivity.
+     * @param {SalesHandoffActivityUpdateArgs} args - Arguments to update one SalesHandoffActivity.
+     * @example
+     * // Update one SalesHandoffActivity
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesHandoffActivityUpdateArgs>(args: SelectSubset<T, SalesHandoffActivityUpdateArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SalesHandoffActivities.
+     * @param {SalesHandoffActivityDeleteManyArgs} args - Arguments to filter SalesHandoffActivities to delete.
+     * @example
+     * // Delete a few SalesHandoffActivities
+     * const { count } = await prisma.salesHandoffActivity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesHandoffActivityDeleteManyArgs>(args?: SelectSubset<T, SalesHandoffActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesHandoffActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesHandoffActivities
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesHandoffActivityUpdateManyArgs>(args: SelectSubset<T, SalesHandoffActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesHandoffActivity.
+     * @param {SalesHandoffActivityUpsertArgs} args - Arguments to update or create a SalesHandoffActivity.
+     * @example
+     * // Update or create a SalesHandoffActivity
+     * const salesHandoffActivity = await prisma.salesHandoffActivity.upsert({
+     *   create: {
+     *     // ... data to create a SalesHandoffActivity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesHandoffActivity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesHandoffActivityUpsertArgs>(args: SelectSubset<T, SalesHandoffActivityUpsertArgs<ExtArgs>>): Prisma__SalesHandoffActivityClient<$Result.GetResult<Prisma.$SalesHandoffActivityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SalesHandoffActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityCountArgs} args - Arguments to filter SalesHandoffActivities to count.
+     * @example
+     * // Count the number of SalesHandoffActivities
+     * const count = await prisma.salesHandoffActivity.count({
+     *   where: {
+     *     // ... the filter for the SalesHandoffActivities we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesHandoffActivityCountArgs>(
+      args?: Subset<T, SalesHandoffActivityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesHandoffActivityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesHandoffActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesHandoffActivityAggregateArgs>(args: Subset<T, SalesHandoffActivityAggregateArgs>): Prisma.PrismaPromise<GetSalesHandoffActivityAggregateType<T>>
+
+    /**
+     * Group by SalesHandoffActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesHandoffActivityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesHandoffActivityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesHandoffActivityGroupByArgs['orderBy'] }
+        : { orderBy?: SalesHandoffActivityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesHandoffActivityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesHandoffActivityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesHandoffActivity model
+   */
+  readonly fields: SalesHandoffActivityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesHandoffActivity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesHandoffActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesHandoffActivity model
+   */
+  interface SalesHandoffActivityFieldRefs {
+    readonly id: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly tenantId: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly taskId: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly leadId: FieldRef<"SalesHandoffActivity", 'Int'>
+    readonly conversationId: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly action: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly actor: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly actorId: FieldRef<"SalesHandoffActivity", 'Int'>
+    readonly details: FieldRef<"SalesHandoffActivity", 'String'>
+    readonly metadata: FieldRef<"SalesHandoffActivity", 'Json'>
+    readonly timestamp: FieldRef<"SalesHandoffActivity", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesHandoffActivity findUnique
+   */
+  export type SalesHandoffActivityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * Filter, which SalesHandoffActivity to fetch.
+     */
+    where: SalesHandoffActivityWhereUniqueInput
+  }
+
+  /**
+   * SalesHandoffActivity findUniqueOrThrow
+   */
+  export type SalesHandoffActivityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * Filter, which SalesHandoffActivity to fetch.
+     */
+    where: SalesHandoffActivityWhereUniqueInput
+  }
+
+  /**
+   * SalesHandoffActivity findFirst
+   */
+  export type SalesHandoffActivityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * Filter, which SalesHandoffActivity to fetch.
+     */
+    where?: SalesHandoffActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesHandoffActivities to fetch.
+     */
+    orderBy?: SalesHandoffActivityOrderByWithRelationInput | SalesHandoffActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesHandoffActivities.
+     */
+    cursor?: SalesHandoffActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesHandoffActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesHandoffActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesHandoffActivities.
+     */
+    distinct?: SalesHandoffActivityScalarFieldEnum | SalesHandoffActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SalesHandoffActivity findFirstOrThrow
+   */
+  export type SalesHandoffActivityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * Filter, which SalesHandoffActivity to fetch.
+     */
+    where?: SalesHandoffActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesHandoffActivities to fetch.
+     */
+    orderBy?: SalesHandoffActivityOrderByWithRelationInput | SalesHandoffActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesHandoffActivities.
+     */
+    cursor?: SalesHandoffActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesHandoffActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesHandoffActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesHandoffActivities.
+     */
+    distinct?: SalesHandoffActivityScalarFieldEnum | SalesHandoffActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SalesHandoffActivity findMany
+   */
+  export type SalesHandoffActivityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * Filter, which SalesHandoffActivities to fetch.
+     */
+    where?: SalesHandoffActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesHandoffActivities to fetch.
+     */
+    orderBy?: SalesHandoffActivityOrderByWithRelationInput | SalesHandoffActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesHandoffActivities.
+     */
+    cursor?: SalesHandoffActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesHandoffActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesHandoffActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesHandoffActivities.
+     */
+    distinct?: SalesHandoffActivityScalarFieldEnum | SalesHandoffActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SalesHandoffActivity create
+   */
+  export type SalesHandoffActivityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SalesHandoffActivity.
+     */
+    data: XOR<SalesHandoffActivityCreateInput, SalesHandoffActivityUncheckedCreateInput>
+  }
+
+  /**
+   * SalesHandoffActivity createMany
+   */
+  export type SalesHandoffActivityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesHandoffActivities.
+     */
+    data: SalesHandoffActivityCreateManyInput | SalesHandoffActivityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesHandoffActivity update
+   */
+  export type SalesHandoffActivityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SalesHandoffActivity.
+     */
+    data: XOR<SalesHandoffActivityUpdateInput, SalesHandoffActivityUncheckedUpdateInput>
+    /**
+     * Choose, which SalesHandoffActivity to update.
+     */
+    where: SalesHandoffActivityWhereUniqueInput
+  }
+
+  /**
+   * SalesHandoffActivity updateMany
+   */
+  export type SalesHandoffActivityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesHandoffActivities.
+     */
+    data: XOR<SalesHandoffActivityUpdateManyMutationInput, SalesHandoffActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesHandoffActivities to update
+     */
+    where?: SalesHandoffActivityWhereInput
+    /**
+     * Limit how many SalesHandoffActivities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesHandoffActivity upsert
+   */
+  export type SalesHandoffActivityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SalesHandoffActivity to update in case it exists.
+     */
+    where: SalesHandoffActivityWhereUniqueInput
+    /**
+     * In case the SalesHandoffActivity found by the `where` argument doesn't exist, create a new SalesHandoffActivity with this data.
+     */
+    create: XOR<SalesHandoffActivityCreateInput, SalesHandoffActivityUncheckedCreateInput>
+    /**
+     * In case the SalesHandoffActivity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesHandoffActivityUpdateInput, SalesHandoffActivityUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesHandoffActivity delete
+   */
+  export type SalesHandoffActivityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+    /**
+     * Filter which SalesHandoffActivity to delete.
+     */
+    where: SalesHandoffActivityWhereUniqueInput
+  }
+
+  /**
+   * SalesHandoffActivity deleteMany
+   */
+  export type SalesHandoffActivityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesHandoffActivities to delete
+     */
+    where?: SalesHandoffActivityWhereInput
+    /**
+     * Limit how many SalesHandoffActivities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesHandoffActivity without action
+   */
+  export type SalesHandoffActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesHandoffActivity
+     */
+    select?: SalesHandoffActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesHandoffActivity
+     */
+    omit?: SalesHandoffActivityOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TaskNotification
+   */
+
+  export type AggregateTaskNotification = {
+    _count: TaskNotificationCountAggregateOutputType | null
+    _avg: TaskNotificationAvgAggregateOutputType | null
+    _sum: TaskNotificationSumAggregateOutputType | null
+    _min: TaskNotificationMinAggregateOutputType | null
+    _max: TaskNotificationMaxAggregateOutputType | null
+  }
+
+  export type TaskNotificationAvgAggregateOutputType = {
+    userId: number | null
+  }
+
+  export type TaskNotificationSumAggregateOutputType = {
+    userId: number | null
+  }
+
+  export type TaskNotificationMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    taskId: string | null
+    userId: number | null
+    notificationType: string | null
+    title: string | null
+    message: string | null
+    isRead: boolean | null
+    sentAt: Date | null
+  }
+
+  export type TaskNotificationMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    taskId: string | null
+    userId: number | null
+    notificationType: string | null
+    title: string | null
+    message: string | null
+    isRead: boolean | null
+    sentAt: Date | null
+  }
+
+  export type TaskNotificationCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    taskId: number
+    userId: number
+    notificationType: number
+    title: number
+    message: number
+    isRead: number
+    sentAt: number
+    metadata: number
+    _all: number
+  }
+
+
+  export type TaskNotificationAvgAggregateInputType = {
+    userId?: true
+  }
+
+  export type TaskNotificationSumAggregateInputType = {
+    userId?: true
+  }
+
+  export type TaskNotificationMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    taskId?: true
+    userId?: true
+    notificationType?: true
+    title?: true
+    message?: true
+    isRead?: true
+    sentAt?: true
+  }
+
+  export type TaskNotificationMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    taskId?: true
+    userId?: true
+    notificationType?: true
+    title?: true
+    message?: true
+    isRead?: true
+    sentAt?: true
+  }
+
+  export type TaskNotificationCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    taskId?: true
+    userId?: true
+    notificationType?: true
+    title?: true
+    message?: true
+    isRead?: true
+    sentAt?: true
+    metadata?: true
+    _all?: true
+  }
+
+  export type TaskNotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskNotification to aggregate.
+     */
+    where?: TaskNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskNotifications to fetch.
+     */
+    orderBy?: TaskNotificationOrderByWithRelationInput | TaskNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaskNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TaskNotifications
+    **/
+    _count?: true | TaskNotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TaskNotificationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TaskNotificationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaskNotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaskNotificationMaxAggregateInputType
+  }
+
+  export type GetTaskNotificationAggregateType<T extends TaskNotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateTaskNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTaskNotification[P]>
+      : GetScalarType<T[P], AggregateTaskNotification[P]>
+  }
+
+
+
+
+  export type TaskNotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskNotificationWhereInput
+    orderBy?: TaskNotificationOrderByWithAggregationInput | TaskNotificationOrderByWithAggregationInput[]
+    by: TaskNotificationScalarFieldEnum[] | TaskNotificationScalarFieldEnum
+    having?: TaskNotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaskNotificationCountAggregateInputType | true
+    _avg?: TaskNotificationAvgAggregateInputType
+    _sum?: TaskNotificationSumAggregateInputType
+    _min?: TaskNotificationMinAggregateInputType
+    _max?: TaskNotificationMaxAggregateInputType
+  }
+
+  export type TaskNotificationGroupByOutputType = {
+    id: string
+    tenantId: string
+    taskId: string
+    userId: number | null
+    notificationType: string
+    title: string
+    message: string
+    isRead: boolean
+    sentAt: Date
+    metadata: JsonValue | null
+    _count: TaskNotificationCountAggregateOutputType | null
+    _avg: TaskNotificationAvgAggregateOutputType | null
+    _sum: TaskNotificationSumAggregateOutputType | null
+    _min: TaskNotificationMinAggregateOutputType | null
+    _max: TaskNotificationMaxAggregateOutputType | null
+  }
+
+  type GetTaskNotificationGroupByPayload<T extends TaskNotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaskNotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaskNotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaskNotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], TaskNotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaskNotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    taskId?: boolean
+    userId?: boolean
+    notificationType?: boolean
+    title?: boolean
+    message?: boolean
+    isRead?: boolean
+    sentAt?: boolean
+    metadata?: boolean
+  }, ExtArgs["result"]["taskNotification"]>
+
+
+
+  export type TaskNotificationSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    taskId?: boolean
+    userId?: boolean
+    notificationType?: boolean
+    title?: boolean
+    message?: boolean
+    isRead?: boolean
+    sentAt?: boolean
+    metadata?: boolean
+  }
+
+  export type TaskNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "taskId" | "userId" | "notificationType" | "title" | "message" | "isRead" | "sentAt" | "metadata", ExtArgs["result"]["taskNotification"]>
+
+  export type $TaskNotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TaskNotification"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      taskId: string
+      userId: number | null
+      notificationType: string
+      title: string
+      message: string
+      isRead: boolean
+      sentAt: Date
+      metadata: Prisma.JsonValue | null
+    }, ExtArgs["result"]["taskNotification"]>
+    composites: {}
+  }
+
+  type TaskNotificationGetPayload<S extends boolean | null | undefined | TaskNotificationDefaultArgs> = $Result.GetResult<Prisma.$TaskNotificationPayload, S>
+
+  type TaskNotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TaskNotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TaskNotificationCountAggregateInputType | true
+    }
+
+  export interface TaskNotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TaskNotification'], meta: { name: 'TaskNotification' } }
+    /**
+     * Find zero or one TaskNotification that matches the filter.
+     * @param {TaskNotificationFindUniqueArgs} args - Arguments to find a TaskNotification
+     * @example
+     * // Get one TaskNotification
+     * const taskNotification = await prisma.taskNotification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaskNotificationFindUniqueArgs>(args: SelectSubset<T, TaskNotificationFindUniqueArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TaskNotification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TaskNotificationFindUniqueOrThrowArgs} args - Arguments to find a TaskNotification
+     * @example
+     * // Get one TaskNotification
+     * const taskNotification = await prisma.taskNotification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaskNotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, TaskNotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaskNotification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationFindFirstArgs} args - Arguments to find a TaskNotification
+     * @example
+     * // Get one TaskNotification
+     * const taskNotification = await prisma.taskNotification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaskNotificationFindFirstArgs>(args?: SelectSubset<T, TaskNotificationFindFirstArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaskNotification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationFindFirstOrThrowArgs} args - Arguments to find a TaskNotification
+     * @example
+     * // Get one TaskNotification
+     * const taskNotification = await prisma.taskNotification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaskNotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, TaskNotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TaskNotifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TaskNotifications
+     * const taskNotifications = await prisma.taskNotification.findMany()
+     * 
+     * // Get first 10 TaskNotifications
+     * const taskNotifications = await prisma.taskNotification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taskNotificationWithIdOnly = await prisma.taskNotification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaskNotificationFindManyArgs>(args?: SelectSubset<T, TaskNotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TaskNotification.
+     * @param {TaskNotificationCreateArgs} args - Arguments to create a TaskNotification.
+     * @example
+     * // Create one TaskNotification
+     * const TaskNotification = await prisma.taskNotification.create({
+     *   data: {
+     *     // ... data to create a TaskNotification
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaskNotificationCreateArgs>(args: SelectSubset<T, TaskNotificationCreateArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TaskNotifications.
+     * @param {TaskNotificationCreateManyArgs} args - Arguments to create many TaskNotifications.
+     * @example
+     * // Create many TaskNotifications
+     * const taskNotification = await prisma.taskNotification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaskNotificationCreateManyArgs>(args?: SelectSubset<T, TaskNotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a TaskNotification.
+     * @param {TaskNotificationDeleteArgs} args - Arguments to delete one TaskNotification.
+     * @example
+     * // Delete one TaskNotification
+     * const TaskNotification = await prisma.taskNotification.delete({
+     *   where: {
+     *     // ... filter to delete one TaskNotification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaskNotificationDeleteArgs>(args: SelectSubset<T, TaskNotificationDeleteArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TaskNotification.
+     * @param {TaskNotificationUpdateArgs} args - Arguments to update one TaskNotification.
+     * @example
+     * // Update one TaskNotification
+     * const taskNotification = await prisma.taskNotification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaskNotificationUpdateArgs>(args: SelectSubset<T, TaskNotificationUpdateArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TaskNotifications.
+     * @param {TaskNotificationDeleteManyArgs} args - Arguments to filter TaskNotifications to delete.
+     * @example
+     * // Delete a few TaskNotifications
+     * const { count } = await prisma.taskNotification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaskNotificationDeleteManyArgs>(args?: SelectSubset<T, TaskNotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaskNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TaskNotifications
+     * const taskNotification = await prisma.taskNotification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaskNotificationUpdateManyArgs>(args: SelectSubset<T, TaskNotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TaskNotification.
+     * @param {TaskNotificationUpsertArgs} args - Arguments to update or create a TaskNotification.
+     * @example
+     * // Update or create a TaskNotification
+     * const taskNotification = await prisma.taskNotification.upsert({
+     *   create: {
+     *     // ... data to create a TaskNotification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TaskNotification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaskNotificationUpsertArgs>(args: SelectSubset<T, TaskNotificationUpsertArgs<ExtArgs>>): Prisma__TaskNotificationClient<$Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TaskNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationCountArgs} args - Arguments to filter TaskNotifications to count.
+     * @example
+     * // Count the number of TaskNotifications
+     * const count = await prisma.taskNotification.count({
+     *   where: {
+     *     // ... the filter for the TaskNotifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaskNotificationCountArgs>(
+      args?: Subset<T, TaskNotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaskNotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TaskNotification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaskNotificationAggregateArgs>(args: Subset<T, TaskNotificationAggregateArgs>): Prisma.PrismaPromise<GetTaskNotificationAggregateType<T>>
+
+    /**
+     * Group by TaskNotification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskNotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaskNotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaskNotificationGroupByArgs['orderBy'] }
+        : { orderBy?: TaskNotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaskNotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaskNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TaskNotification model
+   */
+  readonly fields: TaskNotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TaskNotification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaskNotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TaskNotification model
+   */
+  interface TaskNotificationFieldRefs {
+    readonly id: FieldRef<"TaskNotification", 'String'>
+    readonly tenantId: FieldRef<"TaskNotification", 'String'>
+    readonly taskId: FieldRef<"TaskNotification", 'String'>
+    readonly userId: FieldRef<"TaskNotification", 'Int'>
+    readonly notificationType: FieldRef<"TaskNotification", 'String'>
+    readonly title: FieldRef<"TaskNotification", 'String'>
+    readonly message: FieldRef<"TaskNotification", 'String'>
+    readonly isRead: FieldRef<"TaskNotification", 'Boolean'>
+    readonly sentAt: FieldRef<"TaskNotification", 'DateTime'>
+    readonly metadata: FieldRef<"TaskNotification", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TaskNotification findUnique
+   */
+  export type TaskNotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * Filter, which TaskNotification to fetch.
+     */
+    where: TaskNotificationWhereUniqueInput
+  }
+
+  /**
+   * TaskNotification findUniqueOrThrow
+   */
+  export type TaskNotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * Filter, which TaskNotification to fetch.
+     */
+    where: TaskNotificationWhereUniqueInput
+  }
+
+  /**
+   * TaskNotification findFirst
+   */
+  export type TaskNotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * Filter, which TaskNotification to fetch.
+     */
+    where?: TaskNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskNotifications to fetch.
+     */
+    orderBy?: TaskNotificationOrderByWithRelationInput | TaskNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskNotifications.
+     */
+    cursor?: TaskNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskNotifications.
+     */
+    distinct?: TaskNotificationScalarFieldEnum | TaskNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * TaskNotification findFirstOrThrow
+   */
+  export type TaskNotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * Filter, which TaskNotification to fetch.
+     */
+    where?: TaskNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskNotifications to fetch.
+     */
+    orderBy?: TaskNotificationOrderByWithRelationInput | TaskNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskNotifications.
+     */
+    cursor?: TaskNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskNotifications.
+     */
+    distinct?: TaskNotificationScalarFieldEnum | TaskNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * TaskNotification findMany
+   */
+  export type TaskNotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * Filter, which TaskNotifications to fetch.
+     */
+    where?: TaskNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskNotifications to fetch.
+     */
+    orderBy?: TaskNotificationOrderByWithRelationInput | TaskNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TaskNotifications.
+     */
+    cursor?: TaskNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskNotifications.
+     */
+    distinct?: TaskNotificationScalarFieldEnum | TaskNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * TaskNotification create
+   */
+  export type TaskNotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * The data needed to create a TaskNotification.
+     */
+    data: XOR<TaskNotificationCreateInput, TaskNotificationUncheckedCreateInput>
+  }
+
+  /**
+   * TaskNotification createMany
+   */
+  export type TaskNotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TaskNotifications.
+     */
+    data: TaskNotificationCreateManyInput | TaskNotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TaskNotification update
+   */
+  export type TaskNotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * The data needed to update a TaskNotification.
+     */
+    data: XOR<TaskNotificationUpdateInput, TaskNotificationUncheckedUpdateInput>
+    /**
+     * Choose, which TaskNotification to update.
+     */
+    where: TaskNotificationWhereUniqueInput
+  }
+
+  /**
+   * TaskNotification updateMany
+   */
+  export type TaskNotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TaskNotifications.
+     */
+    data: XOR<TaskNotificationUpdateManyMutationInput, TaskNotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which TaskNotifications to update
+     */
+    where?: TaskNotificationWhereInput
+    /**
+     * Limit how many TaskNotifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaskNotification upsert
+   */
+  export type TaskNotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * The filter to search for the TaskNotification to update in case it exists.
+     */
+    where: TaskNotificationWhereUniqueInput
+    /**
+     * In case the TaskNotification found by the `where` argument doesn't exist, create a new TaskNotification with this data.
+     */
+    create: XOR<TaskNotificationCreateInput, TaskNotificationUncheckedCreateInput>
+    /**
+     * In case the TaskNotification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaskNotificationUpdateInput, TaskNotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * TaskNotification delete
+   */
+  export type TaskNotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+    /**
+     * Filter which TaskNotification to delete.
+     */
+    where: TaskNotificationWhereUniqueInput
+  }
+
+  /**
+   * TaskNotification deleteMany
+   */
+  export type TaskNotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskNotifications to delete
+     */
+    where?: TaskNotificationWhereInput
+    /**
+     * Limit how many TaskNotifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaskNotification without action
+   */
+  export type TaskNotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskNotification
+     */
+    select?: TaskNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskNotification
+     */
+    omit?: TaskNotificationOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConversationControl
+   */
+
+  export type AggregateConversationControl = {
+    _count: ConversationControlCountAggregateOutputType | null
+    _avg: ConversationControlAvgAggregateOutputType | null
+    _sum: ConversationControlSumAggregateOutputType | null
+    _min: ConversationControlMinAggregateOutputType | null
+    _max: ConversationControlMaxAggregateOutputType | null
+  }
+
+  export type ConversationControlAvgAggregateOutputType = {
+    leadId: number | null
+  }
+
+  export type ConversationControlSumAggregateOutputType = {
+    leadId: number | null
+  }
+
+  export type ConversationControlMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    ownership: string | null
+    automationStatus: string | null
+    activeTaskId: string | null
+    handoffReason: string | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ConversationControlMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    ownership: string | null
+    automationStatus: string | null
+    activeTaskId: string | null
+    handoffReason: string | null
+    updatedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ConversationControlCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    conversationId: number
+    leadId: number
+    ownership: number
+    automationStatus: number
+    activeTaskId: number
+    handoffReason: number
+    updatedBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ConversationControlAvgAggregateInputType = {
+    leadId?: true
+  }
+
+  export type ConversationControlSumAggregateInputType = {
+    leadId?: true
+  }
+
+  export type ConversationControlMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    ownership?: true
+    automationStatus?: true
+    activeTaskId?: true
+    handoffReason?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ConversationControlMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    ownership?: true
+    automationStatus?: true
+    activeTaskId?: true
+    handoffReason?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ConversationControlCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    ownership?: true
+    automationStatus?: true
+    activeTaskId?: true
+    handoffReason?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ConversationControlAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationControl to aggregate.
+     */
+    where?: ConversationControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationControls to fetch.
+     */
+    orderBy?: ConversationControlOrderByWithRelationInput | ConversationControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConversationControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConversationControls
+    **/
+    _count?: true | ConversationControlCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ConversationControlAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ConversationControlSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConversationControlMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConversationControlMaxAggregateInputType
+  }
+
+  export type GetConversationControlAggregateType<T extends ConversationControlAggregateArgs> = {
+        [P in keyof T & keyof AggregateConversationControl]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConversationControl[P]>
+      : GetScalarType<T[P], AggregateConversationControl[P]>
+  }
+
+
+
+
+  export type ConversationControlGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationControlWhereInput
+    orderBy?: ConversationControlOrderByWithAggregationInput | ConversationControlOrderByWithAggregationInput[]
+    by: ConversationControlScalarFieldEnum[] | ConversationControlScalarFieldEnum
+    having?: ConversationControlScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConversationControlCountAggregateInputType | true
+    _avg?: ConversationControlAvgAggregateInputType
+    _sum?: ConversationControlSumAggregateInputType
+    _min?: ConversationControlMinAggregateInputType
+    _max?: ConversationControlMaxAggregateInputType
+  }
+
+  export type ConversationControlGroupByOutputType = {
+    id: string
+    tenantId: string
+    conversationId: string
+    leadId: number | null
+    ownership: string
+    automationStatus: string
+    activeTaskId: string | null
+    handoffReason: string | null
+    updatedBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ConversationControlCountAggregateOutputType | null
+    _avg: ConversationControlAvgAggregateOutputType | null
+    _sum: ConversationControlSumAggregateOutputType | null
+    _min: ConversationControlMinAggregateOutputType | null
+    _max: ConversationControlMaxAggregateOutputType | null
+  }
+
+  type GetConversationControlGroupByPayload<T extends ConversationControlGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConversationControlGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConversationControlGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConversationControlGroupByOutputType[P]>
+            : GetScalarType<T[P], ConversationControlGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConversationControlSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    ownership?: boolean
+    automationStatus?: boolean
+    activeTaskId?: boolean
+    handoffReason?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["conversationControl"]>
+
+
+
+  export type ConversationControlSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    ownership?: boolean
+    automationStatus?: boolean
+    activeTaskId?: boolean
+    handoffReason?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ConversationControlOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "conversationId" | "leadId" | "ownership" | "automationStatus" | "activeTaskId" | "handoffReason" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["conversationControl"]>
+
+  export type $ConversationControlPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConversationControl"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      conversationId: string
+      leadId: number | null
+      ownership: string
+      automationStatus: string
+      activeTaskId: string | null
+      handoffReason: string | null
+      updatedBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["conversationControl"]>
+    composites: {}
+  }
+
+  type ConversationControlGetPayload<S extends boolean | null | undefined | ConversationControlDefaultArgs> = $Result.GetResult<Prisma.$ConversationControlPayload, S>
+
+  type ConversationControlCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConversationControlFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConversationControlCountAggregateInputType | true
+    }
+
+  export interface ConversationControlDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConversationControl'], meta: { name: 'ConversationControl' } }
+    /**
+     * Find zero or one ConversationControl that matches the filter.
+     * @param {ConversationControlFindUniqueArgs} args - Arguments to find a ConversationControl
+     * @example
+     * // Get one ConversationControl
+     * const conversationControl = await prisma.conversationControl.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConversationControlFindUniqueArgs>(args: SelectSubset<T, ConversationControlFindUniqueArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConversationControl that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConversationControlFindUniqueOrThrowArgs} args - Arguments to find a ConversationControl
+     * @example
+     * // Get one ConversationControl
+     * const conversationControl = await prisma.conversationControl.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConversationControlFindUniqueOrThrowArgs>(args: SelectSubset<T, ConversationControlFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConversationControl that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlFindFirstArgs} args - Arguments to find a ConversationControl
+     * @example
+     * // Get one ConversationControl
+     * const conversationControl = await prisma.conversationControl.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConversationControlFindFirstArgs>(args?: SelectSubset<T, ConversationControlFindFirstArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConversationControl that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlFindFirstOrThrowArgs} args - Arguments to find a ConversationControl
+     * @example
+     * // Get one ConversationControl
+     * const conversationControl = await prisma.conversationControl.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConversationControlFindFirstOrThrowArgs>(args?: SelectSubset<T, ConversationControlFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConversationControls that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConversationControls
+     * const conversationControls = await prisma.conversationControl.findMany()
+     * 
+     * // Get first 10 ConversationControls
+     * const conversationControls = await prisma.conversationControl.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const conversationControlWithIdOnly = await prisma.conversationControl.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConversationControlFindManyArgs>(args?: SelectSubset<T, ConversationControlFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConversationControl.
+     * @param {ConversationControlCreateArgs} args - Arguments to create a ConversationControl.
+     * @example
+     * // Create one ConversationControl
+     * const ConversationControl = await prisma.conversationControl.create({
+     *   data: {
+     *     // ... data to create a ConversationControl
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConversationControlCreateArgs>(args: SelectSubset<T, ConversationControlCreateArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConversationControls.
+     * @param {ConversationControlCreateManyArgs} args - Arguments to create many ConversationControls.
+     * @example
+     * // Create many ConversationControls
+     * const conversationControl = await prisma.conversationControl.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConversationControlCreateManyArgs>(args?: SelectSubset<T, ConversationControlCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ConversationControl.
+     * @param {ConversationControlDeleteArgs} args - Arguments to delete one ConversationControl.
+     * @example
+     * // Delete one ConversationControl
+     * const ConversationControl = await prisma.conversationControl.delete({
+     *   where: {
+     *     // ... filter to delete one ConversationControl
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConversationControlDeleteArgs>(args: SelectSubset<T, ConversationControlDeleteArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConversationControl.
+     * @param {ConversationControlUpdateArgs} args - Arguments to update one ConversationControl.
+     * @example
+     * // Update one ConversationControl
+     * const conversationControl = await prisma.conversationControl.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConversationControlUpdateArgs>(args: SelectSubset<T, ConversationControlUpdateArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConversationControls.
+     * @param {ConversationControlDeleteManyArgs} args - Arguments to filter ConversationControls to delete.
+     * @example
+     * // Delete a few ConversationControls
+     * const { count } = await prisma.conversationControl.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConversationControlDeleteManyArgs>(args?: SelectSubset<T, ConversationControlDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConversationControls.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConversationControls
+     * const conversationControl = await prisma.conversationControl.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConversationControlUpdateManyArgs>(args: SelectSubset<T, ConversationControlUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ConversationControl.
+     * @param {ConversationControlUpsertArgs} args - Arguments to update or create a ConversationControl.
+     * @example
+     * // Update or create a ConversationControl
+     * const conversationControl = await prisma.conversationControl.upsert({
+     *   create: {
+     *     // ... data to create a ConversationControl
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConversationControl we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConversationControlUpsertArgs>(args: SelectSubset<T, ConversationControlUpsertArgs<ExtArgs>>): Prisma__ConversationControlClient<$Result.GetResult<Prisma.$ConversationControlPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConversationControls.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlCountArgs} args - Arguments to filter ConversationControls to count.
+     * @example
+     * // Count the number of ConversationControls
+     * const count = await prisma.conversationControl.count({
+     *   where: {
+     *     // ... the filter for the ConversationControls we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConversationControlCountArgs>(
+      args?: Subset<T, ConversationControlCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConversationControlCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConversationControl.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConversationControlAggregateArgs>(args: Subset<T, ConversationControlAggregateArgs>): Prisma.PrismaPromise<GetConversationControlAggregateType<T>>
+
+    /**
+     * Group by ConversationControl.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationControlGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConversationControlGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConversationControlGroupByArgs['orderBy'] }
+        : { orderBy?: ConversationControlGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConversationControlGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConversationControlGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConversationControl model
+   */
+  readonly fields: ConversationControlFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConversationControl.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConversationControlClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConversationControl model
+   */
+  interface ConversationControlFieldRefs {
+    readonly id: FieldRef<"ConversationControl", 'String'>
+    readonly tenantId: FieldRef<"ConversationControl", 'String'>
+    readonly conversationId: FieldRef<"ConversationControl", 'String'>
+    readonly leadId: FieldRef<"ConversationControl", 'Int'>
+    readonly ownership: FieldRef<"ConversationControl", 'String'>
+    readonly automationStatus: FieldRef<"ConversationControl", 'String'>
+    readonly activeTaskId: FieldRef<"ConversationControl", 'String'>
+    readonly handoffReason: FieldRef<"ConversationControl", 'String'>
+    readonly updatedBy: FieldRef<"ConversationControl", 'String'>
+    readonly createdAt: FieldRef<"ConversationControl", 'DateTime'>
+    readonly updatedAt: FieldRef<"ConversationControl", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConversationControl findUnique
+   */
+  export type ConversationControlFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationControl to fetch.
+     */
+    where: ConversationControlWhereUniqueInput
+  }
+
+  /**
+   * ConversationControl findUniqueOrThrow
+   */
+  export type ConversationControlFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationControl to fetch.
+     */
+    where: ConversationControlWhereUniqueInput
+  }
+
+  /**
+   * ConversationControl findFirst
+   */
+  export type ConversationControlFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationControl to fetch.
+     */
+    where?: ConversationControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationControls to fetch.
+     */
+    orderBy?: ConversationControlOrderByWithRelationInput | ConversationControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationControls.
+     */
+    cursor?: ConversationControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationControls.
+     */
+    distinct?: ConversationControlScalarFieldEnum | ConversationControlScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationControl findFirstOrThrow
+   */
+  export type ConversationControlFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationControl to fetch.
+     */
+    where?: ConversationControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationControls to fetch.
+     */
+    orderBy?: ConversationControlOrderByWithRelationInput | ConversationControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationControls.
+     */
+    cursor?: ConversationControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationControls.
+     */
+    distinct?: ConversationControlScalarFieldEnum | ConversationControlScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationControl findMany
+   */
+  export type ConversationControlFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ConversationControls to fetch.
+     */
+    where?: ConversationControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationControls to fetch.
+     */
+    orderBy?: ConversationControlOrderByWithRelationInput | ConversationControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConversationControls.
+     */
+    cursor?: ConversationControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationControls.
+     */
+    distinct?: ConversationControlScalarFieldEnum | ConversationControlScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationControl create
+   */
+  export type ConversationControlCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ConversationControl.
+     */
+    data: XOR<ConversationControlCreateInput, ConversationControlUncheckedCreateInput>
+  }
+
+  /**
+   * ConversationControl createMany
+   */
+  export type ConversationControlCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConversationControls.
+     */
+    data: ConversationControlCreateManyInput | ConversationControlCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConversationControl update
+   */
+  export type ConversationControlUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ConversationControl.
+     */
+    data: XOR<ConversationControlUpdateInput, ConversationControlUncheckedUpdateInput>
+    /**
+     * Choose, which ConversationControl to update.
+     */
+    where: ConversationControlWhereUniqueInput
+  }
+
+  /**
+   * ConversationControl updateMany
+   */
+  export type ConversationControlUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConversationControls.
+     */
+    data: XOR<ConversationControlUpdateManyMutationInput, ConversationControlUncheckedUpdateManyInput>
+    /**
+     * Filter which ConversationControls to update
+     */
+    where?: ConversationControlWhereInput
+    /**
+     * Limit how many ConversationControls to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConversationControl upsert
+   */
+  export type ConversationControlUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ConversationControl to update in case it exists.
+     */
+    where: ConversationControlWhereUniqueInput
+    /**
+     * In case the ConversationControl found by the `where` argument doesn't exist, create a new ConversationControl with this data.
+     */
+    create: XOR<ConversationControlCreateInput, ConversationControlUncheckedCreateInput>
+    /**
+     * In case the ConversationControl was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConversationControlUpdateInput, ConversationControlUncheckedUpdateInput>
+  }
+
+  /**
+   * ConversationControl delete
+   */
+  export type ConversationControlDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+    /**
+     * Filter which ConversationControl to delete.
+     */
+    where: ConversationControlWhereUniqueInput
+  }
+
+  /**
+   * ConversationControl deleteMany
+   */
+  export type ConversationControlDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationControls to delete
+     */
+    where?: ConversationControlWhereInput
+    /**
+     * Limit how many ConversationControls to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConversationControl without action
+   */
+  export type ConversationControlDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationControl
+     */
+    select?: ConversationControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConversationControl
+     */
+    omit?: ConversationControlOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WhatsAppExecutionLog
+   */
+
+  export type AggregateWhatsAppExecutionLog = {
+    _count: WhatsAppExecutionLogCountAggregateOutputType | null
+    _avg: WhatsAppExecutionLogAvgAggregateOutputType | null
+    _sum: WhatsAppExecutionLogSumAggregateOutputType | null
+    _min: WhatsAppExecutionLogMinAggregateOutputType | null
+    _max: WhatsAppExecutionLogMaxAggregateOutputType | null
+  }
+
+  export type WhatsAppExecutionLogAvgAggregateOutputType = {
+    leadId: number | null
+    attempt: number | null
+    maxAttempts: number | null
+    latencyMs: number | null
+  }
+
+  export type WhatsAppExecutionLogSumAggregateOutputType = {
+    leadId: number | null
+    attempt: number | null
+    maxAttempts: number | null
+    latencyMs: number | null
+  }
+
+  export type WhatsAppExecutionLogMinAggregateOutputType = {
+    id: string | null
+    executionId: string | null
+    messageId: string | null
+    responseId: string | null
+    scheduledActionId: string | null
+    tenantId: string | null
+    leadId: number | null
+    conversationId: string | null
+    campaignId: string | null
+    providerMessageId: string | null
+    recipientPhone: string | null
+    recipientJid: string | null
+    messageType: string | null
+    content: string | null
+    mediaUrl: string | null
+    status: string | null
+    attempt: number | null
+    maxAttempts: number | null
+    scheduledAt: Date | null
+    processingAt: Date | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    readAt: Date | null
+    failedAt: Date | null
+    cancelledAt: Date | null
+    cancelReason: string | null
+    errorCode: string | null
+    errorMessage: string | null
+    latencyMs: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WhatsAppExecutionLogMaxAggregateOutputType = {
+    id: string | null
+    executionId: string | null
+    messageId: string | null
+    responseId: string | null
+    scheduledActionId: string | null
+    tenantId: string | null
+    leadId: number | null
+    conversationId: string | null
+    campaignId: string | null
+    providerMessageId: string | null
+    recipientPhone: string | null
+    recipientJid: string | null
+    messageType: string | null
+    content: string | null
+    mediaUrl: string | null
+    status: string | null
+    attempt: number | null
+    maxAttempts: number | null
+    scheduledAt: Date | null
+    processingAt: Date | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    readAt: Date | null
+    failedAt: Date | null
+    cancelledAt: Date | null
+    cancelReason: string | null
+    errorCode: string | null
+    errorMessage: string | null
+    latencyMs: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WhatsAppExecutionLogCountAggregateOutputType = {
+    id: number
+    executionId: number
+    messageId: number
+    responseId: number
+    scheduledActionId: number
+    tenantId: number
+    leadId: number
+    conversationId: number
+    campaignId: number
+    providerMessageId: number
+    recipientPhone: number
+    recipientJid: number
+    messageType: number
+    content: number
+    mediaUrl: number
+    status: number
+    attempt: number
+    maxAttempts: number
+    scheduledAt: number
+    processingAt: number
+    sentAt: number
+    deliveredAt: number
+    readAt: number
+    failedAt: number
+    cancelledAt: number
+    cancelReason: number
+    errorCode: number
+    errorMessage: number
+    latencyMs: number
+    metadata: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WhatsAppExecutionLogAvgAggregateInputType = {
+    leadId?: true
+    attempt?: true
+    maxAttempts?: true
+    latencyMs?: true
+  }
+
+  export type WhatsAppExecutionLogSumAggregateInputType = {
+    leadId?: true
+    attempt?: true
+    maxAttempts?: true
+    latencyMs?: true
+  }
+
+  export type WhatsAppExecutionLogMinAggregateInputType = {
+    id?: true
+    executionId?: true
+    messageId?: true
+    responseId?: true
+    scheduledActionId?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    providerMessageId?: true
+    recipientPhone?: true
+    recipientJid?: true
+    messageType?: true
+    content?: true
+    mediaUrl?: true
+    status?: true
+    attempt?: true
+    maxAttempts?: true
+    scheduledAt?: true
+    processingAt?: true
+    sentAt?: true
+    deliveredAt?: true
+    readAt?: true
+    failedAt?: true
+    cancelledAt?: true
+    cancelReason?: true
+    errorCode?: true
+    errorMessage?: true
+    latencyMs?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WhatsAppExecutionLogMaxAggregateInputType = {
+    id?: true
+    executionId?: true
+    messageId?: true
+    responseId?: true
+    scheduledActionId?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    providerMessageId?: true
+    recipientPhone?: true
+    recipientJid?: true
+    messageType?: true
+    content?: true
+    mediaUrl?: true
+    status?: true
+    attempt?: true
+    maxAttempts?: true
+    scheduledAt?: true
+    processingAt?: true
+    sentAt?: true
+    deliveredAt?: true
+    readAt?: true
+    failedAt?: true
+    cancelledAt?: true
+    cancelReason?: true
+    errorCode?: true
+    errorMessage?: true
+    latencyMs?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WhatsAppExecutionLogCountAggregateInputType = {
+    id?: true
+    executionId?: true
+    messageId?: true
+    responseId?: true
+    scheduledActionId?: true
+    tenantId?: true
+    leadId?: true
+    conversationId?: true
+    campaignId?: true
+    providerMessageId?: true
+    recipientPhone?: true
+    recipientJid?: true
+    messageType?: true
+    content?: true
+    mediaUrl?: true
+    status?: true
+    attempt?: true
+    maxAttempts?: true
+    scheduledAt?: true
+    processingAt?: true
+    sentAt?: true
+    deliveredAt?: true
+    readAt?: true
+    failedAt?: true
+    cancelledAt?: true
+    cancelReason?: true
+    errorCode?: true
+    errorMessage?: true
+    latencyMs?: true
+    metadata?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WhatsAppExecutionLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppExecutionLog to aggregate.
+     */
+    where?: WhatsAppExecutionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppExecutionLogs to fetch.
+     */
+    orderBy?: WhatsAppExecutionLogOrderByWithRelationInput | WhatsAppExecutionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WhatsAppExecutionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppExecutionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppExecutionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WhatsAppExecutionLogs
+    **/
+    _count?: true | WhatsAppExecutionLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WhatsAppExecutionLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WhatsAppExecutionLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WhatsAppExecutionLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WhatsAppExecutionLogMaxAggregateInputType
+  }
+
+  export type GetWhatsAppExecutionLogAggregateType<T extends WhatsAppExecutionLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateWhatsAppExecutionLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWhatsAppExecutionLog[P]>
+      : GetScalarType<T[P], AggregateWhatsAppExecutionLog[P]>
+  }
+
+
+
+
+  export type WhatsAppExecutionLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsAppExecutionLogWhereInput
+    orderBy?: WhatsAppExecutionLogOrderByWithAggregationInput | WhatsAppExecutionLogOrderByWithAggregationInput[]
+    by: WhatsAppExecutionLogScalarFieldEnum[] | WhatsAppExecutionLogScalarFieldEnum
+    having?: WhatsAppExecutionLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WhatsAppExecutionLogCountAggregateInputType | true
+    _avg?: WhatsAppExecutionLogAvgAggregateInputType
+    _sum?: WhatsAppExecutionLogSumAggregateInputType
+    _min?: WhatsAppExecutionLogMinAggregateInputType
+    _max?: WhatsAppExecutionLogMaxAggregateInputType
+  }
+
+  export type WhatsAppExecutionLogGroupByOutputType = {
+    id: string
+    executionId: string
+    messageId: string
+    responseId: string | null
+    scheduledActionId: string | null
+    tenantId: string
+    leadId: number | null
+    conversationId: string
+    campaignId: string | null
+    providerMessageId: string | null
+    recipientPhone: string
+    recipientJid: string | null
+    messageType: string
+    content: string
+    mediaUrl: string | null
+    status: string
+    attempt: number
+    maxAttempts: number
+    scheduledAt: Date | null
+    processingAt: Date | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    readAt: Date | null
+    failedAt: Date | null
+    cancelledAt: Date | null
+    cancelReason: string | null
+    errorCode: string | null
+    errorMessage: string | null
+    latencyMs: number | null
+    metadata: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: WhatsAppExecutionLogCountAggregateOutputType | null
+    _avg: WhatsAppExecutionLogAvgAggregateOutputType | null
+    _sum: WhatsAppExecutionLogSumAggregateOutputType | null
+    _min: WhatsAppExecutionLogMinAggregateOutputType | null
+    _max: WhatsAppExecutionLogMaxAggregateOutputType | null
+  }
+
+  type GetWhatsAppExecutionLogGroupByPayload<T extends WhatsAppExecutionLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WhatsAppExecutionLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WhatsAppExecutionLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WhatsAppExecutionLogGroupByOutputType[P]>
+            : GetScalarType<T[P], WhatsAppExecutionLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WhatsAppExecutionLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    executionId?: boolean
+    messageId?: boolean
+    responseId?: boolean
+    scheduledActionId?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    campaignId?: boolean
+    providerMessageId?: boolean
+    recipientPhone?: boolean
+    recipientJid?: boolean
+    messageType?: boolean
+    content?: boolean
+    mediaUrl?: boolean
+    status?: boolean
+    attempt?: boolean
+    maxAttempts?: boolean
+    scheduledAt?: boolean
+    processingAt?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+    failedAt?: boolean
+    cancelledAt?: boolean
+    cancelReason?: boolean
+    errorCode?: boolean
+    errorMessage?: boolean
+    latencyMs?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["whatsAppExecutionLog"]>
+
+
+
+  export type WhatsAppExecutionLogSelectScalar = {
+    id?: boolean
+    executionId?: boolean
+    messageId?: boolean
+    responseId?: boolean
+    scheduledActionId?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    conversationId?: boolean
+    campaignId?: boolean
+    providerMessageId?: boolean
+    recipientPhone?: boolean
+    recipientJid?: boolean
+    messageType?: boolean
+    content?: boolean
+    mediaUrl?: boolean
+    status?: boolean
+    attempt?: boolean
+    maxAttempts?: boolean
+    scheduledAt?: boolean
+    processingAt?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+    failedAt?: boolean
+    cancelledAt?: boolean
+    cancelReason?: boolean
+    errorCode?: boolean
+    errorMessage?: boolean
+    latencyMs?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WhatsAppExecutionLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "executionId" | "messageId" | "responseId" | "scheduledActionId" | "tenantId" | "leadId" | "conversationId" | "campaignId" | "providerMessageId" | "recipientPhone" | "recipientJid" | "messageType" | "content" | "mediaUrl" | "status" | "attempt" | "maxAttempts" | "scheduledAt" | "processingAt" | "sentAt" | "deliveredAt" | "readAt" | "failedAt" | "cancelledAt" | "cancelReason" | "errorCode" | "errorMessage" | "latencyMs" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["whatsAppExecutionLog"]>
+
+  export type $WhatsAppExecutionLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WhatsAppExecutionLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      executionId: string
+      messageId: string
+      responseId: string | null
+      scheduledActionId: string | null
+      tenantId: string
+      leadId: number | null
+      conversationId: string
+      campaignId: string | null
+      providerMessageId: string | null
+      recipientPhone: string
+      recipientJid: string | null
+      messageType: string
+      content: string
+      mediaUrl: string | null
+      status: string
+      attempt: number
+      maxAttempts: number
+      scheduledAt: Date | null
+      processingAt: Date | null
+      sentAt: Date | null
+      deliveredAt: Date | null
+      readAt: Date | null
+      failedAt: Date | null
+      cancelledAt: Date | null
+      cancelReason: string | null
+      errorCode: string | null
+      errorMessage: string | null
+      latencyMs: number | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["whatsAppExecutionLog"]>
+    composites: {}
+  }
+
+  type WhatsAppExecutionLogGetPayload<S extends boolean | null | undefined | WhatsAppExecutionLogDefaultArgs> = $Result.GetResult<Prisma.$WhatsAppExecutionLogPayload, S>
+
+  type WhatsAppExecutionLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WhatsAppExecutionLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WhatsAppExecutionLogCountAggregateInputType | true
+    }
+
+  export interface WhatsAppExecutionLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WhatsAppExecutionLog'], meta: { name: 'WhatsAppExecutionLog' } }
+    /**
+     * Find zero or one WhatsAppExecutionLog that matches the filter.
+     * @param {WhatsAppExecutionLogFindUniqueArgs} args - Arguments to find a WhatsAppExecutionLog
+     * @example
+     * // Get one WhatsAppExecutionLog
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WhatsAppExecutionLogFindUniqueArgs>(args: SelectSubset<T, WhatsAppExecutionLogFindUniqueArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WhatsAppExecutionLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WhatsAppExecutionLogFindUniqueOrThrowArgs} args - Arguments to find a WhatsAppExecutionLog
+     * @example
+     * // Get one WhatsAppExecutionLog
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WhatsAppExecutionLogFindUniqueOrThrowArgs>(args: SelectSubset<T, WhatsAppExecutionLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhatsAppExecutionLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogFindFirstArgs} args - Arguments to find a WhatsAppExecutionLog
+     * @example
+     * // Get one WhatsAppExecutionLog
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WhatsAppExecutionLogFindFirstArgs>(args?: SelectSubset<T, WhatsAppExecutionLogFindFirstArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhatsAppExecutionLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogFindFirstOrThrowArgs} args - Arguments to find a WhatsAppExecutionLog
+     * @example
+     * // Get one WhatsAppExecutionLog
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WhatsAppExecutionLogFindFirstOrThrowArgs>(args?: SelectSubset<T, WhatsAppExecutionLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WhatsAppExecutionLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WhatsAppExecutionLogs
+     * const whatsAppExecutionLogs = await prisma.whatsAppExecutionLog.findMany()
+     * 
+     * // Get first 10 WhatsAppExecutionLogs
+     * const whatsAppExecutionLogs = await prisma.whatsAppExecutionLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const whatsAppExecutionLogWithIdOnly = await prisma.whatsAppExecutionLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WhatsAppExecutionLogFindManyArgs>(args?: SelectSubset<T, WhatsAppExecutionLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WhatsAppExecutionLog.
+     * @param {WhatsAppExecutionLogCreateArgs} args - Arguments to create a WhatsAppExecutionLog.
+     * @example
+     * // Create one WhatsAppExecutionLog
+     * const WhatsAppExecutionLog = await prisma.whatsAppExecutionLog.create({
+     *   data: {
+     *     // ... data to create a WhatsAppExecutionLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends WhatsAppExecutionLogCreateArgs>(args: SelectSubset<T, WhatsAppExecutionLogCreateArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WhatsAppExecutionLogs.
+     * @param {WhatsAppExecutionLogCreateManyArgs} args - Arguments to create many WhatsAppExecutionLogs.
+     * @example
+     * // Create many WhatsAppExecutionLogs
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WhatsAppExecutionLogCreateManyArgs>(args?: SelectSubset<T, WhatsAppExecutionLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a WhatsAppExecutionLog.
+     * @param {WhatsAppExecutionLogDeleteArgs} args - Arguments to delete one WhatsAppExecutionLog.
+     * @example
+     * // Delete one WhatsAppExecutionLog
+     * const WhatsAppExecutionLog = await prisma.whatsAppExecutionLog.delete({
+     *   where: {
+     *     // ... filter to delete one WhatsAppExecutionLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WhatsAppExecutionLogDeleteArgs>(args: SelectSubset<T, WhatsAppExecutionLogDeleteArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WhatsAppExecutionLog.
+     * @param {WhatsAppExecutionLogUpdateArgs} args - Arguments to update one WhatsAppExecutionLog.
+     * @example
+     * // Update one WhatsAppExecutionLog
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WhatsAppExecutionLogUpdateArgs>(args: SelectSubset<T, WhatsAppExecutionLogUpdateArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WhatsAppExecutionLogs.
+     * @param {WhatsAppExecutionLogDeleteManyArgs} args - Arguments to filter WhatsAppExecutionLogs to delete.
+     * @example
+     * // Delete a few WhatsAppExecutionLogs
+     * const { count } = await prisma.whatsAppExecutionLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WhatsAppExecutionLogDeleteManyArgs>(args?: SelectSubset<T, WhatsAppExecutionLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhatsAppExecutionLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WhatsAppExecutionLogs
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WhatsAppExecutionLogUpdateManyArgs>(args: SelectSubset<T, WhatsAppExecutionLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one WhatsAppExecutionLog.
+     * @param {WhatsAppExecutionLogUpsertArgs} args - Arguments to update or create a WhatsAppExecutionLog.
+     * @example
+     * // Update or create a WhatsAppExecutionLog
+     * const whatsAppExecutionLog = await prisma.whatsAppExecutionLog.upsert({
+     *   create: {
+     *     // ... data to create a WhatsAppExecutionLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WhatsAppExecutionLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WhatsAppExecutionLogUpsertArgs>(args: SelectSubset<T, WhatsAppExecutionLogUpsertArgs<ExtArgs>>): Prisma__WhatsAppExecutionLogClient<$Result.GetResult<Prisma.$WhatsAppExecutionLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WhatsAppExecutionLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogCountArgs} args - Arguments to filter WhatsAppExecutionLogs to count.
+     * @example
+     * // Count the number of WhatsAppExecutionLogs
+     * const count = await prisma.whatsAppExecutionLog.count({
+     *   where: {
+     *     // ... the filter for the WhatsAppExecutionLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends WhatsAppExecutionLogCountArgs>(
+      args?: Subset<T, WhatsAppExecutionLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WhatsAppExecutionLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WhatsAppExecutionLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WhatsAppExecutionLogAggregateArgs>(args: Subset<T, WhatsAppExecutionLogAggregateArgs>): Prisma.PrismaPromise<GetWhatsAppExecutionLogAggregateType<T>>
+
+    /**
+     * Group by WhatsAppExecutionLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppExecutionLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WhatsAppExecutionLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WhatsAppExecutionLogGroupByArgs['orderBy'] }
+        : { orderBy?: WhatsAppExecutionLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WhatsAppExecutionLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWhatsAppExecutionLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WhatsAppExecutionLog model
+   */
+  readonly fields: WhatsAppExecutionLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WhatsAppExecutionLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WhatsAppExecutionLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WhatsAppExecutionLog model
+   */
+  interface WhatsAppExecutionLogFieldRefs {
+    readonly id: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly executionId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly messageId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly responseId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly scheduledActionId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly tenantId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly leadId: FieldRef<"WhatsAppExecutionLog", 'Int'>
+    readonly conversationId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly campaignId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly providerMessageId: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly recipientPhone: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly recipientJid: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly messageType: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly content: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly mediaUrl: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly status: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly attempt: FieldRef<"WhatsAppExecutionLog", 'Int'>
+    readonly maxAttempts: FieldRef<"WhatsAppExecutionLog", 'Int'>
+    readonly scheduledAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly processingAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly sentAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly deliveredAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly readAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly failedAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly cancelledAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly cancelReason: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly errorCode: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly errorMessage: FieldRef<"WhatsAppExecutionLog", 'String'>
+    readonly latencyMs: FieldRef<"WhatsAppExecutionLog", 'Int'>
+    readonly metadata: FieldRef<"WhatsAppExecutionLog", 'Json'>
+    readonly createdAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+    readonly updatedAt: FieldRef<"WhatsAppExecutionLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WhatsAppExecutionLog findUnique
+   */
+  export type WhatsAppExecutionLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppExecutionLog to fetch.
+     */
+    where: WhatsAppExecutionLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppExecutionLog findUniqueOrThrow
+   */
+  export type WhatsAppExecutionLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppExecutionLog to fetch.
+     */
+    where: WhatsAppExecutionLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppExecutionLog findFirst
+   */
+  export type WhatsAppExecutionLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppExecutionLog to fetch.
+     */
+    where?: WhatsAppExecutionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppExecutionLogs to fetch.
+     */
+    orderBy?: WhatsAppExecutionLogOrderByWithRelationInput | WhatsAppExecutionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppExecutionLogs.
+     */
+    cursor?: WhatsAppExecutionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppExecutionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppExecutionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppExecutionLogs.
+     */
+    distinct?: WhatsAppExecutionLogScalarFieldEnum | WhatsAppExecutionLogScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppExecutionLog findFirstOrThrow
+   */
+  export type WhatsAppExecutionLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppExecutionLog to fetch.
+     */
+    where?: WhatsAppExecutionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppExecutionLogs to fetch.
+     */
+    orderBy?: WhatsAppExecutionLogOrderByWithRelationInput | WhatsAppExecutionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppExecutionLogs.
+     */
+    cursor?: WhatsAppExecutionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppExecutionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppExecutionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppExecutionLogs.
+     */
+    distinct?: WhatsAppExecutionLogScalarFieldEnum | WhatsAppExecutionLogScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppExecutionLog findMany
+   */
+  export type WhatsAppExecutionLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppExecutionLogs to fetch.
+     */
+    where?: WhatsAppExecutionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppExecutionLogs to fetch.
+     */
+    orderBy?: WhatsAppExecutionLogOrderByWithRelationInput | WhatsAppExecutionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WhatsAppExecutionLogs.
+     */
+    cursor?: WhatsAppExecutionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppExecutionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppExecutionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppExecutionLogs.
+     */
+    distinct?: WhatsAppExecutionLogScalarFieldEnum | WhatsAppExecutionLogScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppExecutionLog create
+   */
+  export type WhatsAppExecutionLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a WhatsAppExecutionLog.
+     */
+    data: XOR<WhatsAppExecutionLogCreateInput, WhatsAppExecutionLogUncheckedCreateInput>
+  }
+
+  /**
+   * WhatsAppExecutionLog createMany
+   */
+  export type WhatsAppExecutionLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WhatsAppExecutionLogs.
+     */
+    data: WhatsAppExecutionLogCreateManyInput | WhatsAppExecutionLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhatsAppExecutionLog update
+   */
+  export type WhatsAppExecutionLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a WhatsAppExecutionLog.
+     */
+    data: XOR<WhatsAppExecutionLogUpdateInput, WhatsAppExecutionLogUncheckedUpdateInput>
+    /**
+     * Choose, which WhatsAppExecutionLog to update.
+     */
+    where: WhatsAppExecutionLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppExecutionLog updateMany
+   */
+  export type WhatsAppExecutionLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WhatsAppExecutionLogs.
+     */
+    data: XOR<WhatsAppExecutionLogUpdateManyMutationInput, WhatsAppExecutionLogUncheckedUpdateManyInput>
+    /**
+     * Filter which WhatsAppExecutionLogs to update
+     */
+    where?: WhatsAppExecutionLogWhereInput
+    /**
+     * Limit how many WhatsAppExecutionLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhatsAppExecutionLog upsert
+   */
+  export type WhatsAppExecutionLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the WhatsAppExecutionLog to update in case it exists.
+     */
+    where: WhatsAppExecutionLogWhereUniqueInput
+    /**
+     * In case the WhatsAppExecutionLog found by the `where` argument doesn't exist, create a new WhatsAppExecutionLog with this data.
+     */
+    create: XOR<WhatsAppExecutionLogCreateInput, WhatsAppExecutionLogUncheckedCreateInput>
+    /**
+     * In case the WhatsAppExecutionLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WhatsAppExecutionLogUpdateInput, WhatsAppExecutionLogUncheckedUpdateInput>
+  }
+
+  /**
+   * WhatsAppExecutionLog delete
+   */
+  export type WhatsAppExecutionLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+    /**
+     * Filter which WhatsAppExecutionLog to delete.
+     */
+    where: WhatsAppExecutionLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppExecutionLog deleteMany
+   */
+  export type WhatsAppExecutionLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppExecutionLogs to delete
+     */
+    where?: WhatsAppExecutionLogWhereInput
+    /**
+     * Limit how many WhatsAppExecutionLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhatsAppExecutionLog without action
+   */
+  export type WhatsAppExecutionLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppExecutionLog
+     */
+    select?: WhatsAppExecutionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppExecutionLog
+     */
+    omit?: WhatsAppExecutionLogOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WhatsAppSecurityLog
+   */
+
+  export type AggregateWhatsAppSecurityLog = {
+    _count: WhatsAppSecurityLogCountAggregateOutputType | null
+    _avg: WhatsAppSecurityLogAvgAggregateOutputType | null
+    _sum: WhatsAppSecurityLogSumAggregateOutputType | null
+    _min: WhatsAppSecurityLogMinAggregateOutputType | null
+    _max: WhatsAppSecurityLogMaxAggregateOutputType | null
+  }
+
+  export type WhatsAppSecurityLogAvgAggregateOutputType = {
+    leadId: number | null
+  }
+
+  export type WhatsAppSecurityLogSumAggregateOutputType = {
+    leadId: number | null
+  }
+
+  export type WhatsAppSecurityLogMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    eventType: string | null
+    details: string | null
+    createdAt: Date | null
+  }
+
+  export type WhatsAppSecurityLogMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    conversationId: string | null
+    leadId: number | null
+    eventType: string | null
+    details: string | null
+    createdAt: Date | null
+  }
+
+  export type WhatsAppSecurityLogCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    conversationId: number
+    leadId: number
+    eventType: number
+    details: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type WhatsAppSecurityLogAvgAggregateInputType = {
+    leadId?: true
+  }
+
+  export type WhatsAppSecurityLogSumAggregateInputType = {
+    leadId?: true
+  }
+
+  export type WhatsAppSecurityLogMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    eventType?: true
+    details?: true
+    createdAt?: true
+  }
+
+  export type WhatsAppSecurityLogMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    eventType?: true
+    details?: true
+    createdAt?: true
+  }
+
+  export type WhatsAppSecurityLogCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    conversationId?: true
+    leadId?: true
+    eventType?: true
+    details?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type WhatsAppSecurityLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppSecurityLog to aggregate.
+     */
+    where?: WhatsAppSecurityLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppSecurityLogs to fetch.
+     */
+    orderBy?: WhatsAppSecurityLogOrderByWithRelationInput | WhatsAppSecurityLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WhatsAppSecurityLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppSecurityLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppSecurityLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WhatsAppSecurityLogs
+    **/
+    _count?: true | WhatsAppSecurityLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WhatsAppSecurityLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WhatsAppSecurityLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WhatsAppSecurityLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WhatsAppSecurityLogMaxAggregateInputType
+  }
+
+  export type GetWhatsAppSecurityLogAggregateType<T extends WhatsAppSecurityLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateWhatsAppSecurityLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWhatsAppSecurityLog[P]>
+      : GetScalarType<T[P], AggregateWhatsAppSecurityLog[P]>
+  }
+
+
+
+
+  export type WhatsAppSecurityLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsAppSecurityLogWhereInput
+    orderBy?: WhatsAppSecurityLogOrderByWithAggregationInput | WhatsAppSecurityLogOrderByWithAggregationInput[]
+    by: WhatsAppSecurityLogScalarFieldEnum[] | WhatsAppSecurityLogScalarFieldEnum
+    having?: WhatsAppSecurityLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WhatsAppSecurityLogCountAggregateInputType | true
+    _avg?: WhatsAppSecurityLogAvgAggregateInputType
+    _sum?: WhatsAppSecurityLogSumAggregateInputType
+    _min?: WhatsAppSecurityLogMinAggregateInputType
+    _max?: WhatsAppSecurityLogMaxAggregateInputType
+  }
+
+  export type WhatsAppSecurityLogGroupByOutputType = {
+    id: string
+    tenantId: string
+    conversationId: string | null
+    leadId: number | null
+    eventType: string
+    details: string
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: WhatsAppSecurityLogCountAggregateOutputType | null
+    _avg: WhatsAppSecurityLogAvgAggregateOutputType | null
+    _sum: WhatsAppSecurityLogSumAggregateOutputType | null
+    _min: WhatsAppSecurityLogMinAggregateOutputType | null
+    _max: WhatsAppSecurityLogMaxAggregateOutputType | null
+  }
+
+  type GetWhatsAppSecurityLogGroupByPayload<T extends WhatsAppSecurityLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WhatsAppSecurityLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WhatsAppSecurityLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WhatsAppSecurityLogGroupByOutputType[P]>
+            : GetScalarType<T[P], WhatsAppSecurityLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WhatsAppSecurityLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    eventType?: boolean
+    details?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["whatsAppSecurityLog"]>
+
+
+
+  export type WhatsAppSecurityLogSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    conversationId?: boolean
+    leadId?: boolean
+    eventType?: boolean
+    details?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type WhatsAppSecurityLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "conversationId" | "leadId" | "eventType" | "details" | "metadata" | "createdAt", ExtArgs["result"]["whatsAppSecurityLog"]>
+
+  export type $WhatsAppSecurityLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WhatsAppSecurityLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      conversationId: string | null
+      leadId: number | null
+      eventType: string
+      details: string
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["whatsAppSecurityLog"]>
+    composites: {}
+  }
+
+  type WhatsAppSecurityLogGetPayload<S extends boolean | null | undefined | WhatsAppSecurityLogDefaultArgs> = $Result.GetResult<Prisma.$WhatsAppSecurityLogPayload, S>
+
+  type WhatsAppSecurityLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WhatsAppSecurityLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WhatsAppSecurityLogCountAggregateInputType | true
+    }
+
+  export interface WhatsAppSecurityLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WhatsAppSecurityLog'], meta: { name: 'WhatsAppSecurityLog' } }
+    /**
+     * Find zero or one WhatsAppSecurityLog that matches the filter.
+     * @param {WhatsAppSecurityLogFindUniqueArgs} args - Arguments to find a WhatsAppSecurityLog
+     * @example
+     * // Get one WhatsAppSecurityLog
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WhatsAppSecurityLogFindUniqueArgs>(args: SelectSubset<T, WhatsAppSecurityLogFindUniqueArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WhatsAppSecurityLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WhatsAppSecurityLogFindUniqueOrThrowArgs} args - Arguments to find a WhatsAppSecurityLog
+     * @example
+     * // Get one WhatsAppSecurityLog
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WhatsAppSecurityLogFindUniqueOrThrowArgs>(args: SelectSubset<T, WhatsAppSecurityLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhatsAppSecurityLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogFindFirstArgs} args - Arguments to find a WhatsAppSecurityLog
+     * @example
+     * // Get one WhatsAppSecurityLog
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WhatsAppSecurityLogFindFirstArgs>(args?: SelectSubset<T, WhatsAppSecurityLogFindFirstArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhatsAppSecurityLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogFindFirstOrThrowArgs} args - Arguments to find a WhatsAppSecurityLog
+     * @example
+     * // Get one WhatsAppSecurityLog
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WhatsAppSecurityLogFindFirstOrThrowArgs>(args?: SelectSubset<T, WhatsAppSecurityLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WhatsAppSecurityLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WhatsAppSecurityLogs
+     * const whatsAppSecurityLogs = await prisma.whatsAppSecurityLog.findMany()
+     * 
+     * // Get first 10 WhatsAppSecurityLogs
+     * const whatsAppSecurityLogs = await prisma.whatsAppSecurityLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const whatsAppSecurityLogWithIdOnly = await prisma.whatsAppSecurityLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WhatsAppSecurityLogFindManyArgs>(args?: SelectSubset<T, WhatsAppSecurityLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WhatsAppSecurityLog.
+     * @param {WhatsAppSecurityLogCreateArgs} args - Arguments to create a WhatsAppSecurityLog.
+     * @example
+     * // Create one WhatsAppSecurityLog
+     * const WhatsAppSecurityLog = await prisma.whatsAppSecurityLog.create({
+     *   data: {
+     *     // ... data to create a WhatsAppSecurityLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends WhatsAppSecurityLogCreateArgs>(args: SelectSubset<T, WhatsAppSecurityLogCreateArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WhatsAppSecurityLogs.
+     * @param {WhatsAppSecurityLogCreateManyArgs} args - Arguments to create many WhatsAppSecurityLogs.
+     * @example
+     * // Create many WhatsAppSecurityLogs
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WhatsAppSecurityLogCreateManyArgs>(args?: SelectSubset<T, WhatsAppSecurityLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a WhatsAppSecurityLog.
+     * @param {WhatsAppSecurityLogDeleteArgs} args - Arguments to delete one WhatsAppSecurityLog.
+     * @example
+     * // Delete one WhatsAppSecurityLog
+     * const WhatsAppSecurityLog = await prisma.whatsAppSecurityLog.delete({
+     *   where: {
+     *     // ... filter to delete one WhatsAppSecurityLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WhatsAppSecurityLogDeleteArgs>(args: SelectSubset<T, WhatsAppSecurityLogDeleteArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WhatsAppSecurityLog.
+     * @param {WhatsAppSecurityLogUpdateArgs} args - Arguments to update one WhatsAppSecurityLog.
+     * @example
+     * // Update one WhatsAppSecurityLog
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WhatsAppSecurityLogUpdateArgs>(args: SelectSubset<T, WhatsAppSecurityLogUpdateArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WhatsAppSecurityLogs.
+     * @param {WhatsAppSecurityLogDeleteManyArgs} args - Arguments to filter WhatsAppSecurityLogs to delete.
+     * @example
+     * // Delete a few WhatsAppSecurityLogs
+     * const { count } = await prisma.whatsAppSecurityLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WhatsAppSecurityLogDeleteManyArgs>(args?: SelectSubset<T, WhatsAppSecurityLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhatsAppSecurityLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WhatsAppSecurityLogs
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WhatsAppSecurityLogUpdateManyArgs>(args: SelectSubset<T, WhatsAppSecurityLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one WhatsAppSecurityLog.
+     * @param {WhatsAppSecurityLogUpsertArgs} args - Arguments to update or create a WhatsAppSecurityLog.
+     * @example
+     * // Update or create a WhatsAppSecurityLog
+     * const whatsAppSecurityLog = await prisma.whatsAppSecurityLog.upsert({
+     *   create: {
+     *     // ... data to create a WhatsAppSecurityLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WhatsAppSecurityLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WhatsAppSecurityLogUpsertArgs>(args: SelectSubset<T, WhatsAppSecurityLogUpsertArgs<ExtArgs>>): Prisma__WhatsAppSecurityLogClient<$Result.GetResult<Prisma.$WhatsAppSecurityLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WhatsAppSecurityLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogCountArgs} args - Arguments to filter WhatsAppSecurityLogs to count.
+     * @example
+     * // Count the number of WhatsAppSecurityLogs
+     * const count = await prisma.whatsAppSecurityLog.count({
+     *   where: {
+     *     // ... the filter for the WhatsAppSecurityLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends WhatsAppSecurityLogCountArgs>(
+      args?: Subset<T, WhatsAppSecurityLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WhatsAppSecurityLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WhatsAppSecurityLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WhatsAppSecurityLogAggregateArgs>(args: Subset<T, WhatsAppSecurityLogAggregateArgs>): Prisma.PrismaPromise<GetWhatsAppSecurityLogAggregateType<T>>
+
+    /**
+     * Group by WhatsAppSecurityLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppSecurityLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WhatsAppSecurityLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WhatsAppSecurityLogGroupByArgs['orderBy'] }
+        : { orderBy?: WhatsAppSecurityLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WhatsAppSecurityLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWhatsAppSecurityLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WhatsAppSecurityLog model
+   */
+  readonly fields: WhatsAppSecurityLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WhatsAppSecurityLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WhatsAppSecurityLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WhatsAppSecurityLog model
+   */
+  interface WhatsAppSecurityLogFieldRefs {
+    readonly id: FieldRef<"WhatsAppSecurityLog", 'String'>
+    readonly tenantId: FieldRef<"WhatsAppSecurityLog", 'String'>
+    readonly conversationId: FieldRef<"WhatsAppSecurityLog", 'String'>
+    readonly leadId: FieldRef<"WhatsAppSecurityLog", 'Int'>
+    readonly eventType: FieldRef<"WhatsAppSecurityLog", 'String'>
+    readonly details: FieldRef<"WhatsAppSecurityLog", 'String'>
+    readonly metadata: FieldRef<"WhatsAppSecurityLog", 'Json'>
+    readonly createdAt: FieldRef<"WhatsAppSecurityLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WhatsAppSecurityLog findUnique
+   */
+  export type WhatsAppSecurityLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppSecurityLog to fetch.
+     */
+    where: WhatsAppSecurityLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppSecurityLog findUniqueOrThrow
+   */
+  export type WhatsAppSecurityLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppSecurityLog to fetch.
+     */
+    where: WhatsAppSecurityLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppSecurityLog findFirst
+   */
+  export type WhatsAppSecurityLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppSecurityLog to fetch.
+     */
+    where?: WhatsAppSecurityLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppSecurityLogs to fetch.
+     */
+    orderBy?: WhatsAppSecurityLogOrderByWithRelationInput | WhatsAppSecurityLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppSecurityLogs.
+     */
+    cursor?: WhatsAppSecurityLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppSecurityLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppSecurityLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppSecurityLogs.
+     */
+    distinct?: WhatsAppSecurityLogScalarFieldEnum | WhatsAppSecurityLogScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppSecurityLog findFirstOrThrow
+   */
+  export type WhatsAppSecurityLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppSecurityLog to fetch.
+     */
+    where?: WhatsAppSecurityLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppSecurityLogs to fetch.
+     */
+    orderBy?: WhatsAppSecurityLogOrderByWithRelationInput | WhatsAppSecurityLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppSecurityLogs.
+     */
+    cursor?: WhatsAppSecurityLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppSecurityLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppSecurityLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppSecurityLogs.
+     */
+    distinct?: WhatsAppSecurityLogScalarFieldEnum | WhatsAppSecurityLogScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppSecurityLog findMany
+   */
+  export type WhatsAppSecurityLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppSecurityLogs to fetch.
+     */
+    where?: WhatsAppSecurityLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppSecurityLogs to fetch.
+     */
+    orderBy?: WhatsAppSecurityLogOrderByWithRelationInput | WhatsAppSecurityLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WhatsAppSecurityLogs.
+     */
+    cursor?: WhatsAppSecurityLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppSecurityLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppSecurityLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppSecurityLogs.
+     */
+    distinct?: WhatsAppSecurityLogScalarFieldEnum | WhatsAppSecurityLogScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppSecurityLog create
+   */
+  export type WhatsAppSecurityLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a WhatsAppSecurityLog.
+     */
+    data: XOR<WhatsAppSecurityLogCreateInput, WhatsAppSecurityLogUncheckedCreateInput>
+  }
+
+  /**
+   * WhatsAppSecurityLog createMany
+   */
+  export type WhatsAppSecurityLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WhatsAppSecurityLogs.
+     */
+    data: WhatsAppSecurityLogCreateManyInput | WhatsAppSecurityLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhatsAppSecurityLog update
+   */
+  export type WhatsAppSecurityLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a WhatsAppSecurityLog.
+     */
+    data: XOR<WhatsAppSecurityLogUpdateInput, WhatsAppSecurityLogUncheckedUpdateInput>
+    /**
+     * Choose, which WhatsAppSecurityLog to update.
+     */
+    where: WhatsAppSecurityLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppSecurityLog updateMany
+   */
+  export type WhatsAppSecurityLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WhatsAppSecurityLogs.
+     */
+    data: XOR<WhatsAppSecurityLogUpdateManyMutationInput, WhatsAppSecurityLogUncheckedUpdateManyInput>
+    /**
+     * Filter which WhatsAppSecurityLogs to update
+     */
+    where?: WhatsAppSecurityLogWhereInput
+    /**
+     * Limit how many WhatsAppSecurityLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhatsAppSecurityLog upsert
+   */
+  export type WhatsAppSecurityLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the WhatsAppSecurityLog to update in case it exists.
+     */
+    where: WhatsAppSecurityLogWhereUniqueInput
+    /**
+     * In case the WhatsAppSecurityLog found by the `where` argument doesn't exist, create a new WhatsAppSecurityLog with this data.
+     */
+    create: XOR<WhatsAppSecurityLogCreateInput, WhatsAppSecurityLogUncheckedCreateInput>
+    /**
+     * In case the WhatsAppSecurityLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WhatsAppSecurityLogUpdateInput, WhatsAppSecurityLogUncheckedUpdateInput>
+  }
+
+  /**
+   * WhatsAppSecurityLog delete
+   */
+  export type WhatsAppSecurityLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+    /**
+     * Filter which WhatsAppSecurityLog to delete.
+     */
+    where: WhatsAppSecurityLogWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppSecurityLog deleteMany
+   */
+  export type WhatsAppSecurityLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppSecurityLogs to delete
+     */
+    where?: WhatsAppSecurityLogWhereInput
+    /**
+     * Limit how many WhatsAppSecurityLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhatsAppSecurityLog without action
+   */
+  export type WhatsAppSecurityLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppSecurityLog
+     */
+    select?: WhatsAppSecurityLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsAppSecurityLog
+     */
+    omit?: WhatsAppSecurityLogOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -9623,7 +25038,8 @@ export namespace Prisma {
     businessType: 'businessType',
     demoUrl: 'demoUrl',
     messageSent: 'messageSent',
-    lastMessageAt: 'lastMessageAt'
+    lastMessageAt: 'lastMessageAt',
+    lifecycleStatus: 'lifecycleStatus'
   };
 
   export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
@@ -9703,6 +25119,7 @@ export namespace Prisma {
     onlyHotLeads: 'onlyHotLeads',
     demoUrl: 'demoUrl',
     isActive: 'isActive',
+    dailyOutreachTarget: 'dailyOutreachTarget',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -9722,6 +25139,310 @@ export namespace Prisma {
   };
 
   export type AutosenderLogScalarFieldEnum = (typeof AutosenderLogScalarFieldEnum)[keyof typeof AutosenderLogScalarFieldEnum]
+
+
+  export const LeadLifecycleEventScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    leadId: 'leadId',
+    tenantId: 'tenantId',
+    campaignId: 'campaignId',
+    messageId: 'messageId',
+    correlationId: 'correlationId',
+    previousStatus: 'previousStatus',
+    newStatus: 'newStatus',
+    source: 'source',
+    reason: 'reason',
+    metadata: 'metadata',
+    timestamp: 'timestamp',
+    processedAt: 'processedAt'
+  };
+
+  export type LeadLifecycleEventScalarFieldEnum = (typeof LeadLifecycleEventScalarFieldEnum)[keyof typeof LeadLifecycleEventScalarFieldEnum]
+
+
+  export const DailyPipelineRunScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    userId: 'userId',
+    date: 'date',
+    status: 'status',
+    currentStage: 'currentStage',
+    checkpoints: 'checkpoints',
+    target: 'target',
+    discovered: 'discovered',
+    scraped: 'scraped',
+    analyzed: 'analyzed',
+    qualified: 'qualified',
+    selected: 'selected',
+    generated: 'generated',
+    queued: 'queued',
+    sent: 'sent',
+    delivered: 'delivered',
+    read: 'read',
+    replied: 'replied',
+    opportunities: 'opportunities',
+    customers: 'customers',
+    revenue: 'revenue',
+    failed: 'failed',
+    blocked: 'blocked',
+    skipped: 'skipped',
+    campaignId: 'campaignId',
+    startedAt: 'startedAt',
+    completedAt: 'completedAt',
+    lastHeartbeatAt: 'lastHeartbeatAt',
+    error: 'error',
+    metadata: 'metadata',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DailyPipelineRunScalarFieldEnum = (typeof DailyPipelineRunScalarFieldEnum)[keyof typeof DailyPipelineRunScalarFieldEnum]
+
+
+  export const DailyLeadSelectionScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    pipelineRunId: 'pipelineRunId',
+    businessId: 'businessId',
+    campaignId: 'campaignId',
+    selectionStatus: 'selectionStatus',
+    rank: 'rank',
+    qualificationScore: 'qualificationScore',
+    selectionReason: 'selectionReason',
+    channel: 'channel',
+    selectedAt: 'selectedAt',
+    metadata: 'metadata'
+  };
+
+  export type DailyLeadSelectionScalarFieldEnum = (typeof DailyLeadSelectionScalarFieldEnum)[keyof typeof DailyLeadSelectionScalarFieldEnum]
+
+
+  export const ConversationDecisionScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    leadId: 'leadId',
+    inboundMessageId: 'inboundMessageId',
+    state: 'state',
+    previousState: 'previousState',
+    nextAction: 'nextAction',
+    automationAllowed: 'automationAllowed',
+    requiresHuman: 'requiresHuman',
+    reason: 'reason',
+    priority: 'priority',
+    suggestedFollowUpDate: 'suggestedFollowUpDate',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type ConversationDecisionScalarFieldEnum = (typeof ConversationDecisionScalarFieldEnum)[keyof typeof ConversationDecisionScalarFieldEnum]
+
+
+  export const ConversationResponseScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    leadId: 'leadId',
+    decisionId: 'decisionId',
+    inboundMessageId: 'inboundMessageId',
+    response: 'response',
+    intent: 'intent',
+    cta: 'cta',
+    requiresHuman: 'requiresHuman',
+    status: 'status',
+    promptVersion: 'promptVersion',
+    responseVersion: 'responseVersion',
+    language: 'language',
+    tone: 'tone',
+    inputTokens: 'inputTokens',
+    outputTokens: 'outputTokens',
+    totalTokens: 'totalTokens',
+    estimatedCostUsd: 'estimatedCostUsd',
+    metadata: 'metadata',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ConversationResponseScalarFieldEnum = (typeof ConversationResponseScalarFieldEnum)[keyof typeof ConversationResponseScalarFieldEnum]
+
+
+  export const ResponseValidationScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    leadId: 'leadId',
+    responseId: 'responseId',
+    decisionId: 'decisionId',
+    status: 'status',
+    issues: 'issues',
+    checks: 'checks',
+    validationVersion: 'validationVersion',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type ResponseValidationScalarFieldEnum = (typeof ResponseValidationScalarFieldEnum)[keyof typeof ResponseValidationScalarFieldEnum]
+
+
+  export const ScheduledActionScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    leadId: 'leadId',
+    conversationId: 'conversationId',
+    campaignId: 'campaignId',
+    messageId: 'messageId',
+    responseId: 'responseId',
+    decisionId: 'decisionId',
+    actionType: 'actionType',
+    scheduleType: 'scheduleType',
+    scheduledFor: 'scheduledFor',
+    timezone: 'timezone',
+    status: 'status',
+    attempts: 'attempts',
+    maxAttempts: 'maxAttempts',
+    priority: 'priority',
+    payload: 'payload',
+    idempotencyKey: 'idempotencyKey',
+    cancelReason: 'cancelReason',
+    failureReason: 'failureReason',
+    lockedAt: 'lockedAt',
+    lockedBy: 'lockedBy',
+    completedAt: 'completedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ScheduledActionScalarFieldEnum = (typeof ScheduledActionScalarFieldEnum)[keyof typeof ScheduledActionScalarFieldEnum]
+
+
+  export const SalesTaskScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    leadId: 'leadId',
+    conversationId: 'conversationId',
+    campaignId: 'campaignId',
+    assignedUserId: 'assignedUserId',
+    assignedTeamId: 'assignedTeamId',
+    type: 'type',
+    priority: 'priority',
+    reason: 'reason',
+    title: 'title',
+    description: 'description',
+    status: 'status',
+    dueAt: 'dueAt',
+    resumedAutomation: 'resumedAutomation',
+    manualOnly: 'manualOnly',
+    completedAt: 'completedAt',
+    completedBy: 'completedBy',
+    metadata: 'metadata',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SalesTaskScalarFieldEnum = (typeof SalesTaskScalarFieldEnum)[keyof typeof SalesTaskScalarFieldEnum]
+
+
+  export const SalesHandoffActivityScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    taskId: 'taskId',
+    leadId: 'leadId',
+    conversationId: 'conversationId',
+    action: 'action',
+    actor: 'actor',
+    actorId: 'actorId',
+    details: 'details',
+    metadata: 'metadata',
+    timestamp: 'timestamp'
+  };
+
+  export type SalesHandoffActivityScalarFieldEnum = (typeof SalesHandoffActivityScalarFieldEnum)[keyof typeof SalesHandoffActivityScalarFieldEnum]
+
+
+  export const TaskNotificationScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    taskId: 'taskId',
+    userId: 'userId',
+    notificationType: 'notificationType',
+    title: 'title',
+    message: 'message',
+    isRead: 'isRead',
+    sentAt: 'sentAt',
+    metadata: 'metadata'
+  };
+
+  export type TaskNotificationScalarFieldEnum = (typeof TaskNotificationScalarFieldEnum)[keyof typeof TaskNotificationScalarFieldEnum]
+
+
+  export const ConversationControlScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    leadId: 'leadId',
+    ownership: 'ownership',
+    automationStatus: 'automationStatus',
+    activeTaskId: 'activeTaskId',
+    handoffReason: 'handoffReason',
+    updatedBy: 'updatedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ConversationControlScalarFieldEnum = (typeof ConversationControlScalarFieldEnum)[keyof typeof ConversationControlScalarFieldEnum]
+
+
+  export const WhatsAppExecutionLogScalarFieldEnum: {
+    id: 'id',
+    executionId: 'executionId',
+    messageId: 'messageId',
+    responseId: 'responseId',
+    scheduledActionId: 'scheduledActionId',
+    tenantId: 'tenantId',
+    leadId: 'leadId',
+    conversationId: 'conversationId',
+    campaignId: 'campaignId',
+    providerMessageId: 'providerMessageId',
+    recipientPhone: 'recipientPhone',
+    recipientJid: 'recipientJid',
+    messageType: 'messageType',
+    content: 'content',
+    mediaUrl: 'mediaUrl',
+    status: 'status',
+    attempt: 'attempt',
+    maxAttempts: 'maxAttempts',
+    scheduledAt: 'scheduledAt',
+    processingAt: 'processingAt',
+    sentAt: 'sentAt',
+    deliveredAt: 'deliveredAt',
+    readAt: 'readAt',
+    failedAt: 'failedAt',
+    cancelledAt: 'cancelledAt',
+    cancelReason: 'cancelReason',
+    errorCode: 'errorCode',
+    errorMessage: 'errorMessage',
+    latencyMs: 'latencyMs',
+    metadata: 'metadata',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WhatsAppExecutionLogScalarFieldEnum = (typeof WhatsAppExecutionLogScalarFieldEnum)[keyof typeof WhatsAppExecutionLogScalarFieldEnum]
+
+
+  export const WhatsAppSecurityLogScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    leadId: 'leadId',
+    eventType: 'eventType',
+    details: 'details',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type WhatsAppSecurityLogScalarFieldEnum = (typeof WhatsAppSecurityLogScalarFieldEnum)[keyof typeof WhatsAppSecurityLogScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -9794,7 +25515,8 @@ export namespace Prisma {
     screenshotTablet: 'screenshotTablet',
     screenshotMobile: 'screenshotMobile',
     businessType: 'businessType',
-    demoUrl: 'demoUrl'
+    demoUrl: 'demoUrl',
+    lifecycleStatus: 'lifecycleStatus'
   };
 
   export type BusinessOrderByRelevanceFieldEnum = (typeof BusinessOrderByRelevanceFieldEnum)[keyof typeof BusinessOrderByRelevanceFieldEnum]
@@ -9858,6 +25580,201 @@ export namespace Prisma {
   };
 
   export type AutosenderLogOrderByRelevanceFieldEnum = (typeof AutosenderLogOrderByRelevanceFieldEnum)[keyof typeof AutosenderLogOrderByRelevanceFieldEnum]
+
+
+  export const LeadLifecycleEventOrderByRelevanceFieldEnum: {
+    eventId: 'eventId',
+    tenantId: 'tenantId',
+    campaignId: 'campaignId',
+    messageId: 'messageId',
+    correlationId: 'correlationId',
+    previousStatus: 'previousStatus',
+    newStatus: 'newStatus',
+    source: 'source',
+    reason: 'reason'
+  };
+
+  export type LeadLifecycleEventOrderByRelevanceFieldEnum = (typeof LeadLifecycleEventOrderByRelevanceFieldEnum)[keyof typeof LeadLifecycleEventOrderByRelevanceFieldEnum]
+
+
+  export const DailyPipelineRunOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    date: 'date',
+    currentStage: 'currentStage',
+    campaignId: 'campaignId',
+    error: 'error'
+  };
+
+  export type DailyPipelineRunOrderByRelevanceFieldEnum = (typeof DailyPipelineRunOrderByRelevanceFieldEnum)[keyof typeof DailyPipelineRunOrderByRelevanceFieldEnum]
+
+
+  export const DailyLeadSelectionOrderByRelevanceFieldEnum: {
+    tenantId: 'tenantId',
+    pipelineRunId: 'pipelineRunId',
+    campaignId: 'campaignId',
+    selectionStatus: 'selectionStatus',
+    selectionReason: 'selectionReason',
+    channel: 'channel'
+  };
+
+  export type DailyLeadSelectionOrderByRelevanceFieldEnum = (typeof DailyLeadSelectionOrderByRelevanceFieldEnum)[keyof typeof DailyLeadSelectionOrderByRelevanceFieldEnum]
+
+
+  export const ConversationDecisionOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    inboundMessageId: 'inboundMessageId',
+    state: 'state',
+    previousState: 'previousState',
+    nextAction: 'nextAction',
+    reason: 'reason'
+  };
+
+  export type ConversationDecisionOrderByRelevanceFieldEnum = (typeof ConversationDecisionOrderByRelevanceFieldEnum)[keyof typeof ConversationDecisionOrderByRelevanceFieldEnum]
+
+
+  export const ConversationResponseOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    decisionId: 'decisionId',
+    inboundMessageId: 'inboundMessageId',
+    response: 'response',
+    intent: 'intent',
+    cta: 'cta',
+    status: 'status',
+    promptVersion: 'promptVersion',
+    responseVersion: 'responseVersion',
+    language: 'language',
+    tone: 'tone'
+  };
+
+  export type ConversationResponseOrderByRelevanceFieldEnum = (typeof ConversationResponseOrderByRelevanceFieldEnum)[keyof typeof ConversationResponseOrderByRelevanceFieldEnum]
+
+
+  export const ResponseValidationOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    responseId: 'responseId',
+    decisionId: 'decisionId',
+    status: 'status',
+    validationVersion: 'validationVersion'
+  };
+
+  export type ResponseValidationOrderByRelevanceFieldEnum = (typeof ResponseValidationOrderByRelevanceFieldEnum)[keyof typeof ResponseValidationOrderByRelevanceFieldEnum]
+
+
+  export const ScheduledActionOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    campaignId: 'campaignId',
+    messageId: 'messageId',
+    responseId: 'responseId',
+    decisionId: 'decisionId',
+    actionType: 'actionType',
+    timezone: 'timezone',
+    idempotencyKey: 'idempotencyKey',
+    cancelReason: 'cancelReason',
+    failureReason: 'failureReason',
+    lockedBy: 'lockedBy'
+  };
+
+  export type ScheduledActionOrderByRelevanceFieldEnum = (typeof ScheduledActionOrderByRelevanceFieldEnum)[keyof typeof ScheduledActionOrderByRelevanceFieldEnum]
+
+
+  export const SalesTaskOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    campaignId: 'campaignId',
+    assignedTeamId: 'assignedTeamId',
+    type: 'type',
+    priority: 'priority',
+    reason: 'reason',
+    title: 'title',
+    description: 'description',
+    status: 'status'
+  };
+
+  export type SalesTaskOrderByRelevanceFieldEnum = (typeof SalesTaskOrderByRelevanceFieldEnum)[keyof typeof SalesTaskOrderByRelevanceFieldEnum]
+
+
+  export const SalesHandoffActivityOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    taskId: 'taskId',
+    conversationId: 'conversationId',
+    action: 'action',
+    actor: 'actor',
+    details: 'details'
+  };
+
+  export type SalesHandoffActivityOrderByRelevanceFieldEnum = (typeof SalesHandoffActivityOrderByRelevanceFieldEnum)[keyof typeof SalesHandoffActivityOrderByRelevanceFieldEnum]
+
+
+  export const TaskNotificationOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    taskId: 'taskId',
+    notificationType: 'notificationType',
+    title: 'title',
+    message: 'message'
+  };
+
+  export type TaskNotificationOrderByRelevanceFieldEnum = (typeof TaskNotificationOrderByRelevanceFieldEnum)[keyof typeof TaskNotificationOrderByRelevanceFieldEnum]
+
+
+  export const ConversationControlOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    ownership: 'ownership',
+    automationStatus: 'automationStatus',
+    activeTaskId: 'activeTaskId',
+    handoffReason: 'handoffReason',
+    updatedBy: 'updatedBy'
+  };
+
+  export type ConversationControlOrderByRelevanceFieldEnum = (typeof ConversationControlOrderByRelevanceFieldEnum)[keyof typeof ConversationControlOrderByRelevanceFieldEnum]
+
+
+  export const WhatsAppExecutionLogOrderByRelevanceFieldEnum: {
+    id: 'id',
+    executionId: 'executionId',
+    messageId: 'messageId',
+    responseId: 'responseId',
+    scheduledActionId: 'scheduledActionId',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    campaignId: 'campaignId',
+    providerMessageId: 'providerMessageId',
+    recipientPhone: 'recipientPhone',
+    recipientJid: 'recipientJid',
+    messageType: 'messageType',
+    content: 'content',
+    mediaUrl: 'mediaUrl',
+    status: 'status',
+    cancelReason: 'cancelReason',
+    errorCode: 'errorCode',
+    errorMessage: 'errorMessage'
+  };
+
+  export type WhatsAppExecutionLogOrderByRelevanceFieldEnum = (typeof WhatsAppExecutionLogOrderByRelevanceFieldEnum)[keyof typeof WhatsAppExecutionLogOrderByRelevanceFieldEnum]
+
+
+  export const WhatsAppSecurityLogOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    conversationId: 'conversationId',
+    eventType: 'eventType',
+    details: 'details'
+  };
+
+  export type WhatsAppSecurityLogOrderByRelevanceFieldEnum = (typeof WhatsAppSecurityLogOrderByRelevanceFieldEnum)[keyof typeof WhatsAppSecurityLogOrderByRelevanceFieldEnum]
 
 
   /**
@@ -9947,6 +25864,27 @@ export namespace Prisma {
    */
   export type EnumTimelineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimelineType'>
     
+
+
+  /**
+   * Reference to a field of type 'PipelineRunStatus'
+   */
+  export type EnumPipelineRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PipelineRunStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ScheduleType'
+   */
+  export type EnumScheduleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduleType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ScheduledActionStatus'
+   */
+  export type EnumScheduledActionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduledActionStatus'>
+    
   /**
    * Deep Input Types
    */
@@ -10010,10 +25948,15 @@ export namespace Prisma {
     demoUrl?: StringNullableFilter<"Business"> | string | null
     messageSent?: BoolFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    lifecycleStatus?: StringNullableFilter<"Business"> | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     autoLogs?: AutosenderLogListRelationFilter
+    lifecycleEvents?: LeadLifecycleEventListRelationFilter
+    dailySelections?: DailyLeadSelectionListRelationFilter
+    scheduledActions?: ScheduledActionListRelationFilter
+    salesTasks?: SalesTaskListRelationFilter
   }
 
   export type BusinessOrderByWithRelationInput = {
@@ -10071,10 +26014,15 @@ export namespace Prisma {
     demoUrl?: SortOrderInput | SortOrder
     messageSent?: SortOrder
     lastMessageAt?: SortOrderInput | SortOrder
+    lifecycleStatus?: SortOrderInput | SortOrder
     reviews?: BusinessReviewOrderByRelationAggregateInput
     timelines?: TimelineOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
     autoLogs?: AutosenderLogOrderByRelationAggregateInput
+    lifecycleEvents?: LeadLifecycleEventOrderByRelationAggregateInput
+    dailySelections?: DailyLeadSelectionOrderByRelationAggregateInput
+    scheduledActions?: ScheduledActionOrderByRelationAggregateInput
+    salesTasks?: SalesTaskOrderByRelationAggregateInput
     _relevance?: BusinessOrderByRelevanceInput
   }
 
@@ -10139,10 +26087,15 @@ export namespace Prisma {
     demoUrl?: StringNullableFilter<"Business"> | string | null
     messageSent?: BoolFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    lifecycleStatus?: StringNullableFilter<"Business"> | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     autoLogs?: AutosenderLogListRelationFilter
+    lifecycleEvents?: LeadLifecycleEventListRelationFilter
+    dailySelections?: DailyLeadSelectionListRelationFilter
+    scheduledActions?: ScheduledActionListRelationFilter
+    salesTasks?: SalesTaskListRelationFilter
   }, "id" | "userId_slug" | "userId_sourceUrl" | "userId_fingerprint">
 
   export type BusinessOrderByWithAggregationInput = {
@@ -10200,6 +26153,7 @@ export namespace Prisma {
     demoUrl?: SortOrderInput | SortOrder
     messageSent?: SortOrder
     lastMessageAt?: SortOrderInput | SortOrder
+    lifecycleStatus?: SortOrderInput | SortOrder
     _count?: BusinessCountOrderByAggregateInput
     _avg?: BusinessAvgOrderByAggregateInput
     _max?: BusinessMaxOrderByAggregateInput
@@ -10265,6 +26219,7 @@ export namespace Prisma {
     demoUrl?: StringNullableWithAggregatesFilter<"Business"> | string | null
     messageSent?: BoolWithAggregatesFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
+    lifecycleStatus?: StringNullableWithAggregatesFilter<"Business"> | string | null
   }
 
   export type BusinessReviewWhereInput = {
@@ -10461,6 +26416,7 @@ export namespace Prisma {
     timelines?: TimelineListRelationFilter
     autoLogs?: AutosenderLogListRelationFilter
     autosenderConfig?: XOR<AutosenderConfigNullableScalarRelationFilter, AutosenderConfigWhereInput> | null
+    salesTasks?: SalesTaskListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -10475,6 +26431,7 @@ export namespace Prisma {
     timelines?: TimelineOrderByRelationAggregateInput
     autoLogs?: AutosenderLogOrderByRelationAggregateInput
     autosenderConfig?: AutosenderConfigOrderByWithRelationInput
+    salesTasks?: SalesTaskOrderByRelationAggregateInput
     _relevance?: UserOrderByRelevanceInput
   }
 
@@ -10493,6 +26450,7 @@ export namespace Prisma {
     timelines?: TimelineListRelationFilter
     autoLogs?: AutosenderLogListRelationFilter
     autosenderConfig?: XOR<AutosenderConfigNullableScalarRelationFilter, AutosenderConfigWhereInput> | null
+    salesTasks?: SalesTaskListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -10613,6 +26571,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFilter<"AutosenderConfig"> | boolean
     demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
     isActive?: BoolFilter<"AutosenderConfig"> | boolean
+    dailyOutreachTarget?: IntNullableFilter<"AutosenderConfig"> | number | null
     createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     updatedAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -10633,6 +26592,7 @@ export namespace Prisma {
     onlyHotLeads?: SortOrder
     demoUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    dailyOutreachTarget?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -10657,6 +26617,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFilter<"AutosenderConfig"> | boolean
     demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
     isActive?: BoolFilter<"AutosenderConfig"> | boolean
+    dailyOutreachTarget?: IntNullableFilter<"AutosenderConfig"> | number | null
     createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     updatedAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -10677,6 +26638,7 @@ export namespace Prisma {
     onlyHotLeads?: SortOrder
     demoUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    dailyOutreachTarget?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AutosenderConfigCountOrderByAggregateInput
@@ -10704,6 +26666,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
     demoUrl?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
     isActive?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    dailyOutreachTarget?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
   }
@@ -10784,6 +26747,1543 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"AutosenderLog"> | Date | string
   }
 
+  export type LeadLifecycleEventWhereInput = {
+    AND?: LeadLifecycleEventWhereInput | LeadLifecycleEventWhereInput[]
+    OR?: LeadLifecycleEventWhereInput[]
+    NOT?: LeadLifecycleEventWhereInput | LeadLifecycleEventWhereInput[]
+    id?: IntFilter<"LeadLifecycleEvent"> | number
+    eventId?: StringFilter<"LeadLifecycleEvent"> | string
+    leadId?: IntFilter<"LeadLifecycleEvent"> | number
+    tenantId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    campaignId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    messageId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    correlationId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    previousStatus?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    newStatus?: StringFilter<"LeadLifecycleEvent"> | string
+    source?: StringFilter<"LeadLifecycleEvent"> | string
+    reason?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    metadata?: JsonNullableFilter<"LeadLifecycleEvent">
+    timestamp?: DateTimeFilter<"LeadLifecycleEvent"> | Date | string
+    processedAt?: DateTimeFilter<"LeadLifecycleEvent"> | Date | string
+    business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
+  }
+
+  export type LeadLifecycleEventOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    leadId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    messageId?: SortOrderInput | SortOrder
+    correlationId?: SortOrderInput | SortOrder
+    previousStatus?: SortOrderInput | SortOrder
+    newStatus?: SortOrder
+    source?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    processedAt?: SortOrder
+    business?: BusinessOrderByWithRelationInput
+    _relevance?: LeadLifecycleEventOrderByRelevanceInput
+  }
+
+  export type LeadLifecycleEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    eventId?: string
+    AND?: LeadLifecycleEventWhereInput | LeadLifecycleEventWhereInput[]
+    OR?: LeadLifecycleEventWhereInput[]
+    NOT?: LeadLifecycleEventWhereInput | LeadLifecycleEventWhereInput[]
+    leadId?: IntFilter<"LeadLifecycleEvent"> | number
+    tenantId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    campaignId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    messageId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    correlationId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    previousStatus?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    newStatus?: StringFilter<"LeadLifecycleEvent"> | string
+    source?: StringFilter<"LeadLifecycleEvent"> | string
+    reason?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    metadata?: JsonNullableFilter<"LeadLifecycleEvent">
+    timestamp?: DateTimeFilter<"LeadLifecycleEvent"> | Date | string
+    processedAt?: DateTimeFilter<"LeadLifecycleEvent"> | Date | string
+    business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
+  }, "id" | "eventId">
+
+  export type LeadLifecycleEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    leadId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    messageId?: SortOrderInput | SortOrder
+    correlationId?: SortOrderInput | SortOrder
+    previousStatus?: SortOrderInput | SortOrder
+    newStatus?: SortOrder
+    source?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    processedAt?: SortOrder
+    _count?: LeadLifecycleEventCountOrderByAggregateInput
+    _avg?: LeadLifecycleEventAvgOrderByAggregateInput
+    _max?: LeadLifecycleEventMaxOrderByAggregateInput
+    _min?: LeadLifecycleEventMinOrderByAggregateInput
+    _sum?: LeadLifecycleEventSumOrderByAggregateInput
+  }
+
+  export type LeadLifecycleEventScalarWhereWithAggregatesInput = {
+    AND?: LeadLifecycleEventScalarWhereWithAggregatesInput | LeadLifecycleEventScalarWhereWithAggregatesInput[]
+    OR?: LeadLifecycleEventScalarWhereWithAggregatesInput[]
+    NOT?: LeadLifecycleEventScalarWhereWithAggregatesInput | LeadLifecycleEventScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"LeadLifecycleEvent"> | number
+    eventId?: StringWithAggregatesFilter<"LeadLifecycleEvent"> | string
+    leadId?: IntWithAggregatesFilter<"LeadLifecycleEvent"> | number
+    tenantId?: StringNullableWithAggregatesFilter<"LeadLifecycleEvent"> | string | null
+    campaignId?: StringNullableWithAggregatesFilter<"LeadLifecycleEvent"> | string | null
+    messageId?: StringNullableWithAggregatesFilter<"LeadLifecycleEvent"> | string | null
+    correlationId?: StringNullableWithAggregatesFilter<"LeadLifecycleEvent"> | string | null
+    previousStatus?: StringNullableWithAggregatesFilter<"LeadLifecycleEvent"> | string | null
+    newStatus?: StringWithAggregatesFilter<"LeadLifecycleEvent"> | string
+    source?: StringWithAggregatesFilter<"LeadLifecycleEvent"> | string
+    reason?: StringNullableWithAggregatesFilter<"LeadLifecycleEvent"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"LeadLifecycleEvent">
+    timestamp?: DateTimeWithAggregatesFilter<"LeadLifecycleEvent"> | Date | string
+    processedAt?: DateTimeWithAggregatesFilter<"LeadLifecycleEvent"> | Date | string
+  }
+
+  export type DailyPipelineRunWhereInput = {
+    AND?: DailyPipelineRunWhereInput | DailyPipelineRunWhereInput[]
+    OR?: DailyPipelineRunWhereInput[]
+    NOT?: DailyPipelineRunWhereInput | DailyPipelineRunWhereInput[]
+    id?: StringFilter<"DailyPipelineRun"> | string
+    tenantId?: StringFilter<"DailyPipelineRun"> | string
+    userId?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    date?: StringFilter<"DailyPipelineRun"> | string
+    status?: EnumPipelineRunStatusFilter<"DailyPipelineRun"> | $Enums.PipelineRunStatus
+    currentStage?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    checkpoints?: JsonNullableFilter<"DailyPipelineRun">
+    target?: IntFilter<"DailyPipelineRun"> | number
+    discovered?: IntFilter<"DailyPipelineRun"> | number
+    scraped?: IntFilter<"DailyPipelineRun"> | number
+    analyzed?: IntFilter<"DailyPipelineRun"> | number
+    qualified?: IntFilter<"DailyPipelineRun"> | number
+    selected?: IntFilter<"DailyPipelineRun"> | number
+    generated?: IntFilter<"DailyPipelineRun"> | number
+    queued?: IntFilter<"DailyPipelineRun"> | number
+    sent?: IntFilter<"DailyPipelineRun"> | number
+    delivered?: IntFilter<"DailyPipelineRun"> | number
+    read?: IntFilter<"DailyPipelineRun"> | number
+    replied?: IntFilter<"DailyPipelineRun"> | number
+    opportunities?: IntFilter<"DailyPipelineRun"> | number
+    customers?: IntFilter<"DailyPipelineRun"> | number
+    revenue?: FloatFilter<"DailyPipelineRun"> | number
+    failed?: IntFilter<"DailyPipelineRun"> | number
+    blocked?: IntFilter<"DailyPipelineRun"> | number
+    skipped?: IntFilter<"DailyPipelineRun"> | number
+    campaignId?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    startedAt?: DateTimeFilter<"DailyPipelineRun"> | Date | string
+    completedAt?: DateTimeNullableFilter<"DailyPipelineRun"> | Date | string | null
+    lastHeartbeatAt?: DateTimeNullableFilter<"DailyPipelineRun"> | Date | string | null
+    error?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    metadata?: JsonNullableFilter<"DailyPipelineRun">
+    createdAt?: DateTimeFilter<"DailyPipelineRun"> | Date | string
+    updatedAt?: DateTimeFilter<"DailyPipelineRun"> | Date | string
+  }
+
+  export type DailyPipelineRunOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    currentStage?: SortOrderInput | SortOrder
+    checkpoints?: SortOrderInput | SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    lastHeartbeatAt?: SortOrderInput | SortOrder
+    error?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _relevance?: DailyPipelineRunOrderByRelevanceInput
+  }
+
+  export type DailyPipelineRunWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DailyPipelineRunWhereInput | DailyPipelineRunWhereInput[]
+    OR?: DailyPipelineRunWhereInput[]
+    NOT?: DailyPipelineRunWhereInput | DailyPipelineRunWhereInput[]
+    tenantId?: StringFilter<"DailyPipelineRun"> | string
+    userId?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    date?: StringFilter<"DailyPipelineRun"> | string
+    status?: EnumPipelineRunStatusFilter<"DailyPipelineRun"> | $Enums.PipelineRunStatus
+    currentStage?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    checkpoints?: JsonNullableFilter<"DailyPipelineRun">
+    target?: IntFilter<"DailyPipelineRun"> | number
+    discovered?: IntFilter<"DailyPipelineRun"> | number
+    scraped?: IntFilter<"DailyPipelineRun"> | number
+    analyzed?: IntFilter<"DailyPipelineRun"> | number
+    qualified?: IntFilter<"DailyPipelineRun"> | number
+    selected?: IntFilter<"DailyPipelineRun"> | number
+    generated?: IntFilter<"DailyPipelineRun"> | number
+    queued?: IntFilter<"DailyPipelineRun"> | number
+    sent?: IntFilter<"DailyPipelineRun"> | number
+    delivered?: IntFilter<"DailyPipelineRun"> | number
+    read?: IntFilter<"DailyPipelineRun"> | number
+    replied?: IntFilter<"DailyPipelineRun"> | number
+    opportunities?: IntFilter<"DailyPipelineRun"> | number
+    customers?: IntFilter<"DailyPipelineRun"> | number
+    revenue?: FloatFilter<"DailyPipelineRun"> | number
+    failed?: IntFilter<"DailyPipelineRun"> | number
+    blocked?: IntFilter<"DailyPipelineRun"> | number
+    skipped?: IntFilter<"DailyPipelineRun"> | number
+    campaignId?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    startedAt?: DateTimeFilter<"DailyPipelineRun"> | Date | string
+    completedAt?: DateTimeNullableFilter<"DailyPipelineRun"> | Date | string | null
+    lastHeartbeatAt?: DateTimeNullableFilter<"DailyPipelineRun"> | Date | string | null
+    error?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    metadata?: JsonNullableFilter<"DailyPipelineRun">
+    createdAt?: DateTimeFilter<"DailyPipelineRun"> | Date | string
+    updatedAt?: DateTimeFilter<"DailyPipelineRun"> | Date | string
+  }, "id">
+
+  export type DailyPipelineRunOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    currentStage?: SortOrderInput | SortOrder
+    checkpoints?: SortOrderInput | SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    lastHeartbeatAt?: SortOrderInput | SortOrder
+    error?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DailyPipelineRunCountOrderByAggregateInput
+    _avg?: DailyPipelineRunAvgOrderByAggregateInput
+    _max?: DailyPipelineRunMaxOrderByAggregateInput
+    _min?: DailyPipelineRunMinOrderByAggregateInput
+    _sum?: DailyPipelineRunSumOrderByAggregateInput
+  }
+
+  export type DailyPipelineRunScalarWhereWithAggregatesInput = {
+    AND?: DailyPipelineRunScalarWhereWithAggregatesInput | DailyPipelineRunScalarWhereWithAggregatesInput[]
+    OR?: DailyPipelineRunScalarWhereWithAggregatesInput[]
+    NOT?: DailyPipelineRunScalarWhereWithAggregatesInput | DailyPipelineRunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DailyPipelineRun"> | string
+    tenantId?: StringWithAggregatesFilter<"DailyPipelineRun"> | string
+    userId?: IntNullableWithAggregatesFilter<"DailyPipelineRun"> | number | null
+    date?: StringWithAggregatesFilter<"DailyPipelineRun"> | string
+    status?: EnumPipelineRunStatusWithAggregatesFilter<"DailyPipelineRun"> | $Enums.PipelineRunStatus
+    currentStage?: StringNullableWithAggregatesFilter<"DailyPipelineRun"> | string | null
+    checkpoints?: JsonNullableWithAggregatesFilter<"DailyPipelineRun">
+    target?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    discovered?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    scraped?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    analyzed?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    qualified?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    selected?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    generated?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    queued?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    sent?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    delivered?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    read?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    replied?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    opportunities?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    customers?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    revenue?: FloatWithAggregatesFilter<"DailyPipelineRun"> | number
+    failed?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    blocked?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    skipped?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    campaignId?: StringNullableWithAggregatesFilter<"DailyPipelineRun"> | string | null
+    startedAt?: DateTimeWithAggregatesFilter<"DailyPipelineRun"> | Date | string
+    completedAt?: DateTimeNullableWithAggregatesFilter<"DailyPipelineRun"> | Date | string | null
+    lastHeartbeatAt?: DateTimeNullableWithAggregatesFilter<"DailyPipelineRun"> | Date | string | null
+    error?: StringNullableWithAggregatesFilter<"DailyPipelineRun"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"DailyPipelineRun">
+    createdAt?: DateTimeWithAggregatesFilter<"DailyPipelineRun"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DailyPipelineRun"> | Date | string
+  }
+
+  export type DailyLeadSelectionWhereInput = {
+    AND?: DailyLeadSelectionWhereInput | DailyLeadSelectionWhereInput[]
+    OR?: DailyLeadSelectionWhereInput[]
+    NOT?: DailyLeadSelectionWhereInput | DailyLeadSelectionWhereInput[]
+    id?: IntFilter<"DailyLeadSelection"> | number
+    tenantId?: StringFilter<"DailyLeadSelection"> | string
+    pipelineRunId?: StringFilter<"DailyLeadSelection"> | string
+    businessId?: IntFilter<"DailyLeadSelection"> | number
+    campaignId?: StringNullableFilter<"DailyLeadSelection"> | string | null
+    selectionStatus?: StringFilter<"DailyLeadSelection"> | string
+    rank?: IntFilter<"DailyLeadSelection"> | number
+    qualificationScore?: IntNullableFilter<"DailyLeadSelection"> | number | null
+    selectionReason?: StringNullableFilter<"DailyLeadSelection"> | string | null
+    channel?: StringFilter<"DailyLeadSelection"> | string
+    selectedAt?: DateTimeFilter<"DailyLeadSelection"> | Date | string
+    metadata?: JsonNullableFilter<"DailyLeadSelection">
+    business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
+  }
+
+  export type DailyLeadSelectionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    pipelineRunId?: SortOrder
+    businessId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    selectionStatus?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrderInput | SortOrder
+    selectionReason?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    selectedAt?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    business?: BusinessOrderByWithRelationInput
+    _relevance?: DailyLeadSelectionOrderByRelevanceInput
+  }
+
+  export type DailyLeadSelectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    pipelineRunId_businessId?: DailyLeadSelectionPipelineRunIdBusinessIdCompoundUniqueInput
+    AND?: DailyLeadSelectionWhereInput | DailyLeadSelectionWhereInput[]
+    OR?: DailyLeadSelectionWhereInput[]
+    NOT?: DailyLeadSelectionWhereInput | DailyLeadSelectionWhereInput[]
+    tenantId?: StringFilter<"DailyLeadSelection"> | string
+    pipelineRunId?: StringFilter<"DailyLeadSelection"> | string
+    businessId?: IntFilter<"DailyLeadSelection"> | number
+    campaignId?: StringNullableFilter<"DailyLeadSelection"> | string | null
+    selectionStatus?: StringFilter<"DailyLeadSelection"> | string
+    rank?: IntFilter<"DailyLeadSelection"> | number
+    qualificationScore?: IntNullableFilter<"DailyLeadSelection"> | number | null
+    selectionReason?: StringNullableFilter<"DailyLeadSelection"> | string | null
+    channel?: StringFilter<"DailyLeadSelection"> | string
+    selectedAt?: DateTimeFilter<"DailyLeadSelection"> | Date | string
+    metadata?: JsonNullableFilter<"DailyLeadSelection">
+    business?: XOR<BusinessScalarRelationFilter, BusinessWhereInput>
+  }, "id" | "pipelineRunId_businessId">
+
+  export type DailyLeadSelectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    pipelineRunId?: SortOrder
+    businessId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    selectionStatus?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrderInput | SortOrder
+    selectionReason?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    selectedAt?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    _count?: DailyLeadSelectionCountOrderByAggregateInput
+    _avg?: DailyLeadSelectionAvgOrderByAggregateInput
+    _max?: DailyLeadSelectionMaxOrderByAggregateInput
+    _min?: DailyLeadSelectionMinOrderByAggregateInput
+    _sum?: DailyLeadSelectionSumOrderByAggregateInput
+  }
+
+  export type DailyLeadSelectionScalarWhereWithAggregatesInput = {
+    AND?: DailyLeadSelectionScalarWhereWithAggregatesInput | DailyLeadSelectionScalarWhereWithAggregatesInput[]
+    OR?: DailyLeadSelectionScalarWhereWithAggregatesInput[]
+    NOT?: DailyLeadSelectionScalarWhereWithAggregatesInput | DailyLeadSelectionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"DailyLeadSelection"> | number
+    tenantId?: StringWithAggregatesFilter<"DailyLeadSelection"> | string
+    pipelineRunId?: StringWithAggregatesFilter<"DailyLeadSelection"> | string
+    businessId?: IntWithAggregatesFilter<"DailyLeadSelection"> | number
+    campaignId?: StringNullableWithAggregatesFilter<"DailyLeadSelection"> | string | null
+    selectionStatus?: StringWithAggregatesFilter<"DailyLeadSelection"> | string
+    rank?: IntWithAggregatesFilter<"DailyLeadSelection"> | number
+    qualificationScore?: IntNullableWithAggregatesFilter<"DailyLeadSelection"> | number | null
+    selectionReason?: StringNullableWithAggregatesFilter<"DailyLeadSelection"> | string | null
+    channel?: StringWithAggregatesFilter<"DailyLeadSelection"> | string
+    selectedAt?: DateTimeWithAggregatesFilter<"DailyLeadSelection"> | Date | string
+    metadata?: JsonNullableWithAggregatesFilter<"DailyLeadSelection">
+  }
+
+  export type ConversationDecisionWhereInput = {
+    AND?: ConversationDecisionWhereInput | ConversationDecisionWhereInput[]
+    OR?: ConversationDecisionWhereInput[]
+    NOT?: ConversationDecisionWhereInput | ConversationDecisionWhereInput[]
+    id?: StringFilter<"ConversationDecision"> | string
+    tenantId?: StringFilter<"ConversationDecision"> | string
+    conversationId?: StringFilter<"ConversationDecision"> | string
+    leadId?: IntNullableFilter<"ConversationDecision"> | number | null
+    inboundMessageId?: StringNullableFilter<"ConversationDecision"> | string | null
+    state?: StringFilter<"ConversationDecision"> | string
+    previousState?: StringNullableFilter<"ConversationDecision"> | string | null
+    nextAction?: StringFilter<"ConversationDecision"> | string
+    automationAllowed?: BoolFilter<"ConversationDecision"> | boolean
+    requiresHuman?: BoolFilter<"ConversationDecision"> | boolean
+    reason?: StringNullableFilter<"ConversationDecision"> | string | null
+    priority?: IntFilter<"ConversationDecision"> | number
+    suggestedFollowUpDate?: DateTimeNullableFilter<"ConversationDecision"> | Date | string | null
+    metadata?: JsonNullableFilter<"ConversationDecision">
+    createdAt?: DateTimeFilter<"ConversationDecision"> | Date | string
+  }
+
+  export type ConversationDecisionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    inboundMessageId?: SortOrderInput | SortOrder
+    state?: SortOrder
+    previousState?: SortOrderInput | SortOrder
+    nextAction?: SortOrder
+    automationAllowed?: SortOrder
+    requiresHuman?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    priority?: SortOrder
+    suggestedFollowUpDate?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _relevance?: ConversationDecisionOrderByRelevanceInput
+  }
+
+  export type ConversationDecisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConversationDecisionWhereInput | ConversationDecisionWhereInput[]
+    OR?: ConversationDecisionWhereInput[]
+    NOT?: ConversationDecisionWhereInput | ConversationDecisionWhereInput[]
+    tenantId?: StringFilter<"ConversationDecision"> | string
+    conversationId?: StringFilter<"ConversationDecision"> | string
+    leadId?: IntNullableFilter<"ConversationDecision"> | number | null
+    inboundMessageId?: StringNullableFilter<"ConversationDecision"> | string | null
+    state?: StringFilter<"ConversationDecision"> | string
+    previousState?: StringNullableFilter<"ConversationDecision"> | string | null
+    nextAction?: StringFilter<"ConversationDecision"> | string
+    automationAllowed?: BoolFilter<"ConversationDecision"> | boolean
+    requiresHuman?: BoolFilter<"ConversationDecision"> | boolean
+    reason?: StringNullableFilter<"ConversationDecision"> | string | null
+    priority?: IntFilter<"ConversationDecision"> | number
+    suggestedFollowUpDate?: DateTimeNullableFilter<"ConversationDecision"> | Date | string | null
+    metadata?: JsonNullableFilter<"ConversationDecision">
+    createdAt?: DateTimeFilter<"ConversationDecision"> | Date | string
+  }, "id">
+
+  export type ConversationDecisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    inboundMessageId?: SortOrderInput | SortOrder
+    state?: SortOrder
+    previousState?: SortOrderInput | SortOrder
+    nextAction?: SortOrder
+    automationAllowed?: SortOrder
+    requiresHuman?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    priority?: SortOrder
+    suggestedFollowUpDate?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ConversationDecisionCountOrderByAggregateInput
+    _avg?: ConversationDecisionAvgOrderByAggregateInput
+    _max?: ConversationDecisionMaxOrderByAggregateInput
+    _min?: ConversationDecisionMinOrderByAggregateInput
+    _sum?: ConversationDecisionSumOrderByAggregateInput
+  }
+
+  export type ConversationDecisionScalarWhereWithAggregatesInput = {
+    AND?: ConversationDecisionScalarWhereWithAggregatesInput | ConversationDecisionScalarWhereWithAggregatesInput[]
+    OR?: ConversationDecisionScalarWhereWithAggregatesInput[]
+    NOT?: ConversationDecisionScalarWhereWithAggregatesInput | ConversationDecisionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConversationDecision"> | string
+    tenantId?: StringWithAggregatesFilter<"ConversationDecision"> | string
+    conversationId?: StringWithAggregatesFilter<"ConversationDecision"> | string
+    leadId?: IntNullableWithAggregatesFilter<"ConversationDecision"> | number | null
+    inboundMessageId?: StringNullableWithAggregatesFilter<"ConversationDecision"> | string | null
+    state?: StringWithAggregatesFilter<"ConversationDecision"> | string
+    previousState?: StringNullableWithAggregatesFilter<"ConversationDecision"> | string | null
+    nextAction?: StringWithAggregatesFilter<"ConversationDecision"> | string
+    automationAllowed?: BoolWithAggregatesFilter<"ConversationDecision"> | boolean
+    requiresHuman?: BoolWithAggregatesFilter<"ConversationDecision"> | boolean
+    reason?: StringNullableWithAggregatesFilter<"ConversationDecision"> | string | null
+    priority?: IntWithAggregatesFilter<"ConversationDecision"> | number
+    suggestedFollowUpDate?: DateTimeNullableWithAggregatesFilter<"ConversationDecision"> | Date | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"ConversationDecision">
+    createdAt?: DateTimeWithAggregatesFilter<"ConversationDecision"> | Date | string
+  }
+
+  export type ConversationResponseWhereInput = {
+    AND?: ConversationResponseWhereInput | ConversationResponseWhereInput[]
+    OR?: ConversationResponseWhereInput[]
+    NOT?: ConversationResponseWhereInput | ConversationResponseWhereInput[]
+    id?: StringFilter<"ConversationResponse"> | string
+    tenantId?: StringFilter<"ConversationResponse"> | string
+    conversationId?: StringFilter<"ConversationResponse"> | string
+    leadId?: IntNullableFilter<"ConversationResponse"> | number | null
+    decisionId?: StringFilter<"ConversationResponse"> | string
+    inboundMessageId?: StringNullableFilter<"ConversationResponse"> | string | null
+    response?: StringFilter<"ConversationResponse"> | string
+    intent?: StringFilter<"ConversationResponse"> | string
+    cta?: StringNullableFilter<"ConversationResponse"> | string | null
+    requiresHuman?: BoolFilter<"ConversationResponse"> | boolean
+    status?: StringFilter<"ConversationResponse"> | string
+    promptVersion?: StringFilter<"ConversationResponse"> | string
+    responseVersion?: StringFilter<"ConversationResponse"> | string
+    language?: StringFilter<"ConversationResponse"> | string
+    tone?: StringFilter<"ConversationResponse"> | string
+    inputTokens?: IntFilter<"ConversationResponse"> | number
+    outputTokens?: IntFilter<"ConversationResponse"> | number
+    totalTokens?: IntFilter<"ConversationResponse"> | number
+    estimatedCostUsd?: FloatFilter<"ConversationResponse"> | number
+    metadata?: JsonNullableFilter<"ConversationResponse">
+    createdAt?: DateTimeFilter<"ConversationResponse"> | Date | string
+    updatedAt?: DateTimeFilter<"ConversationResponse"> | Date | string
+  }
+
+  export type ConversationResponseOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    decisionId?: SortOrder
+    inboundMessageId?: SortOrderInput | SortOrder
+    response?: SortOrder
+    intent?: SortOrder
+    cta?: SortOrderInput | SortOrder
+    requiresHuman?: SortOrder
+    status?: SortOrder
+    promptVersion?: SortOrder
+    responseVersion?: SortOrder
+    language?: SortOrder
+    tone?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _relevance?: ConversationResponseOrderByRelevanceInput
+  }
+
+  export type ConversationResponseWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConversationResponseWhereInput | ConversationResponseWhereInput[]
+    OR?: ConversationResponseWhereInput[]
+    NOT?: ConversationResponseWhereInput | ConversationResponseWhereInput[]
+    tenantId?: StringFilter<"ConversationResponse"> | string
+    conversationId?: StringFilter<"ConversationResponse"> | string
+    leadId?: IntNullableFilter<"ConversationResponse"> | number | null
+    decisionId?: StringFilter<"ConversationResponse"> | string
+    inboundMessageId?: StringNullableFilter<"ConversationResponse"> | string | null
+    response?: StringFilter<"ConversationResponse"> | string
+    intent?: StringFilter<"ConversationResponse"> | string
+    cta?: StringNullableFilter<"ConversationResponse"> | string | null
+    requiresHuman?: BoolFilter<"ConversationResponse"> | boolean
+    status?: StringFilter<"ConversationResponse"> | string
+    promptVersion?: StringFilter<"ConversationResponse"> | string
+    responseVersion?: StringFilter<"ConversationResponse"> | string
+    language?: StringFilter<"ConversationResponse"> | string
+    tone?: StringFilter<"ConversationResponse"> | string
+    inputTokens?: IntFilter<"ConversationResponse"> | number
+    outputTokens?: IntFilter<"ConversationResponse"> | number
+    totalTokens?: IntFilter<"ConversationResponse"> | number
+    estimatedCostUsd?: FloatFilter<"ConversationResponse"> | number
+    metadata?: JsonNullableFilter<"ConversationResponse">
+    createdAt?: DateTimeFilter<"ConversationResponse"> | Date | string
+    updatedAt?: DateTimeFilter<"ConversationResponse"> | Date | string
+  }, "id">
+
+  export type ConversationResponseOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    decisionId?: SortOrder
+    inboundMessageId?: SortOrderInput | SortOrder
+    response?: SortOrder
+    intent?: SortOrder
+    cta?: SortOrderInput | SortOrder
+    requiresHuman?: SortOrder
+    status?: SortOrder
+    promptVersion?: SortOrder
+    responseVersion?: SortOrder
+    language?: SortOrder
+    tone?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ConversationResponseCountOrderByAggregateInput
+    _avg?: ConversationResponseAvgOrderByAggregateInput
+    _max?: ConversationResponseMaxOrderByAggregateInput
+    _min?: ConversationResponseMinOrderByAggregateInput
+    _sum?: ConversationResponseSumOrderByAggregateInput
+  }
+
+  export type ConversationResponseScalarWhereWithAggregatesInput = {
+    AND?: ConversationResponseScalarWhereWithAggregatesInput | ConversationResponseScalarWhereWithAggregatesInput[]
+    OR?: ConversationResponseScalarWhereWithAggregatesInput[]
+    NOT?: ConversationResponseScalarWhereWithAggregatesInput | ConversationResponseScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    tenantId?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    conversationId?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    leadId?: IntNullableWithAggregatesFilter<"ConversationResponse"> | number | null
+    decisionId?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    inboundMessageId?: StringNullableWithAggregatesFilter<"ConversationResponse"> | string | null
+    response?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    intent?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    cta?: StringNullableWithAggregatesFilter<"ConversationResponse"> | string | null
+    requiresHuman?: BoolWithAggregatesFilter<"ConversationResponse"> | boolean
+    status?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    promptVersion?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    responseVersion?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    language?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    tone?: StringWithAggregatesFilter<"ConversationResponse"> | string
+    inputTokens?: IntWithAggregatesFilter<"ConversationResponse"> | number
+    outputTokens?: IntWithAggregatesFilter<"ConversationResponse"> | number
+    totalTokens?: IntWithAggregatesFilter<"ConversationResponse"> | number
+    estimatedCostUsd?: FloatWithAggregatesFilter<"ConversationResponse"> | number
+    metadata?: JsonNullableWithAggregatesFilter<"ConversationResponse">
+    createdAt?: DateTimeWithAggregatesFilter<"ConversationResponse"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ConversationResponse"> | Date | string
+  }
+
+  export type ResponseValidationWhereInput = {
+    AND?: ResponseValidationWhereInput | ResponseValidationWhereInput[]
+    OR?: ResponseValidationWhereInput[]
+    NOT?: ResponseValidationWhereInput | ResponseValidationWhereInput[]
+    id?: StringFilter<"ResponseValidation"> | string
+    tenantId?: StringFilter<"ResponseValidation"> | string
+    conversationId?: StringFilter<"ResponseValidation"> | string
+    leadId?: IntNullableFilter<"ResponseValidation"> | number | null
+    responseId?: StringFilter<"ResponseValidation"> | string
+    decisionId?: StringNullableFilter<"ResponseValidation"> | string | null
+    status?: StringFilter<"ResponseValidation"> | string
+    issues?: JsonNullableFilter<"ResponseValidation">
+    checks?: JsonNullableFilter<"ResponseValidation">
+    validationVersion?: StringFilter<"ResponseValidation"> | string
+    metadata?: JsonNullableFilter<"ResponseValidation">
+    createdAt?: DateTimeFilter<"ResponseValidation"> | Date | string
+  }
+
+  export type ResponseValidationOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    issues?: SortOrderInput | SortOrder
+    checks?: SortOrderInput | SortOrder
+    validationVersion?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _relevance?: ResponseValidationOrderByRelevanceInput
+  }
+
+  export type ResponseValidationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ResponseValidationWhereInput | ResponseValidationWhereInput[]
+    OR?: ResponseValidationWhereInput[]
+    NOT?: ResponseValidationWhereInput | ResponseValidationWhereInput[]
+    tenantId?: StringFilter<"ResponseValidation"> | string
+    conversationId?: StringFilter<"ResponseValidation"> | string
+    leadId?: IntNullableFilter<"ResponseValidation"> | number | null
+    responseId?: StringFilter<"ResponseValidation"> | string
+    decisionId?: StringNullableFilter<"ResponseValidation"> | string | null
+    status?: StringFilter<"ResponseValidation"> | string
+    issues?: JsonNullableFilter<"ResponseValidation">
+    checks?: JsonNullableFilter<"ResponseValidation">
+    validationVersion?: StringFilter<"ResponseValidation"> | string
+    metadata?: JsonNullableFilter<"ResponseValidation">
+    createdAt?: DateTimeFilter<"ResponseValidation"> | Date | string
+  }, "id">
+
+  export type ResponseValidationOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    issues?: SortOrderInput | SortOrder
+    checks?: SortOrderInput | SortOrder
+    validationVersion?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ResponseValidationCountOrderByAggregateInput
+    _avg?: ResponseValidationAvgOrderByAggregateInput
+    _max?: ResponseValidationMaxOrderByAggregateInput
+    _min?: ResponseValidationMinOrderByAggregateInput
+    _sum?: ResponseValidationSumOrderByAggregateInput
+  }
+
+  export type ResponseValidationScalarWhereWithAggregatesInput = {
+    AND?: ResponseValidationScalarWhereWithAggregatesInput | ResponseValidationScalarWhereWithAggregatesInput[]
+    OR?: ResponseValidationScalarWhereWithAggregatesInput[]
+    NOT?: ResponseValidationScalarWhereWithAggregatesInput | ResponseValidationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ResponseValidation"> | string
+    tenantId?: StringWithAggregatesFilter<"ResponseValidation"> | string
+    conversationId?: StringWithAggregatesFilter<"ResponseValidation"> | string
+    leadId?: IntNullableWithAggregatesFilter<"ResponseValidation"> | number | null
+    responseId?: StringWithAggregatesFilter<"ResponseValidation"> | string
+    decisionId?: StringNullableWithAggregatesFilter<"ResponseValidation"> | string | null
+    status?: StringWithAggregatesFilter<"ResponseValidation"> | string
+    issues?: JsonNullableWithAggregatesFilter<"ResponseValidation">
+    checks?: JsonNullableWithAggregatesFilter<"ResponseValidation">
+    validationVersion?: StringWithAggregatesFilter<"ResponseValidation"> | string
+    metadata?: JsonNullableWithAggregatesFilter<"ResponseValidation">
+    createdAt?: DateTimeWithAggregatesFilter<"ResponseValidation"> | Date | string
+  }
+
+  export type ScheduledActionWhereInput = {
+    AND?: ScheduledActionWhereInput | ScheduledActionWhereInput[]
+    OR?: ScheduledActionWhereInput[]
+    NOT?: ScheduledActionWhereInput | ScheduledActionWhereInput[]
+    id?: StringFilter<"ScheduledAction"> | string
+    tenantId?: StringFilter<"ScheduledAction"> | string
+    leadId?: IntNullableFilter<"ScheduledAction"> | number | null
+    conversationId?: StringFilter<"ScheduledAction"> | string
+    campaignId?: StringNullableFilter<"ScheduledAction"> | string | null
+    messageId?: StringNullableFilter<"ScheduledAction"> | string | null
+    responseId?: StringNullableFilter<"ScheduledAction"> | string | null
+    decisionId?: StringNullableFilter<"ScheduledAction"> | string | null
+    actionType?: StringFilter<"ScheduledAction"> | string
+    scheduleType?: EnumScheduleTypeFilter<"ScheduledAction"> | $Enums.ScheduleType
+    scheduledFor?: DateTimeFilter<"ScheduledAction"> | Date | string
+    timezone?: StringFilter<"ScheduledAction"> | string
+    status?: EnumScheduledActionStatusFilter<"ScheduledAction"> | $Enums.ScheduledActionStatus
+    attempts?: IntFilter<"ScheduledAction"> | number
+    maxAttempts?: IntFilter<"ScheduledAction"> | number
+    priority?: IntFilter<"ScheduledAction"> | number
+    payload?: JsonNullableFilter<"ScheduledAction">
+    idempotencyKey?: StringNullableFilter<"ScheduledAction"> | string | null
+    cancelReason?: StringNullableFilter<"ScheduledAction"> | string | null
+    failureReason?: StringNullableFilter<"ScheduledAction"> | string | null
+    lockedAt?: DateTimeNullableFilter<"ScheduledAction"> | Date | string | null
+    lockedBy?: StringNullableFilter<"ScheduledAction"> | string | null
+    completedAt?: DateTimeNullableFilter<"ScheduledAction"> | Date | string | null
+    createdAt?: DateTimeFilter<"ScheduledAction"> | Date | string
+    updatedAt?: DateTimeFilter<"ScheduledAction"> | Date | string
+    business?: XOR<BusinessNullableScalarRelationFilter, BusinessWhereInput> | null
+  }
+
+  export type ScheduledActionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    messageId?: SortOrderInput | SortOrder
+    responseId?: SortOrderInput | SortOrder
+    decisionId?: SortOrderInput | SortOrder
+    actionType?: SortOrder
+    scheduleType?: SortOrder
+    scheduledFor?: SortOrder
+    timezone?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+    payload?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
+    failureReason?: SortOrderInput | SortOrder
+    lockedAt?: SortOrderInput | SortOrder
+    lockedBy?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    business?: BusinessOrderByWithRelationInput
+    _relevance?: ScheduledActionOrderByRelevanceInput
+  }
+
+  export type ScheduledActionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    idempotencyKey?: string
+    AND?: ScheduledActionWhereInput | ScheduledActionWhereInput[]
+    OR?: ScheduledActionWhereInput[]
+    NOT?: ScheduledActionWhereInput | ScheduledActionWhereInput[]
+    tenantId?: StringFilter<"ScheduledAction"> | string
+    leadId?: IntNullableFilter<"ScheduledAction"> | number | null
+    conversationId?: StringFilter<"ScheduledAction"> | string
+    campaignId?: StringNullableFilter<"ScheduledAction"> | string | null
+    messageId?: StringNullableFilter<"ScheduledAction"> | string | null
+    responseId?: StringNullableFilter<"ScheduledAction"> | string | null
+    decisionId?: StringNullableFilter<"ScheduledAction"> | string | null
+    actionType?: StringFilter<"ScheduledAction"> | string
+    scheduleType?: EnumScheduleTypeFilter<"ScheduledAction"> | $Enums.ScheduleType
+    scheduledFor?: DateTimeFilter<"ScheduledAction"> | Date | string
+    timezone?: StringFilter<"ScheduledAction"> | string
+    status?: EnumScheduledActionStatusFilter<"ScheduledAction"> | $Enums.ScheduledActionStatus
+    attempts?: IntFilter<"ScheduledAction"> | number
+    maxAttempts?: IntFilter<"ScheduledAction"> | number
+    priority?: IntFilter<"ScheduledAction"> | number
+    payload?: JsonNullableFilter<"ScheduledAction">
+    cancelReason?: StringNullableFilter<"ScheduledAction"> | string | null
+    failureReason?: StringNullableFilter<"ScheduledAction"> | string | null
+    lockedAt?: DateTimeNullableFilter<"ScheduledAction"> | Date | string | null
+    lockedBy?: StringNullableFilter<"ScheduledAction"> | string | null
+    completedAt?: DateTimeNullableFilter<"ScheduledAction"> | Date | string | null
+    createdAt?: DateTimeFilter<"ScheduledAction"> | Date | string
+    updatedAt?: DateTimeFilter<"ScheduledAction"> | Date | string
+    business?: XOR<BusinessNullableScalarRelationFilter, BusinessWhereInput> | null
+  }, "id" | "idempotencyKey">
+
+  export type ScheduledActionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    messageId?: SortOrderInput | SortOrder
+    responseId?: SortOrderInput | SortOrder
+    decisionId?: SortOrderInput | SortOrder
+    actionType?: SortOrder
+    scheduleType?: SortOrder
+    scheduledFor?: SortOrder
+    timezone?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+    payload?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
+    failureReason?: SortOrderInput | SortOrder
+    lockedAt?: SortOrderInput | SortOrder
+    lockedBy?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ScheduledActionCountOrderByAggregateInput
+    _avg?: ScheduledActionAvgOrderByAggregateInput
+    _max?: ScheduledActionMaxOrderByAggregateInput
+    _min?: ScheduledActionMinOrderByAggregateInput
+    _sum?: ScheduledActionSumOrderByAggregateInput
+  }
+
+  export type ScheduledActionScalarWhereWithAggregatesInput = {
+    AND?: ScheduledActionScalarWhereWithAggregatesInput | ScheduledActionScalarWhereWithAggregatesInput[]
+    OR?: ScheduledActionScalarWhereWithAggregatesInput[]
+    NOT?: ScheduledActionScalarWhereWithAggregatesInput | ScheduledActionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ScheduledAction"> | string
+    tenantId?: StringWithAggregatesFilter<"ScheduledAction"> | string
+    leadId?: IntNullableWithAggregatesFilter<"ScheduledAction"> | number | null
+    conversationId?: StringWithAggregatesFilter<"ScheduledAction"> | string
+    campaignId?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    messageId?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    responseId?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    decisionId?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    actionType?: StringWithAggregatesFilter<"ScheduledAction"> | string
+    scheduleType?: EnumScheduleTypeWithAggregatesFilter<"ScheduledAction"> | $Enums.ScheduleType
+    scheduledFor?: DateTimeWithAggregatesFilter<"ScheduledAction"> | Date | string
+    timezone?: StringWithAggregatesFilter<"ScheduledAction"> | string
+    status?: EnumScheduledActionStatusWithAggregatesFilter<"ScheduledAction"> | $Enums.ScheduledActionStatus
+    attempts?: IntWithAggregatesFilter<"ScheduledAction"> | number
+    maxAttempts?: IntWithAggregatesFilter<"ScheduledAction"> | number
+    priority?: IntWithAggregatesFilter<"ScheduledAction"> | number
+    payload?: JsonNullableWithAggregatesFilter<"ScheduledAction">
+    idempotencyKey?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    cancelReason?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    failureReason?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    lockedAt?: DateTimeNullableWithAggregatesFilter<"ScheduledAction"> | Date | string | null
+    lockedBy?: StringNullableWithAggregatesFilter<"ScheduledAction"> | string | null
+    completedAt?: DateTimeNullableWithAggregatesFilter<"ScheduledAction"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ScheduledAction"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ScheduledAction"> | Date | string
+  }
+
+  export type SalesTaskWhereInput = {
+    AND?: SalesTaskWhereInput | SalesTaskWhereInput[]
+    OR?: SalesTaskWhereInput[]
+    NOT?: SalesTaskWhereInput | SalesTaskWhereInput[]
+    id?: StringFilter<"SalesTask"> | string
+    tenantId?: StringFilter<"SalesTask"> | string
+    leadId?: IntNullableFilter<"SalesTask"> | number | null
+    conversationId?: StringFilter<"SalesTask"> | string
+    campaignId?: StringNullableFilter<"SalesTask"> | string | null
+    assignedUserId?: IntNullableFilter<"SalesTask"> | number | null
+    assignedTeamId?: StringNullableFilter<"SalesTask"> | string | null
+    type?: StringFilter<"SalesTask"> | string
+    priority?: StringFilter<"SalesTask"> | string
+    reason?: StringFilter<"SalesTask"> | string
+    title?: StringFilter<"SalesTask"> | string
+    description?: StringFilter<"SalesTask"> | string
+    status?: StringFilter<"SalesTask"> | string
+    dueAt?: DateTimeNullableFilter<"SalesTask"> | Date | string | null
+    resumedAutomation?: BoolFilter<"SalesTask"> | boolean
+    manualOnly?: BoolFilter<"SalesTask"> | boolean
+    completedAt?: DateTimeNullableFilter<"SalesTask"> | Date | string | null
+    completedBy?: IntNullableFilter<"SalesTask"> | number | null
+    metadata?: JsonNullableFilter<"SalesTask">
+    createdAt?: DateTimeFilter<"SalesTask"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesTask"> | Date | string
+    business?: XOR<BusinessNullableScalarRelationFilter, BusinessWhereInput> | null
+    assignedUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type SalesTaskOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    assignedUserId?: SortOrderInput | SortOrder
+    assignedTeamId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    reason?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueAt?: SortOrderInput | SortOrder
+    resumedAutomation?: SortOrder
+    manualOnly?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    completedBy?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    business?: BusinessOrderByWithRelationInput
+    assignedUser?: UserOrderByWithRelationInput
+    _relevance?: SalesTaskOrderByRelevanceInput
+  }
+
+  export type SalesTaskWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SalesTaskWhereInput | SalesTaskWhereInput[]
+    OR?: SalesTaskWhereInput[]
+    NOT?: SalesTaskWhereInput | SalesTaskWhereInput[]
+    tenantId?: StringFilter<"SalesTask"> | string
+    leadId?: IntNullableFilter<"SalesTask"> | number | null
+    conversationId?: StringFilter<"SalesTask"> | string
+    campaignId?: StringNullableFilter<"SalesTask"> | string | null
+    assignedUserId?: IntNullableFilter<"SalesTask"> | number | null
+    assignedTeamId?: StringNullableFilter<"SalesTask"> | string | null
+    type?: StringFilter<"SalesTask"> | string
+    priority?: StringFilter<"SalesTask"> | string
+    reason?: StringFilter<"SalesTask"> | string
+    title?: StringFilter<"SalesTask"> | string
+    description?: StringFilter<"SalesTask"> | string
+    status?: StringFilter<"SalesTask"> | string
+    dueAt?: DateTimeNullableFilter<"SalesTask"> | Date | string | null
+    resumedAutomation?: BoolFilter<"SalesTask"> | boolean
+    manualOnly?: BoolFilter<"SalesTask"> | boolean
+    completedAt?: DateTimeNullableFilter<"SalesTask"> | Date | string | null
+    completedBy?: IntNullableFilter<"SalesTask"> | number | null
+    metadata?: JsonNullableFilter<"SalesTask">
+    createdAt?: DateTimeFilter<"SalesTask"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesTask"> | Date | string
+    business?: XOR<BusinessNullableScalarRelationFilter, BusinessWhereInput> | null
+    assignedUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type SalesTaskOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    assignedUserId?: SortOrderInput | SortOrder
+    assignedTeamId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    reason?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueAt?: SortOrderInput | SortOrder
+    resumedAutomation?: SortOrder
+    manualOnly?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    completedBy?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SalesTaskCountOrderByAggregateInput
+    _avg?: SalesTaskAvgOrderByAggregateInput
+    _max?: SalesTaskMaxOrderByAggregateInput
+    _min?: SalesTaskMinOrderByAggregateInput
+    _sum?: SalesTaskSumOrderByAggregateInput
+  }
+
+  export type SalesTaskScalarWhereWithAggregatesInput = {
+    AND?: SalesTaskScalarWhereWithAggregatesInput | SalesTaskScalarWhereWithAggregatesInput[]
+    OR?: SalesTaskScalarWhereWithAggregatesInput[]
+    NOT?: SalesTaskScalarWhereWithAggregatesInput | SalesTaskScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SalesTask"> | string
+    tenantId?: StringWithAggregatesFilter<"SalesTask"> | string
+    leadId?: IntNullableWithAggregatesFilter<"SalesTask"> | number | null
+    conversationId?: StringWithAggregatesFilter<"SalesTask"> | string
+    campaignId?: StringNullableWithAggregatesFilter<"SalesTask"> | string | null
+    assignedUserId?: IntNullableWithAggregatesFilter<"SalesTask"> | number | null
+    assignedTeamId?: StringNullableWithAggregatesFilter<"SalesTask"> | string | null
+    type?: StringWithAggregatesFilter<"SalesTask"> | string
+    priority?: StringWithAggregatesFilter<"SalesTask"> | string
+    reason?: StringWithAggregatesFilter<"SalesTask"> | string
+    title?: StringWithAggregatesFilter<"SalesTask"> | string
+    description?: StringWithAggregatesFilter<"SalesTask"> | string
+    status?: StringWithAggregatesFilter<"SalesTask"> | string
+    dueAt?: DateTimeNullableWithAggregatesFilter<"SalesTask"> | Date | string | null
+    resumedAutomation?: BoolWithAggregatesFilter<"SalesTask"> | boolean
+    manualOnly?: BoolWithAggregatesFilter<"SalesTask"> | boolean
+    completedAt?: DateTimeNullableWithAggregatesFilter<"SalesTask"> | Date | string | null
+    completedBy?: IntNullableWithAggregatesFilter<"SalesTask"> | number | null
+    metadata?: JsonNullableWithAggregatesFilter<"SalesTask">
+    createdAt?: DateTimeWithAggregatesFilter<"SalesTask"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SalesTask"> | Date | string
+  }
+
+  export type SalesHandoffActivityWhereInput = {
+    AND?: SalesHandoffActivityWhereInput | SalesHandoffActivityWhereInput[]
+    OR?: SalesHandoffActivityWhereInput[]
+    NOT?: SalesHandoffActivityWhereInput | SalesHandoffActivityWhereInput[]
+    id?: StringFilter<"SalesHandoffActivity"> | string
+    tenantId?: StringFilter<"SalesHandoffActivity"> | string
+    taskId?: StringNullableFilter<"SalesHandoffActivity"> | string | null
+    leadId?: IntNullableFilter<"SalesHandoffActivity"> | number | null
+    conversationId?: StringFilter<"SalesHandoffActivity"> | string
+    action?: StringFilter<"SalesHandoffActivity"> | string
+    actor?: StringFilter<"SalesHandoffActivity"> | string
+    actorId?: IntNullableFilter<"SalesHandoffActivity"> | number | null
+    details?: StringNullableFilter<"SalesHandoffActivity"> | string | null
+    metadata?: JsonNullableFilter<"SalesHandoffActivity">
+    timestamp?: DateTimeFilter<"SalesHandoffActivity"> | Date | string
+  }
+
+  export type SalesHandoffActivityOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    action?: SortOrder
+    actor?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    details?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _relevance?: SalesHandoffActivityOrderByRelevanceInput
+  }
+
+  export type SalesHandoffActivityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SalesHandoffActivityWhereInput | SalesHandoffActivityWhereInput[]
+    OR?: SalesHandoffActivityWhereInput[]
+    NOT?: SalesHandoffActivityWhereInput | SalesHandoffActivityWhereInput[]
+    tenantId?: StringFilter<"SalesHandoffActivity"> | string
+    taskId?: StringNullableFilter<"SalesHandoffActivity"> | string | null
+    leadId?: IntNullableFilter<"SalesHandoffActivity"> | number | null
+    conversationId?: StringFilter<"SalesHandoffActivity"> | string
+    action?: StringFilter<"SalesHandoffActivity"> | string
+    actor?: StringFilter<"SalesHandoffActivity"> | string
+    actorId?: IntNullableFilter<"SalesHandoffActivity"> | number | null
+    details?: StringNullableFilter<"SalesHandoffActivity"> | string | null
+    metadata?: JsonNullableFilter<"SalesHandoffActivity">
+    timestamp?: DateTimeFilter<"SalesHandoffActivity"> | Date | string
+  }, "id">
+
+  export type SalesHandoffActivityOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    action?: SortOrder
+    actor?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    details?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _count?: SalesHandoffActivityCountOrderByAggregateInput
+    _avg?: SalesHandoffActivityAvgOrderByAggregateInput
+    _max?: SalesHandoffActivityMaxOrderByAggregateInput
+    _min?: SalesHandoffActivityMinOrderByAggregateInput
+    _sum?: SalesHandoffActivitySumOrderByAggregateInput
+  }
+
+  export type SalesHandoffActivityScalarWhereWithAggregatesInput = {
+    AND?: SalesHandoffActivityScalarWhereWithAggregatesInput | SalesHandoffActivityScalarWhereWithAggregatesInput[]
+    OR?: SalesHandoffActivityScalarWhereWithAggregatesInput[]
+    NOT?: SalesHandoffActivityScalarWhereWithAggregatesInput | SalesHandoffActivityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SalesHandoffActivity"> | string
+    tenantId?: StringWithAggregatesFilter<"SalesHandoffActivity"> | string
+    taskId?: StringNullableWithAggregatesFilter<"SalesHandoffActivity"> | string | null
+    leadId?: IntNullableWithAggregatesFilter<"SalesHandoffActivity"> | number | null
+    conversationId?: StringWithAggregatesFilter<"SalesHandoffActivity"> | string
+    action?: StringWithAggregatesFilter<"SalesHandoffActivity"> | string
+    actor?: StringWithAggregatesFilter<"SalesHandoffActivity"> | string
+    actorId?: IntNullableWithAggregatesFilter<"SalesHandoffActivity"> | number | null
+    details?: StringNullableWithAggregatesFilter<"SalesHandoffActivity"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"SalesHandoffActivity">
+    timestamp?: DateTimeWithAggregatesFilter<"SalesHandoffActivity"> | Date | string
+  }
+
+  export type TaskNotificationWhereInput = {
+    AND?: TaskNotificationWhereInput | TaskNotificationWhereInput[]
+    OR?: TaskNotificationWhereInput[]
+    NOT?: TaskNotificationWhereInput | TaskNotificationWhereInput[]
+    id?: StringFilter<"TaskNotification"> | string
+    tenantId?: StringFilter<"TaskNotification"> | string
+    taskId?: StringFilter<"TaskNotification"> | string
+    userId?: IntNullableFilter<"TaskNotification"> | number | null
+    notificationType?: StringFilter<"TaskNotification"> | string
+    title?: StringFilter<"TaskNotification"> | string
+    message?: StringFilter<"TaskNotification"> | string
+    isRead?: BoolFilter<"TaskNotification"> | boolean
+    sentAt?: DateTimeFilter<"TaskNotification"> | Date | string
+    metadata?: JsonNullableFilter<"TaskNotification">
+  }
+
+  export type TaskNotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    notificationType?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    isRead?: SortOrder
+    sentAt?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    _relevance?: TaskNotificationOrderByRelevanceInput
+  }
+
+  export type TaskNotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    taskId_notificationType?: TaskNotificationTaskIdNotificationTypeCompoundUniqueInput
+    AND?: TaskNotificationWhereInput | TaskNotificationWhereInput[]
+    OR?: TaskNotificationWhereInput[]
+    NOT?: TaskNotificationWhereInput | TaskNotificationWhereInput[]
+    tenantId?: StringFilter<"TaskNotification"> | string
+    taskId?: StringFilter<"TaskNotification"> | string
+    userId?: IntNullableFilter<"TaskNotification"> | number | null
+    notificationType?: StringFilter<"TaskNotification"> | string
+    title?: StringFilter<"TaskNotification"> | string
+    message?: StringFilter<"TaskNotification"> | string
+    isRead?: BoolFilter<"TaskNotification"> | boolean
+    sentAt?: DateTimeFilter<"TaskNotification"> | Date | string
+    metadata?: JsonNullableFilter<"TaskNotification">
+  }, "id" | "taskId_notificationType">
+
+  export type TaskNotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    notificationType?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    isRead?: SortOrder
+    sentAt?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    _count?: TaskNotificationCountOrderByAggregateInput
+    _avg?: TaskNotificationAvgOrderByAggregateInput
+    _max?: TaskNotificationMaxOrderByAggregateInput
+    _min?: TaskNotificationMinOrderByAggregateInput
+    _sum?: TaskNotificationSumOrderByAggregateInput
+  }
+
+  export type TaskNotificationScalarWhereWithAggregatesInput = {
+    AND?: TaskNotificationScalarWhereWithAggregatesInput | TaskNotificationScalarWhereWithAggregatesInput[]
+    OR?: TaskNotificationScalarWhereWithAggregatesInput[]
+    NOT?: TaskNotificationScalarWhereWithAggregatesInput | TaskNotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TaskNotification"> | string
+    tenantId?: StringWithAggregatesFilter<"TaskNotification"> | string
+    taskId?: StringWithAggregatesFilter<"TaskNotification"> | string
+    userId?: IntNullableWithAggregatesFilter<"TaskNotification"> | number | null
+    notificationType?: StringWithAggregatesFilter<"TaskNotification"> | string
+    title?: StringWithAggregatesFilter<"TaskNotification"> | string
+    message?: StringWithAggregatesFilter<"TaskNotification"> | string
+    isRead?: BoolWithAggregatesFilter<"TaskNotification"> | boolean
+    sentAt?: DateTimeWithAggregatesFilter<"TaskNotification"> | Date | string
+    metadata?: JsonNullableWithAggregatesFilter<"TaskNotification">
+  }
+
+  export type ConversationControlWhereInput = {
+    AND?: ConversationControlWhereInput | ConversationControlWhereInput[]
+    OR?: ConversationControlWhereInput[]
+    NOT?: ConversationControlWhereInput | ConversationControlWhereInput[]
+    id?: StringFilter<"ConversationControl"> | string
+    tenantId?: StringFilter<"ConversationControl"> | string
+    conversationId?: StringFilter<"ConversationControl"> | string
+    leadId?: IntNullableFilter<"ConversationControl"> | number | null
+    ownership?: StringFilter<"ConversationControl"> | string
+    automationStatus?: StringFilter<"ConversationControl"> | string
+    activeTaskId?: StringNullableFilter<"ConversationControl"> | string | null
+    handoffReason?: StringNullableFilter<"ConversationControl"> | string | null
+    updatedBy?: StringNullableFilter<"ConversationControl"> | string | null
+    createdAt?: DateTimeFilter<"ConversationControl"> | Date | string
+    updatedAt?: DateTimeFilter<"ConversationControl"> | Date | string
+  }
+
+  export type ConversationControlOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    ownership?: SortOrder
+    automationStatus?: SortOrder
+    activeTaskId?: SortOrderInput | SortOrder
+    handoffReason?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _relevance?: ConversationControlOrderByRelevanceInput
+  }
+
+  export type ConversationControlWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    conversationId?: string
+    AND?: ConversationControlWhereInput | ConversationControlWhereInput[]
+    OR?: ConversationControlWhereInput[]
+    NOT?: ConversationControlWhereInput | ConversationControlWhereInput[]
+    tenantId?: StringFilter<"ConversationControl"> | string
+    leadId?: IntNullableFilter<"ConversationControl"> | number | null
+    ownership?: StringFilter<"ConversationControl"> | string
+    automationStatus?: StringFilter<"ConversationControl"> | string
+    activeTaskId?: StringNullableFilter<"ConversationControl"> | string | null
+    handoffReason?: StringNullableFilter<"ConversationControl"> | string | null
+    updatedBy?: StringNullableFilter<"ConversationControl"> | string | null
+    createdAt?: DateTimeFilter<"ConversationControl"> | Date | string
+    updatedAt?: DateTimeFilter<"ConversationControl"> | Date | string
+  }, "id" | "conversationId">
+
+  export type ConversationControlOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    ownership?: SortOrder
+    automationStatus?: SortOrder
+    activeTaskId?: SortOrderInput | SortOrder
+    handoffReason?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ConversationControlCountOrderByAggregateInput
+    _avg?: ConversationControlAvgOrderByAggregateInput
+    _max?: ConversationControlMaxOrderByAggregateInput
+    _min?: ConversationControlMinOrderByAggregateInput
+    _sum?: ConversationControlSumOrderByAggregateInput
+  }
+
+  export type ConversationControlScalarWhereWithAggregatesInput = {
+    AND?: ConversationControlScalarWhereWithAggregatesInput | ConversationControlScalarWhereWithAggregatesInput[]
+    OR?: ConversationControlScalarWhereWithAggregatesInput[]
+    NOT?: ConversationControlScalarWhereWithAggregatesInput | ConversationControlScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConversationControl"> | string
+    tenantId?: StringWithAggregatesFilter<"ConversationControl"> | string
+    conversationId?: StringWithAggregatesFilter<"ConversationControl"> | string
+    leadId?: IntNullableWithAggregatesFilter<"ConversationControl"> | number | null
+    ownership?: StringWithAggregatesFilter<"ConversationControl"> | string
+    automationStatus?: StringWithAggregatesFilter<"ConversationControl"> | string
+    activeTaskId?: StringNullableWithAggregatesFilter<"ConversationControl"> | string | null
+    handoffReason?: StringNullableWithAggregatesFilter<"ConversationControl"> | string | null
+    updatedBy?: StringNullableWithAggregatesFilter<"ConversationControl"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ConversationControl"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ConversationControl"> | Date | string
+  }
+
+  export type WhatsAppExecutionLogWhereInput = {
+    AND?: WhatsAppExecutionLogWhereInput | WhatsAppExecutionLogWhereInput[]
+    OR?: WhatsAppExecutionLogWhereInput[]
+    NOT?: WhatsAppExecutionLogWhereInput | WhatsAppExecutionLogWhereInput[]
+    id?: StringFilter<"WhatsAppExecutionLog"> | string
+    executionId?: StringFilter<"WhatsAppExecutionLog"> | string
+    messageId?: StringFilter<"WhatsAppExecutionLog"> | string
+    responseId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    scheduledActionId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    tenantId?: StringFilter<"WhatsAppExecutionLog"> | string
+    leadId?: IntNullableFilter<"WhatsAppExecutionLog"> | number | null
+    conversationId?: StringFilter<"WhatsAppExecutionLog"> | string
+    campaignId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    providerMessageId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    recipientPhone?: StringFilter<"WhatsAppExecutionLog"> | string
+    recipientJid?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    messageType?: StringFilter<"WhatsAppExecutionLog"> | string
+    content?: StringFilter<"WhatsAppExecutionLog"> | string
+    mediaUrl?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    status?: StringFilter<"WhatsAppExecutionLog"> | string
+    attempt?: IntFilter<"WhatsAppExecutionLog"> | number
+    maxAttempts?: IntFilter<"WhatsAppExecutionLog"> | number
+    scheduledAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    processingAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    sentAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    readAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    failedAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    cancelledAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    cancelReason?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    errorCode?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    errorMessage?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    latencyMs?: IntNullableFilter<"WhatsAppExecutionLog"> | number | null
+    metadata?: JsonNullableFilter<"WhatsAppExecutionLog">
+    createdAt?: DateTimeFilter<"WhatsAppExecutionLog"> | Date | string
+    updatedAt?: DateTimeFilter<"WhatsAppExecutionLog"> | Date | string
+  }
+
+  export type WhatsAppExecutionLogOrderByWithRelationInput = {
+    id?: SortOrder
+    executionId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrderInput | SortOrder
+    scheduledActionId?: SortOrderInput | SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    providerMessageId?: SortOrderInput | SortOrder
+    recipientPhone?: SortOrder
+    recipientJid?: SortOrderInput | SortOrder
+    messageType?: SortOrder
+    content?: SortOrder
+    mediaUrl?: SortOrderInput | SortOrder
+    status?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    scheduledAt?: SortOrderInput | SortOrder
+    processingAt?: SortOrderInput | SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    failedAt?: SortOrderInput | SortOrder
+    cancelledAt?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
+    errorCode?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    latencyMs?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _relevance?: WhatsAppExecutionLogOrderByRelevanceInput
+  }
+
+  export type WhatsAppExecutionLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    executionId?: string
+    AND?: WhatsAppExecutionLogWhereInput | WhatsAppExecutionLogWhereInput[]
+    OR?: WhatsAppExecutionLogWhereInput[]
+    NOT?: WhatsAppExecutionLogWhereInput | WhatsAppExecutionLogWhereInput[]
+    messageId?: StringFilter<"WhatsAppExecutionLog"> | string
+    responseId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    scheduledActionId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    tenantId?: StringFilter<"WhatsAppExecutionLog"> | string
+    leadId?: IntNullableFilter<"WhatsAppExecutionLog"> | number | null
+    conversationId?: StringFilter<"WhatsAppExecutionLog"> | string
+    campaignId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    providerMessageId?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    recipientPhone?: StringFilter<"WhatsAppExecutionLog"> | string
+    recipientJid?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    messageType?: StringFilter<"WhatsAppExecutionLog"> | string
+    content?: StringFilter<"WhatsAppExecutionLog"> | string
+    mediaUrl?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    status?: StringFilter<"WhatsAppExecutionLog"> | string
+    attempt?: IntFilter<"WhatsAppExecutionLog"> | number
+    maxAttempts?: IntFilter<"WhatsAppExecutionLog"> | number
+    scheduledAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    processingAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    sentAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    readAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    failedAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    cancelledAt?: DateTimeNullableFilter<"WhatsAppExecutionLog"> | Date | string | null
+    cancelReason?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    errorCode?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    errorMessage?: StringNullableFilter<"WhatsAppExecutionLog"> | string | null
+    latencyMs?: IntNullableFilter<"WhatsAppExecutionLog"> | number | null
+    metadata?: JsonNullableFilter<"WhatsAppExecutionLog">
+    createdAt?: DateTimeFilter<"WhatsAppExecutionLog"> | Date | string
+    updatedAt?: DateTimeFilter<"WhatsAppExecutionLog"> | Date | string
+  }, "id" | "executionId">
+
+  export type WhatsAppExecutionLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    executionId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrderInput | SortOrder
+    scheduledActionId?: SortOrderInput | SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrderInput | SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    providerMessageId?: SortOrderInput | SortOrder
+    recipientPhone?: SortOrder
+    recipientJid?: SortOrderInput | SortOrder
+    messageType?: SortOrder
+    content?: SortOrder
+    mediaUrl?: SortOrderInput | SortOrder
+    status?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    scheduledAt?: SortOrderInput | SortOrder
+    processingAt?: SortOrderInput | SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    failedAt?: SortOrderInput | SortOrder
+    cancelledAt?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
+    errorCode?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    latencyMs?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WhatsAppExecutionLogCountOrderByAggregateInput
+    _avg?: WhatsAppExecutionLogAvgOrderByAggregateInput
+    _max?: WhatsAppExecutionLogMaxOrderByAggregateInput
+    _min?: WhatsAppExecutionLogMinOrderByAggregateInput
+    _sum?: WhatsAppExecutionLogSumOrderByAggregateInput
+  }
+
+  export type WhatsAppExecutionLogScalarWhereWithAggregatesInput = {
+    AND?: WhatsAppExecutionLogScalarWhereWithAggregatesInput | WhatsAppExecutionLogScalarWhereWithAggregatesInput[]
+    OR?: WhatsAppExecutionLogScalarWhereWithAggregatesInput[]
+    NOT?: WhatsAppExecutionLogScalarWhereWithAggregatesInput | WhatsAppExecutionLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    executionId?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    messageId?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    responseId?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    scheduledActionId?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    tenantId?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    leadId?: IntNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | number | null
+    conversationId?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    campaignId?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    providerMessageId?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    recipientPhone?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    recipientJid?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    messageType?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    content?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    mediaUrl?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    status?: StringWithAggregatesFilter<"WhatsAppExecutionLog"> | string
+    attempt?: IntWithAggregatesFilter<"WhatsAppExecutionLog"> | number
+    maxAttempts?: IntWithAggregatesFilter<"WhatsAppExecutionLog"> | number
+    scheduledAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    processingAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    sentAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    deliveredAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    readAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    failedAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    cancelledAt?: DateTimeNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string | null
+    cancelReason?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    errorCode?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    errorMessage?: StringNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | string | null
+    latencyMs?: IntNullableWithAggregatesFilter<"WhatsAppExecutionLog"> | number | null
+    metadata?: JsonNullableWithAggregatesFilter<"WhatsAppExecutionLog">
+    createdAt?: DateTimeWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"WhatsAppExecutionLog"> | Date | string
+  }
+
+  export type WhatsAppSecurityLogWhereInput = {
+    AND?: WhatsAppSecurityLogWhereInput | WhatsAppSecurityLogWhereInput[]
+    OR?: WhatsAppSecurityLogWhereInput[]
+    NOT?: WhatsAppSecurityLogWhereInput | WhatsAppSecurityLogWhereInput[]
+    id?: StringFilter<"WhatsAppSecurityLog"> | string
+    tenantId?: StringFilter<"WhatsAppSecurityLog"> | string
+    conversationId?: StringNullableFilter<"WhatsAppSecurityLog"> | string | null
+    leadId?: IntNullableFilter<"WhatsAppSecurityLog"> | number | null
+    eventType?: StringFilter<"WhatsAppSecurityLog"> | string
+    details?: StringFilter<"WhatsAppSecurityLog"> | string
+    metadata?: JsonNullableFilter<"WhatsAppSecurityLog">
+    createdAt?: DateTimeFilter<"WhatsAppSecurityLog"> | Date | string
+  }
+
+  export type WhatsAppSecurityLogOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
+    eventType?: SortOrder
+    details?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _relevance?: WhatsAppSecurityLogOrderByRelevanceInput
+  }
+
+  export type WhatsAppSecurityLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WhatsAppSecurityLogWhereInput | WhatsAppSecurityLogWhereInput[]
+    OR?: WhatsAppSecurityLogWhereInput[]
+    NOT?: WhatsAppSecurityLogWhereInput | WhatsAppSecurityLogWhereInput[]
+    tenantId?: StringFilter<"WhatsAppSecurityLog"> | string
+    conversationId?: StringNullableFilter<"WhatsAppSecurityLog"> | string | null
+    leadId?: IntNullableFilter<"WhatsAppSecurityLog"> | number | null
+    eventType?: StringFilter<"WhatsAppSecurityLog"> | string
+    details?: StringFilter<"WhatsAppSecurityLog"> | string
+    metadata?: JsonNullableFilter<"WhatsAppSecurityLog">
+    createdAt?: DateTimeFilter<"WhatsAppSecurityLog"> | Date | string
+  }, "id">
+
+  export type WhatsAppSecurityLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
+    eventType?: SortOrder
+    details?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: WhatsAppSecurityLogCountOrderByAggregateInput
+    _avg?: WhatsAppSecurityLogAvgOrderByAggregateInput
+    _max?: WhatsAppSecurityLogMaxOrderByAggregateInput
+    _min?: WhatsAppSecurityLogMinOrderByAggregateInput
+    _sum?: WhatsAppSecurityLogSumOrderByAggregateInput
+  }
+
+  export type WhatsAppSecurityLogScalarWhereWithAggregatesInput = {
+    AND?: WhatsAppSecurityLogScalarWhereWithAggregatesInput | WhatsAppSecurityLogScalarWhereWithAggregatesInput[]
+    OR?: WhatsAppSecurityLogScalarWhereWithAggregatesInput[]
+    NOT?: WhatsAppSecurityLogScalarWhereWithAggregatesInput | WhatsAppSecurityLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WhatsAppSecurityLog"> | string
+    tenantId?: StringWithAggregatesFilter<"WhatsAppSecurityLog"> | string
+    conversationId?: StringNullableWithAggregatesFilter<"WhatsAppSecurityLog"> | string | null
+    leadId?: IntNullableWithAggregatesFilter<"WhatsAppSecurityLog"> | number | null
+    eventType?: StringWithAggregatesFilter<"WhatsAppSecurityLog"> | string
+    details?: StringWithAggregatesFilter<"WhatsAppSecurityLog"> | string
+    metadata?: JsonNullableWithAggregatesFilter<"WhatsAppSecurityLog">
+    createdAt?: DateTimeWithAggregatesFilter<"WhatsAppSecurityLog"> | Date | string
+  }
+
   export type BusinessCreateInput = {
     jobId?: string | null
     name: string
@@ -10837,10 +28337,15 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateInput = {
@@ -10898,9 +28403,14 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUpdateInput = {
@@ -10956,10 +28466,15 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateInput = {
@@ -11017,9 +28532,14 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessCreateManyInput = {
@@ -11077,6 +28597,7 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
   }
 
   export type BusinessUpdateManyMutationInput = {
@@ -11132,6 +28653,7 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BusinessUncheckedUpdateManyInput = {
@@ -11189,6 +28711,7 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BusinessReviewCreateInput = {
@@ -11392,6 +28915,7 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -11406,6 +28930,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUpdateInput = {
@@ -11419,6 +28944,7 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -11433,6 +28959,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -11543,6 +29070,7 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
+    dailyOutreachTarget?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAutosenderConfigInput
@@ -11563,6 +29091,7 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
+    dailyOutreachTarget?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -11580,6 +29109,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAutosenderConfigNestedInput
@@ -11600,6 +29130,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -11619,6 +29150,7 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
+    dailyOutreachTarget?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -11636,6 +29168,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -11655,6 +29188,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -11728,6 +29262,1850 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadLifecycleEventCreateInput = {
+    eventId: string
+    tenantId?: string | null
+    campaignId?: string | null
+    messageId?: string | null
+    correlationId?: string | null
+    previousStatus?: string | null
+    newStatus: string
+    source: string
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    processedAt?: Date | string
+    business: BusinessCreateNestedOneWithoutLifecycleEventsInput
+  }
+
+  export type LeadLifecycleEventUncheckedCreateInput = {
+    id?: number
+    eventId: string
+    leadId: number
+    tenantId?: string | null
+    campaignId?: string | null
+    messageId?: string | null
+    correlationId?: string | null
+    previousStatus?: string | null
+    newStatus: string
+    source: string
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    processedAt?: Date | string
+  }
+
+  export type LeadLifecycleEventUpdateInput = {
+    eventId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    business?: BusinessUpdateOneRequiredWithoutLifecycleEventsNestedInput
+  }
+
+  export type LeadLifecycleEventUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    eventId?: StringFieldUpdateOperationsInput | string
+    leadId?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadLifecycleEventCreateManyInput = {
+    id?: number
+    eventId: string
+    leadId: number
+    tenantId?: string | null
+    campaignId?: string | null
+    messageId?: string | null
+    correlationId?: string | null
+    previousStatus?: string | null
+    newStatus: string
+    source: string
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    processedAt?: Date | string
+  }
+
+  export type LeadLifecycleEventUpdateManyMutationInput = {
+    eventId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadLifecycleEventUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    eventId?: StringFieldUpdateOperationsInput | string
+    leadId?: IntFieldUpdateOperationsInput | number
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DailyPipelineRunCreateInput = {
+    id: string
+    tenantId?: string
+    userId?: number | null
+    date: string
+    status?: $Enums.PipelineRunStatus
+    currentStage?: string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: number
+    discovered?: number
+    scraped?: number
+    analyzed?: number
+    qualified?: number
+    selected?: number
+    generated?: number
+    queued?: number
+    sent?: number
+    delivered?: number
+    read?: number
+    replied?: number
+    opportunities?: number
+    customers?: number
+    revenue?: number
+    failed?: number
+    blocked?: number
+    skipped?: number
+    campaignId?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    lastHeartbeatAt?: Date | string | null
+    error?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DailyPipelineRunUncheckedCreateInput = {
+    id: string
+    tenantId?: string
+    userId?: number | null
+    date: string
+    status?: $Enums.PipelineRunStatus
+    currentStage?: string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: number
+    discovered?: number
+    scraped?: number
+    analyzed?: number
+    qualified?: number
+    selected?: number
+    generated?: number
+    queued?: number
+    sent?: number
+    delivered?: number
+    read?: number
+    replied?: number
+    opportunities?: number
+    customers?: number
+    revenue?: number
+    failed?: number
+    blocked?: number
+    skipped?: number
+    campaignId?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    lastHeartbeatAt?: Date | string | null
+    error?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DailyPipelineRunUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    date?: StringFieldUpdateOperationsInput | string
+    status?: EnumPipelineRunStatusFieldUpdateOperationsInput | $Enums.PipelineRunStatus
+    currentStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: IntFieldUpdateOperationsInput | number
+    discovered?: IntFieldUpdateOperationsInput | number
+    scraped?: IntFieldUpdateOperationsInput | number
+    analyzed?: IntFieldUpdateOperationsInput | number
+    qualified?: IntFieldUpdateOperationsInput | number
+    selected?: IntFieldUpdateOperationsInput | number
+    generated?: IntFieldUpdateOperationsInput | number
+    queued?: IntFieldUpdateOperationsInput | number
+    sent?: IntFieldUpdateOperationsInput | number
+    delivered?: IntFieldUpdateOperationsInput | number
+    read?: IntFieldUpdateOperationsInput | number
+    replied?: IntFieldUpdateOperationsInput | number
+    opportunities?: IntFieldUpdateOperationsInput | number
+    customers?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    blocked?: IntFieldUpdateOperationsInput | number
+    skipped?: IntFieldUpdateOperationsInput | number
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DailyPipelineRunUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    date?: StringFieldUpdateOperationsInput | string
+    status?: EnumPipelineRunStatusFieldUpdateOperationsInput | $Enums.PipelineRunStatus
+    currentStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: IntFieldUpdateOperationsInput | number
+    discovered?: IntFieldUpdateOperationsInput | number
+    scraped?: IntFieldUpdateOperationsInput | number
+    analyzed?: IntFieldUpdateOperationsInput | number
+    qualified?: IntFieldUpdateOperationsInput | number
+    selected?: IntFieldUpdateOperationsInput | number
+    generated?: IntFieldUpdateOperationsInput | number
+    queued?: IntFieldUpdateOperationsInput | number
+    sent?: IntFieldUpdateOperationsInput | number
+    delivered?: IntFieldUpdateOperationsInput | number
+    read?: IntFieldUpdateOperationsInput | number
+    replied?: IntFieldUpdateOperationsInput | number
+    opportunities?: IntFieldUpdateOperationsInput | number
+    customers?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    blocked?: IntFieldUpdateOperationsInput | number
+    skipped?: IntFieldUpdateOperationsInput | number
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DailyPipelineRunCreateManyInput = {
+    id: string
+    tenantId?: string
+    userId?: number | null
+    date: string
+    status?: $Enums.PipelineRunStatus
+    currentStage?: string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: number
+    discovered?: number
+    scraped?: number
+    analyzed?: number
+    qualified?: number
+    selected?: number
+    generated?: number
+    queued?: number
+    sent?: number
+    delivered?: number
+    read?: number
+    replied?: number
+    opportunities?: number
+    customers?: number
+    revenue?: number
+    failed?: number
+    blocked?: number
+    skipped?: number
+    campaignId?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    lastHeartbeatAt?: Date | string | null
+    error?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DailyPipelineRunUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    date?: StringFieldUpdateOperationsInput | string
+    status?: EnumPipelineRunStatusFieldUpdateOperationsInput | $Enums.PipelineRunStatus
+    currentStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: IntFieldUpdateOperationsInput | number
+    discovered?: IntFieldUpdateOperationsInput | number
+    scraped?: IntFieldUpdateOperationsInput | number
+    analyzed?: IntFieldUpdateOperationsInput | number
+    qualified?: IntFieldUpdateOperationsInput | number
+    selected?: IntFieldUpdateOperationsInput | number
+    generated?: IntFieldUpdateOperationsInput | number
+    queued?: IntFieldUpdateOperationsInput | number
+    sent?: IntFieldUpdateOperationsInput | number
+    delivered?: IntFieldUpdateOperationsInput | number
+    read?: IntFieldUpdateOperationsInput | number
+    replied?: IntFieldUpdateOperationsInput | number
+    opportunities?: IntFieldUpdateOperationsInput | number
+    customers?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    blocked?: IntFieldUpdateOperationsInput | number
+    skipped?: IntFieldUpdateOperationsInput | number
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DailyPipelineRunUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    date?: StringFieldUpdateOperationsInput | string
+    status?: EnumPipelineRunStatusFieldUpdateOperationsInput | $Enums.PipelineRunStatus
+    currentStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoints?: NullableJsonNullValueInput | InputJsonValue
+    target?: IntFieldUpdateOperationsInput | number
+    discovered?: IntFieldUpdateOperationsInput | number
+    scraped?: IntFieldUpdateOperationsInput | number
+    analyzed?: IntFieldUpdateOperationsInput | number
+    qualified?: IntFieldUpdateOperationsInput | number
+    selected?: IntFieldUpdateOperationsInput | number
+    generated?: IntFieldUpdateOperationsInput | number
+    queued?: IntFieldUpdateOperationsInput | number
+    sent?: IntFieldUpdateOperationsInput | number
+    delivered?: IntFieldUpdateOperationsInput | number
+    read?: IntFieldUpdateOperationsInput | number
+    replied?: IntFieldUpdateOperationsInput | number
+    opportunities?: IntFieldUpdateOperationsInput | number
+    customers?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    failed?: IntFieldUpdateOperationsInput | number
+    blocked?: IntFieldUpdateOperationsInput | number
+    skipped?: IntFieldUpdateOperationsInput | number
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DailyLeadSelectionCreateInput = {
+    tenantId?: string
+    pipelineRunId: string
+    campaignId?: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore?: number | null
+    selectionReason?: string | null
+    channel?: string
+    selectedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    business: BusinessCreateNestedOneWithoutDailySelectionsInput
+  }
+
+  export type DailyLeadSelectionUncheckedCreateInput = {
+    id?: number
+    tenantId?: string
+    pipelineRunId: string
+    businessId: number
+    campaignId?: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore?: number | null
+    selectionReason?: string | null
+    channel?: string
+    selectedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionUpdateInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    business?: BusinessUpdateOneRequiredWithoutDailySelectionsNestedInput
+  }
+
+  export type DailyLeadSelectionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    businessId?: IntFieldUpdateOperationsInput | number
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionCreateManyInput = {
+    id?: number
+    tenantId?: string
+    pipelineRunId: string
+    businessId: number
+    campaignId?: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore?: number | null
+    selectionReason?: string | null
+    channel?: string
+    selectedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionUpdateManyMutationInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    businessId?: IntFieldUpdateOperationsInput | number
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type ConversationDecisionCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    inboundMessageId?: string | null
+    state: string
+    previousState?: string | null
+    nextAction: string
+    automationAllowed?: boolean
+    requiresHuman?: boolean
+    reason?: string | null
+    priority?: number
+    suggestedFollowUpDate?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationDecisionUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    inboundMessageId?: string | null
+    state: string
+    previousState?: string | null
+    nextAction: string
+    automationAllowed?: boolean
+    requiresHuman?: boolean
+    reason?: string | null
+    priority?: number
+    suggestedFollowUpDate?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationDecisionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: StringFieldUpdateOperationsInput | string
+    previousState?: NullableStringFieldUpdateOperationsInput | string | null
+    nextAction?: StringFieldUpdateOperationsInput | string
+    automationAllowed?: BoolFieldUpdateOperationsInput | boolean
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: IntFieldUpdateOperationsInput | number
+    suggestedFollowUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationDecisionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: StringFieldUpdateOperationsInput | string
+    previousState?: NullableStringFieldUpdateOperationsInput | string | null
+    nextAction?: StringFieldUpdateOperationsInput | string
+    automationAllowed?: BoolFieldUpdateOperationsInput | boolean
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: IntFieldUpdateOperationsInput | number
+    suggestedFollowUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationDecisionCreateManyInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    inboundMessageId?: string | null
+    state: string
+    previousState?: string | null
+    nextAction: string
+    automationAllowed?: boolean
+    requiresHuman?: boolean
+    reason?: string | null
+    priority?: number
+    suggestedFollowUpDate?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationDecisionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: StringFieldUpdateOperationsInput | string
+    previousState?: NullableStringFieldUpdateOperationsInput | string | null
+    nextAction?: StringFieldUpdateOperationsInput | string
+    automationAllowed?: BoolFieldUpdateOperationsInput | boolean
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: IntFieldUpdateOperationsInput | number
+    suggestedFollowUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationDecisionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: StringFieldUpdateOperationsInput | string
+    previousState?: NullableStringFieldUpdateOperationsInput | string | null
+    nextAction?: StringFieldUpdateOperationsInput | string
+    automationAllowed?: BoolFieldUpdateOperationsInput | boolean
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: IntFieldUpdateOperationsInput | number
+    suggestedFollowUpDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationResponseCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    decisionId: string
+    inboundMessageId?: string | null
+    response: string
+    intent: string
+    cta?: string | null
+    requiresHuman?: boolean
+    status?: string
+    promptVersion?: string
+    responseVersion?: string
+    language?: string
+    tone?: string
+    inputTokens?: number
+    outputTokens?: number
+    totalTokens?: number
+    estimatedCostUsd?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationResponseUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    decisionId: string
+    inboundMessageId?: string | null
+    response: string
+    intent: string
+    cta?: string | null
+    requiresHuman?: boolean
+    status?: string
+    promptVersion?: string
+    responseVersion?: string
+    language?: string
+    tone?: string
+    inputTokens?: number
+    outputTokens?: number
+    totalTokens?: number
+    estimatedCostUsd?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationResponseUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    decisionId?: StringFieldUpdateOperationsInput | string
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    response?: StringFieldUpdateOperationsInput | string
+    intent?: StringFieldUpdateOperationsInput | string
+    cta?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    promptVersion?: StringFieldUpdateOperationsInput | string
+    responseVersion?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    totalTokens?: IntFieldUpdateOperationsInput | number
+    estimatedCostUsd?: FloatFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationResponseUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    decisionId?: StringFieldUpdateOperationsInput | string
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    response?: StringFieldUpdateOperationsInput | string
+    intent?: StringFieldUpdateOperationsInput | string
+    cta?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    promptVersion?: StringFieldUpdateOperationsInput | string
+    responseVersion?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    totalTokens?: IntFieldUpdateOperationsInput | number
+    estimatedCostUsd?: FloatFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationResponseCreateManyInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    decisionId: string
+    inboundMessageId?: string | null
+    response: string
+    intent: string
+    cta?: string | null
+    requiresHuman?: boolean
+    status?: string
+    promptVersion?: string
+    responseVersion?: string
+    language?: string
+    tone?: string
+    inputTokens?: number
+    outputTokens?: number
+    totalTokens?: number
+    estimatedCostUsd?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationResponseUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    decisionId?: StringFieldUpdateOperationsInput | string
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    response?: StringFieldUpdateOperationsInput | string
+    intent?: StringFieldUpdateOperationsInput | string
+    cta?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    promptVersion?: StringFieldUpdateOperationsInput | string
+    responseVersion?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    totalTokens?: IntFieldUpdateOperationsInput | number
+    estimatedCostUsd?: FloatFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationResponseUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    decisionId?: StringFieldUpdateOperationsInput | string
+    inboundMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    response?: StringFieldUpdateOperationsInput | string
+    intent?: StringFieldUpdateOperationsInput | string
+    cta?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresHuman?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    promptVersion?: StringFieldUpdateOperationsInput | string
+    responseVersion?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    tone?: StringFieldUpdateOperationsInput | string
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    totalTokens?: IntFieldUpdateOperationsInput | number
+    estimatedCostUsd?: FloatFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseValidationCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    responseId: string
+    decisionId?: string | null
+    status: string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ResponseValidationUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    responseId: string
+    decisionId?: string | null
+    status: string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ResponseValidationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    responseId?: StringFieldUpdateOperationsInput | string
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseValidationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    responseId?: StringFieldUpdateOperationsInput | string
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseValidationCreateManyInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    responseId: string
+    decisionId?: string | null
+    status: string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ResponseValidationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    responseId?: StringFieldUpdateOperationsInput | string
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseValidationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    responseId?: StringFieldUpdateOperationsInput | string
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    issues?: NullableJsonNullValueInput | InputJsonValue
+    checks?: NullableJsonNullValueInput | InputJsonValue
+    validationVersion?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScheduledActionCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    messageId?: string | null
+    responseId?: string | null
+    decisionId?: string | null
+    actionType: string
+    scheduleType?: $Enums.ScheduleType
+    scheduledFor: Date | string
+    timezone?: string
+    status?: $Enums.ScheduledActionStatus
+    attempts?: number
+    maxAttempts?: number
+    priority?: number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: string | null
+    cancelReason?: string | null
+    failureReason?: string | null
+    lockedAt?: Date | string | null
+    lockedBy?: string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    business?: BusinessCreateNestedOneWithoutScheduledActionsInput
+  }
+
+  export type ScheduledActionUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    messageId?: string | null
+    responseId?: string | null
+    decisionId?: string | null
+    actionType: string
+    scheduleType?: $Enums.ScheduleType
+    scheduledFor: Date | string
+    timezone?: string
+    status?: $Enums.ScheduledActionStatus
+    attempts?: number
+    maxAttempts?: number
+    priority?: number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: string | null
+    cancelReason?: string | null
+    failureReason?: string | null
+    lockedAt?: Date | string | null
+    lockedBy?: string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ScheduledActionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    business?: BusinessUpdateOneWithoutScheduledActionsNestedInput
+  }
+
+  export type ScheduledActionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScheduledActionCreateManyInput = {
+    id?: string
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    messageId?: string | null
+    responseId?: string | null
+    decisionId?: string | null
+    actionType: string
+    scheduleType?: $Enums.ScheduleType
+    scheduledFor: Date | string
+    timezone?: string
+    status?: $Enums.ScheduledActionStatus
+    attempts?: number
+    maxAttempts?: number
+    priority?: number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: string | null
+    cancelReason?: string | null
+    failureReason?: string | null
+    lockedAt?: Date | string | null
+    lockedBy?: string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ScheduledActionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScheduledActionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    business?: BusinessCreateNestedOneWithoutSalesTasksInput
+    assignedUser?: UserCreateNestedOneWithoutSalesTasksInput
+  }
+
+  export type SalesTaskUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    assignedUserId?: number | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesTaskUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    business?: BusinessUpdateOneWithoutSalesTasksNestedInput
+    assignedUser?: UserUpdateOneWithoutSalesTasksNestedInput
+  }
+
+  export type SalesTaskUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedUserId?: NullableIntFieldUpdateOperationsInput | number | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskCreateManyInput = {
+    id?: string
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    assignedUserId?: number | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesTaskUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedUserId?: NullableIntFieldUpdateOperationsInput | number | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesHandoffActivityCreateInput = {
+    id?: string
+    tenantId?: string
+    taskId?: string | null
+    leadId?: number | null
+    conversationId: string
+    action: string
+    actor: string
+    actorId?: number | null
+    details?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+  }
+
+  export type SalesHandoffActivityUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    taskId?: string | null
+    leadId?: number | null
+    conversationId: string
+    action: string
+    actor: string
+    actorId?: number | null
+    details?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+  }
+
+  export type SalesHandoffActivityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesHandoffActivityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesHandoffActivityCreateManyInput = {
+    id?: string
+    tenantId?: string
+    taskId?: string | null
+    leadId?: number | null
+    conversationId: string
+    action: string
+    actor: string
+    actorId?: number | null
+    details?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+  }
+
+  export type SalesHandoffActivityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesHandoffActivityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableIntFieldUpdateOperationsInput | number | null
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskNotificationCreateInput = {
+    id?: string
+    tenantId?: string
+    taskId: string
+    userId?: number | null
+    notificationType: string
+    title: string
+    message: string
+    isRead?: boolean
+    sentAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type TaskNotificationUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    taskId: string
+    userId?: number | null
+    notificationType: string
+    title: string
+    message: string
+    isRead?: boolean
+    sentAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type TaskNotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    notificationType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type TaskNotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    notificationType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type TaskNotificationCreateManyInput = {
+    id?: string
+    tenantId?: string
+    taskId: string
+    userId?: number | null
+    notificationType: string
+    title: string
+    message: string
+    isRead?: boolean
+    sentAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type TaskNotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    notificationType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type TaskNotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    taskId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    notificationType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type ConversationControlCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    ownership?: string
+    automationStatus?: string
+    activeTaskId?: string | null
+    handoffReason?: string | null
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationControlUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    ownership?: string
+    automationStatus?: string
+    activeTaskId?: string | null
+    handoffReason?: string | null
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationControlUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    ownership?: StringFieldUpdateOperationsInput | string
+    automationStatus?: StringFieldUpdateOperationsInput | string
+    activeTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    handoffReason?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationControlUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    ownership?: StringFieldUpdateOperationsInput | string
+    automationStatus?: StringFieldUpdateOperationsInput | string
+    activeTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    handoffReason?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationControlCreateManyInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    leadId?: number | null
+    ownership?: string
+    automationStatus?: string
+    activeTaskId?: string | null
+    handoffReason?: string | null
+    updatedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationControlUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    ownership?: StringFieldUpdateOperationsInput | string
+    automationStatus?: StringFieldUpdateOperationsInput | string
+    activeTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    handoffReason?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationControlUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    ownership?: StringFieldUpdateOperationsInput | string
+    automationStatus?: StringFieldUpdateOperationsInput | string
+    activeTaskId?: NullableStringFieldUpdateOperationsInput | string | null
+    handoffReason?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppExecutionLogCreateInput = {
+    id?: string
+    executionId: string
+    messageId: string
+    responseId?: string | null
+    scheduledActionId?: string | null
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    providerMessageId?: string | null
+    recipientPhone: string
+    recipientJid?: string | null
+    messageType?: string
+    content: string
+    mediaUrl?: string | null
+    status?: string
+    attempt?: number
+    maxAttempts?: number
+    scheduledAt?: Date | string | null
+    processingAt?: Date | string | null
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    readAt?: Date | string | null
+    failedAt?: Date | string | null
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    errorCode?: string | null
+    errorMessage?: string | null
+    latencyMs?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhatsAppExecutionLogUncheckedCreateInput = {
+    id?: string
+    executionId: string
+    messageId: string
+    responseId?: string | null
+    scheduledActionId?: string | null
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    providerMessageId?: string | null
+    recipientPhone: string
+    recipientJid?: string | null
+    messageType?: string
+    content: string
+    mediaUrl?: string | null
+    status?: string
+    attempt?: number
+    maxAttempts?: number
+    scheduledAt?: Date | string | null
+    processingAt?: Date | string | null
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    readAt?: Date | string | null
+    failedAt?: Date | string | null
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    errorCode?: string | null
+    errorMessage?: string | null
+    latencyMs?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhatsAppExecutionLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    executionId?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledActionId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: StringFieldUpdateOperationsInput | string
+    recipientJid?: NullableStringFieldUpdateOperationsInput | string | null
+    messageType?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    mediaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    attempt?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    processingAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    latencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppExecutionLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    executionId?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledActionId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: StringFieldUpdateOperationsInput | string
+    recipientJid?: NullableStringFieldUpdateOperationsInput | string | null
+    messageType?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    mediaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    attempt?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    processingAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    latencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppExecutionLogCreateManyInput = {
+    id?: string
+    executionId: string
+    messageId: string
+    responseId?: string | null
+    scheduledActionId?: string | null
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    providerMessageId?: string | null
+    recipientPhone: string
+    recipientJid?: string | null
+    messageType?: string
+    content: string
+    mediaUrl?: string | null
+    status?: string
+    attempt?: number
+    maxAttempts?: number
+    scheduledAt?: Date | string | null
+    processingAt?: Date | string | null
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    readAt?: Date | string | null
+    failedAt?: Date | string | null
+    cancelledAt?: Date | string | null
+    cancelReason?: string | null
+    errorCode?: string | null
+    errorMessage?: string | null
+    latencyMs?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhatsAppExecutionLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    executionId?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledActionId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: StringFieldUpdateOperationsInput | string
+    recipientJid?: NullableStringFieldUpdateOperationsInput | string | null
+    messageType?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    mediaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    attempt?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    processingAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    latencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppExecutionLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    executionId?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledActionId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerMessageId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPhone?: StringFieldUpdateOperationsInput | string
+    recipientJid?: NullableStringFieldUpdateOperationsInput | string | null
+    messageType?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    mediaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    attempt?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    processingAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    errorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    latencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppSecurityLogCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId?: string | null
+    leadId?: number | null
+    eventType: string
+    details: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type WhatsAppSecurityLogUncheckedCreateInput = {
+    id?: string
+    tenantId?: string
+    conversationId?: string | null
+    leadId?: number | null
+    eventType: string
+    details: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type WhatsAppSecurityLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppSecurityLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppSecurityLogCreateManyInput = {
+    id?: string
+    tenantId?: string
+    conversationId?: string | null
+    leadId?: number | null
+    eventType: string
+    details: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type WhatsAppSecurityLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppSecurityLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -11893,6 +31271,30 @@ export namespace Prisma {
     none?: AutosenderLogWhereInput
   }
 
+  export type LeadLifecycleEventListRelationFilter = {
+    every?: LeadLifecycleEventWhereInput
+    some?: LeadLifecycleEventWhereInput
+    none?: LeadLifecycleEventWhereInput
+  }
+
+  export type DailyLeadSelectionListRelationFilter = {
+    every?: DailyLeadSelectionWhereInput
+    some?: DailyLeadSelectionWhereInput
+    none?: DailyLeadSelectionWhereInput
+  }
+
+  export type ScheduledActionListRelationFilter = {
+    every?: ScheduledActionWhereInput
+    some?: ScheduledActionWhereInput
+    none?: ScheduledActionWhereInput
+  }
+
+  export type SalesTaskListRelationFilter = {
+    every?: SalesTaskWhereInput
+    some?: SalesTaskWhereInput
+    none?: SalesTaskWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -11907,6 +31309,22 @@ export namespace Prisma {
   }
 
   export type AutosenderLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeadLifecycleEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DailyLeadSelectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ScheduledActionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesTaskOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -11986,6 +31404,7 @@ export namespace Prisma {
     demoUrl?: SortOrder
     messageSent?: SortOrder
     lastMessageAt?: SortOrder
+    lifecycleStatus?: SortOrder
   }
 
   export type BusinessAvgOrderByAggregateInput = {
@@ -12057,6 +31476,7 @@ export namespace Prisma {
     demoUrl?: SortOrder
     messageSent?: SortOrder
     lastMessageAt?: SortOrder
+    lifecycleStatus?: SortOrder
   }
 
   export type BusinessMinOrderByAggregateInput = {
@@ -12113,6 +31533,7 @@ export namespace Prisma {
     demoUrl?: SortOrder
     messageSent?: SortOrder
     lastMessageAt?: SortOrder
+    lifecycleStatus?: SortOrder
   }
 
   export type BusinessSumOrderByAggregateInput = {
@@ -12615,6 +32036,7 @@ export namespace Prisma {
     onlyHotLeads?: SortOrder
     demoUrl?: SortOrder
     isActive?: SortOrder
+    dailyOutreachTarget?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -12625,6 +32047,7 @@ export namespace Prisma {
     minRating?: SortOrder
     maxRating?: SortOrder
     minReviews?: SortOrder
+    dailyOutreachTarget?: SortOrder
   }
 
   export type AutosenderConfigMaxOrderByAggregateInput = {
@@ -12642,6 +32065,7 @@ export namespace Prisma {
     onlyHotLeads?: SortOrder
     demoUrl?: SortOrder
     isActive?: SortOrder
+    dailyOutreachTarget?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -12661,6 +32085,7 @@ export namespace Prisma {
     onlyHotLeads?: SortOrder
     demoUrl?: SortOrder
     isActive?: SortOrder
+    dailyOutreachTarget?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -12671,6 +32096,7 @@ export namespace Prisma {
     minRating?: SortOrder
     maxRating?: SortOrder
     minReviews?: SortOrder
+    dailyOutreachTarget?: SortOrder
   }
 
   export type AutosenderLogOrderByRelevanceInput = {
@@ -12724,6 +32150,1118 @@ export namespace Prisma {
     userId?: SortOrder
   }
 
+  export type LeadLifecycleEventOrderByRelevanceInput = {
+    fields: LeadLifecycleEventOrderByRelevanceFieldEnum | LeadLifecycleEventOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type LeadLifecycleEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    leadId?: SortOrder
+    tenantId?: SortOrder
+    campaignId?: SortOrder
+    messageId?: SortOrder
+    correlationId?: SortOrder
+    previousStatus?: SortOrder
+    newStatus?: SortOrder
+    source?: SortOrder
+    reason?: SortOrder
+    metadata?: SortOrder
+    timestamp?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type LeadLifecycleEventAvgOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+  }
+
+  export type LeadLifecycleEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    leadId?: SortOrder
+    tenantId?: SortOrder
+    campaignId?: SortOrder
+    messageId?: SortOrder
+    correlationId?: SortOrder
+    previousStatus?: SortOrder
+    newStatus?: SortOrder
+    source?: SortOrder
+    reason?: SortOrder
+    timestamp?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type LeadLifecycleEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    leadId?: SortOrder
+    tenantId?: SortOrder
+    campaignId?: SortOrder
+    messageId?: SortOrder
+    correlationId?: SortOrder
+    previousStatus?: SortOrder
+    newStatus?: SortOrder
+    source?: SortOrder
+    reason?: SortOrder
+    timestamp?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type LeadLifecycleEventSumOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+  }
+
+  export type EnumPipelineRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineRunStatus | EnumPipelineRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineRunStatus[]
+    notIn?: $Enums.PipelineRunStatus[]
+    not?: NestedEnumPipelineRunStatusFilter<$PrismaModel> | $Enums.PipelineRunStatus
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type DailyPipelineRunOrderByRelevanceInput = {
+    fields: DailyPipelineRunOrderByRelevanceFieldEnum | DailyPipelineRunOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type DailyPipelineRunCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    currentStage?: SortOrder
+    checkpoints?: SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+    campaignId?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+    lastHeartbeatAt?: SortOrder
+    error?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DailyPipelineRunAvgOrderByAggregateInput = {
+    userId?: SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+  }
+
+  export type DailyPipelineRunMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    currentStage?: SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+    campaignId?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+    lastHeartbeatAt?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DailyPipelineRunMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    currentStage?: SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+    campaignId?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+    lastHeartbeatAt?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DailyPipelineRunSumOrderByAggregateInput = {
+    userId?: SortOrder
+    target?: SortOrder
+    discovered?: SortOrder
+    scraped?: SortOrder
+    analyzed?: SortOrder
+    qualified?: SortOrder
+    selected?: SortOrder
+    generated?: SortOrder
+    queued?: SortOrder
+    sent?: SortOrder
+    delivered?: SortOrder
+    read?: SortOrder
+    replied?: SortOrder
+    opportunities?: SortOrder
+    customers?: SortOrder
+    revenue?: SortOrder
+    failed?: SortOrder
+    blocked?: SortOrder
+    skipped?: SortOrder
+  }
+
+  export type EnumPipelineRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineRunStatus | EnumPipelineRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineRunStatus[]
+    notIn?: $Enums.PipelineRunStatus[]
+    not?: NestedEnumPipelineRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.PipelineRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPipelineRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumPipelineRunStatusFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type DailyLeadSelectionOrderByRelevanceInput = {
+    fields: DailyLeadSelectionOrderByRelevanceFieldEnum | DailyLeadSelectionOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type DailyLeadSelectionPipelineRunIdBusinessIdCompoundUniqueInput = {
+    pipelineRunId: string
+    businessId: number
+  }
+
+  export type DailyLeadSelectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    pipelineRunId?: SortOrder
+    businessId?: SortOrder
+    campaignId?: SortOrder
+    selectionStatus?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrder
+    selectionReason?: SortOrder
+    channel?: SortOrder
+    selectedAt?: SortOrder
+    metadata?: SortOrder
+  }
+
+  export type DailyLeadSelectionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrder
+  }
+
+  export type DailyLeadSelectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    pipelineRunId?: SortOrder
+    businessId?: SortOrder
+    campaignId?: SortOrder
+    selectionStatus?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrder
+    selectionReason?: SortOrder
+    channel?: SortOrder
+    selectedAt?: SortOrder
+  }
+
+  export type DailyLeadSelectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    pipelineRunId?: SortOrder
+    businessId?: SortOrder
+    campaignId?: SortOrder
+    selectionStatus?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrder
+    selectionReason?: SortOrder
+    channel?: SortOrder
+    selectedAt?: SortOrder
+  }
+
+  export type DailyLeadSelectionSumOrderByAggregateInput = {
+    id?: SortOrder
+    businessId?: SortOrder
+    rank?: SortOrder
+    qualificationScore?: SortOrder
+  }
+
+  export type ConversationDecisionOrderByRelevanceInput = {
+    fields: ConversationDecisionOrderByRelevanceFieldEnum | ConversationDecisionOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ConversationDecisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    inboundMessageId?: SortOrder
+    state?: SortOrder
+    previousState?: SortOrder
+    nextAction?: SortOrder
+    automationAllowed?: SortOrder
+    requiresHuman?: SortOrder
+    reason?: SortOrder
+    priority?: SortOrder
+    suggestedFollowUpDate?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConversationDecisionAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ConversationDecisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    inboundMessageId?: SortOrder
+    state?: SortOrder
+    previousState?: SortOrder
+    nextAction?: SortOrder
+    automationAllowed?: SortOrder
+    requiresHuman?: SortOrder
+    reason?: SortOrder
+    priority?: SortOrder
+    suggestedFollowUpDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConversationDecisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    inboundMessageId?: SortOrder
+    state?: SortOrder
+    previousState?: SortOrder
+    nextAction?: SortOrder
+    automationAllowed?: SortOrder
+    requiresHuman?: SortOrder
+    reason?: SortOrder
+    priority?: SortOrder
+    suggestedFollowUpDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConversationDecisionSumOrderByAggregateInput = {
+    leadId?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ConversationResponseOrderByRelevanceInput = {
+    fields: ConversationResponseOrderByRelevanceFieldEnum | ConversationResponseOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ConversationResponseCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    decisionId?: SortOrder
+    inboundMessageId?: SortOrder
+    response?: SortOrder
+    intent?: SortOrder
+    cta?: SortOrder
+    requiresHuman?: SortOrder
+    status?: SortOrder
+    promptVersion?: SortOrder
+    responseVersion?: SortOrder
+    language?: SortOrder
+    tone?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationResponseAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+  }
+
+  export type ConversationResponseMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    decisionId?: SortOrder
+    inboundMessageId?: SortOrder
+    response?: SortOrder
+    intent?: SortOrder
+    cta?: SortOrder
+    requiresHuman?: SortOrder
+    status?: SortOrder
+    promptVersion?: SortOrder
+    responseVersion?: SortOrder
+    language?: SortOrder
+    tone?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationResponseMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    decisionId?: SortOrder
+    inboundMessageId?: SortOrder
+    response?: SortOrder
+    intent?: SortOrder
+    cta?: SortOrder
+    requiresHuman?: SortOrder
+    status?: SortOrder
+    promptVersion?: SortOrder
+    responseVersion?: SortOrder
+    language?: SortOrder
+    tone?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationResponseSumOrderByAggregateInput = {
+    leadId?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    totalTokens?: SortOrder
+    estimatedCostUsd?: SortOrder
+  }
+
+  export type ResponseValidationOrderByRelevanceInput = {
+    fields: ResponseValidationOrderByRelevanceFieldEnum | ResponseValidationOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ResponseValidationCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrder
+    status?: SortOrder
+    issues?: SortOrder
+    checks?: SortOrder
+    validationVersion?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ResponseValidationAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+  }
+
+  export type ResponseValidationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrder
+    status?: SortOrder
+    validationVersion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ResponseValidationMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrder
+    status?: SortOrder
+    validationVersion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ResponseValidationSumOrderByAggregateInput = {
+    leadId?: SortOrder
+  }
+
+  export type EnumScheduleTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduleType | EnumScheduleTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduleType[]
+    notIn?: $Enums.ScheduleType[]
+    not?: NestedEnumScheduleTypeFilter<$PrismaModel> | $Enums.ScheduleType
+  }
+
+  export type EnumScheduledActionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduledActionStatus | EnumScheduledActionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduledActionStatus[]
+    notIn?: $Enums.ScheduledActionStatus[]
+    not?: NestedEnumScheduledActionStatusFilter<$PrismaModel> | $Enums.ScheduledActionStatus
+  }
+
+  export type BusinessNullableScalarRelationFilter = {
+    is?: BusinessWhereInput | null
+    isNot?: BusinessWhereInput | null
+  }
+
+  export type ScheduledActionOrderByRelevanceInput = {
+    fields: ScheduledActionOrderByRelevanceFieldEnum | ScheduledActionOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ScheduledActionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrder
+    actionType?: SortOrder
+    scheduleType?: SortOrder
+    scheduledFor?: SortOrder
+    timezone?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+    payload?: SortOrder
+    idempotencyKey?: SortOrder
+    cancelReason?: SortOrder
+    failureReason?: SortOrder
+    lockedAt?: SortOrder
+    lockedBy?: SortOrder
+    completedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ScheduledActionAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type ScheduledActionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrder
+    actionType?: SortOrder
+    scheduleType?: SortOrder
+    scheduledFor?: SortOrder
+    timezone?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+    idempotencyKey?: SortOrder
+    cancelReason?: SortOrder
+    failureReason?: SortOrder
+    lockedAt?: SortOrder
+    lockedBy?: SortOrder
+    completedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ScheduledActionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrder
+    decisionId?: SortOrder
+    actionType?: SortOrder
+    scheduleType?: SortOrder
+    scheduledFor?: SortOrder
+    timezone?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+    idempotencyKey?: SortOrder
+    cancelReason?: SortOrder
+    failureReason?: SortOrder
+    lockedAt?: SortOrder
+    lockedBy?: SortOrder
+    completedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ScheduledActionSumOrderByAggregateInput = {
+    leadId?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type EnumScheduleTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduleType | EnumScheduleTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduleType[]
+    notIn?: $Enums.ScheduleType[]
+    not?: NestedEnumScheduleTypeWithAggregatesFilter<$PrismaModel> | $Enums.ScheduleType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumScheduleTypeFilter<$PrismaModel>
+    _max?: NestedEnumScheduleTypeFilter<$PrismaModel>
+  }
+
+  export type EnumScheduledActionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduledActionStatus | EnumScheduledActionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduledActionStatus[]
+    notIn?: $Enums.ScheduledActionStatus[]
+    not?: NestedEnumScheduledActionStatusWithAggregatesFilter<$PrismaModel> | $Enums.ScheduledActionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumScheduledActionStatusFilter<$PrismaModel>
+    _max?: NestedEnumScheduledActionStatusFilter<$PrismaModel>
+  }
+
+  export type SalesTaskOrderByRelevanceInput = {
+    fields: SalesTaskOrderByRelevanceFieldEnum | SalesTaskOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type SalesTaskCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    assignedUserId?: SortOrder
+    assignedTeamId?: SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    reason?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueAt?: SortOrder
+    resumedAutomation?: SortOrder
+    manualOnly?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesTaskAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+    assignedUserId?: SortOrder
+    completedBy?: SortOrder
+  }
+
+  export type SalesTaskMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    assignedUserId?: SortOrder
+    assignedTeamId?: SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    reason?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueAt?: SortOrder
+    resumedAutomation?: SortOrder
+    manualOnly?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesTaskMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    assignedUserId?: SortOrder
+    assignedTeamId?: SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    reason?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    dueAt?: SortOrder
+    resumedAutomation?: SortOrder
+    manualOnly?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesTaskSumOrderByAggregateInput = {
+    leadId?: SortOrder
+    assignedUserId?: SortOrder
+    completedBy?: SortOrder
+  }
+
+  export type SalesHandoffActivityOrderByRelevanceInput = {
+    fields: SalesHandoffActivityOrderByRelevanceFieldEnum | SalesHandoffActivityOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type SalesHandoffActivityCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    action?: SortOrder
+    actor?: SortOrder
+    actorId?: SortOrder
+    details?: SortOrder
+    metadata?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SalesHandoffActivityAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type SalesHandoffActivityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    action?: SortOrder
+    actor?: SortOrder
+    actorId?: SortOrder
+    details?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SalesHandoffActivityMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    action?: SortOrder
+    actor?: SortOrder
+    actorId?: SortOrder
+    details?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SalesHandoffActivitySumOrderByAggregateInput = {
+    leadId?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type TaskNotificationOrderByRelevanceInput = {
+    fields: TaskNotificationOrderByRelevanceFieldEnum | TaskNotificationOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type TaskNotificationTaskIdNotificationTypeCompoundUniqueInput = {
+    taskId: string
+    notificationType: string
+  }
+
+  export type TaskNotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    userId?: SortOrder
+    notificationType?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    isRead?: SortOrder
+    sentAt?: SortOrder
+    metadata?: SortOrder
+  }
+
+  export type TaskNotificationAvgOrderByAggregateInput = {
+    userId?: SortOrder
+  }
+
+  export type TaskNotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    userId?: SortOrder
+    notificationType?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    isRead?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type TaskNotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    taskId?: SortOrder
+    userId?: SortOrder
+    notificationType?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    isRead?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type TaskNotificationSumOrderByAggregateInput = {
+    userId?: SortOrder
+  }
+
+  export type ConversationControlOrderByRelevanceInput = {
+    fields: ConversationControlOrderByRelevanceFieldEnum | ConversationControlOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ConversationControlCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    ownership?: SortOrder
+    automationStatus?: SortOrder
+    activeTaskId?: SortOrder
+    handoffReason?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationControlAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+  }
+
+  export type ConversationControlMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    ownership?: SortOrder
+    automationStatus?: SortOrder
+    activeTaskId?: SortOrder
+    handoffReason?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationControlMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    ownership?: SortOrder
+    automationStatus?: SortOrder
+    activeTaskId?: SortOrder
+    handoffReason?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationControlSumOrderByAggregateInput = {
+    leadId?: SortOrder
+  }
+
+  export type WhatsAppExecutionLogOrderByRelevanceInput = {
+    fields: WhatsAppExecutionLogOrderByRelevanceFieldEnum | WhatsAppExecutionLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type WhatsAppExecutionLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    executionId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrder
+    scheduledActionId?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    providerMessageId?: SortOrder
+    recipientPhone?: SortOrder
+    recipientJid?: SortOrder
+    messageType?: SortOrder
+    content?: SortOrder
+    mediaUrl?: SortOrder
+    status?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    scheduledAt?: SortOrder
+    processingAt?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+    failedAt?: SortOrder
+    cancelledAt?: SortOrder
+    cancelReason?: SortOrder
+    errorCode?: SortOrder
+    errorMessage?: SortOrder
+    latencyMs?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhatsAppExecutionLogAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    latencyMs?: SortOrder
+  }
+
+  export type WhatsAppExecutionLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    executionId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrder
+    scheduledActionId?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    providerMessageId?: SortOrder
+    recipientPhone?: SortOrder
+    recipientJid?: SortOrder
+    messageType?: SortOrder
+    content?: SortOrder
+    mediaUrl?: SortOrder
+    status?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    scheduledAt?: SortOrder
+    processingAt?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+    failedAt?: SortOrder
+    cancelledAt?: SortOrder
+    cancelReason?: SortOrder
+    errorCode?: SortOrder
+    errorMessage?: SortOrder
+    latencyMs?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhatsAppExecutionLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    executionId?: SortOrder
+    messageId?: SortOrder
+    responseId?: SortOrder
+    scheduledActionId?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    conversationId?: SortOrder
+    campaignId?: SortOrder
+    providerMessageId?: SortOrder
+    recipientPhone?: SortOrder
+    recipientJid?: SortOrder
+    messageType?: SortOrder
+    content?: SortOrder
+    mediaUrl?: SortOrder
+    status?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    scheduledAt?: SortOrder
+    processingAt?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+    failedAt?: SortOrder
+    cancelledAt?: SortOrder
+    cancelReason?: SortOrder
+    errorCode?: SortOrder
+    errorMessage?: SortOrder
+    latencyMs?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhatsAppExecutionLogSumOrderByAggregateInput = {
+    leadId?: SortOrder
+    attempt?: SortOrder
+    maxAttempts?: SortOrder
+    latencyMs?: SortOrder
+  }
+
+  export type WhatsAppSecurityLogOrderByRelevanceInput = {
+    fields: WhatsAppSecurityLogOrderByRelevanceFieldEnum | WhatsAppSecurityLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type WhatsAppSecurityLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    eventType?: SortOrder
+    details?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WhatsAppSecurityLogAvgOrderByAggregateInput = {
+    leadId?: SortOrder
+  }
+
+  export type WhatsAppSecurityLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    eventType?: SortOrder
+    details?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WhatsAppSecurityLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    conversationId?: SortOrder
+    leadId?: SortOrder
+    eventType?: SortOrder
+    details?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WhatsAppSecurityLogSumOrderByAggregateInput = {
+    leadId?: SortOrder
+  }
+
   export type BusinessReviewCreateNestedManyWithoutBusinessInput = {
     create?: XOR<BusinessReviewCreateWithoutBusinessInput, BusinessReviewUncheckedCreateWithoutBusinessInput> | BusinessReviewCreateWithoutBusinessInput[] | BusinessReviewUncheckedCreateWithoutBusinessInput[]
     connectOrCreate?: BusinessReviewCreateOrConnectWithoutBusinessInput | BusinessReviewCreateOrConnectWithoutBusinessInput[]
@@ -12751,6 +33289,34 @@ export namespace Prisma {
     connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
   }
 
+  export type LeadLifecycleEventCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<LeadLifecycleEventCreateWithoutBusinessInput, LeadLifecycleEventUncheckedCreateWithoutBusinessInput> | LeadLifecycleEventCreateWithoutBusinessInput[] | LeadLifecycleEventUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: LeadLifecycleEventCreateOrConnectWithoutBusinessInput | LeadLifecycleEventCreateOrConnectWithoutBusinessInput[]
+    createMany?: LeadLifecycleEventCreateManyBusinessInputEnvelope
+    connect?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+  }
+
+  export type DailyLeadSelectionCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<DailyLeadSelectionCreateWithoutBusinessInput, DailyLeadSelectionUncheckedCreateWithoutBusinessInput> | DailyLeadSelectionCreateWithoutBusinessInput[] | DailyLeadSelectionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: DailyLeadSelectionCreateOrConnectWithoutBusinessInput | DailyLeadSelectionCreateOrConnectWithoutBusinessInput[]
+    createMany?: DailyLeadSelectionCreateManyBusinessInputEnvelope
+    connect?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+  }
+
+  export type ScheduledActionCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<ScheduledActionCreateWithoutBusinessInput, ScheduledActionUncheckedCreateWithoutBusinessInput> | ScheduledActionCreateWithoutBusinessInput[] | ScheduledActionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: ScheduledActionCreateOrConnectWithoutBusinessInput | ScheduledActionCreateOrConnectWithoutBusinessInput[]
+    createMany?: ScheduledActionCreateManyBusinessInputEnvelope
+    connect?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+  }
+
+  export type SalesTaskCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<SalesTaskCreateWithoutBusinessInput, SalesTaskUncheckedCreateWithoutBusinessInput> | SalesTaskCreateWithoutBusinessInput[] | SalesTaskUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutBusinessInput | SalesTaskCreateOrConnectWithoutBusinessInput[]
+    createMany?: SalesTaskCreateManyBusinessInputEnvelope
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+  }
+
   export type BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput = {
     create?: XOR<BusinessReviewCreateWithoutBusinessInput, BusinessReviewUncheckedCreateWithoutBusinessInput> | BusinessReviewCreateWithoutBusinessInput[] | BusinessReviewUncheckedCreateWithoutBusinessInput[]
     connectOrCreate?: BusinessReviewCreateOrConnectWithoutBusinessInput | BusinessReviewCreateOrConnectWithoutBusinessInput[]
@@ -12770,6 +33336,34 @@ export namespace Prisma {
     connectOrCreate?: AutosenderLogCreateOrConnectWithoutBusinessInput | AutosenderLogCreateOrConnectWithoutBusinessInput[]
     createMany?: AutosenderLogCreateManyBusinessInputEnvelope
     connect?: AutosenderLogWhereUniqueInput | AutosenderLogWhereUniqueInput[]
+  }
+
+  export type LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<LeadLifecycleEventCreateWithoutBusinessInput, LeadLifecycleEventUncheckedCreateWithoutBusinessInput> | LeadLifecycleEventCreateWithoutBusinessInput[] | LeadLifecycleEventUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: LeadLifecycleEventCreateOrConnectWithoutBusinessInput | LeadLifecycleEventCreateOrConnectWithoutBusinessInput[]
+    createMany?: LeadLifecycleEventCreateManyBusinessInputEnvelope
+    connect?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+  }
+
+  export type DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<DailyLeadSelectionCreateWithoutBusinessInput, DailyLeadSelectionUncheckedCreateWithoutBusinessInput> | DailyLeadSelectionCreateWithoutBusinessInput[] | DailyLeadSelectionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: DailyLeadSelectionCreateOrConnectWithoutBusinessInput | DailyLeadSelectionCreateOrConnectWithoutBusinessInput[]
+    createMany?: DailyLeadSelectionCreateManyBusinessInputEnvelope
+    connect?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+  }
+
+  export type ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<ScheduledActionCreateWithoutBusinessInput, ScheduledActionUncheckedCreateWithoutBusinessInput> | ScheduledActionCreateWithoutBusinessInput[] | ScheduledActionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: ScheduledActionCreateOrConnectWithoutBusinessInput | ScheduledActionCreateOrConnectWithoutBusinessInput[]
+    createMany?: ScheduledActionCreateManyBusinessInputEnvelope
+    connect?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+  }
+
+  export type SalesTaskUncheckedCreateNestedManyWithoutBusinessInput = {
+    create?: XOR<SalesTaskCreateWithoutBusinessInput, SalesTaskUncheckedCreateWithoutBusinessInput> | SalesTaskCreateWithoutBusinessInput[] | SalesTaskUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutBusinessInput | SalesTaskCreateOrConnectWithoutBusinessInput[]
+    createMany?: SalesTaskCreateManyBusinessInputEnvelope
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -12874,6 +33468,62 @@ export namespace Prisma {
     deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
   }
 
+  export type LeadLifecycleEventUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<LeadLifecycleEventCreateWithoutBusinessInput, LeadLifecycleEventUncheckedCreateWithoutBusinessInput> | LeadLifecycleEventCreateWithoutBusinessInput[] | LeadLifecycleEventUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: LeadLifecycleEventCreateOrConnectWithoutBusinessInput | LeadLifecycleEventCreateOrConnectWithoutBusinessInput[]
+    upsert?: LeadLifecycleEventUpsertWithWhereUniqueWithoutBusinessInput | LeadLifecycleEventUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: LeadLifecycleEventCreateManyBusinessInputEnvelope
+    set?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    disconnect?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    delete?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    connect?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    update?: LeadLifecycleEventUpdateWithWhereUniqueWithoutBusinessInput | LeadLifecycleEventUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: LeadLifecycleEventUpdateManyWithWhereWithoutBusinessInput | LeadLifecycleEventUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: LeadLifecycleEventScalarWhereInput | LeadLifecycleEventScalarWhereInput[]
+  }
+
+  export type DailyLeadSelectionUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<DailyLeadSelectionCreateWithoutBusinessInput, DailyLeadSelectionUncheckedCreateWithoutBusinessInput> | DailyLeadSelectionCreateWithoutBusinessInput[] | DailyLeadSelectionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: DailyLeadSelectionCreateOrConnectWithoutBusinessInput | DailyLeadSelectionCreateOrConnectWithoutBusinessInput[]
+    upsert?: DailyLeadSelectionUpsertWithWhereUniqueWithoutBusinessInput | DailyLeadSelectionUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: DailyLeadSelectionCreateManyBusinessInputEnvelope
+    set?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    disconnect?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    delete?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    connect?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    update?: DailyLeadSelectionUpdateWithWhereUniqueWithoutBusinessInput | DailyLeadSelectionUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: DailyLeadSelectionUpdateManyWithWhereWithoutBusinessInput | DailyLeadSelectionUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: DailyLeadSelectionScalarWhereInput | DailyLeadSelectionScalarWhereInput[]
+  }
+
+  export type ScheduledActionUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<ScheduledActionCreateWithoutBusinessInput, ScheduledActionUncheckedCreateWithoutBusinessInput> | ScheduledActionCreateWithoutBusinessInput[] | ScheduledActionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: ScheduledActionCreateOrConnectWithoutBusinessInput | ScheduledActionCreateOrConnectWithoutBusinessInput[]
+    upsert?: ScheduledActionUpsertWithWhereUniqueWithoutBusinessInput | ScheduledActionUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: ScheduledActionCreateManyBusinessInputEnvelope
+    set?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    disconnect?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    delete?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    connect?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    update?: ScheduledActionUpdateWithWhereUniqueWithoutBusinessInput | ScheduledActionUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: ScheduledActionUpdateManyWithWhereWithoutBusinessInput | ScheduledActionUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: ScheduledActionScalarWhereInput | ScheduledActionScalarWhereInput[]
+  }
+
+  export type SalesTaskUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<SalesTaskCreateWithoutBusinessInput, SalesTaskUncheckedCreateWithoutBusinessInput> | SalesTaskCreateWithoutBusinessInput[] | SalesTaskUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutBusinessInput | SalesTaskCreateOrConnectWithoutBusinessInput[]
+    upsert?: SalesTaskUpsertWithWhereUniqueWithoutBusinessInput | SalesTaskUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: SalesTaskCreateManyBusinessInputEnvelope
+    set?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    disconnect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    delete?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    update?: SalesTaskUpdateWithWhereUniqueWithoutBusinessInput | SalesTaskUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: SalesTaskUpdateManyWithWhereWithoutBusinessInput | SalesTaskUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -12922,6 +33572,62 @@ export namespace Prisma {
     update?: AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput | AutosenderLogUpdateWithWhereUniqueWithoutBusinessInput[]
     updateMany?: AutosenderLogUpdateManyWithWhereWithoutBusinessInput | AutosenderLogUpdateManyWithWhereWithoutBusinessInput[]
     deleteMany?: AutosenderLogScalarWhereInput | AutosenderLogScalarWhereInput[]
+  }
+
+  export type LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<LeadLifecycleEventCreateWithoutBusinessInput, LeadLifecycleEventUncheckedCreateWithoutBusinessInput> | LeadLifecycleEventCreateWithoutBusinessInput[] | LeadLifecycleEventUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: LeadLifecycleEventCreateOrConnectWithoutBusinessInput | LeadLifecycleEventCreateOrConnectWithoutBusinessInput[]
+    upsert?: LeadLifecycleEventUpsertWithWhereUniqueWithoutBusinessInput | LeadLifecycleEventUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: LeadLifecycleEventCreateManyBusinessInputEnvelope
+    set?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    disconnect?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    delete?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    connect?: LeadLifecycleEventWhereUniqueInput | LeadLifecycleEventWhereUniqueInput[]
+    update?: LeadLifecycleEventUpdateWithWhereUniqueWithoutBusinessInput | LeadLifecycleEventUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: LeadLifecycleEventUpdateManyWithWhereWithoutBusinessInput | LeadLifecycleEventUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: LeadLifecycleEventScalarWhereInput | LeadLifecycleEventScalarWhereInput[]
+  }
+
+  export type DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<DailyLeadSelectionCreateWithoutBusinessInput, DailyLeadSelectionUncheckedCreateWithoutBusinessInput> | DailyLeadSelectionCreateWithoutBusinessInput[] | DailyLeadSelectionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: DailyLeadSelectionCreateOrConnectWithoutBusinessInput | DailyLeadSelectionCreateOrConnectWithoutBusinessInput[]
+    upsert?: DailyLeadSelectionUpsertWithWhereUniqueWithoutBusinessInput | DailyLeadSelectionUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: DailyLeadSelectionCreateManyBusinessInputEnvelope
+    set?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    disconnect?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    delete?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    connect?: DailyLeadSelectionWhereUniqueInput | DailyLeadSelectionWhereUniqueInput[]
+    update?: DailyLeadSelectionUpdateWithWhereUniqueWithoutBusinessInput | DailyLeadSelectionUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: DailyLeadSelectionUpdateManyWithWhereWithoutBusinessInput | DailyLeadSelectionUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: DailyLeadSelectionScalarWhereInput | DailyLeadSelectionScalarWhereInput[]
+  }
+
+  export type ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<ScheduledActionCreateWithoutBusinessInput, ScheduledActionUncheckedCreateWithoutBusinessInput> | ScheduledActionCreateWithoutBusinessInput[] | ScheduledActionUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: ScheduledActionCreateOrConnectWithoutBusinessInput | ScheduledActionCreateOrConnectWithoutBusinessInput[]
+    upsert?: ScheduledActionUpsertWithWhereUniqueWithoutBusinessInput | ScheduledActionUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: ScheduledActionCreateManyBusinessInputEnvelope
+    set?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    disconnect?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    delete?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    connect?: ScheduledActionWhereUniqueInput | ScheduledActionWhereUniqueInput[]
+    update?: ScheduledActionUpdateWithWhereUniqueWithoutBusinessInput | ScheduledActionUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: ScheduledActionUpdateManyWithWhereWithoutBusinessInput | ScheduledActionUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: ScheduledActionScalarWhereInput | ScheduledActionScalarWhereInput[]
+  }
+
+  export type SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput = {
+    create?: XOR<SalesTaskCreateWithoutBusinessInput, SalesTaskUncheckedCreateWithoutBusinessInput> | SalesTaskCreateWithoutBusinessInput[] | SalesTaskUncheckedCreateWithoutBusinessInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutBusinessInput | SalesTaskCreateOrConnectWithoutBusinessInput[]
+    upsert?: SalesTaskUpsertWithWhereUniqueWithoutBusinessInput | SalesTaskUpsertWithWhereUniqueWithoutBusinessInput[]
+    createMany?: SalesTaskCreateManyBusinessInputEnvelope
+    set?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    disconnect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    delete?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    update?: SalesTaskUpdateWithWhereUniqueWithoutBusinessInput | SalesTaskUpdateWithWhereUniqueWithoutBusinessInput[]
+    updateMany?: SalesTaskUpdateManyWithWhereWithoutBusinessInput | SalesTaskUpdateManyWithWhereWithoutBusinessInput[]
+    deleteMany?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
   }
 
   export type BusinessCreateNestedOneWithoutReviewsInput = {
@@ -13009,6 +33715,13 @@ export namespace Prisma {
     connect?: AutosenderConfigWhereUniqueInput
   }
 
+  export type SalesTaskCreateNestedManyWithoutAssignedUserInput = {
+    create?: XOR<SalesTaskCreateWithoutAssignedUserInput, SalesTaskUncheckedCreateWithoutAssignedUserInput> | SalesTaskCreateWithoutAssignedUserInput[] | SalesTaskUncheckedCreateWithoutAssignedUserInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutAssignedUserInput | SalesTaskCreateOrConnectWithoutAssignedUserInput[]
+    createMany?: SalesTaskCreateManyAssignedUserInputEnvelope
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+  }
+
   export type BusinessUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<BusinessCreateWithoutUserInput, BusinessUncheckedCreateWithoutUserInput> | BusinessCreateWithoutUserInput[] | BusinessUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BusinessCreateOrConnectWithoutUserInput | BusinessCreateOrConnectWithoutUserInput[]
@@ -13048,6 +33761,13 @@ export namespace Prisma {
     create?: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
     connectOrCreate?: AutosenderConfigCreateOrConnectWithoutUserInput
     connect?: AutosenderConfigWhereUniqueInput
+  }
+
+  export type SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput = {
+    create?: XOR<SalesTaskCreateWithoutAssignedUserInput, SalesTaskUncheckedCreateWithoutAssignedUserInput> | SalesTaskCreateWithoutAssignedUserInput[] | SalesTaskUncheckedCreateWithoutAssignedUserInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutAssignedUserInput | SalesTaskCreateOrConnectWithoutAssignedUserInput[]
+    createMany?: SalesTaskCreateManyAssignedUserInputEnvelope
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -13134,6 +33854,20 @@ export namespace Prisma {
     update?: XOR<XOR<AutosenderConfigUpdateToOneWithWhereWithoutUserInput, AutosenderConfigUpdateWithoutUserInput>, AutosenderConfigUncheckedUpdateWithoutUserInput>
   }
 
+  export type SalesTaskUpdateManyWithoutAssignedUserNestedInput = {
+    create?: XOR<SalesTaskCreateWithoutAssignedUserInput, SalesTaskUncheckedCreateWithoutAssignedUserInput> | SalesTaskCreateWithoutAssignedUserInput[] | SalesTaskUncheckedCreateWithoutAssignedUserInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutAssignedUserInput | SalesTaskCreateOrConnectWithoutAssignedUserInput[]
+    upsert?: SalesTaskUpsertWithWhereUniqueWithoutAssignedUserInput | SalesTaskUpsertWithWhereUniqueWithoutAssignedUserInput[]
+    createMany?: SalesTaskCreateManyAssignedUserInputEnvelope
+    set?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    disconnect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    delete?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    update?: SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput | SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput[]
+    updateMany?: SalesTaskUpdateManyWithWhereWithoutAssignedUserInput | SalesTaskUpdateManyWithWhereWithoutAssignedUserInput[]
+    deleteMany?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
+  }
+
   export type BusinessUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<BusinessCreateWithoutUserInput, BusinessUncheckedCreateWithoutUserInput> | BusinessCreateWithoutUserInput[] | BusinessUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BusinessCreateOrConnectWithoutUserInput | BusinessCreateOrConnectWithoutUserInput[]
@@ -13214,6 +33948,20 @@ export namespace Prisma {
     update?: XOR<XOR<AutosenderConfigUpdateToOneWithWhereWithoutUserInput, AutosenderConfigUpdateWithoutUserInput>, AutosenderConfigUncheckedUpdateWithoutUserInput>
   }
 
+  export type SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput = {
+    create?: XOR<SalesTaskCreateWithoutAssignedUserInput, SalesTaskUncheckedCreateWithoutAssignedUserInput> | SalesTaskCreateWithoutAssignedUserInput[] | SalesTaskUncheckedCreateWithoutAssignedUserInput[]
+    connectOrCreate?: SalesTaskCreateOrConnectWithoutAssignedUserInput | SalesTaskCreateOrConnectWithoutAssignedUserInput[]
+    upsert?: SalesTaskUpsertWithWhereUniqueWithoutAssignedUserInput | SalesTaskUpsertWithWhereUniqueWithoutAssignedUserInput[]
+    createMany?: SalesTaskCreateManyAssignedUserInputEnvelope
+    set?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    disconnect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    delete?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+    update?: SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput | SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput[]
+    updateMany?: SalesTaskUpdateManyWithWhereWithoutAssignedUserInput | SalesTaskUpdateManyWithWhereWithoutAssignedUserInput[]
+    deleteMany?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
+  }
+
   export type BusinessCreateNestedOneWithoutTimelinesInput = {
     create?: XOR<BusinessCreateWithoutTimelinesInput, BusinessUncheckedCreateWithoutTimelinesInput>
     connectOrCreate?: BusinessCreateOrConnectWithoutTimelinesInput
@@ -13286,6 +34034,102 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAutoLogsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAutoLogsInput, UserUpdateWithoutAutoLogsInput>, UserUncheckedUpdateWithoutAutoLogsInput>
+  }
+
+  export type BusinessCreateNestedOneWithoutLifecycleEventsInput = {
+    create?: XOR<BusinessCreateWithoutLifecycleEventsInput, BusinessUncheckedCreateWithoutLifecycleEventsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutLifecycleEventsInput
+    connect?: BusinessWhereUniqueInput
+  }
+
+  export type BusinessUpdateOneRequiredWithoutLifecycleEventsNestedInput = {
+    create?: XOR<BusinessCreateWithoutLifecycleEventsInput, BusinessUncheckedCreateWithoutLifecycleEventsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutLifecycleEventsInput
+    upsert?: BusinessUpsertWithoutLifecycleEventsInput
+    connect?: BusinessWhereUniqueInput
+    update?: XOR<XOR<BusinessUpdateToOneWithWhereWithoutLifecycleEventsInput, BusinessUpdateWithoutLifecycleEventsInput>, BusinessUncheckedUpdateWithoutLifecycleEventsInput>
+  }
+
+  export type EnumPipelineRunStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PipelineRunStatus
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type BusinessCreateNestedOneWithoutDailySelectionsInput = {
+    create?: XOR<BusinessCreateWithoutDailySelectionsInput, BusinessUncheckedCreateWithoutDailySelectionsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutDailySelectionsInput
+    connect?: BusinessWhereUniqueInput
+  }
+
+  export type BusinessUpdateOneRequiredWithoutDailySelectionsNestedInput = {
+    create?: XOR<BusinessCreateWithoutDailySelectionsInput, BusinessUncheckedCreateWithoutDailySelectionsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutDailySelectionsInput
+    upsert?: BusinessUpsertWithoutDailySelectionsInput
+    connect?: BusinessWhereUniqueInput
+    update?: XOR<XOR<BusinessUpdateToOneWithWhereWithoutDailySelectionsInput, BusinessUpdateWithoutDailySelectionsInput>, BusinessUncheckedUpdateWithoutDailySelectionsInput>
+  }
+
+  export type BusinessCreateNestedOneWithoutScheduledActionsInput = {
+    create?: XOR<BusinessCreateWithoutScheduledActionsInput, BusinessUncheckedCreateWithoutScheduledActionsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutScheduledActionsInput
+    connect?: BusinessWhereUniqueInput
+  }
+
+  export type EnumScheduleTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ScheduleType
+  }
+
+  export type EnumScheduledActionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ScheduledActionStatus
+  }
+
+  export type BusinessUpdateOneWithoutScheduledActionsNestedInput = {
+    create?: XOR<BusinessCreateWithoutScheduledActionsInput, BusinessUncheckedCreateWithoutScheduledActionsInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutScheduledActionsInput
+    upsert?: BusinessUpsertWithoutScheduledActionsInput
+    disconnect?: BusinessWhereInput | boolean
+    delete?: BusinessWhereInput | boolean
+    connect?: BusinessWhereUniqueInput
+    update?: XOR<XOR<BusinessUpdateToOneWithWhereWithoutScheduledActionsInput, BusinessUpdateWithoutScheduledActionsInput>, BusinessUncheckedUpdateWithoutScheduledActionsInput>
+  }
+
+  export type BusinessCreateNestedOneWithoutSalesTasksInput = {
+    create?: XOR<BusinessCreateWithoutSalesTasksInput, BusinessUncheckedCreateWithoutSalesTasksInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutSalesTasksInput
+    connect?: BusinessWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutSalesTasksInput = {
+    create?: XOR<UserCreateWithoutSalesTasksInput, UserUncheckedCreateWithoutSalesTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSalesTasksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type BusinessUpdateOneWithoutSalesTasksNestedInput = {
+    create?: XOR<BusinessCreateWithoutSalesTasksInput, BusinessUncheckedCreateWithoutSalesTasksInput>
+    connectOrCreate?: BusinessCreateOrConnectWithoutSalesTasksInput
+    upsert?: BusinessUpsertWithoutSalesTasksInput
+    disconnect?: BusinessWhereInput | boolean
+    delete?: BusinessWhereInput | boolean
+    connect?: BusinessWhereUniqueInput
+    update?: XOR<XOR<BusinessUpdateToOneWithWhereWithoutSalesTasksInput, BusinessUpdateWithoutSalesTasksInput>, BusinessUncheckedUpdateWithoutSalesTasksInput>
+  }
+
+  export type UserUpdateOneWithoutSalesTasksNestedInput = {
+    create?: XOR<UserCreateWithoutSalesTasksInput, UserUncheckedCreateWithoutSalesTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSalesTasksInput
+    upsert?: UserUpsertWithoutSalesTasksInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSalesTasksInput, UserUpdateWithoutSalesTasksInput>, UserUncheckedUpdateWithoutSalesTasksInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -13630,6 +34474,73 @@ export namespace Prisma {
     _max?: NestedEnumTimelineTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumPipelineRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineRunStatus | EnumPipelineRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineRunStatus[]
+    notIn?: $Enums.PipelineRunStatus[]
+    not?: NestedEnumPipelineRunStatusFilter<$PrismaModel> | $Enums.PipelineRunStatus
+  }
+
+  export type NestedEnumPipelineRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PipelineRunStatus | EnumPipelineRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PipelineRunStatus[]
+    notIn?: $Enums.PipelineRunStatus[]
+    not?: NestedEnumPipelineRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.PipelineRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPipelineRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumPipelineRunStatusFilter<$PrismaModel>
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumScheduleTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduleType | EnumScheduleTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduleType[]
+    notIn?: $Enums.ScheduleType[]
+    not?: NestedEnumScheduleTypeFilter<$PrismaModel> | $Enums.ScheduleType
+  }
+
+  export type NestedEnumScheduledActionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduledActionStatus | EnumScheduledActionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduledActionStatus[]
+    notIn?: $Enums.ScheduledActionStatus[]
+    not?: NestedEnumScheduledActionStatusFilter<$PrismaModel> | $Enums.ScheduledActionStatus
+  }
+
+  export type NestedEnumScheduleTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduleType | EnumScheduleTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduleType[]
+    notIn?: $Enums.ScheduleType[]
+    not?: NestedEnumScheduleTypeWithAggregatesFilter<$PrismaModel> | $Enums.ScheduleType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumScheduleTypeFilter<$PrismaModel>
+    _max?: NestedEnumScheduleTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumScheduledActionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScheduledActionStatus | EnumScheduledActionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScheduledActionStatus[]
+    notIn?: $Enums.ScheduledActionStatus[]
+    not?: NestedEnumScheduledActionStatusWithAggregatesFilter<$PrismaModel> | $Enums.ScheduledActionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumScheduledActionStatusFilter<$PrismaModel>
+    _max?: NestedEnumScheduledActionStatusFilter<$PrismaModel>
+  }
+
   export type BusinessReviewCreateWithoutBusinessInput = {
     reviewerName?: string | null
     reviewerImage?: string | null
@@ -13706,6 +34617,7 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateWithoutBusinessesInput = {
@@ -13719,6 +34631,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserCreateOrConnectWithoutBusinessesInput = {
@@ -13752,6 +34665,204 @@ export namespace Prisma {
 
   export type AutosenderLogCreateManyBusinessInputEnvelope = {
     data: AutosenderLogCreateManyBusinessInput | AutosenderLogCreateManyBusinessInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeadLifecycleEventCreateWithoutBusinessInput = {
+    eventId: string
+    tenantId?: string | null
+    campaignId?: string | null
+    messageId?: string | null
+    correlationId?: string | null
+    previousStatus?: string | null
+    newStatus: string
+    source: string
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    processedAt?: Date | string
+  }
+
+  export type LeadLifecycleEventUncheckedCreateWithoutBusinessInput = {
+    id?: number
+    eventId: string
+    tenantId?: string | null
+    campaignId?: string | null
+    messageId?: string | null
+    correlationId?: string | null
+    previousStatus?: string | null
+    newStatus: string
+    source: string
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    processedAt?: Date | string
+  }
+
+  export type LeadLifecycleEventCreateOrConnectWithoutBusinessInput = {
+    where: LeadLifecycleEventWhereUniqueInput
+    create: XOR<LeadLifecycleEventCreateWithoutBusinessInput, LeadLifecycleEventUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type LeadLifecycleEventCreateManyBusinessInputEnvelope = {
+    data: LeadLifecycleEventCreateManyBusinessInput | LeadLifecycleEventCreateManyBusinessInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DailyLeadSelectionCreateWithoutBusinessInput = {
+    tenantId?: string
+    pipelineRunId: string
+    campaignId?: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore?: number | null
+    selectionReason?: string | null
+    channel?: string
+    selectedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionUncheckedCreateWithoutBusinessInput = {
+    id?: number
+    tenantId?: string
+    pipelineRunId: string
+    campaignId?: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore?: number | null
+    selectionReason?: string | null
+    channel?: string
+    selectedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionCreateOrConnectWithoutBusinessInput = {
+    where: DailyLeadSelectionWhereUniqueInput
+    create: XOR<DailyLeadSelectionCreateWithoutBusinessInput, DailyLeadSelectionUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type DailyLeadSelectionCreateManyBusinessInputEnvelope = {
+    data: DailyLeadSelectionCreateManyBusinessInput | DailyLeadSelectionCreateManyBusinessInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ScheduledActionCreateWithoutBusinessInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    messageId?: string | null
+    responseId?: string | null
+    decisionId?: string | null
+    actionType: string
+    scheduleType?: $Enums.ScheduleType
+    scheduledFor: Date | string
+    timezone?: string
+    status?: $Enums.ScheduledActionStatus
+    attempts?: number
+    maxAttempts?: number
+    priority?: number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: string | null
+    cancelReason?: string | null
+    failureReason?: string | null
+    lockedAt?: Date | string | null
+    lockedBy?: string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ScheduledActionUncheckedCreateWithoutBusinessInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    messageId?: string | null
+    responseId?: string | null
+    decisionId?: string | null
+    actionType: string
+    scheduleType?: $Enums.ScheduleType
+    scheduledFor: Date | string
+    timezone?: string
+    status?: $Enums.ScheduledActionStatus
+    attempts?: number
+    maxAttempts?: number
+    priority?: number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: string | null
+    cancelReason?: string | null
+    failureReason?: string | null
+    lockedAt?: Date | string | null
+    lockedBy?: string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ScheduledActionCreateOrConnectWithoutBusinessInput = {
+    where: ScheduledActionWhereUniqueInput
+    create: XOR<ScheduledActionCreateWithoutBusinessInput, ScheduledActionUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type ScheduledActionCreateManyBusinessInputEnvelope = {
+    data: ScheduledActionCreateManyBusinessInput | ScheduledActionCreateManyBusinessInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesTaskCreateWithoutBusinessInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    assignedUser?: UserCreateNestedOneWithoutSalesTasksInput
+  }
+
+  export type SalesTaskUncheckedCreateWithoutBusinessInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    assignedUserId?: number | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesTaskCreateOrConnectWithoutBusinessInput = {
+    where: SalesTaskWhereUniqueInput
+    create: XOR<SalesTaskCreateWithoutBusinessInput, SalesTaskUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type SalesTaskCreateManyBusinessInputEnvelope = {
+    data: SalesTaskCreateManyBusinessInput | SalesTaskCreateManyBusinessInput[]
     skipDuplicates?: boolean
   }
 
@@ -13840,6 +34951,7 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBusinessesInput = {
@@ -13853,6 +34965,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput = {
@@ -13883,6 +34996,166 @@ export namespace Prisma {
     status?: StringFilter<"AutosenderLog"> | string
     error?: StringNullableFilter<"AutosenderLog"> | string | null
     createdAt?: DateTimeFilter<"AutosenderLog"> | Date | string
+  }
+
+  export type LeadLifecycleEventUpsertWithWhereUniqueWithoutBusinessInput = {
+    where: LeadLifecycleEventWhereUniqueInput
+    update: XOR<LeadLifecycleEventUpdateWithoutBusinessInput, LeadLifecycleEventUncheckedUpdateWithoutBusinessInput>
+    create: XOR<LeadLifecycleEventCreateWithoutBusinessInput, LeadLifecycleEventUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type LeadLifecycleEventUpdateWithWhereUniqueWithoutBusinessInput = {
+    where: LeadLifecycleEventWhereUniqueInput
+    data: XOR<LeadLifecycleEventUpdateWithoutBusinessInput, LeadLifecycleEventUncheckedUpdateWithoutBusinessInput>
+  }
+
+  export type LeadLifecycleEventUpdateManyWithWhereWithoutBusinessInput = {
+    where: LeadLifecycleEventScalarWhereInput
+    data: XOR<LeadLifecycleEventUpdateManyMutationInput, LeadLifecycleEventUncheckedUpdateManyWithoutBusinessInput>
+  }
+
+  export type LeadLifecycleEventScalarWhereInput = {
+    AND?: LeadLifecycleEventScalarWhereInput | LeadLifecycleEventScalarWhereInput[]
+    OR?: LeadLifecycleEventScalarWhereInput[]
+    NOT?: LeadLifecycleEventScalarWhereInput | LeadLifecycleEventScalarWhereInput[]
+    id?: IntFilter<"LeadLifecycleEvent"> | number
+    eventId?: StringFilter<"LeadLifecycleEvent"> | string
+    leadId?: IntFilter<"LeadLifecycleEvent"> | number
+    tenantId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    campaignId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    messageId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    correlationId?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    previousStatus?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    newStatus?: StringFilter<"LeadLifecycleEvent"> | string
+    source?: StringFilter<"LeadLifecycleEvent"> | string
+    reason?: StringNullableFilter<"LeadLifecycleEvent"> | string | null
+    metadata?: JsonNullableFilter<"LeadLifecycleEvent">
+    timestamp?: DateTimeFilter<"LeadLifecycleEvent"> | Date | string
+    processedAt?: DateTimeFilter<"LeadLifecycleEvent"> | Date | string
+  }
+
+  export type DailyLeadSelectionUpsertWithWhereUniqueWithoutBusinessInput = {
+    where: DailyLeadSelectionWhereUniqueInput
+    update: XOR<DailyLeadSelectionUpdateWithoutBusinessInput, DailyLeadSelectionUncheckedUpdateWithoutBusinessInput>
+    create: XOR<DailyLeadSelectionCreateWithoutBusinessInput, DailyLeadSelectionUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type DailyLeadSelectionUpdateWithWhereUniqueWithoutBusinessInput = {
+    where: DailyLeadSelectionWhereUniqueInput
+    data: XOR<DailyLeadSelectionUpdateWithoutBusinessInput, DailyLeadSelectionUncheckedUpdateWithoutBusinessInput>
+  }
+
+  export type DailyLeadSelectionUpdateManyWithWhereWithoutBusinessInput = {
+    where: DailyLeadSelectionScalarWhereInput
+    data: XOR<DailyLeadSelectionUpdateManyMutationInput, DailyLeadSelectionUncheckedUpdateManyWithoutBusinessInput>
+  }
+
+  export type DailyLeadSelectionScalarWhereInput = {
+    AND?: DailyLeadSelectionScalarWhereInput | DailyLeadSelectionScalarWhereInput[]
+    OR?: DailyLeadSelectionScalarWhereInput[]
+    NOT?: DailyLeadSelectionScalarWhereInput | DailyLeadSelectionScalarWhereInput[]
+    id?: IntFilter<"DailyLeadSelection"> | number
+    tenantId?: StringFilter<"DailyLeadSelection"> | string
+    pipelineRunId?: StringFilter<"DailyLeadSelection"> | string
+    businessId?: IntFilter<"DailyLeadSelection"> | number
+    campaignId?: StringNullableFilter<"DailyLeadSelection"> | string | null
+    selectionStatus?: StringFilter<"DailyLeadSelection"> | string
+    rank?: IntFilter<"DailyLeadSelection"> | number
+    qualificationScore?: IntNullableFilter<"DailyLeadSelection"> | number | null
+    selectionReason?: StringNullableFilter<"DailyLeadSelection"> | string | null
+    channel?: StringFilter<"DailyLeadSelection"> | string
+    selectedAt?: DateTimeFilter<"DailyLeadSelection"> | Date | string
+    metadata?: JsonNullableFilter<"DailyLeadSelection">
+  }
+
+  export type ScheduledActionUpsertWithWhereUniqueWithoutBusinessInput = {
+    where: ScheduledActionWhereUniqueInput
+    update: XOR<ScheduledActionUpdateWithoutBusinessInput, ScheduledActionUncheckedUpdateWithoutBusinessInput>
+    create: XOR<ScheduledActionCreateWithoutBusinessInput, ScheduledActionUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type ScheduledActionUpdateWithWhereUniqueWithoutBusinessInput = {
+    where: ScheduledActionWhereUniqueInput
+    data: XOR<ScheduledActionUpdateWithoutBusinessInput, ScheduledActionUncheckedUpdateWithoutBusinessInput>
+  }
+
+  export type ScheduledActionUpdateManyWithWhereWithoutBusinessInput = {
+    where: ScheduledActionScalarWhereInput
+    data: XOR<ScheduledActionUpdateManyMutationInput, ScheduledActionUncheckedUpdateManyWithoutBusinessInput>
+  }
+
+  export type ScheduledActionScalarWhereInput = {
+    AND?: ScheduledActionScalarWhereInput | ScheduledActionScalarWhereInput[]
+    OR?: ScheduledActionScalarWhereInput[]
+    NOT?: ScheduledActionScalarWhereInput | ScheduledActionScalarWhereInput[]
+    id?: StringFilter<"ScheduledAction"> | string
+    tenantId?: StringFilter<"ScheduledAction"> | string
+    leadId?: IntNullableFilter<"ScheduledAction"> | number | null
+    conversationId?: StringFilter<"ScheduledAction"> | string
+    campaignId?: StringNullableFilter<"ScheduledAction"> | string | null
+    messageId?: StringNullableFilter<"ScheduledAction"> | string | null
+    responseId?: StringNullableFilter<"ScheduledAction"> | string | null
+    decisionId?: StringNullableFilter<"ScheduledAction"> | string | null
+    actionType?: StringFilter<"ScheduledAction"> | string
+    scheduleType?: EnumScheduleTypeFilter<"ScheduledAction"> | $Enums.ScheduleType
+    scheduledFor?: DateTimeFilter<"ScheduledAction"> | Date | string
+    timezone?: StringFilter<"ScheduledAction"> | string
+    status?: EnumScheduledActionStatusFilter<"ScheduledAction"> | $Enums.ScheduledActionStatus
+    attempts?: IntFilter<"ScheduledAction"> | number
+    maxAttempts?: IntFilter<"ScheduledAction"> | number
+    priority?: IntFilter<"ScheduledAction"> | number
+    payload?: JsonNullableFilter<"ScheduledAction">
+    idempotencyKey?: StringNullableFilter<"ScheduledAction"> | string | null
+    cancelReason?: StringNullableFilter<"ScheduledAction"> | string | null
+    failureReason?: StringNullableFilter<"ScheduledAction"> | string | null
+    lockedAt?: DateTimeNullableFilter<"ScheduledAction"> | Date | string | null
+    lockedBy?: StringNullableFilter<"ScheduledAction"> | string | null
+    completedAt?: DateTimeNullableFilter<"ScheduledAction"> | Date | string | null
+    createdAt?: DateTimeFilter<"ScheduledAction"> | Date | string
+    updatedAt?: DateTimeFilter<"ScheduledAction"> | Date | string
+  }
+
+  export type SalesTaskUpsertWithWhereUniqueWithoutBusinessInput = {
+    where: SalesTaskWhereUniqueInput
+    update: XOR<SalesTaskUpdateWithoutBusinessInput, SalesTaskUncheckedUpdateWithoutBusinessInput>
+    create: XOR<SalesTaskCreateWithoutBusinessInput, SalesTaskUncheckedCreateWithoutBusinessInput>
+  }
+
+  export type SalesTaskUpdateWithWhereUniqueWithoutBusinessInput = {
+    where: SalesTaskWhereUniqueInput
+    data: XOR<SalesTaskUpdateWithoutBusinessInput, SalesTaskUncheckedUpdateWithoutBusinessInput>
+  }
+
+  export type SalesTaskUpdateManyWithWhereWithoutBusinessInput = {
+    where: SalesTaskScalarWhereInput
+    data: XOR<SalesTaskUpdateManyMutationInput, SalesTaskUncheckedUpdateManyWithoutBusinessInput>
+  }
+
+  export type SalesTaskScalarWhereInput = {
+    AND?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
+    OR?: SalesTaskScalarWhereInput[]
+    NOT?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
+    id?: StringFilter<"SalesTask"> | string
+    tenantId?: StringFilter<"SalesTask"> | string
+    leadId?: IntNullableFilter<"SalesTask"> | number | null
+    conversationId?: StringFilter<"SalesTask"> | string
+    campaignId?: StringNullableFilter<"SalesTask"> | string | null
+    assignedUserId?: IntNullableFilter<"SalesTask"> | number | null
+    assignedTeamId?: StringNullableFilter<"SalesTask"> | string | null
+    type?: StringFilter<"SalesTask"> | string
+    priority?: StringFilter<"SalesTask"> | string
+    reason?: StringFilter<"SalesTask"> | string
+    title?: StringFilter<"SalesTask"> | string
+    description?: StringFilter<"SalesTask"> | string
+    status?: StringFilter<"SalesTask"> | string
+    dueAt?: DateTimeNullableFilter<"SalesTask"> | Date | string | null
+    resumedAutomation?: BoolFilter<"SalesTask"> | boolean
+    manualOnly?: BoolFilter<"SalesTask"> | boolean
+    completedAt?: DateTimeNullableFilter<"SalesTask"> | Date | string | null
+    completedBy?: IntNullableFilter<"SalesTask"> | number | null
+    metadata?: JsonNullableFilter<"SalesTask">
+    createdAt?: DateTimeFilter<"SalesTask"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesTask"> | Date | string
   }
 
   export type BusinessCreateWithoutReviewsInput = {
@@ -13938,9 +35211,14 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutReviewsInput = {
@@ -13998,8 +35276,13 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutReviewsInput = {
@@ -14017,6 +35300,7 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -14030,6 +35314,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -14101,9 +35386,14 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutReviewsInput = {
@@ -14161,8 +35451,13 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type UserUpsertWithoutReviewsInput = {
@@ -14186,6 +35481,7 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -14199,6 +35495,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserCreateWithoutJobsInput = {
@@ -14211,6 +35508,7 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateWithoutJobsInput = {
@@ -14224,6 +35522,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserCreateOrConnectWithoutJobsInput = {
@@ -14252,6 +35551,7 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJobsInput = {
@@ -14265,6 +35565,7 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type BusinessCreateWithoutUserInput = {
@@ -14320,9 +35621,14 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutUserInput = {
@@ -14379,9 +35685,14 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutUserInput = {
@@ -14536,6 +35847,7 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
+    dailyOutreachTarget?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -14554,6 +35866,7 @@ export namespace Prisma {
     onlyHotLeads?: boolean
     demoUrl?: string | null
     isActive?: boolean
+    dailyOutreachTarget?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -14561,6 +35874,62 @@ export namespace Prisma {
   export type AutosenderConfigCreateOrConnectWithoutUserInput = {
     where: AutosenderConfigWhereUniqueInput
     create: XOR<AutosenderConfigCreateWithoutUserInput, AutosenderConfigUncheckedCreateWithoutUserInput>
+  }
+
+  export type SalesTaskCreateWithoutAssignedUserInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    business?: BusinessCreateNestedOneWithoutSalesTasksInput
+  }
+
+  export type SalesTaskUncheckedCreateWithoutAssignedUserInput = {
+    id?: string
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesTaskCreateOrConnectWithoutAssignedUserInput = {
+    where: SalesTaskWhereUniqueInput
+    create: XOR<SalesTaskCreateWithoutAssignedUserInput, SalesTaskUncheckedCreateWithoutAssignedUserInput>
+  }
+
+  export type SalesTaskCreateManyAssignedUserInputEnvelope = {
+    data: SalesTaskCreateManyAssignedUserInput | SalesTaskCreateManyAssignedUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type BusinessUpsertWithWhereUniqueWithoutUserInput = {
@@ -14637,6 +36006,7 @@ export namespace Prisma {
     demoUrl?: StringNullableFilter<"Business"> | string | null
     messageSent?: BoolFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    lifecycleStatus?: StringNullableFilter<"Business"> | string | null
   }
 
   export type ScrapeJobUpsertWithWhereUniqueWithoutUserInput = {
@@ -14743,6 +36113,7 @@ export namespace Prisma {
     onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -14761,8 +36132,25 @@ export namespace Prisma {
     onlyHotLeads?: BoolFieldUpdateOperationsInput | boolean
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskUpsertWithWhereUniqueWithoutAssignedUserInput = {
+    where: SalesTaskWhereUniqueInput
+    update: XOR<SalesTaskUpdateWithoutAssignedUserInput, SalesTaskUncheckedUpdateWithoutAssignedUserInput>
+    create: XOR<SalesTaskCreateWithoutAssignedUserInput, SalesTaskUncheckedCreateWithoutAssignedUserInput>
+  }
+
+  export type SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput = {
+    where: SalesTaskWhereUniqueInput
+    data: XOR<SalesTaskUpdateWithoutAssignedUserInput, SalesTaskUncheckedUpdateWithoutAssignedUserInput>
+  }
+
+  export type SalesTaskUpdateManyWithWhereWithoutAssignedUserInput = {
+    where: SalesTaskScalarWhereInput
+    data: XOR<SalesTaskUpdateManyMutationInput, SalesTaskUncheckedUpdateManyWithoutAssignedUserInput>
   }
 
   export type BusinessCreateWithoutTimelinesInput = {
@@ -14818,9 +36206,14 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutTimelinesInput = {
@@ -14878,8 +36271,13 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutTimelinesInput = {
@@ -14897,6 +36295,7 @@ export namespace Prisma {
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateWithoutTimelinesInput = {
@@ -14910,6 +36309,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserCreateOrConnectWithoutTimelinesInput = {
@@ -14981,9 +36381,14 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutTimelinesInput = {
@@ -15041,8 +36446,13 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type UserUpsertWithoutTimelinesInput = {
@@ -15066,6 +36476,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTimelinesInput = {
@@ -15079,6 +36490,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserCreateWithoutAutosenderConfigInput = {
@@ -15091,6 +36503,7 @@ export namespace Prisma {
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateWithoutAutosenderConfigInput = {
@@ -15104,6 +36517,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserCreateOrConnectWithoutAutosenderConfigInput = {
@@ -15132,6 +36546,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAutosenderConfigInput = {
@@ -15145,6 +36560,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type BusinessCreateWithoutAutoLogsInput = {
@@ -15200,9 +36616,14 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessUncheckedCreateWithoutAutoLogsInput = {
@@ -15260,8 +36681,13 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
   }
 
   export type BusinessCreateOrConnectWithoutAutoLogsInput = {
@@ -15279,6 +36705,7 @@ export namespace Prisma {
     reviews?: BusinessReviewCreateNestedManyWithoutUserInput
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserUncheckedCreateWithoutAutoLogsInput = {
@@ -15292,6 +36719,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
   }
 
   export type UserCreateOrConnectWithoutAutoLogsInput = {
@@ -15363,9 +36791,14 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutAutoLogsInput = {
@@ -15423,8 +36856,13 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type UserUpsertWithoutAutoLogsInput = {
@@ -15448,6 +36886,7 @@ export namespace Prisma {
     reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAutoLogsInput = {
@@ -15460,6 +36899,1157 @@ export namespace Prisma {
     jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
     reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+  }
+
+  export type BusinessCreateWithoutLifecycleEventsInput = {
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineCreateNestedManyWithoutBusinessInput
+    user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessUncheckedCreateWithoutLifecycleEventsInput = {
+    id?: number
+    userId: number
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessCreateOrConnectWithoutLifecycleEventsInput = {
+    where: BusinessWhereUniqueInput
+    create: XOR<BusinessCreateWithoutLifecycleEventsInput, BusinessUncheckedCreateWithoutLifecycleEventsInput>
+  }
+
+  export type BusinessUpsertWithoutLifecycleEventsInput = {
+    update: XOR<BusinessUpdateWithoutLifecycleEventsInput, BusinessUncheckedUpdateWithoutLifecycleEventsInput>
+    create: XOR<BusinessCreateWithoutLifecycleEventsInput, BusinessUncheckedCreateWithoutLifecycleEventsInput>
+    where?: BusinessWhereInput
+  }
+
+  export type BusinessUpdateToOneWithWhereWithoutLifecycleEventsInput = {
+    where?: BusinessWhereInput
+    data: XOR<BusinessUpdateWithoutLifecycleEventsInput, BusinessUncheckedUpdateWithoutLifecycleEventsInput>
+  }
+
+  export type BusinessUpdateWithoutLifecycleEventsInput = {
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUpdateManyWithoutBusinessNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessUncheckedUpdateWithoutLifecycleEventsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessCreateWithoutDailySelectionsInput = {
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineCreateNestedManyWithoutBusinessInput
+    user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessUncheckedCreateWithoutDailySelectionsInput = {
+    id?: number
+    userId: number
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessCreateOrConnectWithoutDailySelectionsInput = {
+    where: BusinessWhereUniqueInput
+    create: XOR<BusinessCreateWithoutDailySelectionsInput, BusinessUncheckedCreateWithoutDailySelectionsInput>
+  }
+
+  export type BusinessUpsertWithoutDailySelectionsInput = {
+    update: XOR<BusinessUpdateWithoutDailySelectionsInput, BusinessUncheckedUpdateWithoutDailySelectionsInput>
+    create: XOR<BusinessCreateWithoutDailySelectionsInput, BusinessUncheckedCreateWithoutDailySelectionsInput>
+    where?: BusinessWhereInput
+  }
+
+  export type BusinessUpdateToOneWithWhereWithoutDailySelectionsInput = {
+    where?: BusinessWhereInput
+    data: XOR<BusinessUpdateWithoutDailySelectionsInput, BusinessUncheckedUpdateWithoutDailySelectionsInput>
+  }
+
+  export type BusinessUpdateWithoutDailySelectionsInput = {
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUpdateManyWithoutBusinessNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessUncheckedUpdateWithoutDailySelectionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessCreateWithoutScheduledActionsInput = {
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineCreateNestedManyWithoutBusinessInput
+    user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessUncheckedCreateWithoutScheduledActionsInput = {
+    id?: number
+    userId: number
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessCreateOrConnectWithoutScheduledActionsInput = {
+    where: BusinessWhereUniqueInput
+    create: XOR<BusinessCreateWithoutScheduledActionsInput, BusinessUncheckedCreateWithoutScheduledActionsInput>
+  }
+
+  export type BusinessUpsertWithoutScheduledActionsInput = {
+    update: XOR<BusinessUpdateWithoutScheduledActionsInput, BusinessUncheckedUpdateWithoutScheduledActionsInput>
+    create: XOR<BusinessCreateWithoutScheduledActionsInput, BusinessUncheckedCreateWithoutScheduledActionsInput>
+    where?: BusinessWhereInput
+  }
+
+  export type BusinessUpdateToOneWithWhereWithoutScheduledActionsInput = {
+    where?: BusinessWhereInput
+    data: XOR<BusinessUpdateWithoutScheduledActionsInput, BusinessUncheckedUpdateWithoutScheduledActionsInput>
+  }
+
+  export type BusinessUpdateWithoutScheduledActionsInput = {
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUpdateManyWithoutBusinessNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessUncheckedUpdateWithoutScheduledActionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessCreateWithoutSalesTasksInput = {
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineCreateNestedManyWithoutBusinessInput
+    user: UserCreateNestedOneWithoutBusinessesInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessUncheckedCreateWithoutSalesTasksInput = {
+    id?: number
+    userId: number
+    jobId?: string | null
+    name: string
+    slug?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    zip?: string | null
+    country?: string | null
+    website?: string | null
+    email?: string | null
+    rating?: number | null
+    reviewCount?: number | null
+    category?: string | null
+    location?: string | null
+    source?: string | null
+    sourceUrl?: string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    fingerprint: string
+    status?: $Enums.BusinessStatus
+    pipelineStage?: $Enums.PipelineStage
+    leadStatus?: $Enums.LeadStatus | null
+    leadValue?: number | null
+    priority?: string | null
+    leadConvertedAt?: Date | string | null
+    sentimentScore?: number | null
+    positiveReviews?: number | null
+    negativeReviews?: number | null
+    websiteStatus?: string | null
+    language?: string | null
+    techStack?: string | null
+    hasSSL?: boolean | null
+    hasTitle?: boolean | null
+    hasMeta?: boolean | null
+    h1Count?: number | null
+    seoScore?: number | null
+    loadTime?: number | null
+    businessScore?: number | null
+    opportunity?: string | null
+    message?: string | null
+    isHotLead?: boolean | null
+    leadReason?: string | null
+    lastAnalyzedAt?: Date | string | null
+    websiteScreenshot?: string | null
+    screenshotDesktop?: string | null
+    screenshotTablet?: string | null
+    screenshotMobile?: string | null
+    businessType?: string | null
+    demoUrl?: string | null
+    messageSent?: boolean
+    lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
+    dailySelections?: DailyLeadSelectionUncheckedCreateNestedManyWithoutBusinessInput
+    scheduledActions?: ScheduledActionUncheckedCreateNestedManyWithoutBusinessInput
+  }
+
+  export type BusinessCreateOrConnectWithoutSalesTasksInput = {
+    where: BusinessWhereUniqueInput
+    create: XOR<BusinessCreateWithoutSalesTasksInput, BusinessUncheckedCreateWithoutSalesTasksInput>
+  }
+
+  export type UserCreateWithoutSalesTasksInput = {
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSalesTasksInput = {
+    id?: number
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSalesTasksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSalesTasksInput, UserUncheckedCreateWithoutSalesTasksInput>
+  }
+
+  export type BusinessUpsertWithoutSalesTasksInput = {
+    update: XOR<BusinessUpdateWithoutSalesTasksInput, BusinessUncheckedUpdateWithoutSalesTasksInput>
+    create: XOR<BusinessCreateWithoutSalesTasksInput, BusinessUncheckedCreateWithoutSalesTasksInput>
+    where?: BusinessWhereInput
+  }
+
+  export type BusinessUpdateToOneWithWhereWithoutSalesTasksInput = {
+    where?: BusinessWhereInput
+    data: XOR<BusinessUpdateWithoutSalesTasksInput, BusinessUncheckedUpdateWithoutSalesTasksInput>
+  }
+
+  export type BusinessUpdateWithoutSalesTasksInput = {
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUpdateManyWithoutBusinessNestedInput
+    user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type BusinessUncheckedUpdateWithoutSalesTasksInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zip?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: NullableIntFieldUpdateOperationsInput | number | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    status?: EnumBusinessStatusFieldUpdateOperationsInput | $Enums.BusinessStatus
+    pipelineStage?: EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+    leadStatus?: NullableEnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus | null
+    leadValue?: NullableFloatFieldUpdateOperationsInput | number | null
+    priority?: NullableStringFieldUpdateOperationsInput | string | null
+    leadConvertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sentimentScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    positiveReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    negativeReviews?: NullableIntFieldUpdateOperationsInput | number | null
+    websiteStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    language?: NullableStringFieldUpdateOperationsInput | string | null
+    techStack?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSSL?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hasMeta?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    h1Count?: NullableIntFieldUpdateOperationsInput | number | null
+    seoScore?: NullableIntFieldUpdateOperationsInput | number | null
+    loadTime?: NullableFloatFieldUpdateOperationsInput | number | null
+    businessScore?: NullableIntFieldUpdateOperationsInput | number | null
+    opportunity?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    isHotLead?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    leadReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lastAnalyzedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    websiteScreenshot?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotDesktop?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotTablet?: NullableStringFieldUpdateOperationsInput | string | null
+    screenshotMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    messageSent?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+  }
+
+  export type UserUpsertWithoutSalesTasksInput = {
+    update: XOR<UserUpdateWithoutSalesTasksInput, UserUncheckedUpdateWithoutSalesTasksInput>
+    create: XOR<UserCreateWithoutSalesTasksInput, UserUncheckedCreateWithoutSalesTasksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSalesTasksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSalesTasksInput, UserUncheckedUpdateWithoutSalesTasksInput>
+  }
+
+  export type UserUpdateWithoutSalesTasksInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSalesTasksInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
   }
 
@@ -15495,6 +38085,86 @@ export namespace Prisma {
     status: string
     error?: string | null
     createdAt?: Date | string
+  }
+
+  export type LeadLifecycleEventCreateManyBusinessInput = {
+    id?: number
+    eventId: string
+    tenantId?: string | null
+    campaignId?: string | null
+    messageId?: string | null
+    correlationId?: string | null
+    previousStatus?: string | null
+    newStatus: string
+    source: string
+    reason?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: Date | string
+    processedAt?: Date | string
+  }
+
+  export type DailyLeadSelectionCreateManyBusinessInput = {
+    id?: number
+    tenantId?: string
+    pipelineRunId: string
+    campaignId?: string | null
+    selectionStatus: string
+    rank: number
+    qualificationScore?: number | null
+    selectionReason?: string | null
+    channel?: string
+    selectedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type ScheduledActionCreateManyBusinessInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    messageId?: string | null
+    responseId?: string | null
+    decisionId?: string | null
+    actionType: string
+    scheduleType?: $Enums.ScheduleType
+    scheduledFor: Date | string
+    timezone?: string
+    status?: $Enums.ScheduledActionStatus
+    attempts?: number
+    maxAttempts?: number
+    priority?: number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: string | null
+    cancelReason?: string | null
+    failureReason?: string | null
+    lockedAt?: Date | string | null
+    lockedBy?: string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesTaskCreateManyBusinessInput = {
+    id?: string
+    tenantId?: string
+    conversationId: string
+    campaignId?: string | null
+    assignedUserId?: number | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type BusinessReviewUpdateWithoutBusinessInput = {
@@ -15596,6 +38266,244 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeadLifecycleEventUpdateWithoutBusinessInput = {
+    eventId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadLifecycleEventUncheckedUpdateWithoutBusinessInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    eventId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadLifecycleEventUncheckedUpdateManyWithoutBusinessInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    eventId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DailyLeadSelectionUpdateWithoutBusinessInput = {
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionUncheckedUpdateWithoutBusinessInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type DailyLeadSelectionUncheckedUpdateManyWithoutBusinessInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    pipelineRunId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    selectionStatus?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    qualificationScore?: NullableIntFieldUpdateOperationsInput | number | null
+    selectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type ScheduledActionUpdateWithoutBusinessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScheduledActionUncheckedUpdateWithoutBusinessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScheduledActionUncheckedUpdateManyWithoutBusinessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    responseId?: NullableStringFieldUpdateOperationsInput | string | null
+    decisionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionType?: StringFieldUpdateOperationsInput | string
+    scheduleType?: EnumScheduleTypeFieldUpdateOperationsInput | $Enums.ScheduleType
+    scheduledFor?: DateTimeFieldUpdateOperationsInput | Date | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: EnumScheduledActionStatusFieldUpdateOperationsInput | $Enums.ScheduledActionStatus
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    priority?: IntFieldUpdateOperationsInput | number
+    payload?: NullableJsonNullValueInput | InputJsonValue
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskUpdateWithoutBusinessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignedUser?: UserUpdateOneWithoutSalesTasksNestedInput
+  }
+
+  export type SalesTaskUncheckedUpdateWithoutBusinessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedUserId?: NullableIntFieldUpdateOperationsInput | number | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskUncheckedUpdateManyWithoutBusinessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedUserId?: NullableIntFieldUpdateOperationsInput | number | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BusinessCreateManyUserInput = {
     id?: number
     jobId?: string | null
@@ -15650,6 +38558,7 @@ export namespace Prisma {
     demoUrl?: string | null
     messageSent?: boolean
     lastMessageAt?: Date | string | null
+    lifecycleStatus?: string | null
   }
 
   export type ScrapeJobCreateManyUserInput = {
@@ -15696,6 +38605,29 @@ export namespace Prisma {
     status: string
     error?: string | null
     createdAt?: Date | string
+  }
+
+  export type SalesTaskCreateManyAssignedUserInput = {
+    id?: string
+    tenantId?: string
+    leadId?: number | null
+    conversationId: string
+    campaignId?: string | null
+    assignedTeamId?: string | null
+    type: string
+    priority: string
+    reason: string
+    title: string
+    description: string
+    status?: string
+    dueAt?: Date | string | null
+    resumedAutomation?: boolean
+    manualOnly?: boolean
+    completedAt?: Date | string | null
+    completedBy?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type BusinessUpdateWithoutUserInput = {
@@ -15751,9 +38683,14 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateWithoutUserInput = {
@@ -15810,9 +38747,14 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
+    lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
+    dailySelections?: DailyLeadSelectionUncheckedUpdateManyWithoutBusinessNestedInput
+    scheduledActions?: ScheduledActionUncheckedUpdateManyWithoutBusinessNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutBusinessNestedInput
   }
 
   export type BusinessUncheckedUpdateManyWithoutUserInput = {
@@ -15869,6 +38811,7 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ScrapeJobUpdateWithoutUserInput = {
@@ -16004,6 +38947,75 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     error?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskUpdateWithoutAssignedUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    business?: BusinessUpdateOneWithoutSalesTasksNestedInput
+  }
+
+  export type SalesTaskUncheckedUpdateWithoutAssignedUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesTaskUncheckedUpdateManyWithoutAssignedUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    leadId?: NullableIntFieldUpdateOperationsInput | number | null
+    conversationId?: StringFieldUpdateOperationsInput | string
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resumedAutomation?: BoolFieldUpdateOperationsInput | boolean
+    manualOnly?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

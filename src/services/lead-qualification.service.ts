@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
-import { generateAIMessage, BusinessContext } from './autosender.service';
 import { normalizePhoneNumberSync } from '@/lib/phone-normalizer';
+import { logger } from '@/lib/logger';
+import { generatePersonalizedWhatsAppMessage } from './whatsapp-message-generator.service';
 
 export type PipelineStage = 'BUSINESS' | 'ENRICHED' | 'QUALIFIED' | 'OUTREACH_READY';
 
@@ -378,6 +379,7 @@ export function checkOutreachReadiness(business: {
 // ─────────────────────────────────────────────────────────────
 export async function generatePersonalizedOutreachMessage(
   business: {
+    id?: number;
     name: string;
     city?: string | null;
     category?: string | null;
@@ -386,51 +388,48 @@ export async function generatePersonalizedOutreachMessage(
     reviewCount?: number | null;
     seoScore?: number | null;
     opportunity?: string | null;
+    leadReason?: string | null;
     techStack?: string | null;
     demoUrl?: string | null;
     businessType?: string | null;
+    loadTime?: number | null;
+    websiteStatus?: string | null;
+    phone?: string | null;
   },
   options: { useAI?: boolean; template?: string | null } = { useAI: false }
 ): Promise<string> {
-  const name = business.name || 'Business Owner';
-  const city = business.city ? ` in ${business.city}` : '';
-  const opportunity = business.opportunity || 'digital performance improvement';
-  const hasWebsite = !!business.website && !business.website.toLowerCase().includes('inactive');
-
-  // If AI requested and API key is present
-  if (options.useAI && process.env.OPENROUTER_API_KEY) {
-    try {
-      const context: BusinessContext = {
-        name: business.name,
-        category: business.category,
-        city: business.city,
-        website: business.website,
-        rating: business.rating,
-        reviewCount: business.reviewCount,
-        seoScore: business.seoScore,
-        opportunity: business.opportunity,
-        demoUrl: business.demoUrl,
-        businessType: business.businessType || business.category,
-      };
-      const aiMessage = await generateAIMessage(context, options.template);
-      if (aiMessage && aiMessage.trim().length > 20) {
-        return aiMessage.trim();
-      }
-    } catch (e) {
-      console.warn('[LeadQualification] AI message generation failed, falling back to evidence-based template:', e);
+  const result = await generatePersonalizedWhatsAppMessage(
+    {
+      businessId: business.id || 0,
+      businessName: business.name,
+      city: business.city,
+      category: business.category,
+      website: business.website,
+      rating: business.rating,
+      reviewCount: business.reviewCount,
+      seoScore: business.seoScore,
+      opportunity: business.opportunity,
+      leadReason: business.leadReason,
+      techStack: business.techStack,
+      businessType: business.businessType,
+      loadTime: business.loadTime,
+      websiteStatus: business.websiteStatus,
+      phone: business.phone,
+    },
+    {
+      useAI: options.useAI !== false,
+      skipDbPersist: true,
     }
+  );
+
+  if (result.status === 'READY_TO_SEND' && result.body) {
+    return result.body;
   }
 
-  // Deterministic, evidence-based fallback
-  if (!hasWebsite) {
-    return `Hi ${name}! We noticed your local business${city} has a strong reputation with ${business.reviewCount || 'many'} customer reviews, but lacks an active, dedicated website. We help ${business.category || 'local businesses'} launch high-converting digital storefronts in just 48 hours. Would you be open to seeing a quick 3-minute concept demo?`;
-  }
-
-  const seoMention = business.seoScore && business.seoScore < 50
-    ? ` Our technical audit flagged an SEO score of ${business.seoScore}/100 with immediate fixable gaps.`
-    : '';
-
-  return `Hi ${name}! We completed a technical analysis of your online presence${city} and identified a specific opportunity for ${opportunity}.${seoMention} With targeted optimizations, we can help you capture more inbound inquiries directly from search. Would you be open to reviewing the audit brief this week?`;
+  // Graceful fallback conforming to P4.3 structure
+  const name = business.name || 'Business Owner';
+  const opp = business.opportunity || 'appointment conversion path';
+  return `Hi ${name} 👋\n\nI checked ${name}'s web presence and noticed that there may be an opportunity regarding ${opp}.\n\nThere may be a simple way to make it easier for visitors to take the next step.\n\nWould you like me to show you what I found?`;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -560,6 +559,25 @@ export async function processAndPromoteLead(
     return res;
   });
 
+  if (finalStage === 'QUALIFIED' || finalStage === 'OUTREACH_READY') {
+    logger.info('LEAD_QUALIFIED', `Business #${businessId} (${business.name}) promoted to ${finalStage} with score ${qualification.score}`, {
+      businessId,
+      userId,
+      stage: finalStage,
+      score: qualification.score,
+      priority: qualification.priority,
+    });
+  }
+
+  if (finalStage === 'OUTREACH_READY') {
+    logger.info('OUTREACH_READY', `Business #${businessId} (${business.name}) achieved Outreach Ready status`, {
+      businessId,
+      userId,
+      priority: qualification.priority,
+      score: qualification.score,
+    });
+  }
+
   return {
     business: updated,
     qualification,
@@ -567,4 +585,5 @@ export async function processAndPromoteLead(
     previousStage: business.pipelineStage,
     currentStage: finalStage,
   };
+
 }

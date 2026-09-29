@@ -3,6 +3,7 @@ import { analyzeMultiPage } from './multi-page-analyzer.service';
 import { analyzeReviews } from './review-analysis.service';
 import { computeBusinessScore, BAScoringResult } from './scoring-engine.service';
 import { qualifyLead, checkOutreachReadiness } from './lead-qualification.service';
+import { logger } from '@/lib/logger';
 
 export interface FullAnalysisResult extends BAScoringResult {
   businessId: number;
@@ -215,12 +216,57 @@ export async function runFullAnalysis(
   dataToUpdate.pipelineStage = determinedStage;
   dataToUpdate.leadReason = qualification.leadReason;
 
+  // Log Tech Detection Event
+  if (websiteAnalysis.techStack) {
+    logger.info('TECH_DETECTION_COMPLETED', `Technology stack identified for Business #${businessId} (${business.name})`, {
+      businessId,
+      userId: business.userId,
+      techStack: websiteAnalysis.techStack,
+    });
+  }
+
+  // Log Qualification Event
+  if (qualification.isQualified) {
+    logger.info('LEAD_QUALIFIED', `Business #${businessId} (${business.name}) qualified with score ${scoring.businessScore}`, {
+      businessId,
+      userId: business.userId,
+      score: scoring.businessScore,
+      priority: scoring.priority,
+      opportunity: scoring.opportunity,
+    });
+  } else {
+    logger.info('LEAD_REJECTED', `Business #${businessId} (${business.name}) did not meet qualification threshold`, {
+      businessId,
+      userId: business.userId,
+      score: scoring.businessScore,
+      reason: qualification.leadReason,
+    });
+  }
+
+  // Log Pitch Synthesis Event
+  if (scoring.message) {
+    logger.info('MESSAGE_GENERATED', `Personalized outreach pitch synthesized for Business #${businessId}`, {
+      businessId,
+      userId: business.userId,
+      opportunity: scoring.opportunity,
+    });
+  }
+
+  // Log Outreach Ready Event
+  if (determinedStage === 'OUTREACH_READY') {
+    logger.info('OUTREACH_READY', `Business #${businessId} (${business.name}) is fully Outreach Ready`, {
+      businessId,
+      userId: business.userId,
+      priority: scoring.priority,
+      score: scoring.businessScore,
+    });
+  }
+
   // Auto-upgrade status to LEAD if qualified or outreach-ready
   if ((determinedStage === 'QUALIFIED' || determinedStage === 'OUTREACH_READY' || scoring.isHotLead) && business.status === 'POTENTIAL') {
     dataToUpdate.status = 'LEAD';
     dataToUpdate.leadStatus = determinedStage === 'OUTREACH_READY' ? 'OUTREACH_READY' : 'QUALIFIED';
     dataToUpdate.leadConvertedAt = new Date();
-    console.log(`[Analysis] Business #${businessId} formally reached ${determinedStage}! Upgraded status to LEAD.`);
   }
 
   // Persist to DB
@@ -228,6 +274,7 @@ export async function runFullAnalysis(
     where: { id: businessId },
     data: dataToUpdate,
   });
+
 
   return {
     ...scoring,

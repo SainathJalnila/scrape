@@ -19,7 +19,9 @@ import {
   Cpu,
   BarChart3,
   MessageSquare,
-  Zap
+  Zap,
+  DollarSign,
+  Play
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/context/sidebar-context';
@@ -73,6 +75,8 @@ export function Sidebar() {
             { label: 'Tech Scanner', icon: Cpu, href: '/tech-scanner' },
             { label: 'SEO Intelligence', icon: BarChart3, href: '/seo-report' },
             { label: 'Lead Pipeline', icon: Activity, href: '/pipeline' },
+            { label: 'Revenue Analytics', icon: DollarSign, href: '/revenue-analytics' },
+            { label: 'Daily Pipeline', icon: Play, href: '/daily-pipeline' },
             { label: 'Message Room', icon: MessageSquare, href: '/messages' },
             { label: 'AutoSender', icon: Zap, href: '/autosender' },
             { label: 'Upcoming Follow-ups', icon: PhoneCall, href: '/follow-ups' },

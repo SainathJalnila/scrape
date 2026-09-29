@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { Prisma } from '@/generated/client';
+import { checkSystemHealth } from '@/services/health.service';
+import { classifyError } from '@/lib/error-classifier';
+import { logger } from '@/lib/logger';
 
 interface WarningItem {
   id: string;
@@ -13,6 +16,19 @@ interface WarningItem {
   link: string;
   linkLabel?: string;
 }
+
+interface FailureRecord {
+  id: string;
+  time: string;
+  jobId?: string;
+  businessName?: string;
+  businessId?: number;
+  category: string;
+  error: string;
+  isRetryable: boolean;
+  actionLink?: string;
+}
+
 
 export async function GET(request: NextRequest) {
   try {
@@ -55,7 +71,7 @@ export async function GET(request: NextRequest) {
     }
 
 
-    // Parallel execution of count queries
+    // Parallel execution of count queries and health check
     const [
       discoveredCount,
       analyzedCount,
@@ -65,7 +81,8 @@ export async function GET(request: NextRequest) {
       outreachReadyLeads,
       campaignsList,
       inactiveWebsitesCount,
-      recentInactiveWebsites
+      recentInactiveWebsites,
+      systemHealth
     ] = await Promise.all([
       prisma.business.count({ where: businessWhere }),
       prisma.business.count({
@@ -159,7 +176,8 @@ export async function GET(request: NextRequest) {
         },
         take: 4,
         orderBy: { createdAt: 'desc' }
-      })
+      }),
+      checkSystemHealth()
     ]);
 
     // Calculate conversion rates
@@ -207,18 +225,29 @@ export async function GET(request: NextRequest) {
     // Filter issues: failed jobs and inactive websites
     const failedJobs = formattedJobs.filter(j => j.status === 'FAILED' || !!j.error);
     const warnings: WarningItem[] = [];
-
+    const recentFailures: FailureRecord[] = [];
 
     for (const fj of failedJobs) {
+      const classified = classifyError(fj.error);
       warnings.push({
         id: `job-${fj.id}`,
         type: 'SCRAPE_JOB_FAILURE',
         severity: 'HIGH',
         title: `Job ${fj.id.slice(0, 8)} Execution Error`,
-        description: fj.error || 'Extraction job halted unexpectedly.',
+        description: classified.safeMessage || fj.error || 'Extraction job halted unexpectedly.',
         timestamp: fj.updatedAt,
         link: '/extractors',
         linkLabel: 'Inspect Extractors'
+      });
+
+      recentFailures.push({
+        id: `fail-job-${fj.id}`,
+        time: typeof fj.updatedAt === 'string' ? fj.updatedAt : new Date(fj.updatedAt).toISOString(),
+        jobId: fj.id.slice(0, 8),
+        category: classified.category,
+        error: classified.safeMessage,
+        isRetryable: classified.isRetryable,
+        actionLink: '/extractors',
       });
     }
 
@@ -234,6 +263,51 @@ export async function GET(request: NextRequest) {
         linkLabel: 'Review Entities'
       });
     }
+
+    for (const inact of recentInactiveWebsites) {
+      recentFailures.push({
+        id: `fail-site-${inact.id}`,
+        time: inact.lastAnalyzedAt ? inact.lastAnalyzedAt.toISOString() : inact.createdAt.toISOString(),
+        businessName: inact.name,
+        businessId: inact.id,
+        category: 'NETWORK',
+        error: 'Target domain unreachable or returned non-responsive status during crawl',
+        isRetryable: true,
+        actionLink: `/business/${inact.slug}`,
+      });
+    }
+
+    // Add recent errors from logger ring-buffer
+    const loggedFailures = logger.getRecentFailures(5);
+    for (const lf of loggedFailures) {
+      const safeMsg = lf.error?.safeMessage || lf.message;
+      if (!recentFailures.some(rf => rf.error === safeMsg)) {
+        recentFailures.push({
+          id: `log-fail-${lf.timestamp}`,
+          time: lf.timestamp,
+          category: lf.error?.category || 'UNKNOWN',
+          error: safeMsg,
+          isRetryable: lf.error?.isRetryable ?? false,
+        });
+      }
+    }
+
+    // Analysis health metrics
+    const activeWebsitesCount = Math.max(0, analyzedCount - inactiveWebsitesCount);
+    const analysisSuccessRate = analyzedCount > 0 ? Math.round((activeWebsitesCount / analyzedCount) * 100) : 0;
+
+    // Funnel bottleneck analysis
+    const bottlenecks = {
+      pendingAnalysis: Math.max(0, discoveredCount - analyzedCount),
+      unqualifiedCandidates: Math.max(0, analyzedCount - qualifiedCount),
+      outreachPending: Math.max(0, qualifiedCount - outreachReadyCount),
+      primaryBottleneck:
+        (discoveredCount - analyzedCount) > (analyzedCount - qualifiedCount)
+          ? 'Website Analysis Pipeline'
+          : (analyzedCount - qualifiedCount) > (qualifiedCount - outreachReadyCount)
+          ? 'Qualification Thresholds'
+          : 'Outreach Synthesis',
+    };
 
     return NextResponse.json({
       kpis: {
@@ -276,6 +350,15 @@ export async function GET(request: NextRequest) {
       jobs: formattedJobs,
       outreachReadyLeads,
       warnings,
+      recentFailures: recentFailures.slice(0, 6),
+      systemHealth,
+      analysisMetrics: {
+        totalAnalyzed: analyzedCount,
+        activeWebsites: activeWebsitesCount,
+        inactiveWebsites: inactiveWebsitesCount,
+        successRate: analysisSuccessRate,
+      },
+      bottlenecks,
       campaigns: campaignsList.map(c => ({
         id: c.id,
         createdAt: c.createdAt,
@@ -297,4 +380,5 @@ export async function GET(request: NextRequest) {
     }, { status: 500 });
   }
 }
+
 

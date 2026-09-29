@@ -2,6 +2,7 @@
 // Features: website filter, full review scraping, business slugs, reliability patches
 
 import { prisma } from './prisma';
+import { logger } from './logger';
 import type { Page } from 'playwright';
 import { enqueueAnalysis } from '../services/analysis-queue.service';
 import * as path from 'path';
@@ -741,12 +742,25 @@ async function saveBusiness(
 
 async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void> {
     const { userId, category, location, limit, source, requireWebsite = false, scrapeReviews = false } = opts;
+    const scrapeStartTime = Date.now();
+
+    logger.info('SCRAPE_STARTED', `Scraper job ${jobId} initiated for category "${category}" in "${location}"`, {
+        jobId,
+        userId,
+        category,
+        location,
+        limit,
+        source,
+        requireWebsite,
+        scrapeReviews,
+    });
 
     await (prisma as any).scrapeJob.upsert({
         where: { id: jobId },
         update: { total: limit, saved: 0, current: 'Initializing (Redis: ACTIVE)...', status: 'running', userId },
         create: { id: jobId, total: limit, saved: 0, current: 'Initializing (Redis: ACTIVE)...', status: 'running', userId },
     });
+
 
     const subCategories = (limit >= 50 && CATEGORY_EXPANSIONS[category.toLowerCase()])
         ? [category, ...CATEGORY_EXPANSIONS[category.toLowerCase()]]
@@ -1566,12 +1580,28 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
             ? `Finished! Target ${limit} reached. ${requireWebsite ? '(Website filter active)' : ''}`
             : `Finished! Saved ${savedCount} results. ${savedCount === 0 ? '(Check proxies/selectors)' : ''}`;
 
+        const durationMs = Date.now() - scrapeStartTime;
+        logger.info('SCRAPE_COMPLETED', `Scraper job ${jobId} completed in ${durationMs}ms. Saved: ${savedCount}, Target: ${limit}`, {
+            jobId,
+            userId,
+            durationMs,
+            saved: savedCount,
+            duplicates: finalJob?.duplicates || 0,
+            total: limit,
+        });
+
         await (prisma as any).scrapeJob.update({
             where: { id: jobId },
             data: { status: 'done', current: statusMsg },
         });
     } catch (err: any) {
-        console.error(`[Job ${jobId}] Critical Error:`, err.message);
+        const durationMs = Date.now() - scrapeStartTime;
+        logger.error('SCRAPE_FAILED', `Scraper job ${jobId} failed after ${durationMs}ms: ${err.message}`, err, {
+            jobId,
+            userId,
+            durationMs,
+        });
+
         const finalJob = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
         const savedCount = finalJob?.saved || 0;
         await (prisma as any).scrapeJob.update({
@@ -1584,6 +1614,7 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                     : `Finished with error. Saved ${savedCount} results.`,
             },
         });
+
     } finally {
         await (prisma as any).scrapeJob.update({
             where: { id: jobId },
