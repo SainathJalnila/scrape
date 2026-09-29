@@ -8,3 +8,4 @@ export * from './decision-card';
 export * from './empty-state';
 export * from './error-state';
 export * from './manager-verification-modal';
+export * from './run-failure-diagnostics-modal';

@@ -19,9 +19,18 @@ import {
   TrendingUp,
   FileText,
   Copy,
-  Check
+  Check,
+  Info,
+  ExternalLink
 } from 'lucide-react';
-import { ScreenHeader, StatusBadge } from '@/components/explainable';
+import {
+  ScreenHeader,
+  StatusBadge,
+  ErrorState,
+  RunFailureDiagnosticsModal,
+  parseRunFailure,
+  type PipelineRunDetail
+} from '@/components/explainable';
 
 interface DailyRun {
   id: string;
@@ -50,8 +59,9 @@ interface DailyRun {
   campaignId?: string;
   startedAt: string;
   completedAt?: string;
-  checkpoints?: Array<{ checkpoint: string; timestamp: string }>;
-  error?: string;
+  checkpoints?: Array<{ checkpoint: string; timestamp: string; metadata?: any }>;
+  error?: string | null;
+  metadata?: any;
 }
 
 export function DailyPipelineDashboard() {
@@ -65,6 +75,8 @@ export function DailyPipelineDashboard() {
   const [forceRun, setForceRun] = useState(false);
   const [testMode, setTestMode] = useState(false);
   const [showConfigModal, setShowConfigModal] = useState(false);
+  const [selectedRunForDiagnostics, setSelectedRunForDiagnostics] = useState<PipelineRunDetail | null>(null);
+  const [showDiagnosticsModal, setShowDiagnosticsModal] = useState(false);
 
   const fetchStatus = useCallback(async () => {
     try {
@@ -231,28 +243,81 @@ export function DailyPipelineDashboard() {
       />
 
       {/* Today's Run Hero Card */}
-      {todayRun ? (
-        <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-semibold text-zinc-400">Today&apos;s Run:</span>
-                <span className="text-sm font-mono text-zinc-200 font-bold">{todayRun.date}</span>
-                {getStatusBadge(todayRun.status)}
+      {todayRun ? (() => {
+        const todayFailure = parseRunFailure(todayRun);
+        return (
+          <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+              <div>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <span className="text-sm font-semibold text-zinc-400">Today&apos;s Run:</span>
+                  <span className="text-sm font-mono text-zinc-200 font-bold">{todayRun.date}</span>
+                  {getStatusBadge(todayRun.status)}
+                  {todayFailure.isFailed && (
+                    <button
+                      onClick={() => {
+                        setSelectedRunForDiagnostics(todayRun);
+                        setShowDiagnosticsModal(true);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 border border-rose-500/30 transition shadow-sm"
+                    >
+                      <AlertTriangle className="w-3 h-3" />
+                      <span>Why Failed? ⓘ</span>
+                    </button>
+                  )}
+                </div>
+                <p className="text-xs text-zinc-500 mt-1">
+                  Run ID: <code className="text-zinc-400">{todayRun.id}</code> · Started at {new Date(todayRun.startedAt).toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata' })} IST
+                </p>
               </div>
-              <p className="text-xs text-zinc-500 mt-1">
-                Run ID: <code className="text-zinc-400">{todayRun.id}</code> · Started at {new Date(todayRun.startedAt).toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata' })} IST
-              </p>
+
+              <button
+                onClick={() => copySummary(todayRun)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-300 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition"
+              >
+                {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedSummary ? 'Copied Summary!' : 'Copy Summary'}
+              </button>
             </div>
 
-            <button
-              onClick={() => copySummary(todayRun)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-300 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition"
-            >
-              {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedSummary ? 'Copied Summary!' : 'Copy Summary'}
-            </button>
-          </div>
+            {/* Failure & Blocked Explanation Banner */}
+            {todayFailure.isFailed && (
+              <div className="space-y-3">
+                <ErrorState
+                  title={todayFailure.title}
+                  mainReason={todayFailure.mainReason}
+                  affectedCount={todayFailure.affectedCount}
+                  affectedEntity={todayFailure.affectedEntity}
+                  troubleshootingTip={todayFailure.troubleshootingTip}
+                  viewDetailsHref={todayFailure.actionHref}
+                  viewDetailsLabel={todayFailure.actionLabel || 'Fix Configuration'}
+                  onRetry={() => {
+                    setForceRun(true);
+                    handleTriggerRun();
+                  }}
+                  retrying={triggering}
+                />
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-950 border border-rose-500/20 text-xs">
+                  <div className="flex items-center gap-2 text-zinc-300">
+                    <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+                    <span>
+                      Execution halted at <strong className="text-white">{todayFailure.stageName}</strong>. Dispatches were safely paused to prevent delivery errors.
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setSelectedRunForDiagnostics(todayRun);
+                      setShowDiagnosticsModal(true);
+                    }}
+                    className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold rounded-lg transition inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
+                  >
+                    <span>View Full Diagnostics Breakdown</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
 
           {/* Primary Funnel Metrics (Step 26) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
@@ -345,7 +410,8 @@ export function DailyPipelineDashboard() {
             </pre>
           </div>
         </div>
-      ) : (
+        );
+      })() : (
         <div className="p-10 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-4">
           <Clock className="w-10 h-10 text-zinc-500 mx-auto" />
           <div>
@@ -365,10 +431,15 @@ export function DailyPipelineDashboard() {
 
       {/* Historical Runs Table */}
       <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
-        <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-primary" />
-          Pipeline Execution History
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-primary" />
+            Pipeline Execution History
+          </h2>
+          <span className="text-xs text-zinc-500">
+            Click &quot;Why Failed?&quot; on any blocked or failed run for root cause analysis
+          </span>
+        </div>
 
         {historyRuns.length > 0 ? (
           <div className="overflow-x-auto">
@@ -384,6 +455,7 @@ export function DailyPipelineDashboard() {
                   <th className="px-4 py-3">Delivered</th>
                   <th className="px-4 py-3">Replies</th>
                   <th className="px-4 py-3">Revenue</th>
+                  <th className="px-4 py-3 text-right">Reason &amp; Diagnostics</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/60 text-zinc-300">
@@ -401,6 +473,33 @@ export function DailyPipelineDashboard() {
                     <td className="px-4 py-3 text-zinc-400">{r.delivered}</td>
                     <td className="px-4 py-3 text-violet-400 font-semibold">{r.replied}</td>
                     <td className="px-4 py-3 text-amber-400 font-semibold">₹{r.revenue.toLocaleString('en-IN')}</td>
+                    <td className="px-4 py-3 text-right">
+                      {r.status === 'FAILED' || r.status === 'BLOCKED' || r.status === 'PARTIAL' ? (
+                        <button
+                          onClick={() => {
+                            setSelectedRunForDiagnostics(r);
+                            setShowDiagnosticsModal(true);
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition shadow-sm"
+                          title="Click to inspect exact root cause and failed stage"
+                        >
+                          <AlertTriangle className="w-3 h-3 text-rose-400" />
+                          <span>Why Failed?</span>
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => {
+                            setSelectedRunForDiagnostics(r);
+                            setShowDiagnosticsModal(true);
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition"
+                          title="View run stages and checkpoints"
+                        >
+                          <Info className="w-3 h-3 text-zinc-500" />
+                          <span>Diagnostics</span>
+                        </button>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -497,6 +596,19 @@ export function DailyPipelineDashboard() {
           </div>
         </div>
       )}
+
+      {/* Run Failure Diagnostics & Explanation Modal */}
+      <RunFailureDiagnosticsModal
+        run={selectedRunForDiagnostics}
+        isOpen={showDiagnosticsModal}
+        onClose={() => setShowDiagnosticsModal(false)}
+        onRetry={() => {
+          setShowDiagnosticsModal(false);
+          setForceRun(true);
+          handleTriggerRun();
+        }}
+        retrying={triggering}
+      />
     </div>
   );
 }
