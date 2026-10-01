@@ -1,13 +1,14 @@
 'use client';
 
+import '@/app/autosender/autosender.css';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
-import { DailyPipelineDashboard } from '@/components/dashboard/daily-pipeline-dashboard';
+import { DailyPipelineControlCenter } from '@/components/dashboard/daily-pipeline-control-center';
 
 export default function DailyPipelinePage() {
   return (
     <DashboardLayout>
-      <div className="p-6 max-w-7xl mx-auto">
-        <DailyPipelineDashboard />
+      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+        <DailyPipelineControlCenter initialTab="overview" />
       </div>
     </DashboardLayout>
   );

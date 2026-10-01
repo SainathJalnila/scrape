@@ -112,6 +112,219 @@ export class LeadSelectionService {
   }
 
   /**
+   * P5.13: Queries existing eligible qualified leads in the database without performing selection.
+   * Reuses canonical qualification, deduplication, contactability, and campaign rules.
+   */
+  public async getExistingEligibleQualifiedLeads(params: {
+    userId: number;
+    tenantId: string;
+    channel?: string;
+    candidateQualifiedBusinessIds?: number[];
+    minimumScore?: number;
+    requireValidPhone?: boolean;
+    excludeDuplicates?: boolean;
+    excludeRecentlyContacted?: boolean;
+    excludeBlocked?: boolean;
+    excludeOptedOut?: boolean;
+    excludeAlreadyContacted?: boolean;
+    excludeAlreadyReplied?: boolean;
+    excludeCustomers?: boolean;
+    excludeLost?: boolean;
+  }): Promise<{
+    candidateCount: number;
+    eligiblePool: Array<{ business: Business; cleanPhone: string }>;
+    excludedRecords: Array<{ business: Business; status: SelectionStatus; reasonCode: SelectionReasonCode; reason: string }>;
+  }> {
+    const channel = params.channel || 'WHATSAPP';
+    const tenantId = pipelineRunService.validateTenant(params.tenantId);
+    const userId = params.userId;
+
+    let candidateBusinesses: Business[] = [];
+    if (params.candidateQualifiedBusinessIds !== undefined) {
+      if (params.candidateQualifiedBusinessIds.length > 0) {
+        candidateBusinesses = await prisma.business.findMany({
+          where: {
+            id: { in: params.candidateQualifiedBusinessIds },
+          },
+        });
+      } else {
+        candidateBusinesses = [];
+      }
+    } else {
+      candidateBusinesses = await prisma.business.findMany({
+        where: {
+          userId,
+          OR: [
+            { pipelineStage: 'QUALIFIED' },
+            { leadStatus: 'QUALIFIED' },
+          ],
+          status: { not: 'CUSTOMER' },
+        },
+      });
+    }
+
+    const candidateCount = candidateBusinesses.length;
+    if (candidateCount === 0) {
+      return { candidateCount: 0, eligiblePool: [], excludedRecords: [] };
+    }
+
+    const candidateIds = candidateBusinesses.map((b) => b.id);
+    const recentOutreachLogs = await prisma.autosenderLog.findMany({
+      where: {
+        businessId: { in: candidateIds },
+        status: { in: ['SENT', 'DELIVERED', 'SUCCESS', 'QUEUED'] },
+      },
+      select: { businessId: true, createdAt: true },
+    });
+    const contactedBusinessIds = new Set<number>(recentOutreachLogs.map((l) => l.businessId));
+
+    const eligiblePool: { business: Business; cleanPhone: string }[] = [];
+    const excludedRecords: { business: Business; status: SelectionStatus; reasonCode: SelectionReasonCode; reason: string }[] = [];
+
+    for (const business of candidateBusinesses) {
+      // Tenant Isolation check
+      if (userId && business.userId !== userId) {
+        excludedRecords.push({
+          business,
+          status: SelectionStatus.EXCLUDED_BLOCKED,
+          reasonCode: SelectionReasonCode.BLOCKED,
+          reason: 'Tenant isolation violation: Business belongs to a different tenant.',
+        });
+        continue;
+      }
+
+      // Check A: Minimum score check (if configured)
+      if (params.minimumScore !== undefined && params.minimumScore > 0) {
+        const score = business.businessScore ?? 0;
+        if (score < params.minimumScore) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_INELIGIBLE,
+            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+            reason: `Qualification score (${score}) is below configured minimum (${params.minimumScore}).`,
+          });
+          continue;
+        }
+      }
+
+      // Check B: Ineligible Status / Customers
+      if (params.excludeCustomers !== false && (business.status === 'CUSTOMER' || business.leadStatus === 'WON')) {
+        excludedRecords.push({
+          business,
+          status: SelectionStatus.EXCLUDED_INELIGIBLE,
+          reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+          reason: 'Business is already a converted customer or won deal.',
+        });
+        continue;
+      }
+
+      // Check C: Blocked / Archived
+      if (params.excludeBlocked !== false) {
+        if (business.status === 'ARCHIVED') {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_BLOCKED,
+            reasonCode: SelectionReasonCode.BLOCKED,
+            reason: 'Business is marked as ARCHIVED.',
+          });
+          continue;
+        }
+
+        const isTenantBlocked = deduplicationService.isTenantBlocked(
+          tenantId,
+          business.phone,
+          business.email,
+          business.website
+        );
+        if (isTenantBlocked) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_BLOCKED,
+            reasonCode: SelectionReasonCode.BLOCKED,
+            reason: 'Business matched tenant blocklist.',
+          });
+          continue;
+        }
+      }
+
+      // Check D: Opted Out / Lost
+      if (params.excludeOptedOut !== false || params.excludeLost !== false) {
+        if (business.leadStatus === 'LOST' || business.lifecycleStatus === 'LOST') {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_OPTED_OUT,
+            reasonCode: SelectionReasonCode.OPTED_OUT,
+            reason: 'Business is marked as LOST or opted out of outreach.',
+          });
+          continue;
+        }
+      }
+
+      // Check E: Previous Outreach / Already Contacted / Already Replied
+      const isReplied = business.leadStatus === 'REPLIED' || business.lifecycleStatus === 'REPLIED';
+      if (params.excludeAlreadyReplied !== false && isReplied) {
+        excludedRecords.push({
+          business,
+          status: SelectionStatus.EXCLUDED_ALREADY_CONTACTED,
+          reasonCode: SelectionReasonCode.ALREADY_CONTACTED,
+          reason: 'Business already replied in an existing campaign.',
+        });
+        continue;
+      }
+
+      const shouldExcludeContacted = params.excludeRecentlyContacted !== false || params.excludeAlreadyContacted !== false;
+      if (shouldExcludeContacted) {
+        const alreadyContacted =
+          business.messageSent ||
+          business.lastMessageAt !== null ||
+          ['CONTACTED', 'PROPOSAL', 'NEGOTIATION', 'WON'].includes(business.leadStatus || '') ||
+          ['SENT', 'DELIVERED', 'READ', 'INTERESTED', 'OPPORTUNITY', 'CUSTOMER'].includes(business.lifecycleStatus || '') ||
+          contactedBusinessIds.has(business.id);
+
+        if (alreadyContacted) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_ALREADY_CONTACTED,
+            reasonCode: SelectionReasonCode.ALREADY_CONTACTED,
+            reason: 'Business was previously contacted or received outreach message.',
+          });
+          continue;
+        }
+      }
+
+      // Check F: WhatsApp Contactability
+      if (channel === 'WHATSAPP') {
+        const rawPhone = business.phone?.trim();
+        const cleanPhone = rawPhone
+          ? normalizePhoneNumberSync(rawPhone, {
+              city: business.city || undefined,
+              country: business.country || 'India',
+            })
+          : null;
+
+        const isE164 = Boolean(cleanPhone && /^\+[1-9]\d{6,14}$/.test(cleanPhone));
+
+        if (params.requireValidPhone !== false && (!isE164 || !cleanPhone)) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_NOT_CONTACTABLE,
+            reasonCode: SelectionReasonCode.INVALID_OR_MISSING_PHONE,
+            reason: `Lead is qualified but phone '${business.phone || 'MISSING'}' is not a valid WhatsApp-capable E.164 number.`,
+          });
+          continue;
+        }
+
+        eligiblePool.push({ business, cleanPhone: cleanPhone || business.phone || '' });
+      } else {
+        eligiblePool.push({ business, cleanPhone: business.phone || '' });
+      }
+    }
+
+    eligiblePool.sort((a, b) => this.compareLeads(a.business, b.business));
+    return { candidateCount, eligiblePool, excludedRecords };
+  }
+
+  /**
    * Main entrypoint for P5.6: Daily Lead Selection & Target Control.
    */
   public async executeLeadSelection(params: LeadSelectionParams): Promise<LeadSelectionHandoffPayload> {
@@ -208,55 +421,39 @@ export class LeadSelectionService {
 
     try {
       // ─────────────────────────────────────────────────────────────
-      // 3. LOAD QUALIFIED CANDIDATES (Section 4 & 5)
+      // 3, 4 & 5. LOAD QUALIFIED CANDIDATES & EVALUATE ELIGIBILITY (Section 4, 5, 15, 16)
       // ─────────────────────────────────────────────────────────────
-      let candidateBusinesses: Business[] = [];
-
-      if (params.candidateQualifiedBusinessIds !== undefined) {
-        if (params.candidateQualifiedBusinessIds.length > 0) {
-          candidateBusinesses = await prisma.business.findMany({
-            where: {
-              id: { in: params.candidateQualifiedBusinessIds },
-            },
-          });
-        } else {
-          candidateBusinesses = [];
-        }
-      } else {
-        candidateBusinesses = await prisma.business.findMany({
-          where: {
-            userId,
-            OR: [
-              { pipelineStage: 'QUALIFIED' },
-              { leadStatus: 'QUALIFIED' },
-            ],
-            status: { not: 'CUSTOMER' },
-          },
+      const { candidateCount, eligiblePool, excludedRecords } =
+        await this.getExistingEligibleQualifiedLeads({
+          userId,
+          tenantId,
+          channel,
+          candidateQualifiedBusinessIds: params.candidateQualifiedBusinessIds,
         });
-      }
 
-      const qualifiedPoolCount = candidateBusinesses.length;
+      const qualifiedPoolCount = candidateCount;
 
       // ─────────────────────────────────────────────────────────────
       // 4. ZERO QUALIFIED HANDLING (Section 18)
       // ─────────────────────────────────────────────────────────────
-      if (qualifiedPoolCount === 0) {
+      if (qualifiedPoolCount === 0 || eligiblePool.length === 0) {
         logger.info('LEAD_SELECTION_ZERO_QUALIFIED', `Zero qualified leads available for selection in run ${pipelineRunId}`, {
           tenantId,
           pipelineRunId,
           dailyTarget,
+          qualifiedPoolCount,
         });
 
         const zeroMetrics: LeadSelectionMetrics = {
           dailyTarget,
-          qualifiedPool: 0,
+          qualifiedPool: qualifiedPoolCount,
           eligible: 0,
           selected: 0,
           reserve: 0,
-          excludedAlreadyContacted: 0,
-          excludedNotContactable: 0,
-          excludedOptedOut: 0,
-          excludedBlocked: 0,
+          excludedAlreadyContacted: excludedRecords.filter((r) => r.status === SelectionStatus.EXCLUDED_ALREADY_CONTACTED).length,
+          excludedNotContactable: excludedRecords.filter((r) => r.status === SelectionStatus.EXCLUDED_NOT_CONTACTABLE).length,
+          excludedOptedOut: excludedRecords.filter((r) => r.status === SelectionStatus.EXCLUDED_OPTED_OUT).length,
+          excludedBlocked: excludedRecords.filter((r) => r.status === SelectionStatus.EXCLUDED_BLOCKED).length,
           selectionRate: 0,
         };
 
@@ -276,141 +473,6 @@ export class LeadSelectionService {
           timestamp: new Date().toISOString(),
         };
       }
-
-      // ─────────────────────────────────────────────────────────────
-      // 5. EVALUATE ELIGIBILITY, CONTACTABILITY, OUTREACH HISTORY (Section 5, 15, 16)
-      // ─────────────────────────────────────────────────────────────
-      // Pre-fetch AutosenderLog history for candidates to verify previous message delivery
-      const candidateIds = candidateBusinesses.map((b) => b.id);
-      const recentOutreachLogs = await prisma.autosenderLog.findMany({
-        where: {
-          businessId: { in: candidateIds },
-          status: { in: ['SENT', 'DELIVERED', 'SUCCESS', 'QUEUED'] },
-        },
-        select: { businessId: true, createdAt: true },
-      });
-      const contactedBusinessIds = new Set<number>(recentOutreachLogs.map((l) => l.businessId));
-
-      const eligiblePool: { business: Business; cleanPhone: string }[] = [];
-      const excludedRecords: { business: Business; status: SelectionStatus; reasonCode: SelectionReasonCode; reason: string }[] = [];
-
-      for (const business of candidateBusinesses) {
-        // Tenant Isolation check (Section 14)
-        if (params.userId && business.userId !== params.userId) {
-          logger.warn('TENANT_ISOLATION_REJECTED', `Cross-tenant candidate #${business.id} rejected for tenant ${tenantId}`, {
-            businessId: business.id,
-            businessUserId: business.userId,
-            expectedUserId: params.userId,
-          });
-          excludedRecords.push({
-            business,
-            status: SelectionStatus.EXCLUDED_BLOCKED,
-            reasonCode: SelectionReasonCode.BLOCKED,
-            reason: 'Tenant isolation violation: Business belongs to a different tenant.',
-          });
-          continue;
-        }
-
-        // Check A: Ineligible Status
-        if (business.status === 'CUSTOMER' || business.leadStatus === 'WON') {
-          excludedRecords.push({
-            business,
-            status: SelectionStatus.EXCLUDED_INELIGIBLE,
-            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
-            reason: 'Business is already a converted customer or won deal.',
-          });
-          continue;
-        }
-
-        // Check B: Blocked / Archived
-        if (business.status === 'ARCHIVED') {
-          excludedRecords.push({
-            business,
-            status: SelectionStatus.EXCLUDED_BLOCKED,
-            reasonCode: SelectionReasonCode.BLOCKED,
-            reason: 'Business is marked as ARCHIVED.',
-          });
-          continue;
-        }
-
-        const isTenantBlocked = deduplicationService.isTenantBlocked(
-          tenantId,
-          business.phone,
-          business.email,
-          business.website
-        );
-        if (isTenantBlocked) {
-          excludedRecords.push({
-            business,
-            status: SelectionStatus.EXCLUDED_BLOCKED,
-            reasonCode: SelectionReasonCode.BLOCKED,
-            reason: 'Business matched tenant blocklist.',
-          });
-          continue;
-        }
-
-        // Check C: Opted Out / Lost
-        if (business.leadStatus === 'LOST' || business.lifecycleStatus === 'LOST') {
-          excludedRecords.push({
-            business,
-            status: SelectionStatus.EXCLUDED_OPTED_OUT,
-            reasonCode: SelectionReasonCode.OPTED_OUT,
-            reason: 'Business is marked as LOST or opted out of outreach.',
-          });
-          continue;
-        }
-
-        // Check D: Previous Outreach / Already Contacted / Cooldown (Section 15)
-        const alreadyContacted =
-          business.messageSent ||
-          business.lastMessageAt !== null ||
-          ['CONTACTED', 'REPLIED', 'PROPOSAL', 'NEGOTIATION', 'WON'].includes(business.leadStatus || '') ||
-          ['SENT', 'DELIVERED', 'READ', 'REPLIED', 'INTERESTED', 'OPPORTUNITY', 'CUSTOMER'].includes(business.lifecycleStatus || '') ||
-          contactedBusinessIds.has(business.id);
-
-        if (alreadyContacted) {
-          excludedRecords.push({
-            business,
-            status: SelectionStatus.EXCLUDED_ALREADY_CONTACTED,
-            reasonCode: SelectionReasonCode.ALREADY_CONTACTED,
-            reason: 'Business was previously contacted or received outreach message.',
-          });
-          continue;
-        }
-
-        // Check E: WhatsApp Contactability (Section 16)
-        if (channel === 'WHATSAPP') {
-          const rawPhone = business.phone?.trim();
-          const cleanPhone = rawPhone
-            ? normalizePhoneNumberSync(rawPhone, {
-                city: business.city || undefined,
-                country: business.country || 'India',
-              })
-            : null;
-
-          const isE164 = Boolean(cleanPhone && /^\+[1-9]\d{6,14}$/.test(cleanPhone));
-
-          if (!isE164 || !cleanPhone) {
-            // Qualified = YES, Selected for WhatsApp = NO. Preserve qualified lead!
-            excludedRecords.push({
-              business,
-              status: SelectionStatus.EXCLUDED_NOT_CONTACTABLE,
-              reasonCode: SelectionReasonCode.INVALID_OR_MISSING_PHONE,
-              reason: `Lead is qualified but phone '${business.phone || 'MISSING'}' is not a valid WhatsApp-capable E.164 number.`,
-            });
-            continue;
-          }
-
-          eligiblePool.push({ business, cleanPhone });
-        } else {
-          eligiblePool.push({ business, cleanPhone: business.phone || '' });
-        }
-      }
-
-      // ─────────────────────────────────────────────────────────────
-      // 6. DETERMINISTIC PRIORITY ORDERING (Section 6 & 7)
-      // ─────────────────────────────────────────────────────────────
-      eligiblePool.sort((a, b) => this.compareLeads(a.business, b.business));
 
       // ─────────────────────────────────────────────────────────────
       // 7. ENFORCE DAILY TARGET CAP (Section 3, 8, 9, 11)

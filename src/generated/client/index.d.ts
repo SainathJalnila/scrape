@@ -8779,6 +8779,16 @@ export namespace Prisma {
     maxRating: number | null
     minReviews: number | null
     dailyOutreachTarget: number | null
+    dailyQualifiedLeadTarget: number | null
+    maxBusinessesToScrapePerRun: number | null
+    maxPagesPerRun: number | null
+    maxSourcesPerRun: number | null
+    maxPipelineRuntimeMinutes: number | null
+    maxScrapeAttemptsPerSource: number | null
+    minimumQualificationScore: number | null
+    scrapeBatchSize: number | null
+    dailySendLimit: number | null
+    maxAIAnalyses: number | null
   }
 
   export type AutosenderConfigSumAggregateOutputType = {
@@ -8788,6 +8798,16 @@ export namespace Prisma {
     maxRating: number | null
     minReviews: number | null
     dailyOutreachTarget: number | null
+    dailyQualifiedLeadTarget: number | null
+    maxBusinessesToScrapePerRun: number | null
+    maxPagesPerRun: number | null
+    maxSourcesPerRun: number | null
+    maxPipelineRuntimeMinutes: number | null
+    maxScrapeAttemptsPerSource: number | null
+    minimumQualificationScore: number | null
+    scrapeBatchSize: number | null
+    dailySendLimit: number | null
+    maxAIAnalyses: number | null
   }
 
   export type AutosenderConfigMinAggregateOutputType = {
@@ -8806,6 +8826,36 @@ export namespace Prisma {
     demoUrl: string | null
     isActive: boolean | null
     dailyOutreachTarget: number | null
+    dailyQualifiedLeadTarget: number | null
+    maxBusinessesToScrapePerRun: number | null
+    maxPagesPerRun: number | null
+    maxSourcesPerRun: number | null
+    maxPipelineRuntimeMinutes: number | null
+    maxScrapeAttemptsPerSource: number | null
+    allowPartialOutreach: boolean | null
+    scrapeUntilTarget: boolean | null
+    minimumQualificationScore: number | null
+    requireValidPhone: boolean | null
+    excludeDuplicates: boolean | null
+    excludeRecentlyContacted: boolean | null
+    excludeBlocked: boolean | null
+    excludeOptedOut: boolean | null
+    excludeAlreadyContacted: boolean | null
+    excludeAlreadyReplied: boolean | null
+    excludeCustomers: boolean | null
+    excludeLost: boolean | null
+    scrapeBatchSize: number | null
+    dailySendLimit: number | null
+    scheduleTime: string | null
+    timezone: string | null
+    maxAIAnalyses: number | null
+    preventDuplicateRun: boolean | null
+    resumeFromCheckpoint: boolean | null
+    outreachSelectLeads: boolean | null
+    outreachGenerateMessages: boolean | null
+    outreachQueueWhatsApp: boolean | null
+    outreachSendMessages: boolean | null
+    outreachTrackAnalytics: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8826,6 +8876,36 @@ export namespace Prisma {
     demoUrl: string | null
     isActive: boolean | null
     dailyOutreachTarget: number | null
+    dailyQualifiedLeadTarget: number | null
+    maxBusinessesToScrapePerRun: number | null
+    maxPagesPerRun: number | null
+    maxSourcesPerRun: number | null
+    maxPipelineRuntimeMinutes: number | null
+    maxScrapeAttemptsPerSource: number | null
+    allowPartialOutreach: boolean | null
+    scrapeUntilTarget: boolean | null
+    minimumQualificationScore: number | null
+    requireValidPhone: boolean | null
+    excludeDuplicates: boolean | null
+    excludeRecentlyContacted: boolean | null
+    excludeBlocked: boolean | null
+    excludeOptedOut: boolean | null
+    excludeAlreadyContacted: boolean | null
+    excludeAlreadyReplied: boolean | null
+    excludeCustomers: boolean | null
+    excludeLost: boolean | null
+    scrapeBatchSize: number | null
+    dailySendLimit: number | null
+    scheduleTime: string | null
+    timezone: string | null
+    maxAIAnalyses: number | null
+    preventDuplicateRun: boolean | null
+    resumeFromCheckpoint: boolean | null
+    outreachSelectLeads: boolean | null
+    outreachGenerateMessages: boolean | null
+    outreachQueueWhatsApp: boolean | null
+    outreachSendMessages: boolean | null
+    outreachTrackAnalytics: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8846,6 +8926,37 @@ export namespace Prisma {
     demoUrl: number
     isActive: number
     dailyOutreachTarget: number
+    dailyQualifiedLeadTarget: number
+    maxBusinessesToScrapePerRun: number
+    maxPagesPerRun: number
+    maxSourcesPerRun: number
+    maxPipelineRuntimeMinutes: number
+    maxScrapeAttemptsPerSource: number
+    allowPartialOutreach: number
+    scrapeUntilTarget: number
+    minimumQualificationScore: number
+    requireValidPhone: number
+    excludeDuplicates: number
+    excludeRecentlyContacted: number
+    excludeBlocked: number
+    excludeOptedOut: number
+    excludeAlreadyContacted: number
+    excludeAlreadyReplied: number
+    excludeCustomers: number
+    excludeLost: number
+    scrapeBatchSize: number
+    dailySendLimit: number
+    scheduleTime: number
+    timezone: number
+    maxAIAnalyses: number
+    preventDuplicateRun: number
+    resumeFromCheckpoint: number
+    configuredSources: number
+    outreachSelectLeads: number
+    outreachGenerateMessages: number
+    outreachQueueWhatsApp: number
+    outreachSendMessages: number
+    outreachTrackAnalytics: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -8859,6 +8970,16 @@ export namespace Prisma {
     maxRating?: true
     minReviews?: true
     dailyOutreachTarget?: true
+    dailyQualifiedLeadTarget?: true
+    maxBusinessesToScrapePerRun?: true
+    maxPagesPerRun?: true
+    maxSourcesPerRun?: true
+    maxPipelineRuntimeMinutes?: true
+    maxScrapeAttemptsPerSource?: true
+    minimumQualificationScore?: true
+    scrapeBatchSize?: true
+    dailySendLimit?: true
+    maxAIAnalyses?: true
   }
 
   export type AutosenderConfigSumAggregateInputType = {
@@ -8868,6 +8989,16 @@ export namespace Prisma {
     maxRating?: true
     minReviews?: true
     dailyOutreachTarget?: true
+    dailyQualifiedLeadTarget?: true
+    maxBusinessesToScrapePerRun?: true
+    maxPagesPerRun?: true
+    maxSourcesPerRun?: true
+    maxPipelineRuntimeMinutes?: true
+    maxScrapeAttemptsPerSource?: true
+    minimumQualificationScore?: true
+    scrapeBatchSize?: true
+    dailySendLimit?: true
+    maxAIAnalyses?: true
   }
 
   export type AutosenderConfigMinAggregateInputType = {
@@ -8886,6 +9017,36 @@ export namespace Prisma {
     demoUrl?: true
     isActive?: true
     dailyOutreachTarget?: true
+    dailyQualifiedLeadTarget?: true
+    maxBusinessesToScrapePerRun?: true
+    maxPagesPerRun?: true
+    maxSourcesPerRun?: true
+    maxPipelineRuntimeMinutes?: true
+    maxScrapeAttemptsPerSource?: true
+    allowPartialOutreach?: true
+    scrapeUntilTarget?: true
+    minimumQualificationScore?: true
+    requireValidPhone?: true
+    excludeDuplicates?: true
+    excludeRecentlyContacted?: true
+    excludeBlocked?: true
+    excludeOptedOut?: true
+    excludeAlreadyContacted?: true
+    excludeAlreadyReplied?: true
+    excludeCustomers?: true
+    excludeLost?: true
+    scrapeBatchSize?: true
+    dailySendLimit?: true
+    scheduleTime?: true
+    timezone?: true
+    maxAIAnalyses?: true
+    preventDuplicateRun?: true
+    resumeFromCheckpoint?: true
+    outreachSelectLeads?: true
+    outreachGenerateMessages?: true
+    outreachQueueWhatsApp?: true
+    outreachSendMessages?: true
+    outreachTrackAnalytics?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8906,6 +9067,36 @@ export namespace Prisma {
     demoUrl?: true
     isActive?: true
     dailyOutreachTarget?: true
+    dailyQualifiedLeadTarget?: true
+    maxBusinessesToScrapePerRun?: true
+    maxPagesPerRun?: true
+    maxSourcesPerRun?: true
+    maxPipelineRuntimeMinutes?: true
+    maxScrapeAttemptsPerSource?: true
+    allowPartialOutreach?: true
+    scrapeUntilTarget?: true
+    minimumQualificationScore?: true
+    requireValidPhone?: true
+    excludeDuplicates?: true
+    excludeRecentlyContacted?: true
+    excludeBlocked?: true
+    excludeOptedOut?: true
+    excludeAlreadyContacted?: true
+    excludeAlreadyReplied?: true
+    excludeCustomers?: true
+    excludeLost?: true
+    scrapeBatchSize?: true
+    dailySendLimit?: true
+    scheduleTime?: true
+    timezone?: true
+    maxAIAnalyses?: true
+    preventDuplicateRun?: true
+    resumeFromCheckpoint?: true
+    outreachSelectLeads?: true
+    outreachGenerateMessages?: true
+    outreachQueueWhatsApp?: true
+    outreachSendMessages?: true
+    outreachTrackAnalytics?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8926,6 +9117,37 @@ export namespace Prisma {
     demoUrl?: true
     isActive?: true
     dailyOutreachTarget?: true
+    dailyQualifiedLeadTarget?: true
+    maxBusinessesToScrapePerRun?: true
+    maxPagesPerRun?: true
+    maxSourcesPerRun?: true
+    maxPipelineRuntimeMinutes?: true
+    maxScrapeAttemptsPerSource?: true
+    allowPartialOutreach?: true
+    scrapeUntilTarget?: true
+    minimumQualificationScore?: true
+    requireValidPhone?: true
+    excludeDuplicates?: true
+    excludeRecentlyContacted?: true
+    excludeBlocked?: true
+    excludeOptedOut?: true
+    excludeAlreadyContacted?: true
+    excludeAlreadyReplied?: true
+    excludeCustomers?: true
+    excludeLost?: true
+    scrapeBatchSize?: true
+    dailySendLimit?: true
+    scheduleTime?: true
+    timezone?: true
+    maxAIAnalyses?: true
+    preventDuplicateRun?: true
+    resumeFromCheckpoint?: true
+    configuredSources?: true
+    outreachSelectLeads?: true
+    outreachGenerateMessages?: true
+    outreachQueueWhatsApp?: true
+    outreachSendMessages?: true
+    outreachTrackAnalytics?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -9033,6 +9255,37 @@ export namespace Prisma {
     demoUrl: string | null
     isActive: boolean
     dailyOutreachTarget: number | null
+    dailyQualifiedLeadTarget: number | null
+    maxBusinessesToScrapePerRun: number | null
+    maxPagesPerRun: number | null
+    maxSourcesPerRun: number | null
+    maxPipelineRuntimeMinutes: number | null
+    maxScrapeAttemptsPerSource: number | null
+    allowPartialOutreach: boolean
+    scrapeUntilTarget: boolean
+    minimumQualificationScore: number
+    requireValidPhone: boolean
+    excludeDuplicates: boolean
+    excludeRecentlyContacted: boolean
+    excludeBlocked: boolean
+    excludeOptedOut: boolean
+    excludeAlreadyContacted: boolean
+    excludeAlreadyReplied: boolean
+    excludeCustomers: boolean
+    excludeLost: boolean
+    scrapeBatchSize: number
+    dailySendLimit: number
+    scheduleTime: string
+    timezone: string
+    maxAIAnalyses: number
+    preventDuplicateRun: boolean
+    resumeFromCheckpoint: boolean
+    configuredSources: JsonValue | null
+    outreachSelectLeads: boolean
+    outreachGenerateMessages: boolean
+    outreachQueueWhatsApp: boolean
+    outreachSendMessages: boolean
+    outreachTrackAnalytics: boolean
     createdAt: Date
     updatedAt: Date
     _count: AutosenderConfigCountAggregateOutputType | null
@@ -9072,6 +9325,37 @@ export namespace Prisma {
     demoUrl?: boolean
     isActive?: boolean
     dailyOutreachTarget?: boolean
+    dailyQualifiedLeadTarget?: boolean
+    maxBusinessesToScrapePerRun?: boolean
+    maxPagesPerRun?: boolean
+    maxSourcesPerRun?: boolean
+    maxPipelineRuntimeMinutes?: boolean
+    maxScrapeAttemptsPerSource?: boolean
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: boolean
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: boolean
+    dailySendLimit?: boolean
+    scheduleTime?: boolean
+    timezone?: boolean
+    maxAIAnalyses?: boolean
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: boolean
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9095,11 +9379,42 @@ export namespace Prisma {
     demoUrl?: boolean
     isActive?: boolean
     dailyOutreachTarget?: boolean
+    dailyQualifiedLeadTarget?: boolean
+    maxBusinessesToScrapePerRun?: boolean
+    maxPagesPerRun?: boolean
+    maxSourcesPerRun?: boolean
+    maxPipelineRuntimeMinutes?: boolean
+    maxScrapeAttemptsPerSource?: boolean
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: boolean
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: boolean
+    dailySendLimit?: boolean
+    scheduleTime?: boolean
+    timezone?: boolean
+    maxAIAnalyses?: boolean
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: boolean
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "location" | "minRating" | "maxRating" | "minReviews" | "onlyWithWebsite" | "onlyHotLeads" | "demoUrl" | "isActive" | "dailyOutreachTarget" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
+  export type AutosenderConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "channelId" | "apiToken" | "messageTemplate" | "businessType" | "location" | "minRating" | "maxRating" | "minReviews" | "onlyWithWebsite" | "onlyHotLeads" | "demoUrl" | "isActive" | "dailyOutreachTarget" | "dailyQualifiedLeadTarget" | "maxBusinessesToScrapePerRun" | "maxPagesPerRun" | "maxSourcesPerRun" | "maxPipelineRuntimeMinutes" | "maxScrapeAttemptsPerSource" | "allowPartialOutreach" | "scrapeUntilTarget" | "minimumQualificationScore" | "requireValidPhone" | "excludeDuplicates" | "excludeRecentlyContacted" | "excludeBlocked" | "excludeOptedOut" | "excludeAlreadyContacted" | "excludeAlreadyReplied" | "excludeCustomers" | "excludeLost" | "scrapeBatchSize" | "dailySendLimit" | "scheduleTime" | "timezone" | "maxAIAnalyses" | "preventDuplicateRun" | "resumeFromCheckpoint" | "configuredSources" | "outreachSelectLeads" | "outreachGenerateMessages" | "outreachQueueWhatsApp" | "outreachSendMessages" | "outreachTrackAnalytics" | "createdAt" | "updatedAt", ExtArgs["result"]["autosenderConfig"]>
   export type AutosenderConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -9125,6 +9440,37 @@ export namespace Prisma {
       demoUrl: string | null
       isActive: boolean
       dailyOutreachTarget: number | null
+      dailyQualifiedLeadTarget: number | null
+      maxBusinessesToScrapePerRun: number | null
+      maxPagesPerRun: number | null
+      maxSourcesPerRun: number | null
+      maxPipelineRuntimeMinutes: number | null
+      maxScrapeAttemptsPerSource: number | null
+      allowPartialOutreach: boolean
+      scrapeUntilTarget: boolean
+      minimumQualificationScore: number
+      requireValidPhone: boolean
+      excludeDuplicates: boolean
+      excludeRecentlyContacted: boolean
+      excludeBlocked: boolean
+      excludeOptedOut: boolean
+      excludeAlreadyContacted: boolean
+      excludeAlreadyReplied: boolean
+      excludeCustomers: boolean
+      excludeLost: boolean
+      scrapeBatchSize: number
+      dailySendLimit: number
+      scheduleTime: string
+      timezone: string
+      maxAIAnalyses: number
+      preventDuplicateRun: boolean
+      resumeFromCheckpoint: boolean
+      configuredSources: Prisma.JsonValue | null
+      outreachSelectLeads: boolean
+      outreachGenerateMessages: boolean
+      outreachQueueWhatsApp: boolean
+      outreachSendMessages: boolean
+      outreachTrackAnalytics: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["autosenderConfig"]>
@@ -9512,6 +9858,37 @@ export namespace Prisma {
     readonly demoUrl: FieldRef<"AutosenderConfig", 'String'>
     readonly isActive: FieldRef<"AutosenderConfig", 'Boolean'>
     readonly dailyOutreachTarget: FieldRef<"AutosenderConfig", 'Int'>
+    readonly dailyQualifiedLeadTarget: FieldRef<"AutosenderConfig", 'Int'>
+    readonly maxBusinessesToScrapePerRun: FieldRef<"AutosenderConfig", 'Int'>
+    readonly maxPagesPerRun: FieldRef<"AutosenderConfig", 'Int'>
+    readonly maxSourcesPerRun: FieldRef<"AutosenderConfig", 'Int'>
+    readonly maxPipelineRuntimeMinutes: FieldRef<"AutosenderConfig", 'Int'>
+    readonly maxScrapeAttemptsPerSource: FieldRef<"AutosenderConfig", 'Int'>
+    readonly allowPartialOutreach: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly scrapeUntilTarget: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly minimumQualificationScore: FieldRef<"AutosenderConfig", 'Int'>
+    readonly requireValidPhone: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeDuplicates: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeRecentlyContacted: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeBlocked: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeOptedOut: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeAlreadyContacted: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeAlreadyReplied: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeCustomers: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly excludeLost: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly scrapeBatchSize: FieldRef<"AutosenderConfig", 'Int'>
+    readonly dailySendLimit: FieldRef<"AutosenderConfig", 'Int'>
+    readonly scheduleTime: FieldRef<"AutosenderConfig", 'String'>
+    readonly timezone: FieldRef<"AutosenderConfig", 'String'>
+    readonly maxAIAnalyses: FieldRef<"AutosenderConfig", 'Int'>
+    readonly preventDuplicateRun: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly resumeFromCheckpoint: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly configuredSources: FieldRef<"AutosenderConfig", 'Json'>
+    readonly outreachSelectLeads: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly outreachGenerateMessages: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly outreachQueueWhatsApp: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly outreachSendMessages: FieldRef<"AutosenderConfig", 'Boolean'>
+    readonly outreachTrackAnalytics: FieldRef<"AutosenderConfig", 'Boolean'>
     readonly createdAt: FieldRef<"AutosenderConfig", 'DateTime'>
     readonly updatedAt: FieldRef<"AutosenderConfig", 'DateTime'>
   }
@@ -11975,6 +12352,14 @@ export namespace Prisma {
   export type DailyPipelineRunAvgAggregateOutputType = {
     userId: number | null
     target: number | null
+    existingQualified: number | null
+    newQualified: number | null
+    remainingRequired: number | null
+    qualificationRate: number | null
+    maxBusinesses: number | null
+    maxPages: number | null
+    maxSources: number | null
+    maxRuntime: number | null
     discovered: number | null
     scraped: number | null
     analyzed: number | null
@@ -11997,6 +12382,14 @@ export namespace Prisma {
   export type DailyPipelineRunSumAggregateOutputType = {
     userId: number | null
     target: number | null
+    existingQualified: number | null
+    newQualified: number | null
+    remainingRequired: number | null
+    qualificationRate: number | null
+    maxBusinesses: number | null
+    maxPages: number | null
+    maxSources: number | null
+    maxRuntime: number | null
     discovered: number | null
     scraped: number | null
     analyzed: number | null
@@ -12024,6 +12417,17 @@ export namespace Prisma {
     status: $Enums.PipelineRunStatus | null
     currentStage: string | null
     target: number | null
+    existingQualified: number | null
+    newQualified: number | null
+    remainingRequired: number | null
+    qualificationRate: number | null
+    targetStatus: string | null
+    stopReason: string | null
+    maxBusinesses: number | null
+    maxPages: number | null
+    maxSources: number | null
+    maxRuntime: number | null
+    allowPartialOutreach: boolean | null
     discovered: number | null
     scraped: number | null
     analyzed: number | null
@@ -12058,6 +12462,17 @@ export namespace Prisma {
     status: $Enums.PipelineRunStatus | null
     currentStage: string | null
     target: number | null
+    existingQualified: number | null
+    newQualified: number | null
+    remainingRequired: number | null
+    qualificationRate: number | null
+    targetStatus: string | null
+    stopReason: string | null
+    maxBusinesses: number | null
+    maxPages: number | null
+    maxSources: number | null
+    maxRuntime: number | null
+    allowPartialOutreach: boolean | null
     discovered: number | null
     scraped: number | null
     analyzed: number | null
@@ -12093,6 +12508,17 @@ export namespace Prisma {
     currentStage: number
     checkpoints: number
     target: number
+    existingQualified: number
+    newQualified: number
+    remainingRequired: number
+    qualificationRate: number
+    targetStatus: number
+    stopReason: number
+    maxBusinesses: number
+    maxPages: number
+    maxSources: number
+    maxRuntime: number
+    allowPartialOutreach: number
     discovered: number
     scraped: number
     analyzed: number
@@ -12125,6 +12551,14 @@ export namespace Prisma {
   export type DailyPipelineRunAvgAggregateInputType = {
     userId?: true
     target?: true
+    existingQualified?: true
+    newQualified?: true
+    remainingRequired?: true
+    qualificationRate?: true
+    maxBusinesses?: true
+    maxPages?: true
+    maxSources?: true
+    maxRuntime?: true
     discovered?: true
     scraped?: true
     analyzed?: true
@@ -12147,6 +12581,14 @@ export namespace Prisma {
   export type DailyPipelineRunSumAggregateInputType = {
     userId?: true
     target?: true
+    existingQualified?: true
+    newQualified?: true
+    remainingRequired?: true
+    qualificationRate?: true
+    maxBusinesses?: true
+    maxPages?: true
+    maxSources?: true
+    maxRuntime?: true
     discovered?: true
     scraped?: true
     analyzed?: true
@@ -12174,6 +12616,17 @@ export namespace Prisma {
     status?: true
     currentStage?: true
     target?: true
+    existingQualified?: true
+    newQualified?: true
+    remainingRequired?: true
+    qualificationRate?: true
+    targetStatus?: true
+    stopReason?: true
+    maxBusinesses?: true
+    maxPages?: true
+    maxSources?: true
+    maxRuntime?: true
+    allowPartialOutreach?: true
     discovered?: true
     scraped?: true
     analyzed?: true
@@ -12208,6 +12661,17 @@ export namespace Prisma {
     status?: true
     currentStage?: true
     target?: true
+    existingQualified?: true
+    newQualified?: true
+    remainingRequired?: true
+    qualificationRate?: true
+    targetStatus?: true
+    stopReason?: true
+    maxBusinesses?: true
+    maxPages?: true
+    maxSources?: true
+    maxRuntime?: true
+    allowPartialOutreach?: true
     discovered?: true
     scraped?: true
     analyzed?: true
@@ -12243,6 +12707,17 @@ export namespace Prisma {
     currentStage?: true
     checkpoints?: true
     target?: true
+    existingQualified?: true
+    newQualified?: true
+    remainingRequired?: true
+    qualificationRate?: true
+    targetStatus?: true
+    stopReason?: true
+    maxBusinesses?: true
+    maxPages?: true
+    maxSources?: true
+    maxRuntime?: true
+    allowPartialOutreach?: true
     discovered?: true
     scraped?: true
     analyzed?: true
@@ -12366,6 +12841,17 @@ export namespace Prisma {
     currentStage: string | null
     checkpoints: JsonValue | null
     target: number
+    existingQualified: number
+    newQualified: number
+    remainingRequired: number
+    qualificationRate: number
+    targetStatus: string | null
+    stopReason: string | null
+    maxBusinesses: number | null
+    maxPages: number | null
+    maxSources: number | null
+    maxRuntime: number | null
+    allowPartialOutreach: boolean
     discovered: number
     scraped: number
     analyzed: number
@@ -12421,6 +12907,17 @@ export namespace Prisma {
     currentStage?: boolean
     checkpoints?: boolean
     target?: boolean
+    existingQualified?: boolean
+    newQualified?: boolean
+    remainingRequired?: boolean
+    qualificationRate?: boolean
+    targetStatus?: boolean
+    stopReason?: boolean
+    maxBusinesses?: boolean
+    maxPages?: boolean
+    maxSources?: boolean
+    maxRuntime?: boolean
+    allowPartialOutreach?: boolean
     discovered?: boolean
     scraped?: boolean
     analyzed?: boolean
@@ -12459,6 +12956,17 @@ export namespace Prisma {
     currentStage?: boolean
     checkpoints?: boolean
     target?: boolean
+    existingQualified?: boolean
+    newQualified?: boolean
+    remainingRequired?: boolean
+    qualificationRate?: boolean
+    targetStatus?: boolean
+    stopReason?: boolean
+    maxBusinesses?: boolean
+    maxPages?: boolean
+    maxSources?: boolean
+    maxRuntime?: boolean
+    allowPartialOutreach?: boolean
     discovered?: boolean
     scraped?: boolean
     analyzed?: boolean
@@ -12486,7 +12994,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type DailyPipelineRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "date" | "status" | "currentStage" | "checkpoints" | "target" | "discovered" | "scraped" | "analyzed" | "qualified" | "selected" | "generated" | "queued" | "sent" | "delivered" | "read" | "replied" | "opportunities" | "customers" | "revenue" | "failed" | "blocked" | "skipped" | "campaignId" | "startedAt" | "completedAt" | "lastHeartbeatAt" | "error" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyPipelineRun"]>
+  export type DailyPipelineRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "date" | "status" | "currentStage" | "checkpoints" | "target" | "existingQualified" | "newQualified" | "remainingRequired" | "qualificationRate" | "targetStatus" | "stopReason" | "maxBusinesses" | "maxPages" | "maxSources" | "maxRuntime" | "allowPartialOutreach" | "discovered" | "scraped" | "analyzed" | "qualified" | "selected" | "generated" | "queued" | "sent" | "delivered" | "read" | "replied" | "opportunities" | "customers" | "revenue" | "failed" | "blocked" | "skipped" | "campaignId" | "startedAt" | "completedAt" | "lastHeartbeatAt" | "error" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyPipelineRun"]>
 
   export type $DailyPipelineRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "DailyPipelineRun"
@@ -12500,6 +13008,17 @@ export namespace Prisma {
       currentStage: string | null
       checkpoints: Prisma.JsonValue | null
       target: number
+      existingQualified: number
+      newQualified: number
+      remainingRequired: number
+      qualificationRate: number
+      targetStatus: string | null
+      stopReason: string | null
+      maxBusinesses: number | null
+      maxPages: number | null
+      maxSources: number | null
+      maxRuntime: number | null
+      allowPartialOutreach: boolean
       discovered: number
       scraped: number
       analyzed: number
@@ -12902,6 +13421,17 @@ export namespace Prisma {
     readonly currentStage: FieldRef<"DailyPipelineRun", 'String'>
     readonly checkpoints: FieldRef<"DailyPipelineRun", 'Json'>
     readonly target: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly existingQualified: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly newQualified: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly remainingRequired: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly qualificationRate: FieldRef<"DailyPipelineRun", 'Float'>
+    readonly targetStatus: FieldRef<"DailyPipelineRun", 'String'>
+    readonly stopReason: FieldRef<"DailyPipelineRun", 'String'>
+    readonly maxBusinesses: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly maxPages: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly maxSources: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly maxRuntime: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly allowPartialOutreach: FieldRef<"DailyPipelineRun", 'Boolean'>
     readonly discovered: FieldRef<"DailyPipelineRun", 'Int'>
     readonly scraped: FieldRef<"DailyPipelineRun", 'Int'>
     readonly analyzed: FieldRef<"DailyPipelineRun", 'Int'>
@@ -25120,6 +25650,37 @@ export namespace Prisma {
     demoUrl: 'demoUrl',
     isActive: 'isActive',
     dailyOutreachTarget: 'dailyOutreachTarget',
+    dailyQualifiedLeadTarget: 'dailyQualifiedLeadTarget',
+    maxBusinessesToScrapePerRun: 'maxBusinessesToScrapePerRun',
+    maxPagesPerRun: 'maxPagesPerRun',
+    maxSourcesPerRun: 'maxSourcesPerRun',
+    maxPipelineRuntimeMinutes: 'maxPipelineRuntimeMinutes',
+    maxScrapeAttemptsPerSource: 'maxScrapeAttemptsPerSource',
+    allowPartialOutreach: 'allowPartialOutreach',
+    scrapeUntilTarget: 'scrapeUntilTarget',
+    minimumQualificationScore: 'minimumQualificationScore',
+    requireValidPhone: 'requireValidPhone',
+    excludeDuplicates: 'excludeDuplicates',
+    excludeRecentlyContacted: 'excludeRecentlyContacted',
+    excludeBlocked: 'excludeBlocked',
+    excludeOptedOut: 'excludeOptedOut',
+    excludeAlreadyContacted: 'excludeAlreadyContacted',
+    excludeAlreadyReplied: 'excludeAlreadyReplied',
+    excludeCustomers: 'excludeCustomers',
+    excludeLost: 'excludeLost',
+    scrapeBatchSize: 'scrapeBatchSize',
+    dailySendLimit: 'dailySendLimit',
+    scheduleTime: 'scheduleTime',
+    timezone: 'timezone',
+    maxAIAnalyses: 'maxAIAnalyses',
+    preventDuplicateRun: 'preventDuplicateRun',
+    resumeFromCheckpoint: 'resumeFromCheckpoint',
+    configuredSources: 'configuredSources',
+    outreachSelectLeads: 'outreachSelectLeads',
+    outreachGenerateMessages: 'outreachGenerateMessages',
+    outreachQueueWhatsApp: 'outreachQueueWhatsApp',
+    outreachSendMessages: 'outreachSendMessages',
+    outreachTrackAnalytics: 'outreachTrackAnalytics',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -25170,6 +25731,17 @@ export namespace Prisma {
     currentStage: 'currentStage',
     checkpoints: 'checkpoints',
     target: 'target',
+    existingQualified: 'existingQualified',
+    newQualified: 'newQualified',
+    remainingRequired: 'remainingRequired',
+    qualificationRate: 'qualificationRate',
+    targetStatus: 'targetStatus',
+    stopReason: 'stopReason',
+    maxBusinesses: 'maxBusinesses',
+    maxPages: 'maxPages',
+    maxSources: 'maxSources',
+    maxRuntime: 'maxRuntime',
+    allowPartialOutreach: 'allowPartialOutreach',
     discovered: 'discovered',
     scraped: 'scraped',
     analyzed: 'analyzed',
@@ -25566,7 +26138,9 @@ export namespace Prisma {
     messageTemplate: 'messageTemplate',
     businessType: 'businessType',
     location: 'location',
-    demoUrl: 'demoUrl'
+    demoUrl: 'demoUrl',
+    scheduleTime: 'scheduleTime',
+    timezone: 'timezone'
   };
 
   export type AutosenderConfigOrderByRelevanceFieldEnum = (typeof AutosenderConfigOrderByRelevanceFieldEnum)[keyof typeof AutosenderConfigOrderByRelevanceFieldEnum]
@@ -25602,6 +26176,8 @@ export namespace Prisma {
     tenantId: 'tenantId',
     date: 'date',
     currentStage: 'currentStage',
+    targetStatus: 'targetStatus',
+    stopReason: 'stopReason',
     campaignId: 'campaignId',
     error: 'error'
   };
@@ -26572,6 +27148,37 @@ export namespace Prisma {
     demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
     isActive?: BoolFilter<"AutosenderConfig"> | boolean
     dailyOutreachTarget?: IntNullableFilter<"AutosenderConfig"> | number | null
+    dailyQualifiedLeadTarget?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxBusinessesToScrapePerRun?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxPagesPerRun?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxSourcesPerRun?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxPipelineRuntimeMinutes?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxScrapeAttemptsPerSource?: IntNullableFilter<"AutosenderConfig"> | number | null
+    allowPartialOutreach?: BoolFilter<"AutosenderConfig"> | boolean
+    scrapeUntilTarget?: BoolFilter<"AutosenderConfig"> | boolean
+    minimumQualificationScore?: IntFilter<"AutosenderConfig"> | number
+    requireValidPhone?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeDuplicates?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeRecentlyContacted?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeBlocked?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeOptedOut?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeAlreadyContacted?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeAlreadyReplied?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeCustomers?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeLost?: BoolFilter<"AutosenderConfig"> | boolean
+    scrapeBatchSize?: IntFilter<"AutosenderConfig"> | number
+    dailySendLimit?: IntFilter<"AutosenderConfig"> | number
+    scheduleTime?: StringFilter<"AutosenderConfig"> | string
+    timezone?: StringFilter<"AutosenderConfig"> | string
+    maxAIAnalyses?: IntFilter<"AutosenderConfig"> | number
+    preventDuplicateRun?: BoolFilter<"AutosenderConfig"> | boolean
+    resumeFromCheckpoint?: BoolFilter<"AutosenderConfig"> | boolean
+    configuredSources?: JsonNullableFilter<"AutosenderConfig">
+    outreachSelectLeads?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachGenerateMessages?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachQueueWhatsApp?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachSendMessages?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachTrackAnalytics?: BoolFilter<"AutosenderConfig"> | boolean
     createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     updatedAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -26593,6 +27200,37 @@ export namespace Prisma {
     demoUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
     dailyOutreachTarget?: SortOrderInput | SortOrder
+    dailyQualifiedLeadTarget?: SortOrderInput | SortOrder
+    maxBusinessesToScrapePerRun?: SortOrderInput | SortOrder
+    maxPagesPerRun?: SortOrderInput | SortOrder
+    maxSourcesPerRun?: SortOrderInput | SortOrder
+    maxPipelineRuntimeMinutes?: SortOrderInput | SortOrder
+    maxScrapeAttemptsPerSource?: SortOrderInput | SortOrder
+    allowPartialOutreach?: SortOrder
+    scrapeUntilTarget?: SortOrder
+    minimumQualificationScore?: SortOrder
+    requireValidPhone?: SortOrder
+    excludeDuplicates?: SortOrder
+    excludeRecentlyContacted?: SortOrder
+    excludeBlocked?: SortOrder
+    excludeOptedOut?: SortOrder
+    excludeAlreadyContacted?: SortOrder
+    excludeAlreadyReplied?: SortOrder
+    excludeCustomers?: SortOrder
+    excludeLost?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    scheduleTime?: SortOrder
+    timezone?: SortOrder
+    maxAIAnalyses?: SortOrder
+    preventDuplicateRun?: SortOrder
+    resumeFromCheckpoint?: SortOrder
+    configuredSources?: SortOrderInput | SortOrder
+    outreachSelectLeads?: SortOrder
+    outreachGenerateMessages?: SortOrder
+    outreachQueueWhatsApp?: SortOrder
+    outreachSendMessages?: SortOrder
+    outreachTrackAnalytics?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -26618,6 +27256,37 @@ export namespace Prisma {
     demoUrl?: StringNullableFilter<"AutosenderConfig"> | string | null
     isActive?: BoolFilter<"AutosenderConfig"> | boolean
     dailyOutreachTarget?: IntNullableFilter<"AutosenderConfig"> | number | null
+    dailyQualifiedLeadTarget?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxBusinessesToScrapePerRun?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxPagesPerRun?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxSourcesPerRun?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxPipelineRuntimeMinutes?: IntNullableFilter<"AutosenderConfig"> | number | null
+    maxScrapeAttemptsPerSource?: IntNullableFilter<"AutosenderConfig"> | number | null
+    allowPartialOutreach?: BoolFilter<"AutosenderConfig"> | boolean
+    scrapeUntilTarget?: BoolFilter<"AutosenderConfig"> | boolean
+    minimumQualificationScore?: IntFilter<"AutosenderConfig"> | number
+    requireValidPhone?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeDuplicates?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeRecentlyContacted?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeBlocked?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeOptedOut?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeAlreadyContacted?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeAlreadyReplied?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeCustomers?: BoolFilter<"AutosenderConfig"> | boolean
+    excludeLost?: BoolFilter<"AutosenderConfig"> | boolean
+    scrapeBatchSize?: IntFilter<"AutosenderConfig"> | number
+    dailySendLimit?: IntFilter<"AutosenderConfig"> | number
+    scheduleTime?: StringFilter<"AutosenderConfig"> | string
+    timezone?: StringFilter<"AutosenderConfig"> | string
+    maxAIAnalyses?: IntFilter<"AutosenderConfig"> | number
+    preventDuplicateRun?: BoolFilter<"AutosenderConfig"> | boolean
+    resumeFromCheckpoint?: BoolFilter<"AutosenderConfig"> | boolean
+    configuredSources?: JsonNullableFilter<"AutosenderConfig">
+    outreachSelectLeads?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachGenerateMessages?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachQueueWhatsApp?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachSendMessages?: BoolFilter<"AutosenderConfig"> | boolean
+    outreachTrackAnalytics?: BoolFilter<"AutosenderConfig"> | boolean
     createdAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     updatedAt?: DateTimeFilter<"AutosenderConfig"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -26639,6 +27308,37 @@ export namespace Prisma {
     demoUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
     dailyOutreachTarget?: SortOrderInput | SortOrder
+    dailyQualifiedLeadTarget?: SortOrderInput | SortOrder
+    maxBusinessesToScrapePerRun?: SortOrderInput | SortOrder
+    maxPagesPerRun?: SortOrderInput | SortOrder
+    maxSourcesPerRun?: SortOrderInput | SortOrder
+    maxPipelineRuntimeMinutes?: SortOrderInput | SortOrder
+    maxScrapeAttemptsPerSource?: SortOrderInput | SortOrder
+    allowPartialOutreach?: SortOrder
+    scrapeUntilTarget?: SortOrder
+    minimumQualificationScore?: SortOrder
+    requireValidPhone?: SortOrder
+    excludeDuplicates?: SortOrder
+    excludeRecentlyContacted?: SortOrder
+    excludeBlocked?: SortOrder
+    excludeOptedOut?: SortOrder
+    excludeAlreadyContacted?: SortOrder
+    excludeAlreadyReplied?: SortOrder
+    excludeCustomers?: SortOrder
+    excludeLost?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    scheduleTime?: SortOrder
+    timezone?: SortOrder
+    maxAIAnalyses?: SortOrder
+    preventDuplicateRun?: SortOrder
+    resumeFromCheckpoint?: SortOrder
+    configuredSources?: SortOrderInput | SortOrder
+    outreachSelectLeads?: SortOrder
+    outreachGenerateMessages?: SortOrder
+    outreachQueueWhatsApp?: SortOrder
+    outreachSendMessages?: SortOrder
+    outreachTrackAnalytics?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AutosenderConfigCountOrderByAggregateInput
@@ -26667,6 +27367,37 @@ export namespace Prisma {
     demoUrl?: StringNullableWithAggregatesFilter<"AutosenderConfig"> | string | null
     isActive?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
     dailyOutreachTarget?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    dailyQualifiedLeadTarget?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    maxBusinessesToScrapePerRun?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    maxPagesPerRun?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    maxSourcesPerRun?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    maxPipelineRuntimeMinutes?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    maxScrapeAttemptsPerSource?: IntNullableWithAggregatesFilter<"AutosenderConfig"> | number | null
+    allowPartialOutreach?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    scrapeUntilTarget?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    minimumQualificationScore?: IntWithAggregatesFilter<"AutosenderConfig"> | number
+    requireValidPhone?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeDuplicates?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeRecentlyContacted?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeBlocked?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeOptedOut?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeAlreadyContacted?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeAlreadyReplied?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeCustomers?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    excludeLost?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    scrapeBatchSize?: IntWithAggregatesFilter<"AutosenderConfig"> | number
+    dailySendLimit?: IntWithAggregatesFilter<"AutosenderConfig"> | number
+    scheduleTime?: StringWithAggregatesFilter<"AutosenderConfig"> | string
+    timezone?: StringWithAggregatesFilter<"AutosenderConfig"> | string
+    maxAIAnalyses?: IntWithAggregatesFilter<"AutosenderConfig"> | number
+    preventDuplicateRun?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    resumeFromCheckpoint?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    configuredSources?: JsonNullableWithAggregatesFilter<"AutosenderConfig">
+    outreachSelectLeads?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    outreachGenerateMessages?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    outreachQueueWhatsApp?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    outreachSendMessages?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
+    outreachTrackAnalytics?: BoolWithAggregatesFilter<"AutosenderConfig"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AutosenderConfig"> | Date | string
   }
@@ -26862,6 +27593,17 @@ export namespace Prisma {
     currentStage?: StringNullableFilter<"DailyPipelineRun"> | string | null
     checkpoints?: JsonNullableFilter<"DailyPipelineRun">
     target?: IntFilter<"DailyPipelineRun"> | number
+    existingQualified?: IntFilter<"DailyPipelineRun"> | number
+    newQualified?: IntFilter<"DailyPipelineRun"> | number
+    remainingRequired?: IntFilter<"DailyPipelineRun"> | number
+    qualificationRate?: FloatFilter<"DailyPipelineRun"> | number
+    targetStatus?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    stopReason?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    maxBusinesses?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    maxPages?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    maxSources?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    maxRuntime?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    allowPartialOutreach?: BoolFilter<"DailyPipelineRun"> | boolean
     discovered?: IntFilter<"DailyPipelineRun"> | number
     scraped?: IntFilter<"DailyPipelineRun"> | number
     analyzed?: IntFilter<"DailyPipelineRun"> | number
@@ -26898,6 +27640,17 @@ export namespace Prisma {
     currentStage?: SortOrderInput | SortOrder
     checkpoints?: SortOrderInput | SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    targetStatus?: SortOrderInput | SortOrder
+    stopReason?: SortOrderInput | SortOrder
+    maxBusinesses?: SortOrderInput | SortOrder
+    maxPages?: SortOrderInput | SortOrder
+    maxSources?: SortOrderInput | SortOrder
+    maxRuntime?: SortOrderInput | SortOrder
+    allowPartialOutreach?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -26938,6 +27691,17 @@ export namespace Prisma {
     currentStage?: StringNullableFilter<"DailyPipelineRun"> | string | null
     checkpoints?: JsonNullableFilter<"DailyPipelineRun">
     target?: IntFilter<"DailyPipelineRun"> | number
+    existingQualified?: IntFilter<"DailyPipelineRun"> | number
+    newQualified?: IntFilter<"DailyPipelineRun"> | number
+    remainingRequired?: IntFilter<"DailyPipelineRun"> | number
+    qualificationRate?: FloatFilter<"DailyPipelineRun"> | number
+    targetStatus?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    stopReason?: StringNullableFilter<"DailyPipelineRun"> | string | null
+    maxBusinesses?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    maxPages?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    maxSources?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    maxRuntime?: IntNullableFilter<"DailyPipelineRun"> | number | null
+    allowPartialOutreach?: BoolFilter<"DailyPipelineRun"> | boolean
     discovered?: IntFilter<"DailyPipelineRun"> | number
     scraped?: IntFilter<"DailyPipelineRun"> | number
     analyzed?: IntFilter<"DailyPipelineRun"> | number
@@ -26974,6 +27738,17 @@ export namespace Prisma {
     currentStage?: SortOrderInput | SortOrder
     checkpoints?: SortOrderInput | SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    targetStatus?: SortOrderInput | SortOrder
+    stopReason?: SortOrderInput | SortOrder
+    maxBusinesses?: SortOrderInput | SortOrder
+    maxPages?: SortOrderInput | SortOrder
+    maxSources?: SortOrderInput | SortOrder
+    maxRuntime?: SortOrderInput | SortOrder
+    allowPartialOutreach?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -27018,6 +27793,17 @@ export namespace Prisma {
     currentStage?: StringNullableWithAggregatesFilter<"DailyPipelineRun"> | string | null
     checkpoints?: JsonNullableWithAggregatesFilter<"DailyPipelineRun">
     target?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    existingQualified?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    newQualified?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    remainingRequired?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    qualificationRate?: FloatWithAggregatesFilter<"DailyPipelineRun"> | number
+    targetStatus?: StringNullableWithAggregatesFilter<"DailyPipelineRun"> | string | null
+    stopReason?: StringNullableWithAggregatesFilter<"DailyPipelineRun"> | string | null
+    maxBusinesses?: IntNullableWithAggregatesFilter<"DailyPipelineRun"> | number | null
+    maxPages?: IntNullableWithAggregatesFilter<"DailyPipelineRun"> | number | null
+    maxSources?: IntNullableWithAggregatesFilter<"DailyPipelineRun"> | number | null
+    maxRuntime?: IntNullableWithAggregatesFilter<"DailyPipelineRun"> | number | null
+    allowPartialOutreach?: BoolWithAggregatesFilter<"DailyPipelineRun"> | boolean
     discovered?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     scraped?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     analyzed?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
@@ -29071,6 +29857,37 @@ export namespace Prisma {
     demoUrl?: string | null
     isActive?: boolean
     dailyOutreachTarget?: number | null
+    dailyQualifiedLeadTarget?: number | null
+    maxBusinessesToScrapePerRun?: number | null
+    maxPagesPerRun?: number | null
+    maxSourcesPerRun?: number | null
+    maxPipelineRuntimeMinutes?: number | null
+    maxScrapeAttemptsPerSource?: number | null
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: number
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: number
+    dailySendLimit?: number
+    scheduleTime?: string
+    timezone?: string
+    maxAIAnalyses?: number
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAutosenderConfigInput
@@ -29092,6 +29909,37 @@ export namespace Prisma {
     demoUrl?: string | null
     isActive?: boolean
     dailyOutreachTarget?: number | null
+    dailyQualifiedLeadTarget?: number | null
+    maxBusinessesToScrapePerRun?: number | null
+    maxPagesPerRun?: number | null
+    maxSourcesPerRun?: number | null
+    maxPipelineRuntimeMinutes?: number | null
+    maxScrapeAttemptsPerSource?: number | null
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: number
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: number
+    dailySendLimit?: number
+    scheduleTime?: string
+    timezone?: string
+    maxAIAnalyses?: number
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -29110,6 +29958,37 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    dailyQualifiedLeadTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    maxBusinessesToScrapePerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPagesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSourcesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPipelineRuntimeMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    maxScrapeAttemptsPerSource?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
+    scrapeUntilTarget?: BoolFieldUpdateOperationsInput | boolean
+    minimumQualificationScore?: IntFieldUpdateOperationsInput | number
+    requireValidPhone?: BoolFieldUpdateOperationsInput | boolean
+    excludeDuplicates?: BoolFieldUpdateOperationsInput | boolean
+    excludeRecentlyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeBlocked?: BoolFieldUpdateOperationsInput | boolean
+    excludeOptedOut?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyReplied?: BoolFieldUpdateOperationsInput | boolean
+    excludeCustomers?: BoolFieldUpdateOperationsInput | boolean
+    excludeLost?: BoolFieldUpdateOperationsInput | boolean
+    scrapeBatchSize?: IntFieldUpdateOperationsInput | number
+    dailySendLimit?: IntFieldUpdateOperationsInput | number
+    scheduleTime?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    maxAIAnalyses?: IntFieldUpdateOperationsInput | number
+    preventDuplicateRun?: BoolFieldUpdateOperationsInput | boolean
+    resumeFromCheckpoint?: BoolFieldUpdateOperationsInput | boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: BoolFieldUpdateOperationsInput | boolean
+    outreachGenerateMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachQueueWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    outreachSendMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachTrackAnalytics?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAutosenderConfigNestedInput
@@ -29131,6 +30010,37 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    dailyQualifiedLeadTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    maxBusinessesToScrapePerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPagesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSourcesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPipelineRuntimeMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    maxScrapeAttemptsPerSource?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
+    scrapeUntilTarget?: BoolFieldUpdateOperationsInput | boolean
+    minimumQualificationScore?: IntFieldUpdateOperationsInput | number
+    requireValidPhone?: BoolFieldUpdateOperationsInput | boolean
+    excludeDuplicates?: BoolFieldUpdateOperationsInput | boolean
+    excludeRecentlyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeBlocked?: BoolFieldUpdateOperationsInput | boolean
+    excludeOptedOut?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyReplied?: BoolFieldUpdateOperationsInput | boolean
+    excludeCustomers?: BoolFieldUpdateOperationsInput | boolean
+    excludeLost?: BoolFieldUpdateOperationsInput | boolean
+    scrapeBatchSize?: IntFieldUpdateOperationsInput | number
+    dailySendLimit?: IntFieldUpdateOperationsInput | number
+    scheduleTime?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    maxAIAnalyses?: IntFieldUpdateOperationsInput | number
+    preventDuplicateRun?: BoolFieldUpdateOperationsInput | boolean
+    resumeFromCheckpoint?: BoolFieldUpdateOperationsInput | boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: BoolFieldUpdateOperationsInput | boolean
+    outreachGenerateMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachQueueWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    outreachSendMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachTrackAnalytics?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29151,6 +30061,37 @@ export namespace Prisma {
     demoUrl?: string | null
     isActive?: boolean
     dailyOutreachTarget?: number | null
+    dailyQualifiedLeadTarget?: number | null
+    maxBusinessesToScrapePerRun?: number | null
+    maxPagesPerRun?: number | null
+    maxSourcesPerRun?: number | null
+    maxPipelineRuntimeMinutes?: number | null
+    maxScrapeAttemptsPerSource?: number | null
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: number
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: number
+    dailySendLimit?: number
+    scheduleTime?: string
+    timezone?: string
+    maxAIAnalyses?: number
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -29169,6 +30110,37 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    dailyQualifiedLeadTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    maxBusinessesToScrapePerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPagesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSourcesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPipelineRuntimeMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    maxScrapeAttemptsPerSource?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
+    scrapeUntilTarget?: BoolFieldUpdateOperationsInput | boolean
+    minimumQualificationScore?: IntFieldUpdateOperationsInput | number
+    requireValidPhone?: BoolFieldUpdateOperationsInput | boolean
+    excludeDuplicates?: BoolFieldUpdateOperationsInput | boolean
+    excludeRecentlyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeBlocked?: BoolFieldUpdateOperationsInput | boolean
+    excludeOptedOut?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyReplied?: BoolFieldUpdateOperationsInput | boolean
+    excludeCustomers?: BoolFieldUpdateOperationsInput | boolean
+    excludeLost?: BoolFieldUpdateOperationsInput | boolean
+    scrapeBatchSize?: IntFieldUpdateOperationsInput | number
+    dailySendLimit?: IntFieldUpdateOperationsInput | number
+    scheduleTime?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    maxAIAnalyses?: IntFieldUpdateOperationsInput | number
+    preventDuplicateRun?: BoolFieldUpdateOperationsInput | boolean
+    resumeFromCheckpoint?: BoolFieldUpdateOperationsInput | boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: BoolFieldUpdateOperationsInput | boolean
+    outreachGenerateMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachQueueWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    outreachSendMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachTrackAnalytics?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29189,6 +30161,37 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    dailyQualifiedLeadTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    maxBusinessesToScrapePerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPagesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSourcesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPipelineRuntimeMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    maxScrapeAttemptsPerSource?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
+    scrapeUntilTarget?: BoolFieldUpdateOperationsInput | boolean
+    minimumQualificationScore?: IntFieldUpdateOperationsInput | number
+    requireValidPhone?: BoolFieldUpdateOperationsInput | boolean
+    excludeDuplicates?: BoolFieldUpdateOperationsInput | boolean
+    excludeRecentlyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeBlocked?: BoolFieldUpdateOperationsInput | boolean
+    excludeOptedOut?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyReplied?: BoolFieldUpdateOperationsInput | boolean
+    excludeCustomers?: BoolFieldUpdateOperationsInput | boolean
+    excludeLost?: BoolFieldUpdateOperationsInput | boolean
+    scrapeBatchSize?: IntFieldUpdateOperationsInput | number
+    dailySendLimit?: IntFieldUpdateOperationsInput | number
+    scheduleTime?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    maxAIAnalyses?: IntFieldUpdateOperationsInput | number
+    preventDuplicateRun?: BoolFieldUpdateOperationsInput | boolean
+    resumeFromCheckpoint?: BoolFieldUpdateOperationsInput | boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: BoolFieldUpdateOperationsInput | boolean
+    outreachGenerateMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachQueueWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    outreachSendMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachTrackAnalytics?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29389,6 +30392,17 @@ export namespace Prisma {
     currentStage?: string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: number
+    existingQualified?: number
+    newQualified?: number
+    remainingRequired?: number
+    qualificationRate?: number
+    targetStatus?: string | null
+    stopReason?: string | null
+    maxBusinesses?: number | null
+    maxPages?: number | null
+    maxSources?: number | null
+    maxRuntime?: number | null
+    allowPartialOutreach?: boolean
     discovered?: number
     scraped?: number
     analyzed?: number
@@ -29425,6 +30439,17 @@ export namespace Prisma {
     currentStage?: string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: number
+    existingQualified?: number
+    newQualified?: number
+    remainingRequired?: number
+    qualificationRate?: number
+    targetStatus?: string | null
+    stopReason?: string | null
+    maxBusinesses?: number | null
+    maxPages?: number | null
+    maxSources?: number | null
+    maxRuntime?: number | null
+    allowPartialOutreach?: boolean
     discovered?: number
     scraped?: number
     analyzed?: number
@@ -29461,6 +30486,17 @@ export namespace Prisma {
     currentStage?: NullableStringFieldUpdateOperationsInput | string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: IntFieldUpdateOperationsInput | number
+    existingQualified?: IntFieldUpdateOperationsInput | number
+    newQualified?: IntFieldUpdateOperationsInput | number
+    remainingRequired?: IntFieldUpdateOperationsInput | number
+    qualificationRate?: FloatFieldUpdateOperationsInput | number
+    targetStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stopReason?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBusinesses?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPages?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSources?: NullableIntFieldUpdateOperationsInput | number | null
+    maxRuntime?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
     discovered?: IntFieldUpdateOperationsInput | number
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
@@ -29497,6 +30533,17 @@ export namespace Prisma {
     currentStage?: NullableStringFieldUpdateOperationsInput | string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: IntFieldUpdateOperationsInput | number
+    existingQualified?: IntFieldUpdateOperationsInput | number
+    newQualified?: IntFieldUpdateOperationsInput | number
+    remainingRequired?: IntFieldUpdateOperationsInput | number
+    qualificationRate?: FloatFieldUpdateOperationsInput | number
+    targetStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stopReason?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBusinesses?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPages?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSources?: NullableIntFieldUpdateOperationsInput | number | null
+    maxRuntime?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
     discovered?: IntFieldUpdateOperationsInput | number
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
@@ -29533,6 +30580,17 @@ export namespace Prisma {
     currentStage?: string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: number
+    existingQualified?: number
+    newQualified?: number
+    remainingRequired?: number
+    qualificationRate?: number
+    targetStatus?: string | null
+    stopReason?: string | null
+    maxBusinesses?: number | null
+    maxPages?: number | null
+    maxSources?: number | null
+    maxRuntime?: number | null
+    allowPartialOutreach?: boolean
     discovered?: number
     scraped?: number
     analyzed?: number
@@ -29569,6 +30627,17 @@ export namespace Prisma {
     currentStage?: NullableStringFieldUpdateOperationsInput | string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: IntFieldUpdateOperationsInput | number
+    existingQualified?: IntFieldUpdateOperationsInput | number
+    newQualified?: IntFieldUpdateOperationsInput | number
+    remainingRequired?: IntFieldUpdateOperationsInput | number
+    qualificationRate?: FloatFieldUpdateOperationsInput | number
+    targetStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stopReason?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBusinesses?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPages?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSources?: NullableIntFieldUpdateOperationsInput | number | null
+    maxRuntime?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
     discovered?: IntFieldUpdateOperationsInput | number
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
@@ -29605,6 +30674,17 @@ export namespace Prisma {
     currentStage?: NullableStringFieldUpdateOperationsInput | string | null
     checkpoints?: NullableJsonNullValueInput | InputJsonValue
     target?: IntFieldUpdateOperationsInput | number
+    existingQualified?: IntFieldUpdateOperationsInput | number
+    newQualified?: IntFieldUpdateOperationsInput | number
+    remainingRequired?: IntFieldUpdateOperationsInput | number
+    qualificationRate?: FloatFieldUpdateOperationsInput | number
+    targetStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stopReason?: NullableStringFieldUpdateOperationsInput | string | null
+    maxBusinesses?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPages?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSources?: NullableIntFieldUpdateOperationsInput | number | null
+    maxRuntime?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
     discovered?: IntFieldUpdateOperationsInput | number
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
@@ -32037,6 +33117,37 @@ export namespace Prisma {
     demoUrl?: SortOrder
     isActive?: SortOrder
     dailyOutreachTarget?: SortOrder
+    dailyQualifiedLeadTarget?: SortOrder
+    maxBusinessesToScrapePerRun?: SortOrder
+    maxPagesPerRun?: SortOrder
+    maxSourcesPerRun?: SortOrder
+    maxPipelineRuntimeMinutes?: SortOrder
+    maxScrapeAttemptsPerSource?: SortOrder
+    allowPartialOutreach?: SortOrder
+    scrapeUntilTarget?: SortOrder
+    minimumQualificationScore?: SortOrder
+    requireValidPhone?: SortOrder
+    excludeDuplicates?: SortOrder
+    excludeRecentlyContacted?: SortOrder
+    excludeBlocked?: SortOrder
+    excludeOptedOut?: SortOrder
+    excludeAlreadyContacted?: SortOrder
+    excludeAlreadyReplied?: SortOrder
+    excludeCustomers?: SortOrder
+    excludeLost?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    scheduleTime?: SortOrder
+    timezone?: SortOrder
+    maxAIAnalyses?: SortOrder
+    preventDuplicateRun?: SortOrder
+    resumeFromCheckpoint?: SortOrder
+    configuredSources?: SortOrder
+    outreachSelectLeads?: SortOrder
+    outreachGenerateMessages?: SortOrder
+    outreachQueueWhatsApp?: SortOrder
+    outreachSendMessages?: SortOrder
+    outreachTrackAnalytics?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32048,6 +33159,16 @@ export namespace Prisma {
     maxRating?: SortOrder
     minReviews?: SortOrder
     dailyOutreachTarget?: SortOrder
+    dailyQualifiedLeadTarget?: SortOrder
+    maxBusinessesToScrapePerRun?: SortOrder
+    maxPagesPerRun?: SortOrder
+    maxSourcesPerRun?: SortOrder
+    maxPipelineRuntimeMinutes?: SortOrder
+    maxScrapeAttemptsPerSource?: SortOrder
+    minimumQualificationScore?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    maxAIAnalyses?: SortOrder
   }
 
   export type AutosenderConfigMaxOrderByAggregateInput = {
@@ -32066,6 +33187,36 @@ export namespace Prisma {
     demoUrl?: SortOrder
     isActive?: SortOrder
     dailyOutreachTarget?: SortOrder
+    dailyQualifiedLeadTarget?: SortOrder
+    maxBusinessesToScrapePerRun?: SortOrder
+    maxPagesPerRun?: SortOrder
+    maxSourcesPerRun?: SortOrder
+    maxPipelineRuntimeMinutes?: SortOrder
+    maxScrapeAttemptsPerSource?: SortOrder
+    allowPartialOutreach?: SortOrder
+    scrapeUntilTarget?: SortOrder
+    minimumQualificationScore?: SortOrder
+    requireValidPhone?: SortOrder
+    excludeDuplicates?: SortOrder
+    excludeRecentlyContacted?: SortOrder
+    excludeBlocked?: SortOrder
+    excludeOptedOut?: SortOrder
+    excludeAlreadyContacted?: SortOrder
+    excludeAlreadyReplied?: SortOrder
+    excludeCustomers?: SortOrder
+    excludeLost?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    scheduleTime?: SortOrder
+    timezone?: SortOrder
+    maxAIAnalyses?: SortOrder
+    preventDuplicateRun?: SortOrder
+    resumeFromCheckpoint?: SortOrder
+    outreachSelectLeads?: SortOrder
+    outreachGenerateMessages?: SortOrder
+    outreachQueueWhatsApp?: SortOrder
+    outreachSendMessages?: SortOrder
+    outreachTrackAnalytics?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32086,6 +33237,36 @@ export namespace Prisma {
     demoUrl?: SortOrder
     isActive?: SortOrder
     dailyOutreachTarget?: SortOrder
+    dailyQualifiedLeadTarget?: SortOrder
+    maxBusinessesToScrapePerRun?: SortOrder
+    maxPagesPerRun?: SortOrder
+    maxSourcesPerRun?: SortOrder
+    maxPipelineRuntimeMinutes?: SortOrder
+    maxScrapeAttemptsPerSource?: SortOrder
+    allowPartialOutreach?: SortOrder
+    scrapeUntilTarget?: SortOrder
+    minimumQualificationScore?: SortOrder
+    requireValidPhone?: SortOrder
+    excludeDuplicates?: SortOrder
+    excludeRecentlyContacted?: SortOrder
+    excludeBlocked?: SortOrder
+    excludeOptedOut?: SortOrder
+    excludeAlreadyContacted?: SortOrder
+    excludeAlreadyReplied?: SortOrder
+    excludeCustomers?: SortOrder
+    excludeLost?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    scheduleTime?: SortOrder
+    timezone?: SortOrder
+    maxAIAnalyses?: SortOrder
+    preventDuplicateRun?: SortOrder
+    resumeFromCheckpoint?: SortOrder
+    outreachSelectLeads?: SortOrder
+    outreachGenerateMessages?: SortOrder
+    outreachQueueWhatsApp?: SortOrder
+    outreachSendMessages?: SortOrder
+    outreachTrackAnalytics?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32097,6 +33278,16 @@ export namespace Prisma {
     maxRating?: SortOrder
     minReviews?: SortOrder
     dailyOutreachTarget?: SortOrder
+    dailyQualifiedLeadTarget?: SortOrder
+    maxBusinessesToScrapePerRun?: SortOrder
+    maxPagesPerRun?: SortOrder
+    maxSourcesPerRun?: SortOrder
+    maxPipelineRuntimeMinutes?: SortOrder
+    maxScrapeAttemptsPerSource?: SortOrder
+    minimumQualificationScore?: SortOrder
+    scrapeBatchSize?: SortOrder
+    dailySendLimit?: SortOrder
+    maxAIAnalyses?: SortOrder
   }
 
   export type AutosenderLogOrderByRelevanceInput = {
@@ -32248,6 +33439,17 @@ export namespace Prisma {
     currentStage?: SortOrder
     checkpoints?: SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    targetStatus?: SortOrder
+    stopReason?: SortOrder
+    maxBusinesses?: SortOrder
+    maxPages?: SortOrder
+    maxSources?: SortOrder
+    maxRuntime?: SortOrder
+    allowPartialOutreach?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -32278,6 +33480,14 @@ export namespace Prisma {
   export type DailyPipelineRunAvgOrderByAggregateInput = {
     userId?: SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    maxBusinesses?: SortOrder
+    maxPages?: SortOrder
+    maxSources?: SortOrder
+    maxRuntime?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -32305,6 +33515,17 @@ export namespace Prisma {
     status?: SortOrder
     currentStage?: SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    targetStatus?: SortOrder
+    stopReason?: SortOrder
+    maxBusinesses?: SortOrder
+    maxPages?: SortOrder
+    maxSources?: SortOrder
+    maxRuntime?: SortOrder
+    allowPartialOutreach?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -32339,6 +33560,17 @@ export namespace Prisma {
     status?: SortOrder
     currentStage?: SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    targetStatus?: SortOrder
+    stopReason?: SortOrder
+    maxBusinesses?: SortOrder
+    maxPages?: SortOrder
+    maxSources?: SortOrder
+    maxRuntime?: SortOrder
+    allowPartialOutreach?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -32368,6 +33600,14 @@ export namespace Prisma {
   export type DailyPipelineRunSumOrderByAggregateInput = {
     userId?: SortOrder
     target?: SortOrder
+    existingQualified?: SortOrder
+    newQualified?: SortOrder
+    remainingRequired?: SortOrder
+    qualificationRate?: SortOrder
+    maxBusinesses?: SortOrder
+    maxPages?: SortOrder
+    maxSources?: SortOrder
+    maxRuntime?: SortOrder
     discovered?: SortOrder
     scraped?: SortOrder
     analyzed?: SortOrder
@@ -35848,6 +37088,37 @@ export namespace Prisma {
     demoUrl?: string | null
     isActive?: boolean
     dailyOutreachTarget?: number | null
+    dailyQualifiedLeadTarget?: number | null
+    maxBusinessesToScrapePerRun?: number | null
+    maxPagesPerRun?: number | null
+    maxSourcesPerRun?: number | null
+    maxPipelineRuntimeMinutes?: number | null
+    maxScrapeAttemptsPerSource?: number | null
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: number
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: number
+    dailySendLimit?: number
+    scheduleTime?: string
+    timezone?: string
+    maxAIAnalyses?: number
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -35867,6 +37138,37 @@ export namespace Prisma {
     demoUrl?: string | null
     isActive?: boolean
     dailyOutreachTarget?: number | null
+    dailyQualifiedLeadTarget?: number | null
+    maxBusinessesToScrapePerRun?: number | null
+    maxPagesPerRun?: number | null
+    maxSourcesPerRun?: number | null
+    maxPipelineRuntimeMinutes?: number | null
+    maxScrapeAttemptsPerSource?: number | null
+    allowPartialOutreach?: boolean
+    scrapeUntilTarget?: boolean
+    minimumQualificationScore?: number
+    requireValidPhone?: boolean
+    excludeDuplicates?: boolean
+    excludeRecentlyContacted?: boolean
+    excludeBlocked?: boolean
+    excludeOptedOut?: boolean
+    excludeAlreadyContacted?: boolean
+    excludeAlreadyReplied?: boolean
+    excludeCustomers?: boolean
+    excludeLost?: boolean
+    scrapeBatchSize?: number
+    dailySendLimit?: number
+    scheduleTime?: string
+    timezone?: string
+    maxAIAnalyses?: number
+    preventDuplicateRun?: boolean
+    resumeFromCheckpoint?: boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: boolean
+    outreachGenerateMessages?: boolean
+    outreachQueueWhatsApp?: boolean
+    outreachSendMessages?: boolean
+    outreachTrackAnalytics?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -36114,6 +37416,37 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    dailyQualifiedLeadTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    maxBusinessesToScrapePerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPagesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSourcesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPipelineRuntimeMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    maxScrapeAttemptsPerSource?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
+    scrapeUntilTarget?: BoolFieldUpdateOperationsInput | boolean
+    minimumQualificationScore?: IntFieldUpdateOperationsInput | number
+    requireValidPhone?: BoolFieldUpdateOperationsInput | boolean
+    excludeDuplicates?: BoolFieldUpdateOperationsInput | boolean
+    excludeRecentlyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeBlocked?: BoolFieldUpdateOperationsInput | boolean
+    excludeOptedOut?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyReplied?: BoolFieldUpdateOperationsInput | boolean
+    excludeCustomers?: BoolFieldUpdateOperationsInput | boolean
+    excludeLost?: BoolFieldUpdateOperationsInput | boolean
+    scrapeBatchSize?: IntFieldUpdateOperationsInput | number
+    dailySendLimit?: IntFieldUpdateOperationsInput | number
+    scheduleTime?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    maxAIAnalyses?: IntFieldUpdateOperationsInput | number
+    preventDuplicateRun?: BoolFieldUpdateOperationsInput | boolean
+    resumeFromCheckpoint?: BoolFieldUpdateOperationsInput | boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: BoolFieldUpdateOperationsInput | boolean
+    outreachGenerateMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachQueueWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    outreachSendMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachTrackAnalytics?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36133,6 +37466,37 @@ export namespace Prisma {
     demoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     dailyOutreachTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    dailyQualifiedLeadTarget?: NullableIntFieldUpdateOperationsInput | number | null
+    maxBusinessesToScrapePerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPagesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxSourcesPerRun?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPipelineRuntimeMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    maxScrapeAttemptsPerSource?: NullableIntFieldUpdateOperationsInput | number | null
+    allowPartialOutreach?: BoolFieldUpdateOperationsInput | boolean
+    scrapeUntilTarget?: BoolFieldUpdateOperationsInput | boolean
+    minimumQualificationScore?: IntFieldUpdateOperationsInput | number
+    requireValidPhone?: BoolFieldUpdateOperationsInput | boolean
+    excludeDuplicates?: BoolFieldUpdateOperationsInput | boolean
+    excludeRecentlyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeBlocked?: BoolFieldUpdateOperationsInput | boolean
+    excludeOptedOut?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyContacted?: BoolFieldUpdateOperationsInput | boolean
+    excludeAlreadyReplied?: BoolFieldUpdateOperationsInput | boolean
+    excludeCustomers?: BoolFieldUpdateOperationsInput | boolean
+    excludeLost?: BoolFieldUpdateOperationsInput | boolean
+    scrapeBatchSize?: IntFieldUpdateOperationsInput | number
+    dailySendLimit?: IntFieldUpdateOperationsInput | number
+    scheduleTime?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    maxAIAnalyses?: IntFieldUpdateOperationsInput | number
+    preventDuplicateRun?: BoolFieldUpdateOperationsInput | boolean
+    resumeFromCheckpoint?: BoolFieldUpdateOperationsInput | boolean
+    configuredSources?: NullableJsonNullValueInput | InputJsonValue
+    outreachSelectLeads?: BoolFieldUpdateOperationsInput | boolean
+    outreachGenerateMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachQueueWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    outreachSendMessages?: BoolFieldUpdateOperationsInput | boolean
+    outreachTrackAnalytics?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

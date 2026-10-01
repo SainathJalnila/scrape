@@ -18,6 +18,13 @@ export async function POST(req: NextRequest) {
 
     const target = body.target as number | undefined;
     const dailyLeadTarget = body.dailyLeadTarget as number | undefined;
+    const dailyQualifiedLeadTarget = (body.dailyQualifiedLeadTarget || target || dailyLeadTarget) as number | undefined;
+    const maxBusinessesToScrapePerRun = body.maxBusinessesToScrapePerRun as number | undefined;
+    const maxPagesPerRun = body.maxPagesPerRun as number | undefined;
+    const maxSourcesPerRun = body.maxSourcesPerRun as number | undefined;
+    const maxPipelineRuntimeMinutes = body.maxPipelineRuntimeMinutes as number | undefined;
+    const maxScrapeAttemptsPerSource = body.maxScrapeAttemptsPerSource as number | undefined;
+    const allowPartialOutreach = body.allowPartialOutreach !== undefined ? Boolean(body.allowPartialOutreach) : undefined;
     const force = body.force;
     const testMode = body.testMode;
     const dryRun = body.dryRun;
@@ -46,7 +53,14 @@ export async function POST(req: NextRequest) {
     // Execute through canonical lock & lifecycle service
     const result = await dailyPipelineService.executeDailyPipeline({
       userId,
-      dailyLeadTarget: target || dailyLeadTarget,
+      dailyLeadTarget: dailyQualifiedLeadTarget,
+      dailyQualifiedLeadTarget,
+      maxBusinessesToScrapePerRun,
+      maxPagesPerRun,
+      maxSourcesPerRun,
+      maxPipelineRuntimeMinutes,
+      maxScrapeAttemptsPerSource,
+      allowPartialOutreach,
       force: Boolean(force),
       testMode: Boolean(testMode),
       dryRun: Boolean(dryRun),

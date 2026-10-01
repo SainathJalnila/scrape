@@ -19,14 +19,26 @@ import {
   DailyPipelineMetrics,
   DailyPipelineRunResult,
   PipelineContext,
+  TargetFulfillmentStatus,
+  PipelineStopReason,
+  SourceProgressSummary,
   DEFAULT_PIPELINE_TIMEZONE,
   DEFAULT_DAILY_LEAD_TARGET,
+  DEFAULT_MAX_BUSINESSES_TO_SCRAPE_PER_RUN,
+  DEFAULT_MAX_PAGES_PER_RUN,
+  DEFAULT_MAX_SOURCES_PER_RUN,
+  DEFAULT_MAX_PIPELINE_RUNTIME_MINUTES,
+  DEFAULT_MAX_SCRAPE_ATTEMPTS_PER_SOURCE,
+  DEFAULT_ALLOW_PARTIAL_OUTREACH,
+  DEFAULT_MINIMUM_QUALIFICATION_SCORE,
+  DEFAULT_SCRAPE_BATCH_SIZE,
+  DEFAULT_MAX_AI_ANALYSES,
   StageCheckpointRecord,
   PipelineLeadItem,
 } from '@/contracts/daily-pipeline-contract';
 import { startScrapeJob } from '@/lib/scraper-core';
 import { automatedDiscoveryService } from './automated-discovery.service';
-import type { DiscoveryHandoffPayload } from '@/contracts/automated-discovery-contract';
+import type { DiscoveryHandoffPayload, TenantSourceConfig } from '@/contracts/automated-discovery-contract';
 import { runFullAnalysis } from './business-analyzer.service';
 import { qualifyLead } from './lead-qualification.service';
 import {
@@ -257,9 +269,82 @@ export class DailyPipelineService {
 
     const pipelineRunId = candidateRunId;
 
+    const userId = options.userId || 1;
+    const autosenderConfig = await prisma.autosenderConfig.findUnique({
+      where: { userId },
+    });
+
+    // P5.13 Configurable Target & Safety Limits: explicit option > db config > default
+    const dailyQualifiedTarget =
+      options.dailyQualifiedLeadTarget ??
+      options.dailyLeadTarget ??
+      autosenderConfig?.dailyQualifiedLeadTarget ??
+      autosenderConfig?.dailyOutreachTarget ??
+      DEFAULT_DAILY_LEAD_TARGET;
+
+    const maxBusinessesToScrapePerRun =
+      options.maxBusinessesToScrapePerRun ??
+      autosenderConfig?.maxBusinessesToScrapePerRun ??
+      DEFAULT_MAX_BUSINESSES_TO_SCRAPE_PER_RUN;
+
+    const maxPagesPerRun =
+      options.maxPagesPerRun ??
+      autosenderConfig?.maxPagesPerRun ??
+      DEFAULT_MAX_PAGES_PER_RUN;
+
+    const maxSourcesPerRun =
+      options.maxSourcesPerRun ??
+      autosenderConfig?.maxSourcesPerRun ??
+      DEFAULT_MAX_SOURCES_PER_RUN;
+
+    const maxPipelineRuntimeMinutes =
+      options.maxPipelineRuntimeMinutes ??
+      autosenderConfig?.maxPipelineRuntimeMinutes ??
+      DEFAULT_MAX_PIPELINE_RUNTIME_MINUTES;
+
+    const maxScrapeAttemptsPerSource =
+      options.maxScrapeAttemptsPerSource ??
+      autosenderConfig?.maxScrapeAttemptsPerSource ??
+      DEFAULT_MAX_SCRAPE_ATTEMPTS_PER_SOURCE;
+
+    const allowPartialOutreach =
+      options.allowPartialOutreach ??
+      autosenderConfig?.allowPartialOutreach ??
+      DEFAULT_ALLOW_PARTIAL_OUTREACH;
+
+    const dailySendLimit =
+      options.dailySendLimit ??
+      autosenderConfig?.dailySendLimit ??
+      autosenderConfig?.dailyOutreachTarget ??
+      dailyQualifiedTarget;
+
+    const scrapeUntilTarget =
+      options.scrapeUntilTarget ??
+      autosenderConfig?.scrapeUntilTarget ??
+      true;
+
+    const minimumQualificationScore =
+      options.minimumQualificationScore ??
+      autosenderConfig?.minimumQualificationScore ??
+      DEFAULT_MINIMUM_QUALIFICATION_SCORE;
+
+    const scrapeBatchSize =
+      options.scrapeBatchSize ??
+      autosenderConfig?.scrapeBatchSize ??
+      DEFAULT_SCRAPE_BATCH_SIZE;
+
+    const maxAIAnalyses =
+      options.maxAIAnalyses ??
+      autosenderConfig?.maxAIAnalyses ??
+      DEFAULT_MAX_AI_ANALYSES;
+
     // Initial metrics state
     const metrics: DailyPipelineMetrics = {
-      target: options.dailyLeadTarget || DEFAULT_DAILY_LEAD_TARGET,
+      target: dailyQualifiedTarget,
+      existingQualified: 0,
+      newQualified: 0,
+      remainingRequired: dailyQualifiedTarget,
+      qualificationRate: 0,
       discovered: 0,
       scraped: 0,
       analyzed: 0,
@@ -277,6 +362,14 @@ export class DailyPipelineService {
       failed: 0,
       blocked: 0,
       skipped: 0,
+      targetStatus: 'PENDING',
+      stopReason: undefined,
+      maxBusinesses: maxBusinessesToScrapePerRun,
+      maxPages: maxPagesPerRun,
+      maxSources: maxSourcesPerRun,
+      maxRuntime: maxPipelineRuntimeMinutes,
+      allowPartialOutreach,
+      sourceSummaries: [],
     };
 
     let currentStage: PipelineStage = PipelineStage.START;
@@ -293,17 +386,37 @@ export class DailyPipelineService {
         status: PipelineRunStatus.RUNNING,
         currentStage,
         target: metrics.target,
+        existingQualified: metrics.existingQualified,
+        newQualified: metrics.newQualified,
+        remainingRequired: metrics.remainingRequired,
+        qualificationRate: metrics.qualificationRate,
+        targetStatus: metrics.targetStatus,
+        maxBusinesses: maxBusinessesToScrapePerRun,
+        maxPages: maxPagesPerRun,
+        maxSources: maxSourcesPerRun,
+        maxRuntime: maxPipelineRuntimeMinutes,
+        allowPartialOutreach,
         campaignId,
         lastHeartbeatAt: now,
       },
       create: {
         id: pipelineRunId,
         tenantId,
-        userId: options.userId || 1,
+        userId,
         date: istDate,
         status: PipelineRunStatus.RUNNING,
         currentStage,
         target: metrics.target,
+        existingQualified: metrics.existingQualified,
+        newQualified: metrics.newQualified,
+        remainingRequired: metrics.remainingRequired,
+        qualificationRate: metrics.qualificationRate,
+        targetStatus: metrics.targetStatus,
+        maxBusinesses: maxBusinessesToScrapePerRun,
+        maxPages: maxPagesPerRun,
+        maxSources: maxSourcesPerRun,
+        maxRuntime: maxPipelineRuntimeMinutes,
+        allowPartialOutreach,
         campaignId,
         checkpoints: [],
         startedAt: now,
@@ -323,6 +436,13 @@ export class DailyPipelineService {
       runDate: istDate,
       target: metrics.target,
       lockType: lockResult.lockType,
+      safetyLimits: {
+        maxBusinessesToScrapePerRun,
+        maxPagesPerRun,
+        maxSourcesPerRun,
+        maxPipelineRuntimeMinutes,
+        allowPartialOutreach,
+      },
     });
 
     // Step 9: Start background heartbeat timer
@@ -332,8 +452,15 @@ export class DailyPipelineService {
       lockResult.lockValue
     );
 
-    // Step 18: Build Verified PipelineContext for P5.3 Handoff
-    const pipelineContext: PipelineContext = pipelineRunService.buildPipelineContext(runRecord, options);
+    // Build Verified PipelineContext
+    const pipelineContext: PipelineContext = {
+      ...pipelineRunService.buildPipelineContext(runRecord, options),
+      maxBusinesses: maxBusinessesToScrapePerRun,
+      maxPages: maxPagesPerRun,
+      maxSources: maxSourcesPerRun,
+      maxRuntime: maxPipelineRuntimeMinutes,
+      allowPartialOutreach,
+    };
 
     recordCheckpoint(PipelineCheckpoint.START, {
       runId: pipelineRunId,
@@ -344,25 +471,10 @@ export class DailyPipelineService {
 
     try {
       // ─────────────────────────────────────────────────────────────
-      // STAGE 1: CONFIGURATION CHECK (Step 3, 4, 7)
+      // STAGE 1: CONFIGURATION CHECK (P5.13 Safety & Target Config)
       // ─────────────────────────────────────────────────────────────
       currentStage = PipelineStage.CONFIG_CHECK;
       await this.updateRunStage(pipelineRunId, currentStage);
-
-      const userId = options.userId || runRecord.userId || 1;
-      const autosenderConfig = await prisma.autosenderConfig.findUnique({
-        where: { userId },
-      });
-
-      // Target resolution: explicit option > db config > default (never hardcoded)
-      if (options.dailyLeadTarget) {
-        metrics.target = options.dailyLeadTarget;
-      } else if (autosenderConfig?.dailyOutreachTarget) {
-        metrics.target = autosenderConfig.dailyOutreachTarget;
-      } else {
-        const envTarget = parseInt(process.env.DAILY_LEAD_TARGET || '', 10);
-        metrics.target = !isNaN(envTarget) && envTarget > 0 ? envTarget : DEFAULT_DAILY_LEAD_TARGET;
-      }
 
       const category = options.category || autosenderConfig?.businessType || 'restaurant';
       const location = options.location || autosenderConfig?.location || 'Pune';
@@ -372,6 +484,13 @@ export class DailyPipelineService {
 
       recordCheckpoint(PipelineCheckpoint.CONFIG_CHECKED, {
         target: metrics.target,
+        dailyQualifiedLeadTarget: metrics.target,
+        maxBusinessesToScrapePerRun,
+        maxPagesPerRun,
+        maxSourcesPerRun,
+        maxPipelineRuntimeMinutes,
+        maxScrapeAttemptsPerSource,
+        allowPartialOutreach,
         category,
         location,
         requireWebsite,
@@ -380,182 +499,465 @@ export class DailyPipelineService {
       });
 
       // ─────────────────────────────────────────────────────────────
-      // STAGE 2: SOURCE DISCOVERY & STAGE 3: SCRAPING (P5.3)
+      // STAGE 2: CHECK EXISTING DATABASE FIRST (P5.13 Section 5 & 6)
       // ─────────────────────────────────────────────────────────────
-      currentStage = PipelineStage.SOURCE_DISCOVERY;
-      await this.updateRunStage(pipelineRunId, currentStage);
+      recordCheckpoint(PipelineCheckpoint.TARGET_CHECK_STARTED, {
+        target: metrics.target,
+      });
 
-      let discoveryHandoff: DiscoveryHandoffPayload;
+      const existingCheck = await leadSelectionService.getExistingEligibleQualifiedLeads({
+        userId,
+        tenantId,
+        channel: 'WHATSAPP',
+        minimumScore: minimumQualificationScore,
+        requireValidPhone: options.requireValidPhone ?? autosenderConfig?.requireValidPhone ?? true,
+        excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
+        excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
+        excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
+        excludeOptedOut: options.excludeOptedOut ?? autosenderConfig?.excludeOptedOut ?? true,
+        excludeAlreadyContacted: options.excludeAlreadyContacted ?? autosenderConfig?.excludeAlreadyContacted ?? true,
+        excludeAlreadyReplied: options.excludeAlreadyReplied ?? autosenderConfig?.excludeAlreadyReplied ?? true,
+        excludeCustomers: options.excludeCustomers ?? autosenderConfig?.excludeCustomers ?? true,
+        excludeLost: options.excludeLost ?? autosenderConfig?.excludeLost ?? true,
+      });
 
-      if (!options.skipScraping) {
-        currentStage = PipelineStage.SCRAPING;
+      const existingEligibleLeads = existingCheck.eligiblePool;
+      metrics.existingQualified = existingEligibleLeads.length;
+      metrics.qualified = existingEligibleLeads.length;
+      metrics.remainingRequired = Math.max(0, metrics.target - metrics.existingQualified);
+
+      const allEligibleQualifiedIds = new Set<number>(existingEligibleLeads.map((item) => item.business.id));
+
+      recordCheckpoint(PipelineCheckpoint.EXISTING_LEADS_COUNTED, {
+        existingQualified: metrics.existingQualified,
+        target: metrics.target,
+        remainingRequired: metrics.remainingRequired,
+      });
+
+      logger.info('EXISTING_LEADS_CHECKED', `Checked existing database: ${metrics.existingQualified}/${metrics.target} qualified leads available. Shortage: ${metrics.remainingRequired}`, {
+        pipelineRunId,
+        existingQualified: metrics.existingQualified,
+        target: metrics.target,
+        remainingRequired: metrics.remainingRequired,
+      });
+
+      const sourceSummaries: SourceProgressSummary[] = [];
+      const sourceProgressMap = new Map<string, SourceProgressSummary>();
+
+      const getSourceSummary = (source: TenantSourceConfig, page: number): SourceProgressSummary => {
+        const key = `${source.sourceId}_p${page}`;
+        let s = sourceProgressMap.get(key);
+        if (!s) {
+          s = {
+            sourceId: source.sourceId,
+            sourceName: source.name,
+            page,
+            businessesDiscovered: 0,
+            businessesNew: 0,
+            businessesDuplicates: 0,
+            businessesAnalyzed: 0,
+            businessesQualified: 0,
+            status: 'SUCCESS',
+            attempts: 0,
+          };
+          sourceProgressMap.set(key, s);
+          sourceSummaries.push(s);
+        }
+        return s;
+      };
+
+      // ─────────────────────────────────────────────────────────────
+      // STAGE 3: ADAPTIVE SCRAPING & TARGET FULFILLMENT (P5.13 Section 9-12, 19-21)
+      // ─────────────────────────────────────────────────────────────
+      if (metrics.remainingRequired === 0) {
+        // Target is already 100% fulfilled by existing qualified leads!
+        metrics.targetStatus = TargetFulfillmentStatus.REACHED;
+        metrics.stopReason = PipelineStopReason.TARGET_REACHED;
+        currentStage = PipelineStage.TARGET_REACHED;
         await this.updateRunStage(pipelineRunId, currentStage);
 
-        discoveryHandoff = await automatedDiscoveryService.executeDiscoveryPipeline(
-          pipelineContext,
-          options
-        );
+        recordCheckpoint(PipelineCheckpoint.TARGET_REACHED, {
+          target: metrics.target,
+          totalQualified: metrics.qualified,
+          existingQualified: metrics.existingQualified,
+          scraped: 0,
+          reason: 'Fulfilled by existing eligible database leads. Zero unnecessary scraping performed.',
+        });
 
-        metrics.scraped = discoveryHandoff.recordsStored;
-        metrics.discovered = discoveryHandoff.recordsDiscovered;
+        logger.info('TARGET_ALREADY_REACHED', `Target fulfilled by existing database leads (${metrics.existingQualified} >= ${metrics.target}). Skipping scraping completely.`, {
+          pipelineRunId,
+          target: metrics.target,
+          existingQualified: metrics.existingQualified,
+        });
+      } else if (!options.skipScraping) {
+        currentStage = PipelineStage.FULFILLING_TARGET;
+        await this.updateRunStage(pipelineRunId, currentStage);
 
-        // Record alerts if discovery encounters failure or empty results
-        if (discoveryHandoff.status === 'NO_DATA') {
-          addAlert(
-            'INSUFFICIENT_LEADS',
-            `P5.3 Discovery found 0 records across configured sources.`,
-            PipelineStage.SCRAPING,
-            { discoveryHandoff }
+        // Load active sources for this tenant (respecting maxSourcesPerRun)
+        const rawSources = await automatedDiscoveryService.loadTenantSources(tenantId, options);
+        const activeSources = rawSources.slice(0, maxSourcesPerRun);
+
+        let currentSourceIdx = 0;
+        let currentPage = 1;
+        let totalPagesScraped = 0;
+        const pipelineStartTime = Date.now();
+        const maxRuntimeMs = maxPipelineRuntimeMinutes * 60 * 1000;
+        const accumulatedNewlyQualifiedIds: number[] = [];
+
+        logger.info('ADAPTIVE_SCRAPING_STARTED', `Target fulfillment loop started. Shortage: ${metrics.remainingRequired}. Sources configured: ${activeSources.length}`, {
+          pipelineRunId,
+          target: metrics.target,
+          existingQualified: metrics.existingQualified,
+          shortage: metrics.remainingRequired,
+          activeSources: activeSources.map((s) => s.name),
+        });
+
+        // Loop until target fulfilled OR safety limit reached
+        while (allEligibleQualifiedIds.size < metrics.target) {
+          // Safety Check 1: Max businesses reached
+          if (metrics.scraped >= maxBusinessesToScrapePerRun) {
+            metrics.stopReason = PipelineStopReason.MAX_BUSINESSES_REACHED;
+            addAlert('SAFETY_LIMIT_REACHED', `Reached maximum scraping limit (${maxBusinessesToScrapePerRun} businesses).`, PipelineStage.FULFILLING_TARGET);
+            break;
+          }
+
+          // Safety Check 2: Max pages reached
+          if (totalPagesScraped >= maxPagesPerRun) {
+            metrics.stopReason = PipelineStopReason.MAX_PAGES_REACHED;
+            addAlert('SAFETY_LIMIT_REACHED', `Reached maximum pages limit (${maxPagesPerRun} pages).`, PipelineStage.FULFILLING_TARGET);
+            break;
+          }
+
+          // Safety Check 3: Max runtime reached
+          if (Date.now() - pipelineStartTime >= maxRuntimeMs) {
+            metrics.stopReason = PipelineStopReason.MAX_RUNTIME_REACHED;
+            addAlert('SAFETY_LIMIT_REACHED', `Reached maximum pipeline runtime limit (${maxPipelineRuntimeMinutes} minutes).`, PipelineStage.FULFILLING_TARGET);
+            break;
+          }
+
+          // Safety Check 4: All sources exhausted
+          if (activeSources.length === 0 || currentSourceIdx >= activeSources.length) {
+            metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
+            addAlert('INSUFFICIENT_LEADS', `All ${activeSources.length} configured sources have been exhausted without reaching target.`, PipelineStage.FULFILLING_TARGET);
+            break;
+          }
+
+          const currentSource = activeSources[currentSourceIdx];
+          const summary = getSourceSummary(currentSource, currentPage);
+
+          // Operational estimate based on qualification conversion rate
+          const shortage = metrics.target - allEligibleQualifiedIds.size;
+          const estRate = metrics.qualificationRate > 0 ? metrics.qualificationRate : 20.0;
+          const estimatedReq = Math.ceil((shortage / (estRate / 100)) * 1.25);
+          const remainingScrapeBudget = maxBusinessesToScrapePerRun - metrics.scraped;
+          const batchLimit = Math.max(5, Math.min(50, Math.min(estimatedReq, remainingScrapeBudget)));
+
+          recordCheckpoint(PipelineCheckpoint.SCRAPING_BATCH_STARTED, {
+            sourceId: currentSource.sourceId,
+            page: currentPage,
+            batchTarget: batchLimit,
+            shortage,
+            totalQualified: allEligibleQualifiedIds.size,
+          });
+
+          summary.attempts++;
+          const batchResult = await automatedDiscoveryService.executeSingleSource(
+            currentSource,
+            pipelineContext,
+            userId,
+            batchLimit,
+            options,
+            currentPage
           );
-        } else if (discoveryHandoff.status === 'DISCOVERY_PARTIAL') {
-          addAlert(
-            'SCRAPER_FAILURE',
-            `P5.3 Discovery partially succeeded (${discoveryHandoff.sourcesSuccessful} succeeded, ${discoveryHandoff.sourcesFailed} failed).`,
-            PipelineStage.SCRAPING,
-            { discoveryHandoff }
-          );
+
+          totalPagesScraped++;
+
+          if (batchResult.status === 'FAILED' || batchResult.status === 'TIMEOUT') {
+            summary.status = 'FAILED';
+            summary.error = batchResult.error;
+            addAlert('SCRAPER_FAILURE', `Source ${currentSource.name} failed on page ${currentPage}: ${batchResult.error}`, PipelineStage.SCRAPING);
+            // Move to next configured source
+            currentSourceIdx++;
+            currentPage = 1;
+            continue;
+          }
+
+          if (batchResult.recordsStored === 0) {
+            summary.status = 'EXHAUSTED';
+            // Move to next configured source
+            currentSourceIdx++;
+            currentPage = 1;
+            continue;
+          }
+
+          const rawBizIds = batchResult.businessIds;
+          metrics.scraped += rawBizIds.length;
+          metrics.discovered += batchResult.recordsFound;
+          summary.businessesDiscovered += rawBizIds.length;
+
+          recordCheckpoint(PipelineCheckpoint.SCRAPING_BATCH_COMPLETED, {
+            sourceId: currentSource.sourceId,
+            page: currentPage,
+            scrapedInBatch: rawBizIds.length,
+            totalScraped: metrics.scraped,
+          });
+
+          // Deduplication for newly discovered businesses
+          const dedupResult = await deduplicationService.executeDeduplication({
+            pipelineRunId,
+            tenantId,
+            runDate: istDate,
+            userId,
+            target: metrics.target,
+            candidateBusinessIds: rawBizIds,
+          });
+
+          metrics.skipped += dedupResult.metrics.duplicates + dedupResult.metrics.alreadyContacted;
+          metrics.blocked += dedupResult.metrics.blocked + dedupResult.metrics.optedOut;
+          summary.businessesDuplicates += dedupResult.metrics.duplicates;
+          summary.businessesNew += dedupResult.eligibleBusinessIds.length;
+
+          recordCheckpoint(PipelineCheckpoint.DEDUPLICATION_COMPLETED, {
+            eligibleCandidates: dedupResult.eligibleBusinessIds.length,
+            duplicates: dedupResult.metrics.duplicates,
+          });
+
+          // Analysis & Lead Qualification on new eligible candidates
+          if (dedupResult.eligibleBusinessIds.length > 0) {
+            const analysisRes = await analysisQualificationService.executeAnalysisAndQualification({
+              pipelineRunId,
+              tenantId,
+              runDate: istDate,
+              target: metrics.target,
+              userId,
+              candidateBusinessIds: dedupResult.eligibleBusinessIds,
+            });
+
+            metrics.analyzed += analysisRes.analyzedCount;
+            summary.businessesAnalyzed += analysisRes.analyzedCount;
+            summary.businessesQualified += analysisRes.qualifiedCount;
+
+            recordCheckpoint(PipelineCheckpoint.ANALYSIS_BATCH_COMPLETED, {
+              analyzedInBatch: analysisRes.analyzedCount,
+              totalAnalyzed: metrics.analyzed,
+            });
+
+            recordCheckpoint(PipelineCheckpoint.QUALIFICATION_BATCH_COMPLETED, {
+              qualifiedInBatch: analysisRes.qualifiedCount,
+              qualifiedBusinessIds: analysisRes.qualifiedBusinessIds,
+            });
+
+            // Re-verify newly qualified leads against canonical campaign eligibility rules
+            if (analysisRes.qualifiedBusinessIds.length > 0) {
+              const newEligibleCheck = await leadSelectionService.getExistingEligibleQualifiedLeads({
+                userId,
+                tenantId,
+                channel: 'WHATSAPP',
+                candidateQualifiedBusinessIds: analysisRes.qualifiedBusinessIds,
+                minimumScore: minimumQualificationScore,
+                requireValidPhone: options.requireValidPhone ?? autosenderConfig?.requireValidPhone ?? true,
+                excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
+                excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
+                excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
+                excludeOptedOut: options.excludeOptedOut ?? autosenderConfig?.excludeOptedOut ?? true,
+                excludeAlreadyContacted: options.excludeAlreadyContacted ?? autosenderConfig?.excludeAlreadyContacted ?? true,
+                excludeAlreadyReplied: options.excludeAlreadyReplied ?? autosenderConfig?.excludeAlreadyReplied ?? true,
+                excludeCustomers: options.excludeCustomers ?? autosenderConfig?.excludeCustomers ?? true,
+                excludeLost: options.excludeLost ?? autosenderConfig?.excludeLost ?? true,
+              });
+
+              for (const item of newEligibleCheck.eligiblePool) {
+                if (!allEligibleQualifiedIds.has(item.business.id)) {
+                  allEligibleQualifiedIds.add(item.business.id);
+                  accumulatedNewlyQualifiedIds.push(item.business.id);
+                }
+              }
+            }
+          }
+
+          // Recalculate target metrics after batch
+          metrics.newQualified = accumulatedNewlyQualifiedIds.length;
+          metrics.qualified = allEligibleQualifiedIds.size;
+          metrics.remainingRequired = Math.max(0, metrics.target - metrics.qualified);
+          metrics.qualificationRate =
+            metrics.analyzed > 0
+              ? parseFloat(((metrics.newQualified / metrics.analyzed) * 100).toFixed(2))
+              : 0.0;
+
+          recordCheckpoint(PipelineCheckpoint.TARGET_RECALCULATED, {
+            totalQualified: metrics.qualified,
+            existingQualified: metrics.existingQualified,
+            newQualified: metrics.newQualified,
+            remainingRequired: metrics.remainingRequired,
+            qualificationRate: metrics.qualificationRate,
+            source: currentSource.sourceId,
+            page: currentPage,
+          });
+
+          // Real-time intermediate DB update for checkpointing and UI visibility
+          await prisma.dailyPipelineRun.update({
+            where: { id: pipelineRunId },
+            data: {
+              scraped: metrics.scraped,
+              discovered: metrics.discovered,
+              analyzed: metrics.analyzed,
+              qualified: metrics.qualified,
+              existingQualified: metrics.existingQualified,
+              newQualified: metrics.newQualified,
+              remainingRequired: metrics.remainingRequired,
+              qualificationRate: metrics.qualificationRate,
+            },
+          }).catch(() => null);
+
+          // Check if target fulfilled mid-batch
+          if (allEligibleQualifiedIds.size >= metrics.target) {
+            metrics.targetStatus = TargetFulfillmentStatus.REACHED;
+            metrics.stopReason = PipelineStopReason.TARGET_REACHED;
+            currentStage = PipelineStage.TARGET_REACHED;
+            await this.updateRunStage(pipelineRunId, currentStage);
+
+            recordCheckpoint(PipelineCheckpoint.TARGET_REACHED, {
+              totalQualified: metrics.qualified,
+              target: metrics.target,
+              existingQualified: metrics.existingQualified,
+              newQualified: metrics.newQualified,
+            });
+
+            logger.info('TARGET_REACHED', `Daily qualified lead target satisfied (${metrics.qualified}/${metrics.target}). Halting discovery.`, {
+              pipelineRunId,
+              target: metrics.target,
+              totalQualified: metrics.qualified,
+            });
+            break; // Stop scraping immediately. Do not overscrape!
+          }
+
+          // Advance to next page or rotate source
+          currentPage++;
+          if (currentPage > (currentSource.maxPages || 5)) {
+            currentSourceIdx++;
+            currentPage = 1;
+          }
         }
 
-        recordCheckpoint(PipelineCheckpoint.SCRAPING_COMPLETED, {
-          scrapedTotal: metrics.scraped,
-          discoveredTotal: metrics.discovered,
-          status: discoveryHandoff.status,
-          sourcesTotal: discoveryHandoff.sourcesTotal,
-          sourcesSuccessful: discoveryHandoff.sourcesSuccessful,
-          sourcesFailed: discoveryHandoff.sourcesFailed,
-          sourceSummaries: discoveryHandoff.sourceSummaries,
-          skipped: false,
-        });
+        // Post-loop status determination
+        if (metrics.qualified >= metrics.target) {
+          metrics.targetStatus = TargetFulfillmentStatus.REACHED;
+          if (!metrics.stopReason) metrics.stopReason = PipelineStopReason.TARGET_REACHED;
+        } else if (metrics.qualified > 0) {
+          metrics.targetStatus = TargetFulfillmentStatus.PARTIAL;
+          if (!metrics.stopReason) metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
+
+          recordCheckpoint(PipelineCheckpoint.TARGET_NOT_REACHED, {
+            qualified: metrics.qualified,
+            target: metrics.target,
+            shortage: metrics.remainingRequired,
+            stopReason: metrics.stopReason,
+          });
+        } else {
+          metrics.targetStatus = TargetFulfillmentStatus.NOT_REACHED;
+          if (!metrics.stopReason) metrics.stopReason = PipelineStopReason.ZERO_QUALIFIED_LEADS;
+
+          recordCheckpoint(PipelineCheckpoint.TARGET_NOT_REACHED, {
+            qualified: 0,
+            target: metrics.target,
+            stopReason: metrics.stopReason,
+          });
+        }
+
+        metrics.sourceSummaries = sourceSummaries;
       } else {
-        logger.info('SCRAPING_SKIPPED', 'Scraping stage skipped via options. Using database lead candidates.', { pipelineRunId });
-        discoveryHandoff = {
-          pipelineRunId,
-          tenantId,
-          runDate: istDate,
-          target: metrics.target,
-          sourcesTotal: 0,
-          sourcesExecuted: 0,
-          sourcesSuccessful: 0,
-          sourcesFailed: 0,
-          recordsDiscovered: 0,
-          recordsStored: 0,
-          scrapedBusinessIds: [],
-          sourceSummaries: [],
-          status: 'NO_DATA',
-          handoffTo: 'P5.4_DEDUPLICATION',
-          timestamp: new Date().toISOString(),
-        };
-
-        recordCheckpoint(PipelineCheckpoint.SCRAPING_COMPLETED, {
-          scrapedTotal: 0,
-          skipped: true,
-        });
+        // Scraping skipped via options
+        metrics.sourceSummaries = [];
+        if (metrics.qualified >= metrics.target) {
+          metrics.targetStatus = TargetFulfillmentStatus.REACHED;
+          metrics.stopReason = PipelineStopReason.TARGET_REACHED;
+        } else if (metrics.qualified > 0) {
+          metrics.targetStatus = TargetFulfillmentStatus.PARTIAL;
+          metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
+        } else {
+          metrics.targetStatus = TargetFulfillmentStatus.NOT_REACHED;
+          metrics.stopReason = PipelineStopReason.ZERO_QUALIFIED_LEADS;
+        }
       }
 
       // ─────────────────────────────────────────────────────────────
-      // STAGE 4: DEDUPLICATION (Step 10 — P5.4)
+      // STAGE 4: FINAL OUTREACH DECISION (P5.13 Section 17, 18, 47, 48)
       // ─────────────────────────────────────────────────────────────
-      currentStage = PipelineStage.DEDUPLICATION;
-      await this.updateRunStage(pipelineRunId, currentStage);
+      if (metrics.targetStatus !== TargetFulfillmentStatus.REACHED) {
+        if (!allowPartialOutreach) {
+          const msg = `Daily qualified lead target not fulfilled (${metrics.qualified}/${metrics.target} leads available, shortage of ${metrics.remainingRequired}). Outreach halted because allowPartialOutreach is false. Stop reason: ${metrics.stopReason}`;
+          logger.warn('PARTIAL_OUTREACH_HALTED', msg, {
+            pipelineRunId,
+            tenantId,
+            target: metrics.target,
+            qualified: metrics.qualified,
+            shortage: metrics.remainingRequired,
+            stopReason: metrics.stopReason,
+          });
 
-      const deduplicationHandoff = await deduplicationService.executeDeduplication({
-        pipelineRunId,
-        tenantId,
-        runDate: istDate,
-        userId,
-        target: metrics.target,
-        candidateBusinessIds: discoveryHandoff.scrapedBusinessIds,
-      });
+          addAlert('INSUFFICIENT_LEADS', msg, PipelineStage.SELECTION, {
+            target: metrics.target,
+            qualified: metrics.qualified,
+            shortage: metrics.remainingRequired,
+            stopReason: metrics.stopReason,
+          });
 
-      metrics.discovered = deduplicationHandoff.metrics.recordsReceived;
-      metrics.skipped += deduplicationHandoff.metrics.duplicates + deduplicationHandoff.metrics.alreadyContacted;
-      metrics.blocked += deduplicationHandoff.metrics.blocked + deduplicationHandoff.metrics.optedOut;
+          return await this.finalizePipelineRun(
+            pipelineRunId,
+            PipelineRunStatus.PARTIAL,
+            PipelineStage.COMPLETE,
+            metrics,
+            checkpoints,
+            alerts,
+            campaignId,
+            [msg],
+            undefined,
+            pipelineContext
+          );
+        } else {
+          // allowPartialOutreach is explicitly enabled
+          if (metrics.qualified === 0) {
+            const msg = `Zero qualified leads available for outreach on ${istDate}. Outreach halted.`;
+            addAlert('INSUFFICIENT_LEADS', msg, PipelineStage.SELECTION);
+            return await this.finalizePipelineRun(
+              pipelineRunId,
+              PipelineRunStatus.PARTIAL,
+              PipelineStage.COMPLETE,
+              metrics,
+              checkpoints,
+              alerts,
+              campaignId,
+              [msg],
+              undefined,
+              pipelineContext
+            );
+          }
 
-      const uniqueCandidates = await prisma.business.findMany({
-        where: {
-          id: { in: deduplicationHandoff.eligibleBusinessIds },
-        },
-      });
-
-      recordCheckpoint(PipelineCheckpoint.DEDUPLICATION_COMPLETED, {
-        discovered: metrics.discovered,
-        uniqueCandidates: deduplicationHandoff.metrics.uniqueRecords,
-        eligibleCandidates: deduplicationHandoff.eligibleBusinessIds.length,
-        skippedDuplicates: deduplicationHandoff.metrics.duplicates,
-        alreadyContacted: deduplicationHandoff.metrics.alreadyContacted,
-        blockedOrOptedOut: deduplicationHandoff.metrics.blocked + deduplicationHandoff.metrics.optedOut,
-        invalid: deduplicationHandoff.metrics.invalid,
-        metrics: deduplicationHandoff.metrics,
-      });
-
-      // ─────────────────────────────────────────────────────────────
-      // STAGE 5 & 6: ANALYSIS & QUALIFICATION (P5.5)
-      // ─────────────────────────────────────────────────────────────
-      currentStage = PipelineStage.ANALYSIS;
-      await this.updateRunStage(pipelineRunId, currentStage);
-
-      const analysisHandoff = await analysisQualificationService.executeAnalysisAndQualification({
-        pipelineRunId,
-        tenantId,
-        runDate: istDate,
-        target: metrics.target,
-        userId,
-        candidateBusinessIds: deduplicationHandoff.eligibleBusinessIds,
-      });
-
-      metrics.analyzed = analysisHandoff.analyzedCount;
-      metrics.qualified = analysisHandoff.qualifiedCount;
-
-      recordCheckpoint(PipelineCheckpoint.ANALYSIS_COMPLETED, {
-        analyzedTotal: metrics.analyzed,
-        successful: analysisHandoff.successfulCount,
-        failed: analysisHandoff.failedCount,
-        metrics: analysisHandoff.metrics,
-        costTracking: analysisHandoff.costTracking,
-      });
-
-      currentStage = PipelineStage.QUALIFICATION;
-      await this.updateRunStage(pipelineRunId, currentStage);
-
-      const qualifiedLeads = await prisma.business.findMany({
-        where: { id: { in: analysisHandoff.qualifiedBusinessIds } },
-      });
-
-      recordCheckpoint(PipelineCheckpoint.QUALIFICATION_COMPLETED, {
-        qualifiedTotal: metrics.qualified,
-        qualifiedBusinessIds: analysisHandoff.qualifiedBusinessIds,
-      });
-
-      // Business Rule: Quality > Quantity (Step 29)
-      if (qualifiedLeads.length === 0) {
-        const msg = `Zero qualified leads available for outreach on ${istDate}.`;
-        addAlert('INSUFFICIENT_LEADS', msg, PipelineStage.QUALIFICATION);
-        return await this.finalizePipelineRun(pipelineRunId, PipelineRunStatus.PARTIAL, PipelineStage.COMPLETE, metrics, checkpoints, alerts, campaignId, [msg]);
-      }
-
-      if (qualifiedLeads.length < metrics.target) {
-        addAlert(
-          'INSUFFICIENT_LEADS',
-          `Only ${qualifiedLeads.length} qualified leads found against target ${metrics.target}. Prioritizing quality over quantity.`,
-          PipelineStage.QUALIFICATION,
-          { available: qualifiedLeads.length, target: metrics.target }
-        );
+          logger.info('PARTIAL_OUTREACH_PROCEEDING', `allowPartialOutreach is enabled. Proceeding with ${metrics.qualified} qualified leads against target ${metrics.target}.`, {
+            pipelineRunId,
+            tenantId,
+            qualified: metrics.qualified,
+            target: metrics.target,
+          });
+        }
       }
 
       // ─────────────────────────────────────────────────────────────
-      // STAGE 7: DAILY LEAD SELECTION & TARGET CONTROL (P5.6)
+      // STAGE 5: DAILY LEAD SELECTION & TARGET CONTROL (P5.6 / P5.13)
       // ─────────────────────────────────────────────────────────────
       currentStage = PipelineStage.SELECTION;
       await this.updateRunStage(pipelineRunId, currentStage);
 
+      const candidateQualifiedIds = Array.from(allEligibleQualifiedIds);
+      const selectionLimit = Math.min(candidateQualifiedIds.length, dailySendLimit);
       const selectionHandoff = await leadSelectionService.executeLeadSelection({
         pipelineRunId,
         tenantId,
         runDate: istDate,
-        dailyLeadTarget: metrics.target,
+        dailyLeadTarget: selectionLimit,
         userId,
         campaignId,
-        candidateQualifiedBusinessIds: analysisHandoff.qualifiedBusinessIds,
+        candidateQualifiedBusinessIds: candidateQualifiedIds,
       });
 
       metrics.selected = selectionHandoff.selectedCount;
@@ -572,7 +974,6 @@ export class DailyPipelineService {
         leadIds: selectionHandoff.leadIds,
       });
 
-      // Business Rule: Fallback and Zero Handling
       if (selectionHandoff.selectedCount === 0) {
         const msg = `Zero qualified leads selected for outreach on ${istDate}.`;
         addAlert('INSUFFICIENT_LEADS', msg, PipelineStage.SELECTION);
@@ -584,7 +985,9 @@ export class DailyPipelineService {
           checkpoints,
           alerts,
           campaignId,
-          [msg]
+          [msg],
+          undefined,
+          pipelineContext
         );
       }
 
@@ -602,9 +1005,11 @@ export class DailyPipelineService {
         where: { id: { in: selectionHandoff.leadIds } },
       });
       const businessMap = new Map(selectedBusinesses.map((b) => [b.id, b]));
-      const selectedLeads = selectionHandoff.leadIds
-        .map((id) => businessMap.get(id))
-        .filter((b): b is typeof selectedBusinesses[0] => Boolean(b));
+
+      recordCheckpoint(PipelineCheckpoint.OUTREACH_STARTED, {
+        selectedCount: selectionHandoff.selectedCount,
+        target: metrics.target,
+      });
 
       // ─────────────────────────────────────────────────────────────
       // STAGE 8 & 9: MESSAGE GENERATION & VALIDATION (P5.7)
@@ -818,10 +1223,10 @@ export class DailyPipelineService {
       // FINAL STATUS DETERMINATION (Step 6, 29)
       // ─────────────────────────────────────────────────────────────
       let finalStatus: PipelineRunStatus = PipelineRunStatus.COMPLETED;
-      if (metrics.sent === 0 && metrics.target > 0) {
-        finalStatus = PipelineRunStatus.FAILED;
-      } else if (metrics.sent < metrics.target) {
+      if (metrics.targetStatus === TargetFulfillmentStatus.PARTIAL || metrics.sent < metrics.target) {
         finalStatus = PipelineRunStatus.PARTIAL;
+      } else if (metrics.sent === 0 && metrics.target > 0) {
+        finalStatus = PipelineRunStatus.FAILED;
       }
 
       return await this.finalizePipelineRun(
@@ -904,6 +1309,17 @@ export class DailyPipelineService {
         status,
         currentStage,
         target: metrics.target,
+        existingQualified: metrics.existingQualified,
+        newQualified: metrics.newQualified,
+        remainingRequired: metrics.remainingRequired,
+        qualificationRate: metrics.qualificationRate,
+        targetStatus: metrics.targetStatus,
+        stopReason: metrics.stopReason,
+        maxBusinesses: metrics.maxBusinesses,
+        maxPages: metrics.maxPages,
+        maxSources: metrics.maxSources,
+        maxRuntime: metrics.maxRuntime,
+        allowPartialOutreach: metrics.allowPartialOutreach,
         discovered: metrics.discovered,
         scraped: metrics.scraped,
         analyzed: metrics.analyzed,
@@ -928,6 +1344,7 @@ export class DailyPipelineService {
         metadata: {
           alerts,
           errors,
+          sourceSummaries: metrics.sourceSummaries,
         } as any,
       },
     });
@@ -936,10 +1353,12 @@ export class DailyPipelineService {
 
     logger.info(
       isSuccess ? 'PIPELINE_COMPLETED' : 'PIPELINE_FAILED',
-      `Pipeline ${pipelineRunId} finished with status ${status}`,
+      `Pipeline ${pipelineRunId} finished with status ${status} (Target: ${metrics.targetStatus}, StopReason: ${metrics.stopReason})`,
       {
         pipelineRunId,
         status,
+        targetStatus: metrics.targetStatus,
+        stopReason: metrics.stopReason,
         metrics,
       }
     );
@@ -952,6 +1371,9 @@ export class DailyPipelineService {
       status,
       currentStage,
       target: metrics.target,
+      targetStatus: metrics.targetStatus,
+      stopReason: metrics.stopReason,
+      qualificationRate: metrics.qualificationRate,
       metrics,
       checkpoints,
       alerts,
@@ -961,20 +1383,27 @@ export class DailyPipelineService {
       summaryText,
       errors: errors.length > 0 ? errors : undefined,
       context,
+      sourceSummaries: metrics.sourceSummaries,
     };
   }
 
   /**
-   * Builds the formatted Step 27 daily summary
+   * Builds the formatted P5.13 daily summary
    */
   public buildSummaryText(target: number, m: DailyPipelineMetrics): string {
     return [
-      'Daily Outreach Summary',
+      'Daily Outreach Summary (P5.13 Qualified Lead Target)',
       '',
-      `Target: ${target}`,
-      `Qualified: ${m.qualified}`,
-      `Selected: ${m.selected}`,
-      `Messages generated: ${m.generated}`,
+      `Daily Qualified Target: ${target}`,
+      `Existing Qualified Available: ${m.existingQualified}`,
+      `New Qualified Discovered: ${m.newQualified}`,
+      `Total Qualified Leads: ${m.qualified}`,
+      `Remaining Required: ${m.remainingRequired}`,
+      `Qualification Conversion Rate: ${m.qualificationRate.toFixed(1)}%`,
+      `Target Status: ${m.targetStatus || 'UNKNOWN'}`,
+      `Stop Reason: ${m.stopReason || 'N/A'}`,
+      `Selected for Outreach: ${m.selected}`,
+      `Messages Generated: ${m.generated}`,
       `Queued: ${m.queued}`,
       `Sent: ${m.sent}`,
       `Delivered: ${m.delivered}`,
@@ -992,6 +1421,10 @@ export class DailyPipelineService {
     if (!db) {
       return {
         target: DEFAULT_DAILY_LEAD_TARGET,
+        existingQualified: 0,
+        newQualified: 0,
+        remainingRequired: DEFAULT_DAILY_LEAD_TARGET,
+        qualificationRate: 0,
         discovered: 0,
         scraped: 0,
         analyzed: 0,
@@ -1009,10 +1442,22 @@ export class DailyPipelineService {
         failed: 0,
         blocked: 0,
         skipped: 0,
+        targetStatus: 'PENDING',
+        stopReason: undefined,
+        maxBusinesses: DEFAULT_MAX_BUSINESSES_TO_SCRAPE_PER_RUN,
+        maxPages: DEFAULT_MAX_PAGES_PER_RUN,
+        maxSources: DEFAULT_MAX_SOURCES_PER_RUN,
+        maxRuntime: DEFAULT_MAX_PIPELINE_RUNTIME_MINUTES,
+        allowPartialOutreach: DEFAULT_ALLOW_PARTIAL_OUTREACH,
+        sourceSummaries: [],
       };
     }
     return {
       target: db.target ?? DEFAULT_DAILY_LEAD_TARGET,
+      existingQualified: db.existingQualified ?? 0,
+      newQualified: db.newQualified ?? 0,
+      remainingRequired: db.remainingRequired ?? 0,
+      qualificationRate: db.qualificationRate ?? 0,
       discovered: db.discovered ?? 0,
       scraped: db.scraped ?? 0,
       analyzed: db.analyzed ?? 0,
@@ -1030,6 +1475,14 @@ export class DailyPipelineService {
       failed: db.failed ?? 0,
       blocked: db.blocked ?? 0,
       skipped: db.skipped ?? 0,
+      targetStatus: db.targetStatus ?? 'PENDING',
+      stopReason: db.stopReason ?? undefined,
+      maxBusinesses: db.maxBusinesses ?? DEFAULT_MAX_BUSINESSES_TO_SCRAPE_PER_RUN,
+      maxPages: db.maxPages ?? DEFAULT_MAX_PAGES_PER_RUN,
+      maxSources: db.maxSources ?? DEFAULT_MAX_SOURCES_PER_RUN,
+      maxRuntime: db.maxRuntime ?? DEFAULT_MAX_PIPELINE_RUNTIME_MINUTES,
+      allowPartialOutreach: db.allowPartialOutreach ?? false,
+      sourceSummaries: db.metadata?.sourceSummaries || [],
     };
   }
 

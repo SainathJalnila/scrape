@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { dailyPipelineService, getCurrentISTDate } from '@/services/daily-pipeline.service';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { assertPermission, PIPELINE_PERMISSIONS, assertWorkspaceAccess } from '@/lib/rbac';
 
 export async function POST(req: NextRequest) {
   try {
     const session = await getSession();
-    const userId = session?.id || 1;
+    const permError = assertPermission(session, PIPELINE_PERMISSIONS.PIPELINE_RUN);
+    if (permError) return permError;
+
+    const userId = session!.id;
 
     let body: any = {};
     try {
@@ -18,6 +22,25 @@ export async function POST(req: NextRequest) {
     const {
       target,
       dailyLeadTarget,
+      dailyQualifiedLeadTarget,
+      dailySendLimit,
+      scrapeUntilTarget,
+      minimumQualificationScore,
+      requireValidPhone,
+      excludeDuplicates,
+      excludeRecentlyContacted,
+      excludeBlocked,
+      excludeOptedOut,
+      excludeAlreadyContacted,
+      excludeAlreadyReplied,
+      excludeCustomers,
+      excludeLost,
+      maxBusinessesToScrapePerRun,
+      maxPagesPerRun,
+      maxSourcesPerRun,
+      maxPipelineRuntimeMinutes,
+      maxScrapeAttemptsPerSource,
+      allowPartialOutreach,
       force,
       testMode,
       dryRun,
@@ -31,9 +54,34 @@ export async function POST(req: NextRequest) {
       staleThresholdMinutes,
     } = body;
 
+    const resolvedTenantId = tenantId || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+    const wsError = assertWorkspaceAccess(session, null, resolvedTenantId);
+    if (wsError) return wsError;
+
+    const resolvedTarget = dailyQualifiedLeadTarget || target || dailyLeadTarget;
+
     const result = await dailyPipelineService.executeDailyPipeline({
       userId,
-      dailyLeadTarget: target || dailyLeadTarget,
+      dailyLeadTarget: resolvedTarget,
+      dailyQualifiedLeadTarget: resolvedTarget,
+      dailySendLimit,
+      scrapeUntilTarget,
+      minimumQualificationScore,
+      requireValidPhone,
+      excludeDuplicates,
+      excludeRecentlyContacted,
+      excludeBlocked,
+      excludeOptedOut,
+      excludeAlreadyContacted,
+      excludeAlreadyReplied,
+      excludeCustomers,
+      excludeLost,
+      maxBusinessesToScrapePerRun,
+      maxPagesPerRun,
+      maxSourcesPerRun,
+      maxPipelineRuntimeMinutes,
+      maxScrapeAttemptsPerSource,
+      allowPartialOutreach: allowPartialOutreach !== undefined ? Boolean(allowPartialOutreach) : undefined,
       force: Boolean(force),
       testMode: Boolean(testMode),
       dryRun: Boolean(dryRun),
@@ -41,7 +89,7 @@ export async function POST(req: NextRequest) {
       location,
       sources,
       enableDailyBackfill: Boolean(enableDailyBackfill),
-      tenantId: tenantId || process.env.SANDESH_TENANT_ID,
+      tenantId: resolvedTenantId,
       campaignId,
       eventId,
       staleThresholdMinutes: staleThresholdMinutes ? Number(staleThresholdMinutes) : undefined,
@@ -66,8 +114,15 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const session = await getSession();
+    const permError = assertPermission(session, PIPELINE_PERMISSIONS.PIPELINE_VIEW);
+    if (permError) return permError;
+
     const todayDate = getCurrentISTDate();
-    const tenantId = req.nextUrl.searchParams.get('tenantId') || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+    const tenantId = req.nextUrl.searchParams.get('tenantId') || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+
+    const wsError = assertWorkspaceAccess(session, null, tenantId);
+    if (wsError) return wsError;
 
     const todayRun = await prisma.dailyPipelineRun.findFirst({
       where: {

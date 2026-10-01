@@ -206,24 +206,56 @@ model Timeline {
 }
 
 model AutosenderConfig {
-  id                  Int      @id @default(autoincrement())
-  userId              Int      @unique
-  channelId           String   @default("48303")
-  apiToken            String   @default("76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e")
-  messageTemplate     String?  @db.Text
-  businessType        String?
-  location            String?  @default("Pune")
-  minRating           Float?   @default(3.5)
-  maxRating           Float?   @default(5.0)
-  minReviews          Int?     @default(5)
-  onlyWithWebsite     Boolean  @default(false)
-  onlyHotLeads        Boolean  @default(false)
-  demoUrl             String?
-  isActive            Boolean  @default(true)
-  dailyOutreachTarget Int?     @default(10)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
-  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                          Int      @id @default(autoincrement())
+  userId                      Int      @unique
+  channelId                   String   @default("48303")
+  apiToken                    String   @default("76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e")
+  messageTemplate             String?  @db.Text
+  businessType                String?
+  location                    String?  @default("Pune")
+  minRating                   Float?   @default(3.5)
+  maxRating                   Float?   @default(5.0)
+  minReviews                  Int?     @default(5)
+  onlyWithWebsite             Boolean  @default(false)
+  onlyHotLeads                Boolean  @default(false)
+  demoUrl                     String?
+  isActive                    Boolean  @default(true)
+  dailyOutreachTarget         Int?     @default(10)
+  dailyQualifiedLeadTarget    Int?     @default(10)
+  maxBusinessesToScrapePerRun Int?     @default(500)
+  maxPagesPerRun              Int?     @default(20)
+  maxSourcesPerRun            Int?     @default(10)
+  maxPipelineRuntimeMinutes   Int?     @default(60)
+  maxScrapeAttemptsPerSource  Int?     @default(3)
+  allowPartialOutreach        Boolean  @default(false)
+  // P5.14: Daily Pipeline Configuration Fields
+  scrapeUntilTarget           Boolean  @default(true)
+  minimumQualificationScore   Int      @default(70)
+  requireValidPhone           Boolean  @default(true)
+  excludeDuplicates           Boolean  @default(true)
+  excludeRecentlyContacted    Boolean  @default(true)
+  excludeBlocked              Boolean  @default(true)
+  excludeOptedOut             Boolean  @default(true)
+  excludeAlreadyContacted     Boolean  @default(true)
+  excludeAlreadyReplied       Boolean  @default(true)
+  excludeCustomers            Boolean  @default(true)
+  excludeLost                 Boolean  @default(true)
+  scrapeBatchSize             Int      @default(20)
+  dailySendLimit              Int      @default(10)
+  scheduleTime                String   @default("10:00")
+  timezone                    String   @default("Asia/Kolkata")
+  maxAIAnalyses               Int      @default(200)
+  preventDuplicateRun         Boolean  @default(true)
+  resumeFromCheckpoint        Boolean  @default(true)
+  configuredSources           Json?
+  outreachSelectLeads         Boolean  @default(true)
+  outreachGenerateMessages    Boolean  @default(true)
+  outreachQueueWhatsApp       Boolean  @default(true)
+  outreachSendMessages        Boolean  @default(true)
+  outreachTrackAnalytics      Boolean  @default(true)
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+  user                        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model AutosenderLog {
@@ -281,39 +313,50 @@ enum PipelineRunStatus {
 }
 
 model DailyPipelineRun {
-  id              String            @id
-  tenantId        String            @default("default")
-  userId          Int?
-  date            String // "YYYY-MM-DD"
-  status          PipelineRunStatus @default(PENDING)
-  currentStage    String?           @default("START")
-  checkpoints     Json?
-  target          Int               @default(10)
-  discovered      Int               @default(0)
-  scraped         Int               @default(0)
-  analyzed        Int               @default(0)
-  qualified       Int               @default(0)
-  selected        Int               @default(0)
-  generated       Int               @default(0)
-  queued          Int               @default(0)
-  sent            Int               @default(0)
-  delivered       Int               @default(0)
-  read            Int               @default(0)
-  replied         Int               @default(0)
-  opportunities   Int               @default(0)
-  customers       Int               @default(0)
-  revenue         Float             @default(0.0)
-  failed          Int               @default(0)
-  blocked         Int               @default(0)
-  skipped         Int               @default(0)
-  campaignId      String?
-  startedAt       DateTime          @default(now())
-  completedAt     DateTime?
-  lastHeartbeatAt DateTime?
-  error           String?           @db.Text
-  metadata        Json?
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  id                   String            @id
+  tenantId             String            @default("default")
+  userId               Int?
+  date                 String // "YYYY-MM-DD"
+  status               PipelineRunStatus @default(PENDING)
+  currentStage         String?           @default("START")
+  checkpoints          Json?
+  target               Int               @default(10)
+  existingQualified    Int               @default(0)
+  newQualified         Int               @default(0)
+  remainingRequired    Int               @default(0)
+  qualificationRate    Float             @default(0.0)
+  targetStatus         String?           @default("PENDING") // REACHED, NOT_REACHED, PARTIAL, BLOCKED
+  stopReason           String?
+  maxBusinesses        Int?              @default(500)
+  maxPages             Int?              @default(20)
+  maxSources           Int?              @default(10)
+  maxRuntime           Int?              @default(60)
+  allowPartialOutreach Boolean           @default(false)
+  discovered           Int               @default(0)
+  scraped              Int               @default(0)
+  analyzed             Int               @default(0)
+  qualified            Int               @default(0)
+  selected             Int               @default(0)
+  generated            Int               @default(0)
+  queued               Int               @default(0)
+  sent                 Int               @default(0)
+  delivered            Int               @default(0)
+  read                 Int               @default(0)
+  replied              Int               @default(0)
+  opportunities        Int               @default(0)
+  customers            Int               @default(0)
+  revenue              Float             @default(0.0)
+  failed               Int               @default(0)
+  blocked              Int               @default(0)
+  skipped              Int               @default(0)
+  campaignId           String?
+  startedAt            DateTime          @default(now())
+  completedAt          DateTime?
+  lastHeartbeatAt      DateTime?
+  error                String?           @db.Text
+  metadata             Json?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
 
   @@index([tenantId, date])
   @@index([status])

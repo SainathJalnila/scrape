@@ -339,30 +339,36 @@ export class AutomatedDiscoveryService {
   }
 
   /**
-   * Executes a single scraping source with timeout, retries, and idempotency protection.
+   * Executes a single scraping source/page with timeout, retries, and idempotency protection.
    */
-  private async executeSingleSource(
+  public async executeSingleSource(
     source: TenantSourceConfig,
     context: PipelineContext,
     userId: number,
     recordsToRetrieve: number,
-    options?: PipelineExecutionOptions
+    options?: PipelineExecutionOptions,
+    page: number = 1
   ): Promise<ScrapeJobExecutionResult> {
     const startTime = Date.now();
     const sourceClean = source.sourceId.replace(/[^a-zA-Z0-9]/g, '_');
-    const scrapeJobId = `${context.pipelineRunId}_${sourceClean}`;
+    const pageSuffix = page > 1 ? `_p${page}` : '';
+    const scrapeJobId = `${context.pipelineRunId}_${sourceClean}${pageSuffix}`;
     const timeoutMs =
       source.timeoutMs ??
       (options?.staleThresholdMinutes
         ? options.staleThresholdMinutes * 60000
         : DEFAULT_SCRAPER_TIMEOUT_MS);
-    const maxRetries = source.maxRetries ?? DEFAULT_SCRAPER_MAX_RETRIES;
+    const maxRetries =
+      options?.maxScrapeAttemptsPerSource !== undefined
+        ? Math.max(0, options.maxScrapeAttemptsPerSource - 1)
+        : (source.maxRetries ?? DEFAULT_SCRAPER_MAX_RETRIES);
 
-    logger.info('SOURCE_STARTED', `Scraping source ${source.name} [${source.sourceId}] for run ${context.pipelineRunId}`, {
+    logger.info('SOURCE_STARTED', `Scraping source ${source.name} [${source.sourceId}] page ${page} for run ${context.pipelineRunId}`, {
       tenantId: context.tenantId,
       pipelineRunId: context.pipelineRunId,
       sourceId: source.sourceId,
       scrapeJobId,
+      page,
       targetLimit: recordsToRetrieve,
     });
 
@@ -382,6 +388,7 @@ export class AutomatedDiscoveryService {
       if (existingBusinesses.length > 0) {
         logger.info('SOURCE_ALREADY_COMPLETED', `Scrape job ${scrapeJobId} already executed with ${existingBusinesses.length} saved records. Reusing existing data.`, {
           scrapeJobId,
+          page,
           recordsSaved: existingBusinesses.length,
         });
 
@@ -405,14 +412,14 @@ export class AutomatedDiscoveryService {
       update: {
         total: recordsToRetrieve,
         status: 'running',
-        current: `P5.3 Scraping active source: ${source.name}...`,
+        current: `P5.3 Scraping active source: ${source.name} (page ${page})...`,
       },
       create: {
         id: scrapeJobId,
         userId,
         total: recordsToRetrieve,
         status: 'running',
-        current: `P5.3 Scraping active source: ${source.name}...`,
+        current: `P5.3 Scraping active source: ${source.name} (page ${page})...`,
       },
     });
 
@@ -438,21 +445,22 @@ export class AutomatedDiscoveryService {
               category,
               location,
               requireWebsite,
-            });
+              page,
+            } as any);
             return res.businessIds;
           } else if (source.type === 'test' || options?.testMode) {
             // Controlled test source runner: produces deterministic mock records into DB
             const testRecords: RawBusinessData[] = Array.from({ length: recordsToRetrieve }).map((_, i) => ({
-              name: `Discovered Test Business ${i + 1} (${source.sourceId})`,
-              phone: `+919822${String(100000 + i + attempt * 100).padStart(6, '0')}`,
-              email: `contact${i + 1}@testbiz-${source.sourceId}.com`,
-              website: requireWebsite || i % 2 === 0 ? `https://testbiz-${source.sourceId}-${i + 1}.com` : null,
-              address: `${100 + i} Commercial Way, Suite ${i + 1}`,
+              name: `Discovered Test Business P${page}-${i + 1} (${source.sourceId})`,
+              phone: `+919822${String(100000 + page * 1000 + i + attempt * 100).padStart(6, '0')}`,
+              email: `contact-p${page}-${i + 1}@testbiz-${source.sourceId}.com`,
+              website: requireWebsite || i % 2 === 0 ? `https://testbiz-${source.sourceId}-p${page}-${i + 1}.com` : null,
+              address: `${100 + page * 10 + i} Commercial Way, Suite ${i + 1}`,
               city: location,
               category,
               location,
               source: source.sourceId,
-              sourceUrl: `https://testsource.example.com/${source.sourceId}/${context.pipelineRunId}/${i + 1}`,
+              sourceUrl: `https://testsource.example.com/${source.sourceId}/${context.pipelineRunId}/p${page}/${i + 1}`,
               rating: 4.0 + (i % 10) * 0.1,
               reviewCount: 15 + i * 2,
             }));

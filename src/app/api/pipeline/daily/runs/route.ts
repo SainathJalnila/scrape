@@ -1,9 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dailyPipelineService } from '@/services/daily-pipeline.service';
+import { getSession } from '@/lib/auth';
+import { assertPermission, PIPELINE_PERMISSIONS, assertWorkspaceAccess } from '@/lib/rbac';
 
 export async function GET(req: NextRequest) {
   try {
-    const tenantId = req.nextUrl.searchParams.get('tenantId') || undefined;
+    const session = await getSession();
+    const permError = assertPermission(session, PIPELINE_PERMISSIONS.PIPELINE_HISTORY_VIEW);
+    if (permError) return permError;
+
+    const tenantId = req.nextUrl.searchParams.get('tenantId') || session?.tenantId || undefined;
+    const wsError = assertWorkspaceAccess(session, null, tenantId);
+    if (wsError) return wsError;
+
     const limit = parseInt(req.nextUrl.searchParams.get('limit') || '20', 10);
 
     const runs = await dailyPipelineService.getRuns(tenantId, limit);

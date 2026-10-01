@@ -17,6 +17,7 @@ const protectedPagePrefixes = [
     "/pipeline",
     "/messages",
     "/autosender",
+    "/daily-pipeline",
     "/follow-ups",
     "/timeline",
     "/settings",

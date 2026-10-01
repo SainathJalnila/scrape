@@ -558,6 +558,30 @@ export class DeduplicationService {
           });
           continue;
         }
+
+        // P5.13 Section 29: Business already exists in database -> Duplicate protection
+        metrics.duplicates++;
+        const dupReason =
+          record.normalizedPhone && this.normalizePhone(existingMatch.phone) === record.normalizedPhone
+            ? EligibilityReasonCode.EXACT_DUPLICATE_PHONE
+            : record.normalizedEmail && this.normalizeEmail(existingMatch.email) === record.normalizedEmail
+            ? EligibilityReasonCode.EXACT_DUPLICATE_EMAIL
+            : EligibilityReasonCode.EXACT_DUPLICATE_FINGERPRINT;
+
+        results.push({
+          recordId: record.id,
+          businessName: record.originalName,
+          canonicalBusinessId: existingMatch.id,
+          eligible: false,
+          whatsappContactable: validPhone,
+          status: EligibilityStatus.DUPLICATE,
+          reasonCode: dupReason,
+          reasonDetails: `Business #${existingMatch.id} already exists in database (${dupReason}).`,
+          isDuplicate: true,
+          duplicateOfId: existingMatch.id,
+          sources: record.sources,
+        });
+        continue;
       }
 
       // Step F: In-Batch Exact & Cross-Source Duplicate Matching

@@ -42,10 +42,10 @@ export async function GET(request: NextRequest) {
         });
     } catch (error: any) {
         console.error('[Diagnostic] FATAL ERROR IN ME/ROUTE.TS:', error.message || error);
-        console.error('[Diagnostic] Error details:', { 
-            name: error.name, 
-            code: error.code, 
-            meta: error.meta 
+        console.error('[Diagnostic] Error details:', {
+            name: error.name,
+            code: error.code,
+            meta: error.meta
         });
         return NextResponse.json({ error: 'Failed to fetch user' }, { status: 500 });
     }
