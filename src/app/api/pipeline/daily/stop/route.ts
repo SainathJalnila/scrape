@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { runId, tenantId: requestedTenantId, reason } = body;
-    const tenantId = requestedTenantId || session?.tenantId || 'default';
+    const tenantId = requestedTenantId || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
 
     const wsError = assertWorkspaceAccess(session, null, tenantId);
     if (wsError) return wsError;
