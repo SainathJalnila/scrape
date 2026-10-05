@@ -128,6 +128,31 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // P6.3: WhatsApp Availability Check
+    if (bId) {
+      const biz = await prisma.business.findUnique({
+        where: { id: Number(bId) },
+        select: { id: true, whatsappStatus: true, whatsappCheckedAt: true },
+      });
+      if (biz) {
+        const { whatsappAvailabilityService } = await import('@/services/whatsapp-availability.service');
+        let status = (biz as any).whatsappStatus || 'UNKNOWN';
+        if (!whatsappAvailabilityService.isCacheValid((biz as any).whatsappCheckedAt, status) || status === 'UNKNOWN') {
+          const checkRes = await whatsappAvailabilityService.checkLeadAvailability(biz.id);
+          status = checkRes.status;
+        }
+
+        if (status === 'NOT_AVAILABLE') {
+          return NextResponse.json({
+            success: false,
+            error: 'WHATSAPP_NOT_AVAILABLE',
+            message: 'This mobile number is verified as unavailable on WhatsApp. Message sending blocked.',
+            whatsappStatus: 'NOT_AVAILABLE',
+          }, { status: 422 });
+        }
+      }
+    }
+
     if (!resolvedContactId) {
       return NextResponse.json({ error: 'Could not create or find contact in WhatsApp API' }, { status: 400 });
     }

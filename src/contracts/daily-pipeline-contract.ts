@@ -74,6 +74,7 @@ export const PipelineStage = {
   DEDUPLICATION: 'DEDUPLICATION',
   ANALYSIS: 'ANALYSIS',
   QUALIFICATION: 'QUALIFICATION',
+  WHATSAPP_AVAILABILITY_CHECK: 'WHATSAPP_AVAILABILITY_CHECK',
   FULFILLING_TARGET: 'FULFILLING_TARGET',
   TARGET_REACHED: 'TARGET_REACHED',
   SELECTION: 'SELECTION',
@@ -107,6 +108,8 @@ export const PipelineCheckpoint = {
   ANALYSIS_BATCH_COMPLETED: 'ANALYSIS_BATCH_COMPLETED',
   QUALIFICATION_COMPLETED: 'QUALIFICATION_COMPLETED',
   QUALIFICATION_BATCH_COMPLETED: 'QUALIFICATION_BATCH_COMPLETED',
+  WHATSAPP_AVAILABILITY_CHECK_STARTED: 'WHATSAPP_AVAILABILITY_CHECK_STARTED',
+  WHATSAPP_AVAILABILITY_CHECK_COMPLETED: 'WHATSAPP_AVAILABILITY_CHECK_COMPLETED',
   TARGET_RECALCULATED: 'TARGET_RECALCULATED',
   TARGET_REACHED: 'TARGET_REACHED',
   TARGET_NOT_REACHED: 'TARGET_NOT_REACHED',
@@ -250,6 +253,10 @@ export interface PipelineConfigData {
 export interface PipelineTargetStatusResponse {
   target: number;
   qualified: number;
+  sendable?: number;
+  whatsappChecked?: number;
+  whatsappAvailable?: number;
+  whatsappUnavailable?: number;
   remaining: number;
   progress: number;
   status: 'TARGET_REACHED' | 'FINDING_MORE_LEADS' | 'TARGET_NOT_REACHED' | 'PIPELINE_NOT_RUNNING' | 'PARTIAL';
@@ -309,6 +316,10 @@ export interface PipelineLeadItem {
   validationError?: string;
   jobId?: string;
   sent?: boolean;
+  whatsappStatus?: string;
+  whatsappCheckedAt?: string;
+  whatsappCheckError?: string;
+  whatsappJid?: string;
 }
 
 export interface SourceProgressSummary {
@@ -335,6 +346,10 @@ export interface DailyPipelineMetrics {
   scraped: number;
   analyzed: number;
   qualified: number;
+  whatsappChecked: number;
+  whatsappAvailable: number;
+  whatsappUnavailable: number;
+  sendable: number;
   selected: number;
   generated: number;
   queued: number;

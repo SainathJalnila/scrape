@@ -19,6 +19,7 @@ export async function GET(request: NextRequest) {
         const search = searchParams.get('search');
         const status = searchParams.get('status');
         const stage = searchParams.get('stage') || searchParams.get('pipelineStage');
+        const whatsappStatus = searchParams.get('whatsappStatus');
         const filterUserId = searchParams.get('userId');
         const page = parseInt(searchParams.get('page') || '1');
         const pageSize = parseInt(searchParams.get('limit') || '10');
@@ -39,6 +40,7 @@ export async function GET(request: NextRequest) {
         if (jobId) where.jobId = jobId;
         if (status) where.status = status;
         if (stage) where.pipelineStage = stage;
+        if (whatsappStatus) where.whatsappStatus = whatsappStatus;
         if (search) {
             const orConditions: any[] = [
                 { name: { contains: search } },

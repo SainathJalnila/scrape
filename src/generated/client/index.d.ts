@@ -2820,6 +2820,10 @@ export namespace Prisma {
     messageSent: boolean | null
     lastMessageAt: Date | null
     lifecycleStatus: string | null
+    whatsappStatus: string | null
+    whatsappCheckedAt: Date | null
+    whatsappCheckError: string | null
+    whatsappJid: string | null
   }
 
   export type BusinessMaxAggregateOutputType = {
@@ -2877,6 +2881,10 @@ export namespace Prisma {
     messageSent: boolean | null
     lastMessageAt: Date | null
     lifecycleStatus: string | null
+    whatsappStatus: string | null
+    whatsappCheckedAt: Date | null
+    whatsappCheckError: string | null
+    whatsappJid: string | null
   }
 
   export type BusinessCountAggregateOutputType = {
@@ -2935,6 +2943,10 @@ export namespace Prisma {
     messageSent: number
     lastMessageAt: number
     lifecycleStatus: number
+    whatsappStatus: number
+    whatsappCheckedAt: number
+    whatsappCheckError: number
+    whatsappJid: number
     _all: number
   }
 
@@ -3024,6 +3036,10 @@ export namespace Prisma {
     messageSent?: true
     lastMessageAt?: true
     lifecycleStatus?: true
+    whatsappStatus?: true
+    whatsappCheckedAt?: true
+    whatsappCheckError?: true
+    whatsappJid?: true
   }
 
   export type BusinessMaxAggregateInputType = {
@@ -3081,6 +3097,10 @@ export namespace Prisma {
     messageSent?: true
     lastMessageAt?: true
     lifecycleStatus?: true
+    whatsappStatus?: true
+    whatsappCheckedAt?: true
+    whatsappCheckError?: true
+    whatsappJid?: true
   }
 
   export type BusinessCountAggregateInputType = {
@@ -3139,6 +3159,10 @@ export namespace Prisma {
     messageSent?: true
     lastMessageAt?: true
     lifecycleStatus?: true
+    whatsappStatus?: true
+    whatsappCheckedAt?: true
+    whatsappCheckError?: true
+    whatsappJid?: true
     _all?: true
   }
 
@@ -3284,6 +3308,10 @@ export namespace Prisma {
     messageSent: boolean
     lastMessageAt: Date | null
     lifecycleStatus: string | null
+    whatsappStatus: string
+    whatsappCheckedAt: Date | null
+    whatsappCheckError: string | null
+    whatsappJid: string | null
     _count: BusinessCountAggregateOutputType | null
     _avg: BusinessAvgAggregateOutputType | null
     _sum: BusinessSumAggregateOutputType | null
@@ -3361,6 +3389,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: boolean
     lifecycleStatus?: boolean
+    whatsappStatus?: boolean
+    whatsappCheckedAt?: boolean
+    whatsappCheckError?: boolean
+    whatsappJid?: boolean
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -3430,9 +3462,13 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: boolean
     lifecycleStatus?: boolean
+    whatsappStatus?: boolean
+    whatsappCheckedAt?: boolean
+    whatsappCheckError?: boolean
+    whatsappJid?: boolean
   }
 
-  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "pipelineStage" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt" | "lifecycleStatus", ExtArgs["result"]["business"]>
+  export type BusinessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "jobId" | "name" | "slug" | "phone" | "address" | "city" | "state" | "zip" | "country" | "website" | "email" | "rating" | "reviewCount" | "category" | "location" | "source" | "sourceUrl" | "images" | "createdAt" | "fingerprint" | "status" | "pipelineStage" | "leadStatus" | "leadValue" | "priority" | "leadConvertedAt" | "sentimentScore" | "positiveReviews" | "negativeReviews" | "websiteStatus" | "language" | "techStack" | "hasSSL" | "hasTitle" | "hasMeta" | "h1Count" | "seoScore" | "loadTime" | "businessScore" | "opportunity" | "message" | "isHotLead" | "leadReason" | "lastAnalyzedAt" | "websiteScreenshot" | "screenshotDesktop" | "screenshotTablet" | "screenshotMobile" | "businessType" | "demoUrl" | "messageSent" | "lastMessageAt" | "lifecycleStatus" | "whatsappStatus" | "whatsappCheckedAt" | "whatsappCheckError" | "whatsappJid", ExtArgs["result"]["business"]>
   export type BusinessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reviews?: boolean | Business$reviewsArgs<ExtArgs>
     timelines?: boolean | Business$timelinesArgs<ExtArgs>
@@ -3513,6 +3549,10 @@ export namespace Prisma {
       messageSent: boolean
       lastMessageAt: Date | null
       lifecycleStatus: string | null
+      whatsappStatus: string
+      whatsappCheckedAt: Date | null
+      whatsappCheckError: string | null
+      whatsappJid: string | null
     }, ExtArgs["result"]["business"]>
     composites: {}
   }
@@ -3945,6 +3985,10 @@ export namespace Prisma {
     readonly messageSent: FieldRef<"Business", 'Boolean'>
     readonly lastMessageAt: FieldRef<"Business", 'DateTime'>
     readonly lifecycleStatus: FieldRef<"Business", 'String'>
+    readonly whatsappStatus: FieldRef<"Business", 'String'>
+    readonly whatsappCheckedAt: FieldRef<"Business", 'DateTime'>
+    readonly whatsappCheckError: FieldRef<"Business", 'String'>
+    readonly whatsappJid: FieldRef<"Business", 'String'>
   }
     
 
@@ -12364,6 +12408,10 @@ export namespace Prisma {
     scraped: number | null
     analyzed: number | null
     qualified: number | null
+    whatsappChecked: number | null
+    whatsappAvailable: number | null
+    whatsappUnavailable: number | null
+    sendable: number | null
     selected: number | null
     generated: number | null
     queued: number | null
@@ -12394,6 +12442,10 @@ export namespace Prisma {
     scraped: number | null
     analyzed: number | null
     qualified: number | null
+    whatsappChecked: number | null
+    whatsappAvailable: number | null
+    whatsappUnavailable: number | null
+    sendable: number | null
     selected: number | null
     generated: number | null
     queued: number | null
@@ -12432,6 +12484,10 @@ export namespace Prisma {
     scraped: number | null
     analyzed: number | null
     qualified: number | null
+    whatsappChecked: number | null
+    whatsappAvailable: number | null
+    whatsappUnavailable: number | null
+    sendable: number | null
     selected: number | null
     generated: number | null
     queued: number | null
@@ -12477,6 +12533,10 @@ export namespace Prisma {
     scraped: number | null
     analyzed: number | null
     qualified: number | null
+    whatsappChecked: number | null
+    whatsappAvailable: number | null
+    whatsappUnavailable: number | null
+    sendable: number | null
     selected: number | null
     generated: number | null
     queued: number | null
@@ -12523,6 +12583,10 @@ export namespace Prisma {
     scraped: number
     analyzed: number
     qualified: number
+    whatsappChecked: number
+    whatsappAvailable: number
+    whatsappUnavailable: number
+    sendable: number
     selected: number
     generated: number
     queued: number
@@ -12563,6 +12627,10 @@ export namespace Prisma {
     scraped?: true
     analyzed?: true
     qualified?: true
+    whatsappChecked?: true
+    whatsappAvailable?: true
+    whatsappUnavailable?: true
+    sendable?: true
     selected?: true
     generated?: true
     queued?: true
@@ -12593,6 +12661,10 @@ export namespace Prisma {
     scraped?: true
     analyzed?: true
     qualified?: true
+    whatsappChecked?: true
+    whatsappAvailable?: true
+    whatsappUnavailable?: true
+    sendable?: true
     selected?: true
     generated?: true
     queued?: true
@@ -12631,6 +12703,10 @@ export namespace Prisma {
     scraped?: true
     analyzed?: true
     qualified?: true
+    whatsappChecked?: true
+    whatsappAvailable?: true
+    whatsappUnavailable?: true
+    sendable?: true
     selected?: true
     generated?: true
     queued?: true
@@ -12676,6 +12752,10 @@ export namespace Prisma {
     scraped?: true
     analyzed?: true
     qualified?: true
+    whatsappChecked?: true
+    whatsappAvailable?: true
+    whatsappUnavailable?: true
+    sendable?: true
     selected?: true
     generated?: true
     queued?: true
@@ -12722,6 +12802,10 @@ export namespace Prisma {
     scraped?: true
     analyzed?: true
     qualified?: true
+    whatsappChecked?: true
+    whatsappAvailable?: true
+    whatsappUnavailable?: true
+    sendable?: true
     selected?: true
     generated?: true
     queued?: true
@@ -12856,6 +12940,10 @@ export namespace Prisma {
     scraped: number
     analyzed: number
     qualified: number
+    whatsappChecked: number
+    whatsappAvailable: number
+    whatsappUnavailable: number
+    sendable: number
     selected: number
     generated: number
     queued: number
@@ -12922,6 +13010,10 @@ export namespace Prisma {
     scraped?: boolean
     analyzed?: boolean
     qualified?: boolean
+    whatsappChecked?: boolean
+    whatsappAvailable?: boolean
+    whatsappUnavailable?: boolean
+    sendable?: boolean
     selected?: boolean
     generated?: boolean
     queued?: boolean
@@ -12971,6 +13063,10 @@ export namespace Prisma {
     scraped?: boolean
     analyzed?: boolean
     qualified?: boolean
+    whatsappChecked?: boolean
+    whatsappAvailable?: boolean
+    whatsappUnavailable?: boolean
+    sendable?: boolean
     selected?: boolean
     generated?: boolean
     queued?: boolean
@@ -12994,7 +13090,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type DailyPipelineRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "date" | "status" | "currentStage" | "checkpoints" | "target" | "existingQualified" | "newQualified" | "remainingRequired" | "qualificationRate" | "targetStatus" | "stopReason" | "maxBusinesses" | "maxPages" | "maxSources" | "maxRuntime" | "allowPartialOutreach" | "discovered" | "scraped" | "analyzed" | "qualified" | "selected" | "generated" | "queued" | "sent" | "delivered" | "read" | "replied" | "opportunities" | "customers" | "revenue" | "failed" | "blocked" | "skipped" | "campaignId" | "startedAt" | "completedAt" | "lastHeartbeatAt" | "error" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyPipelineRun"]>
+  export type DailyPipelineRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "date" | "status" | "currentStage" | "checkpoints" | "target" | "existingQualified" | "newQualified" | "remainingRequired" | "qualificationRate" | "targetStatus" | "stopReason" | "maxBusinesses" | "maxPages" | "maxSources" | "maxRuntime" | "allowPartialOutreach" | "discovered" | "scraped" | "analyzed" | "qualified" | "whatsappChecked" | "whatsappAvailable" | "whatsappUnavailable" | "sendable" | "selected" | "generated" | "queued" | "sent" | "delivered" | "read" | "replied" | "opportunities" | "customers" | "revenue" | "failed" | "blocked" | "skipped" | "campaignId" | "startedAt" | "completedAt" | "lastHeartbeatAt" | "error" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["dailyPipelineRun"]>
 
   export type $DailyPipelineRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "DailyPipelineRun"
@@ -13023,6 +13119,10 @@ export namespace Prisma {
       scraped: number
       analyzed: number
       qualified: number
+      whatsappChecked: number
+      whatsappAvailable: number
+      whatsappUnavailable: number
+      sendable: number
       selected: number
       generated: number
       queued: number
@@ -13436,6 +13536,10 @@ export namespace Prisma {
     readonly scraped: FieldRef<"DailyPipelineRun", 'Int'>
     readonly analyzed: FieldRef<"DailyPipelineRun", 'Int'>
     readonly qualified: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly whatsappChecked: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly whatsappAvailable: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly whatsappUnavailable: FieldRef<"DailyPipelineRun", 'Int'>
+    readonly sendable: FieldRef<"DailyPipelineRun", 'Int'>
     readonly selected: FieldRef<"DailyPipelineRun", 'Int'>
     readonly generated: FieldRef<"DailyPipelineRun", 'Int'>
     readonly queued: FieldRef<"DailyPipelineRun", 'Int'>
@@ -25569,7 +25673,11 @@ export namespace Prisma {
     demoUrl: 'demoUrl',
     messageSent: 'messageSent',
     lastMessageAt: 'lastMessageAt',
-    lifecycleStatus: 'lifecycleStatus'
+    lifecycleStatus: 'lifecycleStatus',
+    whatsappStatus: 'whatsappStatus',
+    whatsappCheckedAt: 'whatsappCheckedAt',
+    whatsappCheckError: 'whatsappCheckError',
+    whatsappJid: 'whatsappJid'
   };
 
   export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
@@ -25746,6 +25854,10 @@ export namespace Prisma {
     scraped: 'scraped',
     analyzed: 'analyzed',
     qualified: 'qualified',
+    whatsappChecked: 'whatsappChecked',
+    whatsappAvailable: 'whatsappAvailable',
+    whatsappUnavailable: 'whatsappUnavailable',
+    sendable: 'sendable',
     selected: 'selected',
     generated: 'generated',
     queued: 'queued',
@@ -26088,7 +26200,10 @@ export namespace Prisma {
     screenshotMobile: 'screenshotMobile',
     businessType: 'businessType',
     demoUrl: 'demoUrl',
-    lifecycleStatus: 'lifecycleStatus'
+    lifecycleStatus: 'lifecycleStatus',
+    whatsappStatus: 'whatsappStatus',
+    whatsappCheckError: 'whatsappCheckError',
+    whatsappJid: 'whatsappJid'
   };
 
   export type BusinessOrderByRelevanceFieldEnum = (typeof BusinessOrderByRelevanceFieldEnum)[keyof typeof BusinessOrderByRelevanceFieldEnum]
@@ -26525,6 +26640,10 @@ export namespace Prisma {
     messageSent?: BoolFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     lifecycleStatus?: StringNullableFilter<"Business"> | string | null
+    whatsappStatus?: StringFilter<"Business"> | string
+    whatsappCheckedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    whatsappCheckError?: StringNullableFilter<"Business"> | string | null
+    whatsappJid?: StringNullableFilter<"Business"> | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -26591,6 +26710,10 @@ export namespace Prisma {
     messageSent?: SortOrder
     lastMessageAt?: SortOrderInput | SortOrder
     lifecycleStatus?: SortOrderInput | SortOrder
+    whatsappStatus?: SortOrder
+    whatsappCheckedAt?: SortOrderInput | SortOrder
+    whatsappCheckError?: SortOrderInput | SortOrder
+    whatsappJid?: SortOrderInput | SortOrder
     reviews?: BusinessReviewOrderByRelationAggregateInput
     timelines?: TimelineOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
@@ -26664,6 +26787,10 @@ export namespace Prisma {
     messageSent?: BoolFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     lifecycleStatus?: StringNullableFilter<"Business"> | string | null
+    whatsappStatus?: StringFilter<"Business"> | string
+    whatsappCheckedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    whatsappCheckError?: StringNullableFilter<"Business"> | string | null
+    whatsappJid?: StringNullableFilter<"Business"> | string | null
     reviews?: BusinessReviewListRelationFilter
     timelines?: TimelineListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -26730,6 +26857,10 @@ export namespace Prisma {
     messageSent?: SortOrder
     lastMessageAt?: SortOrderInput | SortOrder
     lifecycleStatus?: SortOrderInput | SortOrder
+    whatsappStatus?: SortOrder
+    whatsappCheckedAt?: SortOrderInput | SortOrder
+    whatsappCheckError?: SortOrderInput | SortOrder
+    whatsappJid?: SortOrderInput | SortOrder
     _count?: BusinessCountOrderByAggregateInput
     _avg?: BusinessAvgOrderByAggregateInput
     _max?: BusinessMaxOrderByAggregateInput
@@ -26796,6 +26927,10 @@ export namespace Prisma {
     messageSent?: BoolWithAggregatesFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
     lifecycleStatus?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    whatsappStatus?: StringWithAggregatesFilter<"Business"> | string
+    whatsappCheckedAt?: DateTimeNullableWithAggregatesFilter<"Business"> | Date | string | null
+    whatsappCheckError?: StringNullableWithAggregatesFilter<"Business"> | string | null
+    whatsappJid?: StringNullableWithAggregatesFilter<"Business"> | string | null
   }
 
   export type BusinessReviewWhereInput = {
@@ -27608,6 +27743,10 @@ export namespace Prisma {
     scraped?: IntFilter<"DailyPipelineRun"> | number
     analyzed?: IntFilter<"DailyPipelineRun"> | number
     qualified?: IntFilter<"DailyPipelineRun"> | number
+    whatsappChecked?: IntFilter<"DailyPipelineRun"> | number
+    whatsappAvailable?: IntFilter<"DailyPipelineRun"> | number
+    whatsappUnavailable?: IntFilter<"DailyPipelineRun"> | number
+    sendable?: IntFilter<"DailyPipelineRun"> | number
     selected?: IntFilter<"DailyPipelineRun"> | number
     generated?: IntFilter<"DailyPipelineRun"> | number
     queued?: IntFilter<"DailyPipelineRun"> | number
@@ -27655,6 +27794,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -27706,6 +27849,10 @@ export namespace Prisma {
     scraped?: IntFilter<"DailyPipelineRun"> | number
     analyzed?: IntFilter<"DailyPipelineRun"> | number
     qualified?: IntFilter<"DailyPipelineRun"> | number
+    whatsappChecked?: IntFilter<"DailyPipelineRun"> | number
+    whatsappAvailable?: IntFilter<"DailyPipelineRun"> | number
+    whatsappUnavailable?: IntFilter<"DailyPipelineRun"> | number
+    sendable?: IntFilter<"DailyPipelineRun"> | number
     selected?: IntFilter<"DailyPipelineRun"> | number
     generated?: IntFilter<"DailyPipelineRun"> | number
     queued?: IntFilter<"DailyPipelineRun"> | number
@@ -27753,6 +27900,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -27808,6 +27959,10 @@ export namespace Prisma {
     scraped?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     analyzed?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     qualified?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    whatsappChecked?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    whatsappAvailable?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    whatsappUnavailable?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
+    sendable?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     selected?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     generated?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
     queued?: IntWithAggregatesFilter<"DailyPipelineRun"> | number
@@ -29124,6 +29279,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -29190,6 +29349,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
@@ -29253,6 +29416,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -29319,6 +29486,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
@@ -29384,6 +29555,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
   }
 
   export type BusinessUpdateManyMutationInput = {
@@ -29440,6 +29615,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BusinessUncheckedUpdateManyInput = {
@@ -29498,6 +29677,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BusinessReviewCreateInput = {
@@ -30407,6 +30590,10 @@ export namespace Prisma {
     scraped?: number
     analyzed?: number
     qualified?: number
+    whatsappChecked?: number
+    whatsappAvailable?: number
+    whatsappUnavailable?: number
+    sendable?: number
     selected?: number
     generated?: number
     queued?: number
@@ -30454,6 +30641,10 @@ export namespace Prisma {
     scraped?: number
     analyzed?: number
     qualified?: number
+    whatsappChecked?: number
+    whatsappAvailable?: number
+    whatsappUnavailable?: number
+    sendable?: number
     selected?: number
     generated?: number
     queued?: number
@@ -30501,6 +30692,10 @@ export namespace Prisma {
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
     qualified?: IntFieldUpdateOperationsInput | number
+    whatsappChecked?: IntFieldUpdateOperationsInput | number
+    whatsappAvailable?: IntFieldUpdateOperationsInput | number
+    whatsappUnavailable?: IntFieldUpdateOperationsInput | number
+    sendable?: IntFieldUpdateOperationsInput | number
     selected?: IntFieldUpdateOperationsInput | number
     generated?: IntFieldUpdateOperationsInput | number
     queued?: IntFieldUpdateOperationsInput | number
@@ -30548,6 +30743,10 @@ export namespace Prisma {
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
     qualified?: IntFieldUpdateOperationsInput | number
+    whatsappChecked?: IntFieldUpdateOperationsInput | number
+    whatsappAvailable?: IntFieldUpdateOperationsInput | number
+    whatsappUnavailable?: IntFieldUpdateOperationsInput | number
+    sendable?: IntFieldUpdateOperationsInput | number
     selected?: IntFieldUpdateOperationsInput | number
     generated?: IntFieldUpdateOperationsInput | number
     queued?: IntFieldUpdateOperationsInput | number
@@ -30595,6 +30794,10 @@ export namespace Prisma {
     scraped?: number
     analyzed?: number
     qualified?: number
+    whatsappChecked?: number
+    whatsappAvailable?: number
+    whatsappUnavailable?: number
+    sendable?: number
     selected?: number
     generated?: number
     queued?: number
@@ -30642,6 +30845,10 @@ export namespace Prisma {
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
     qualified?: IntFieldUpdateOperationsInput | number
+    whatsappChecked?: IntFieldUpdateOperationsInput | number
+    whatsappAvailable?: IntFieldUpdateOperationsInput | number
+    whatsappUnavailable?: IntFieldUpdateOperationsInput | number
+    sendable?: IntFieldUpdateOperationsInput | number
     selected?: IntFieldUpdateOperationsInput | number
     generated?: IntFieldUpdateOperationsInput | number
     queued?: IntFieldUpdateOperationsInput | number
@@ -30689,6 +30896,10 @@ export namespace Prisma {
     scraped?: IntFieldUpdateOperationsInput | number
     analyzed?: IntFieldUpdateOperationsInput | number
     qualified?: IntFieldUpdateOperationsInput | number
+    whatsappChecked?: IntFieldUpdateOperationsInput | number
+    whatsappAvailable?: IntFieldUpdateOperationsInput | number
+    whatsappUnavailable?: IntFieldUpdateOperationsInput | number
+    sendable?: IntFieldUpdateOperationsInput | number
     selected?: IntFieldUpdateOperationsInput | number
     generated?: IntFieldUpdateOperationsInput | number
     queued?: IntFieldUpdateOperationsInput | number
@@ -32485,6 +32696,10 @@ export namespace Prisma {
     messageSent?: SortOrder
     lastMessageAt?: SortOrder
     lifecycleStatus?: SortOrder
+    whatsappStatus?: SortOrder
+    whatsappCheckedAt?: SortOrder
+    whatsappCheckError?: SortOrder
+    whatsappJid?: SortOrder
   }
 
   export type BusinessAvgOrderByAggregateInput = {
@@ -32557,6 +32772,10 @@ export namespace Prisma {
     messageSent?: SortOrder
     lastMessageAt?: SortOrder
     lifecycleStatus?: SortOrder
+    whatsappStatus?: SortOrder
+    whatsappCheckedAt?: SortOrder
+    whatsappCheckError?: SortOrder
+    whatsappJid?: SortOrder
   }
 
   export type BusinessMinOrderByAggregateInput = {
@@ -32614,6 +32833,10 @@ export namespace Prisma {
     messageSent?: SortOrder
     lastMessageAt?: SortOrder
     lifecycleStatus?: SortOrder
+    whatsappStatus?: SortOrder
+    whatsappCheckedAt?: SortOrder
+    whatsappCheckError?: SortOrder
+    whatsappJid?: SortOrder
   }
 
   export type BusinessSumOrderByAggregateInput = {
@@ -33454,6 +33677,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -33492,6 +33719,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -33530,6 +33761,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -33575,6 +33810,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -33612,6 +33851,10 @@ export namespace Prisma {
     scraped?: SortOrder
     analyzed?: SortOrder
     qualified?: SortOrder
+    whatsappChecked?: SortOrder
+    whatsappAvailable?: SortOrder
+    whatsappUnavailable?: SortOrder
+    sendable?: SortOrder
     selected?: SortOrder
     generated?: SortOrder
     queued?: SortOrder
@@ -36452,6 +36695,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
@@ -36517,6 +36764,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
     lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
@@ -36627,6 +36878,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
@@ -36692,6 +36947,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
     lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
@@ -36862,6 +37121,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
@@ -36926,6 +37189,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
@@ -37309,6 +37576,10 @@ export namespace Prisma {
     messageSent?: BoolFilter<"Business"> | boolean
     lastMessageAt?: DateTimeNullableFilter<"Business"> | Date | string | null
     lifecycleStatus?: StringNullableFilter<"Business"> | string | null
+    whatsappStatus?: StringFilter<"Business"> | string
+    whatsappCheckedAt?: DateTimeNullableFilter<"Business"> | Date | string | null
+    whatsappCheckError?: StringNullableFilter<"Business"> | string | null
+    whatsappJid?: StringNullableFilter<"Business"> | string | null
   }
 
   export type ScrapeJobUpsertWithWhereUniqueWithoutUserInput = {
@@ -37571,6 +37842,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutBusinessInput
@@ -37636,6 +37911,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
     lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
@@ -37746,6 +38025,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
@@ -37811,6 +38094,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
     lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
@@ -37981,6 +38268,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -38046,6 +38337,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     lifecycleEvents?: LeadLifecycleEventUncheckedCreateNestedManyWithoutBusinessInput
@@ -38156,6 +38451,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -38221,6 +38520,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     lifecycleEvents?: LeadLifecycleEventUncheckedUpdateManyWithoutBusinessNestedInput
@@ -38321,6 +38624,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -38386,6 +38693,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
@@ -38464,6 +38775,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -38529,6 +38844,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
@@ -38591,6 +38910,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -38656,6 +38979,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
@@ -38734,6 +39061,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -38799,6 +39130,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
@@ -38861,6 +39196,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -38926,6 +39265,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
@@ -39004,6 +39347,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -39069,6 +39416,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
@@ -39131,6 +39482,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewCreateNestedManyWithoutBusinessInput
     timelines?: TimelineCreateNestedManyWithoutBusinessInput
     user: UserCreateNestedOneWithoutBusinessesInput
@@ -39196,6 +39551,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
     reviews?: BusinessReviewUncheckedCreateNestedManyWithoutBusinessInput
     timelines?: TimelineUncheckedCreateNestedManyWithoutBusinessInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutBusinessInput
@@ -39306,6 +39665,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     user?: UserUpdateOneRequiredWithoutBusinessesNestedInput
@@ -39371,6 +39734,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
@@ -39923,6 +40290,10 @@ export namespace Prisma {
     messageSent?: boolean
     lastMessageAt?: Date | string | null
     lifecycleStatus?: string | null
+    whatsappStatus?: string
+    whatsappCheckedAt?: Date | string | null
+    whatsappCheckError?: string | null
+    whatsappJid?: string | null
   }
 
   export type ScrapeJobCreateManyUserInput = {
@@ -40048,6 +40419,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutBusinessNestedInput
@@ -40112,6 +40487,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
     reviews?: BusinessReviewUncheckedUpdateManyWithoutBusinessNestedInput
     timelines?: TimelineUncheckedUpdateManyWithoutBusinessNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutBusinessNestedInput
@@ -40176,6 +40555,10 @@ export namespace Prisma {
     messageSent?: BoolFieldUpdateOperationsInput | boolean
     lastMessageAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lifecycleStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappStatus?: StringFieldUpdateOperationsInput | string
+    whatsappCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappCheckError?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappJid?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ScrapeJobUpdateWithoutUserInput = {

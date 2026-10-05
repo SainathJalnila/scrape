@@ -32,6 +32,44 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Business has no phone number' }, { status: 400 });
     }
 
+    // P6.3: WhatsApp Availability Verification (Requirement 10)
+    const { whatsappAvailabilityService } = await import('@/services/whatsapp-availability.service');
+    let whatsappStatus = (business as any).whatsappStatus || 'UNKNOWN';
+
+    const isCacheValid = whatsappAvailabilityService.isCacheValid(
+      (business as any).whatsappCheckedAt,
+      whatsappStatus
+    );
+
+    if (!isCacheValid || whatsappStatus === 'UNKNOWN') {
+      const checkRes = await whatsappAvailabilityService.checkLeadAvailability(business.id);
+      whatsappStatus = checkRes.status;
+    }
+
+    if (whatsappStatus === 'NOT_AVAILABLE') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'WHATSAPP_NOT_AVAILABLE',
+          message: 'The recipient mobile number has been verified as unavailable on WhatsApp. Message sending is blocked.',
+          whatsappStatus: 'NOT_AVAILABLE',
+        },
+        { status: 422 }
+      );
+    }
+
+    if (whatsappStatus === 'CHECK_FAILED') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'CHECK_FAILED',
+          message: 'WhatsApp availability verification failed. Please retry verification or check session connection.',
+          whatsappStatus: 'CHECK_FAILED',
+        },
+        { status: 422 }
+      );
+    }
+
     // Fetch config for channel ID and token (optional, falls back to Sandesh API)
     const config = await (prisma as any).autosenderConfig.findUnique({
       where: { userId: session.id },

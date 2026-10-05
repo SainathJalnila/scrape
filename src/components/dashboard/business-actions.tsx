@@ -123,9 +123,41 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
         return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
     };
 
+    const [qsWhatsappStatus, setQsWhatsappStatus] = useState<string>('UNKNOWN');
+    const [qsCheckingWhatsapp, setQsCheckingWhatsapp] = useState(false);
+    const [qsWhatsappError, setQsWhatsappError] = useState<string | null>(null);
+
+    const checkAvailabilityForQs = async (forceRefresh = false) => {
+        if (!phone) return;
+        setQsCheckingWhatsapp(true);
+        setQsWhatsappError(null);
+        try {
+            const res = await fetch(`/api/leads/${businessId}/whatsapp-availability`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ forceRefresh }),
+            });
+            const data = await res.json();
+            if (data.success && data.data) {
+                setQsWhatsappStatus(data.data.status);
+                setQsWhatsappError(data.data.error || null);
+            } else {
+                setQsWhatsappStatus('CHECK_FAILED');
+                setQsWhatsappError(data.error || 'Verification request failed');
+            }
+        } catch (err: any) {
+            setQsWhatsappStatus('CHECK_FAILED');
+            setQsWhatsappError(err.message || 'Network error during verification');
+        } finally {
+            setQsCheckingWhatsapp(false);
+        }
+    };
+
     const handleOpenQuickSend = async () => {
         setShowQuickSendModal(true);
         setQsLoading(true);
+        // Start availability check concurrently
+        checkAvailabilityForQs(false);
         try {
             // First fetch the user's config to get the template
             const configRes = await fetch('/api/autosender/config');
@@ -152,6 +184,15 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
 
     const handleQuickSend = async () => {
         if (!qsMessage) return;
+        if (qsWhatsappStatus === 'NOT_AVAILABLE') {
+            alert('Cannot send: This number has been verified as unavailable on WhatsApp.');
+            return;
+        }
+        if (qsWhatsappStatus !== 'AVAILABLE') {
+            alert('Please complete WhatsApp availability verification before sending.');
+            return;
+        }
+
         setQsSending(true);
         try {
             const res = await fetch('/api/autosender/send-custom', {
@@ -166,7 +207,7 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                 alert('WhatsApp message sent successfully via AutoSender!');
                 window.dispatchEvent(new CustomEvent('timeline-updated'));
             } else {
-                alert(`Failed to send: ${data.error}`);
+                alert(`Failed to send: ${data.message || data.error}`);
             }
         } catch (e: any) {
             alert(`Error: ${e.message}`);
@@ -348,10 +389,60 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
             >
                 <div className="space-y-6 pt-4">
                     <div className="space-y-2">
-                        <Label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Target</Label>
-                        <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 font-medium">
-                            {businessName} ({phone})
+                        <div className="flex items-center justify-between">
+                            <Label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Target & WhatsApp Status</Label>
+                            {qsCheckingWhatsapp ? (
+                                <span className="text-[10px] font-bold text-blue-500 flex items-center gap-1">
+                                    <Loader2 className="h-3 w-3 animate-spin" /> Verifying availability...
+                                </span>
+                            ) : qsWhatsappStatus === 'AVAILABLE' ? (
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-bold">
+                                    🟢 Available
+                                </span>
+                            ) : qsWhatsappStatus === 'NOT_AVAILABLE' ? (
+                                <span className="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-[10px] font-bold">
+                                    🔴 Not Available
+                                </span>
+                            ) : qsWhatsappStatus === 'CHECK_FAILED' ? (
+                                <button 
+                                    onClick={() => checkAvailabilityForQs(true)}
+                                    className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-[10px] font-bold hover:underline"
+                                >
+                                    ⚠️ Check Failed (Retry)
+                                </button>
+                            ) : (
+                                <button 
+                                    onClick={() => checkAvailabilityForQs(true)}
+                                    className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 text-[10px] font-bold hover:underline"
+                                >
+                                    🟡 Check WhatsApp
+                                </button>
+                            )}
                         </div>
+
+                        <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 font-medium text-xs flex justify-between items-center">
+                            <span>{businessName}</span>
+                            <span className="font-mono text-zinc-500">{phone}</span>
+                        </div>
+
+                        {qsWhatsappStatus === 'NOT_AVAILABLE' && (
+                            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold leading-relaxed">
+                                🔴 Outreach Blocked: This number was confirmed unavailable on WhatsApp. To protect sender reputation, the system does not allow sending messages to unavailable numbers.
+                            </div>
+                        )}
+                        {qsWhatsappStatus === 'CHECK_FAILED' && qsWhatsappError && (
+                            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-medium flex items-center justify-between">
+                                <span>Verification warning: {qsWhatsappError}</span>
+                                <Button 
+                                    size="sm" 
+                                    variant="outline" 
+                                    onClick={() => checkAvailabilityForQs(true)}
+                                    className="h-7 text-[10px] uppercase font-bold"
+                                >
+                                    Retry Check
+                                </Button>
+                            </div>
+                        )}
                     </div>
 
                     <div className="space-y-2">
@@ -381,11 +472,29 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                         </Button>
                         <Button 
                             onClick={handleQuickSend}
-                            disabled={qsLoading || qsSending || !qsMessage}
-                            className="flex-1 h-12 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 shadow-lg transition-all"
+                            disabled={
+                                qsLoading || 
+                                qsSending || 
+                                !qsMessage || 
+                                qsWhatsappStatus === 'NOT_AVAILABLE' || 
+                                qsCheckingWhatsapp ||
+                                qsWhatsappStatus === 'CHECK_FAILED'
+                            }
+                            className={cn(
+                                "flex-1 h-12 rounded-xl font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 shadow-lg transition-all",
+                                qsWhatsappStatus === 'NOT_AVAILABLE' 
+                                    ? "bg-zinc-300 dark:bg-zinc-800 text-zinc-500 cursor-not-allowed" 
+                                    : "bg-blue-600 text-white hover:bg-blue-700"
+                            )}
                         >
                             {qsSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
-                            {qsSending ? "Sending..." : "Send via AutoSender"}
+                            {qsSending 
+                                ? "Sending..." 
+                                : qsWhatsappStatus === 'NOT_AVAILABLE' 
+                                ? "Blocked (Unavailable)" 
+                                : qsCheckingWhatsapp 
+                                ? "Checking..." 
+                                : "Send via AutoSender"}
                         </Button>
                     </div>
                 </div>

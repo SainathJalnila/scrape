@@ -175,7 +175,11 @@ exports.Prisma.BusinessScalarFieldEnum = {
   demoUrl: 'demoUrl',
   messageSent: 'messageSent',
   lastMessageAt: 'lastMessageAt',
-  lifecycleStatus: 'lifecycleStatus'
+  lifecycleStatus: 'lifecycleStatus',
+  whatsappStatus: 'whatsappStatus',
+  whatsappCheckedAt: 'whatsappCheckedAt',
+  whatsappCheckError: 'whatsappCheckError',
+  whatsappJid: 'whatsappJid'
 };
 
 exports.Prisma.BusinessReviewScalarFieldEnum = {
@@ -328,6 +332,10 @@ exports.Prisma.DailyPipelineRunScalarFieldEnum = {
   scraped: 'scraped',
   analyzed: 'analyzed',
   qualified: 'qualified',
+  whatsappChecked: 'whatsappChecked',
+  whatsappAvailable: 'whatsappAvailable',
+  whatsappUnavailable: 'whatsappUnavailable',
+  sendable: 'sendable',
   selected: 'selected',
   generated: 'generated',
   queued: 'queued',
@@ -619,7 +627,10 @@ exports.Prisma.BusinessOrderByRelevanceFieldEnum = {
   screenshotMobile: 'screenshotMobile',
   businessType: 'businessType',
   demoUrl: 'demoUrl',
-  lifecycleStatus: 'lifecycleStatus'
+  lifecycleStatus: 'lifecycleStatus',
+  whatsappStatus: 'whatsappStatus',
+  whatsappCheckError: 'whatsappCheckError',
+  whatsappJid: 'whatsappJid'
 };
 
 exports.Prisma.BusinessReviewOrderByRelevanceFieldEnum = {

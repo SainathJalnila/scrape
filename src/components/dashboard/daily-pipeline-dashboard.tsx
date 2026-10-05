@@ -56,6 +56,10 @@ interface DailyRun {
   scraped: number;
   analyzed: number;
   qualified: number;
+  whatsappChecked?: number;
+  whatsappAvailable?: number;
+  whatsappUnavailable?: number;
+  sendable?: number;
   selected: number;
   generated: number;
   queued: number;
@@ -206,18 +210,18 @@ export function DailyPipelineDashboard() {
 
   const generateSummaryText = (run: DailyRun) => {
     return [
-      'Daily Outreach Summary (P5.13 Qualified Lead Target)',
+      'Daily Outreach Summary (P6.3 Qualified ≠ Sendable Architecture)',
       '',
-      `Daily Qualified Target: ${run.target}`,
-      `Existing Qualified Available: ${run.existingQualified ?? run.qualified}`,
-      `New Qualified Discovered: ${run.newQualified ?? 0}`,
-      `Total Qualified Leads: ${run.qualified}`,
-      `Remaining Required: ${run.remainingRequired ?? 0}`,
-      `Qualification Conversion Rate: ${(run.qualificationRate ?? 0).toFixed(1)}%`,
-      `Target Status: ${run.targetStatus || 'UNKNOWN'}`,
-      `Stop Reason: ${run.stopReason || 'N/A'}`,
+      `Target: ${run.target}`,
+      `Discovered: ${run.discovered}`,
+      `Scraped: ${run.scraped}`,
+      `Analyzed: ${run.analyzed}`,
+      `Qualified: ${run.qualified}`,
+      `WhatsApp Checked: ${run.whatsappChecked ?? run.qualified}`,
+      `WhatsApp Available: ${run.whatsappAvailable ?? run.selected}`,
+      `WhatsApp Unavailable: ${run.whatsappUnavailable ?? 0}`,
+      `Sendable Qualified: ${run.sendable ?? run.selected}`,
       `Selected for Outreach: ${run.selected}`,
-      `Messages Generated: ${run.generated}`,
       `Queued: ${run.queued}`,
       `Sent: ${run.sent}`,
       `Delivered: ${run.delivered}`,
@@ -517,12 +521,23 @@ export function DailyPipelineDashboard() {
               </div>
             )}
 
-            {/* Primary Funnel Metrics (Target vs Qualified vs Selected vs Sent) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+            {/* QUALIFIED ≠ SENDABLE Banner */}
+            <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs flex items-center justify-between">
+              <div className="flex items-center gap-2 text-blue-400 font-semibold">
+                <Info className="w-4 h-4 shrink-0" />
+                <span>QUALIFIED ≠ SENDABLE: Only leads verified with an active WhatsApp session are eligible for outreach.</span>
+              </div>
+              <div className="text-[11px] text-zinc-400 font-mono">
+                {todayRun.qualified} Qualified → 🟢 {todayRun.whatsappAvailable ?? todayRun.selected} Available (🔴 {todayRun.whatsappUnavailable ?? 0} Unavailable)
+              </div>
+            </div>
+
+            {/* Primary Funnel Metrics (Target vs Qualified vs Verified vs Selected vs Sent) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3">
               <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/80">
                 <span className="text-xs text-zinc-400">Target</span>
                 <div className="text-xl font-bold text-white mt-1">{todayRun.target}</div>
-                <span className="text-[10px] text-zinc-500">Qualified lead goal</span>
+                <span className="text-[10px] text-zinc-500">Qualified goal</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/80">
@@ -540,7 +555,19 @@ export function DailyPipelineDashboard() {
               <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/80">
                 <span className="text-xs text-zinc-400">Qualified</span>
                 <div className="text-xl font-bold text-amber-400 mt-1">{todayRun.qualified}</div>
-                <span className="text-[10px] text-zinc-500">Available pool</span>
+                <span className="text-[10px] text-zinc-500">Total qualified</span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-emerald-500/30 bg-emerald-500/5">
+                <span className="text-xs text-emerald-400">WA Available</span>
+                <div className="text-xl font-bold text-emerald-400 mt-1">🟢 {todayRun.whatsappAvailable ?? todayRun.selected}</div>
+                <span className="text-[10px] text-zinc-500">🔴 {todayRun.whatsappUnavailable ?? 0} unavail</span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-blue-500/30 bg-blue-500/5">
+                <span className="text-xs text-blue-400">Sendable</span>
+                <div className="text-xl font-bold text-blue-400 mt-1">{todayRun.sendable ?? todayRun.selected}</div>
+                <span className="text-[10px] text-zinc-500">Target eligible</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/80">
@@ -647,9 +674,9 @@ export function DailyPipelineDashboard() {
                   <th className="px-4 py-3">Date / Run ID</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Target</th>
-                  <th className="px-4 py-3">Existing</th>
-                  <th className="px-4 py-3">New</th>
-                  <th className="px-4 py-3">Total Qualified</th>
+                  <th className="px-4 py-3">Qualified</th>
+                  <th className="px-4 py-3">WA Avail</th>
+                  <th className="px-4 py-3">Sendable</th>
                   <th className="px-4 py-3">Selected</th>
                   <th className="px-4 py-3">Sent</th>
                   <th className="px-4 py-3">Stop Reason</th>
@@ -665,9 +692,9 @@ export function DailyPipelineDashboard() {
                     </td>
                     <td className="px-4 py-3">{getStatusBadge(r.status)}</td>
                     <td className="px-4 py-3 font-semibold text-white">{r.target}</td>
-                    <td className="px-4 py-3 text-zinc-400">{r.existingQualified ?? r.qualified}</td>
-                    <td className="px-4 py-3 text-zinc-400">{r.newQualified ?? 0}</td>
                     <td className="px-4 py-3 text-amber-400 font-bold">{r.qualified}</td>
+                    <td className="px-4 py-3 text-emerald-400 font-semibold">{r.whatsappAvailable ?? r.selected}</td>
+                    <td className="px-4 py-3 text-blue-400 font-semibold">{r.sendable ?? r.selected}</td>
                     <td className="px-4 py-3 text-indigo-400 font-semibold">{r.selected}</td>
                     <td className="px-4 py-3 text-emerald-400 font-semibold">{r.sent}</td>
                     <td className="px-4 py-3 font-mono text-[11px] text-zinc-400">

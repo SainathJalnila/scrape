@@ -19,6 +19,9 @@ interface Business {
   leadValue: number | null;
   priority: string | null;
   location: string | null;
+  whatsappStatus?: string | null;
+  whatsappCheckedAt?: string | null;
+  whatsappCheckError?: string | null;
   images?: string[];
   createdAt: string;
 }
@@ -62,6 +65,8 @@ interface BusinessTableContextType {
   setHasMore: (h: boolean) => void;
   statusFilter: string;
   setStatusFilter: (s: string) => void;
+  whatsappStatusFilter: string;
+  setWhatsappStatusFilter: (w: string) => void;
   userFilter: string;
   setUserFilter: (u: string) => void;
 }
@@ -78,6 +83,7 @@ export function BusinessTableProvider({ children }: { children: ReactNode }) {
   const [categoryFilter, setCategoryFilter] = useState('');
   const [jobIdFilter, setJobIdFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [whatsappStatusFilter, setWhatsappStatusFilter] = useState('');
   const [userFilter, setUserFilter] = useState('');
   const [hasMore, setHasMore] = useState(true);
 
@@ -93,6 +99,7 @@ export function BusinessTableProvider({ children }: { children: ReactNode }) {
       jobIdFilter, setJobIdFilter,
       hasMore, setHasMore,
       statusFilter, setStatusFilter,
+      whatsappStatusFilter, setWhatsappStatusFilter,
       userFilter, setUserFilter
     }}>
       {children}

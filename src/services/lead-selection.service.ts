@@ -304,12 +304,23 @@ export class LeadSelectionService {
 
         const isE164 = Boolean(cleanPhone && /^\+[1-9]\d{6,14}$/.test(cleanPhone));
 
+        // Check F: WhatsApp Contactability & Availability (P6.3)
         if (params.requireValidPhone !== false && (!isE164 || !cleanPhone)) {
           excludedRecords.push({
             business,
             status: SelectionStatus.EXCLUDED_NOT_CONTACTABLE,
             reasonCode: SelectionReasonCode.INVALID_OR_MISSING_PHONE,
             reason: `Lead is qualified but phone '${business.phone || 'MISSING'}' is not a valid WhatsApp-capable E.164 number.`,
+          });
+          continue;
+        }
+
+        if (business.whatsappStatus === 'NOT_AVAILABLE') {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_WHATSAPP_UNAVAILABLE,
+            reasonCode: SelectionReasonCode.WHATSAPP_NOT_AVAILABLE,
+            reason: `Lead phone '${business.phone}' has been verified as unavailable on WhatsApp.`,
           });
           continue;
         }

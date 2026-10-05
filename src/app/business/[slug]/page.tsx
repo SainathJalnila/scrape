@@ -176,6 +176,7 @@ import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { BusinessTimeline } from '@/components/dashboard/business-timeline';
 import { BusinessContactActions, BusinessSmallContact } from '@/components/dashboard/business-actions';
 import { TechAnalysisEmbed } from '@/components/dashboard/tech-analysis';
+import { LeadWhatsAppCard } from '@/components/dashboard/lead-whatsapp-card';
 
 export default async function BusinessProfilePage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -490,6 +491,17 @@ export default async function BusinessProfilePage({ params }: { params: Promise<
                     </div>
 
                     <div className="xl:col-span-4 space-y-8">
+                        <LeadWhatsAppCard
+                            businessId={biz.id}
+                            businessName={biz.name}
+                            phone={biz.phone}
+                            city={biz.city}
+                            category={biz.category}
+                            initialStatus={(biz as any).whatsappStatus || 'UNKNOWN'}
+                            initialCheckedAt={(biz as any).whatsappCheckedAt ? new Date((biz as any).whatsappCheckedAt).toISOString() : null}
+                            initialError={(biz as any).whatsappCheckError}
+                            initialJid={(biz as any).whatsappJid}
+                        />
                         <BusinessTimeline businessId={biz.id} />
                     </div>
                 </div>

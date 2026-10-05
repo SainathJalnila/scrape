@@ -87,6 +87,10 @@ export async function GET(req: NextRequest) {
     const response: PipelineTargetStatusResponse = {
       target,
       qualified: totalQualified,
+      sendable: latestRun?.sendable ?? (latestRun?.whatsappAvailable ?? existingQualified),
+      whatsappChecked: latestRun?.whatsappChecked ?? 0,
+      whatsappAvailable: latestRun?.whatsappAvailable ?? 0,
+      whatsappUnavailable: latestRun?.whatsappUnavailable ?? 0,
       remaining,
       progress,
       status,

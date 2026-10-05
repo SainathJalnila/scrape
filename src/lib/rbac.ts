@@ -21,6 +21,8 @@ export const PIPELINE_PERMISSIONS = {
   PIPELINE_CONFIG_UPDATE: 'pipeline_config.update',
   PIPELINE_HISTORY_VIEW: 'pipeline.history.view',
   PIPELINE_LOGS_VIEW: 'pipeline.logs.view',
+  WHATSAPP_AVAILABILITY_VIEW: 'whatsapp.availability.view',
+  WHATSAPP_AVAILABILITY_CHECK: 'whatsapp.availability.check',
 } as const;
 
 export type PipelinePermission = typeof PIPELINE_PERMISSIONS[keyof typeof PIPELINE_PERMISSIONS];
@@ -62,6 +64,8 @@ export function getUserPermissions(user?: SessionUser | null): PipelinePermissio
     PIPELINE_PERMISSIONS.PIPELINE_CONFIG_UPDATE,
     PIPELINE_PERMISSIONS.PIPELINE_HISTORY_VIEW,
     PIPELINE_PERMISSIONS.PIPELINE_LOGS_VIEW,
+    PIPELINE_PERMISSIONS.WHATSAPP_AVAILABILITY_VIEW,
+    PIPELINE_PERMISSIONS.WHATSAPP_AVAILABILITY_CHECK,
   ];
 }
 

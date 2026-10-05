@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { normalizePhoneNumberSync, formatPhoneDisplay } from '@/lib/phone-normalizer';
+import { cn } from '@/lib/utils';
 
 interface DirectWhatsAppModalProps {
   isOpen: boolean;
@@ -51,8 +52,40 @@ export function DirectWhatsAppModal({
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [statusNotice, setStatusNotice] = useState<{ type: 'success' | 'warning' | 'error'; text: string } | null>(null);
+  const [waStatus, setWaStatus] = useState<'UNKNOWN' | 'AVAILABLE' | 'NOT_AVAILABLE' | 'CHECK_FAILED'>('UNKNOWN');
+  const [checkingWa, setCheckingWa] = useState(false);
+  const [waError, setWaError] = useState<string | null>(null);
 
-  // Pre-fill initial message
+  const checkAvailability = async (force = false) => {
+    if (!businessId) return;
+    setCheckingWa(true);
+    setWaError(null);
+    try {
+      if (!force) {
+        const res = await fetch(`/api/leads/${businessId}/whatsapp-availability`);
+        const data = await res.json();
+        if (data.status && data.status !== 'UNKNOWN') {
+          setWaStatus(data.status);
+          if (data.error) setWaError(data.error);
+          setCheckingWa(false);
+          return;
+        }
+      }
+      // If UNKNOWN or forced, run availability check
+      const postRes = await fetch(`/api/leads/${businessId}/whatsapp-availability`, { method: 'POST' });
+      const postData = await postRes.json();
+      setWaStatus(postData.status || 'CHECK_FAILED');
+      if (postData.error) setWaError(postData.error);
+    } catch (err: any) {
+      console.error('Availability check failed:', err);
+      setWaStatus('CHECK_FAILED');
+      setWaError(err.message || 'Verification network failure');
+    } finally {
+      setCheckingWa(false);
+    }
+  };
+
+  // Pre-fill initial message and verify availability
   useEffect(() => {
     if (isOpen) {
       setStatusNotice(null);
@@ -61,8 +94,12 @@ export function DirectWhatsAppModal({
         .replace(/{{city}}/g, city || 'your area')
         .replace(/{{category}}/g, category || 'business');
       setMessage(defaultTemplate);
+
+      if (businessId) {
+        checkAvailability();
+      }
     }
-  }, [isOpen, businessName, city, category]);
+  }, [isOpen, businessId, businessName, city, category]);
 
   if (!isOpen) return null;
 
@@ -80,6 +117,13 @@ export function DirectWhatsAppModal({
 
   const handleSendDirect = async () => {
     if (!message.trim() || sending) return;
+    if (waStatus === 'NOT_AVAILABLE') {
+      setStatusNotice({
+        type: 'error',
+        text: 'Blocked: This phone number is verified as NOT AVAILABLE on WhatsApp. Outreach cannot be sent.',
+      });
+      return;
+    }
     setSending(true);
     setStatusNotice(null);
 
@@ -146,11 +190,40 @@ export function DirectWhatsAppModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-sm text-foreground truncate max-w-[240px]">{businessName}</h3>
+                <h3 className="font-bold text-sm text-foreground truncate max-w-[200px]">{businessName}</h3>
                 {isHotLead && (
                   <span className="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[8px] font-bold uppercase tracking-wider flex items-center gap-0.5">
                     <Flame className="h-2 w-2" /> Hot
                   </span>
+                )}
+                {checkingWa ? (
+                  <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 text-[8px] font-bold uppercase tracking-wider flex items-center gap-1 border border-blue-500/20">
+                    <Loader2 className="h-2 w-2 animate-spin" /> Verifying...
+                  </span>
+                ) : waStatus === 'AVAILABLE' ? (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8px] font-bold uppercase tracking-wider flex items-center gap-1 border border-emerald-500/30">
+                    <span>🟢</span> Available
+                  </span>
+                ) : waStatus === 'NOT_AVAILABLE' ? (
+                  <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[8px] font-bold uppercase tracking-wider flex items-center gap-1 border border-rose-500/30">
+                    <span>🔴</span> Not Available
+                  </span>
+                ) : waStatus === 'CHECK_FAILED' ? (
+                  <button
+                    type="button"
+                    onClick={() => checkAvailability(true)}
+                    className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[8px] font-bold uppercase tracking-wider flex items-center gap-1 border border-amber-500/30 hover:bg-amber-500/25 cursor-pointer"
+                  >
+                    <span>⚠️</span> Retry Check
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => checkAvailability(true)}
+                    className="px-2 py-0.5 rounded-full bg-zinc-500/10 text-zinc-500 text-[8px] font-bold uppercase tracking-wider flex items-center gap-1 border border-zinc-500/20 hover:bg-zinc-500/20 cursor-pointer"
+                  >
+                    <span>🟡</span> Verify
+                  </button>
                 )}
               </div>
               <div className="flex items-center gap-2 text-[10px] text-zinc-400 font-medium">
@@ -170,6 +243,13 @@ export function DirectWhatsAppModal({
         </div>
 
         {/* Notice Banner */}
+        {waStatus === 'NOT_AVAILABLE' && !statusNotice && (
+          <div className="px-5 py-2.5 text-xs font-semibold flex items-center gap-2 bg-rose-500/10 text-rose-600 dark:text-rose-400 border-b border-rose-500/20">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span className="leading-tight">Outreach Blocked: Verified that this phone number is not registered on WhatsApp.</span>
+          </div>
+        )}
+
         {statusNotice && (
           <div className={`px-5 py-2.5 text-xs font-semibold flex items-center gap-2 ${
             statusNotice.type === 'success'
@@ -235,22 +315,35 @@ export function DirectWhatsAppModal({
               <span>Open in Message Room</span>
             </button>
 
-            <a
-              href={waWebUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
-              title="Open in WhatsApp Web"
-            >
-              <ExternalLink className="h-4 w-4" />
-            </a>
+            {waStatus !== 'NOT_AVAILABLE' && (
+              <a
+                href={waWebUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+                title="Open in WhatsApp Web"
+              >
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
           </div>
 
           {/* Primary Send Button */}
           <div className="flex items-center gap-2 w-full sm:w-auto">
+            {waStatus === 'CHECK_FAILED' && (
+              <button
+                type="button"
+                onClick={() => checkAvailability(true)}
+                className="h-10 px-3 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs hover:bg-amber-500/25 border border-amber-500/30 transition-all flex items-center gap-1.5"
+              >
+                <Loader2 className={cn("h-3.5 w-3.5", checkingWa && "animate-spin")} />
+                Retry Check
+              </button>
+            )}
+
             <button
               onClick={handleSendDirect}
-              disabled={!message.trim() || sending}
+              disabled={!message.trim() || sending || checkingWa || waStatus === 'NOT_AVAILABLE'}
               className="w-full sm:w-auto h-10 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {sending ? (
@@ -258,7 +351,15 @@ export function DirectWhatsAppModal({
               ) : (
                 <Send className="h-3.5 w-3.5" />
               )}
-              <span>{sending ? 'Dispatching...' : 'Send WhatsApp Now'}</span>
+              <span>
+                {sending
+                  ? 'Dispatching...'
+                  : waStatus === 'NOT_AVAILABLE'
+                  ? 'Blocked (Not on WA)'
+                  : checkingWa
+                  ? 'Verifying...'
+                  : 'Send WhatsApp Now'}
+              </span>
             </button>
           </div>
 

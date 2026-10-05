@@ -59,6 +59,7 @@ import { analysisQualificationService } from './analysis-qualification.service';
 import { leadSelectionService } from './lead-selection.service';
 import { messageGenerationService } from './message-generation.service';
 import { whatsappDeliveryService } from './whatsapp-delivery.service';
+import { whatsappAvailabilityService } from './whatsapp-availability.service';
 
 /**
  * Helper to get current date formatted in Asia/Kolkata timezone (YYYY-MM-DD)
@@ -349,6 +350,10 @@ export class DailyPipelineService {
       scraped: 0,
       analyzed: 0,
       qualified: 0,
+      whatsappChecked: 0,
+      whatsappAvailable: 0,
+      whatsappUnavailable: 0,
+      sendable: 0,
       selected: 0,
       generated: 0,
       queued: 0,
@@ -524,19 +529,68 @@ export class DailyPipelineService {
       const existingEligibleLeads = existingCheck.eligiblePool;
       metrics.existingQualified = existingEligibleLeads.length;
       metrics.qualified = existingEligibleLeads.length;
-      metrics.remainingRequired = Math.max(0, metrics.target - metrics.existingQualified);
+
+      // P6.3: WhatsApp Availability Verification on Existing Qualified Leads
+      currentStage = PipelineStage.WHATSAPP_AVAILABILITY_CHECK;
+      await this.updateRunStage(pipelineRunId, currentStage);
+      recordCheckpoint(PipelineCheckpoint.WHATSAPP_AVAILABILITY_CHECK_STARTED, {
+        candidatesCount: existingEligibleLeads.length,
+        source: 'EXISTING_QUALIFIED_LEADS',
+      });
+
+      const existingAvailMap = await whatsappAvailabilityService.checkBatchAvailability(
+        existingEligibleLeads.map((item) => ({
+          id: item.business.id,
+          phone: item.cleanPhone || item.business.phone,
+          city: item.business.city,
+          country: item.business.country,
+          name: item.business.name,
+        })),
+        { forceRefresh: false }
+      );
+
+      metrics.whatsappChecked += existingEligibleLeads.length;
 
       const allEligibleQualifiedIds = new Set<number>(existingEligibleLeads.map((item) => item.business.id));
+      const allEligibleSendableIds = new Set<number>();
 
-      recordCheckpoint(PipelineCheckpoint.EXISTING_LEADS_COUNTED, {
-        existingQualified: metrics.existingQualified,
+      for (const item of existingEligibleLeads) {
+        const checkRes = existingAvailMap.get(item.business.id);
+        const status = checkRes?.status || (item.business as any).whatsappStatus;
+        if (status === 'AVAILABLE') {
+          metrics.whatsappAvailable++;
+          allEligibleSendableIds.add(item.business.id);
+        } else if (status === 'NOT_AVAILABLE') {
+          metrics.whatsappUnavailable++;
+        }
+      }
+
+      metrics.sendable = allEligibleSendableIds.size;
+      metrics.remainingRequired = Math.max(0, metrics.target - metrics.sendable);
+
+      recordCheckpoint(PipelineCheckpoint.WHATSAPP_AVAILABILITY_CHECK_COMPLETED, {
+        checked: metrics.whatsappChecked,
+        available: metrics.whatsappAvailable,
+        unavailable: metrics.whatsappUnavailable,
+        sendable: metrics.sendable,
         target: metrics.target,
         remainingRequired: metrics.remainingRequired,
       });
 
-      logger.info('EXISTING_LEADS_CHECKED', `Checked existing database: ${metrics.existingQualified}/${metrics.target} qualified leads available. Shortage: ${metrics.remainingRequired}`, {
+      recordCheckpoint(PipelineCheckpoint.EXISTING_LEADS_COUNTED, {
+        existingQualified: metrics.existingQualified,
+        whatsappAvailable: metrics.whatsappAvailable,
+        sendable: metrics.sendable,
+        target: metrics.target,
+        remainingRequired: metrics.remainingRequired,
+      });
+
+      logger.info('EXISTING_LEADS_CHECKED', `Checked existing database: ${metrics.existingQualified} qualified, ${metrics.sendable} sendable (${metrics.whatsappAvailable} WA Available, ${metrics.whatsappUnavailable} WA Unavailable) against target ${metrics.target}. Shortage: ${metrics.remainingRequired}`, {
         pipelineRunId,
         existingQualified: metrics.existingQualified,
+        sendable: metrics.sendable,
+        whatsappAvailable: metrics.whatsappAvailable,
+        whatsappUnavailable: metrics.whatsappUnavailable,
         target: metrics.target,
         remainingRequired: metrics.remainingRequired,
       });
@@ -567,10 +621,10 @@ export class DailyPipelineService {
       };
 
       // ─────────────────────────────────────────────────────────────
-      // STAGE 3: ADAPTIVE SCRAPING & TARGET FULFILLMENT (P5.13 Section 9-12, 19-21)
+      // STAGE 3: ADAPTIVE SCRAPING & TARGET FULFILLMENT (P5.13 Section 9-12, 19-21 & P6.3 Sendable Target)
       // ─────────────────────────────────────────────────────────────
       if (metrics.remainingRequired === 0) {
-        // Target is already 100% fulfilled by existing qualified leads!
+        // Target is already 100% fulfilled by existing sendable qualified leads!
         metrics.targetStatus = TargetFulfillmentStatus.REACHED;
         metrics.stopReason = PipelineStopReason.TARGET_REACHED;
         currentStage = PipelineStage.TARGET_REACHED;
@@ -579,14 +633,17 @@ export class DailyPipelineService {
         recordCheckpoint(PipelineCheckpoint.TARGET_REACHED, {
           target: metrics.target,
           totalQualified: metrics.qualified,
+          sendable: metrics.sendable,
+          whatsappAvailable: metrics.whatsappAvailable,
           existingQualified: metrics.existingQualified,
           scraped: 0,
-          reason: 'Fulfilled by existing eligible database leads. Zero unnecessary scraping performed.',
+          reason: 'Fulfilled by existing eligible database leads with verified WhatsApp numbers. Zero unnecessary scraping performed.',
         });
 
-        logger.info('TARGET_ALREADY_REACHED', `Target fulfilled by existing database leads (${metrics.existingQualified} >= ${metrics.target}). Skipping scraping completely.`, {
+        logger.info('TARGET_ALREADY_REACHED', `Target fulfilled by existing database leads (${metrics.sendable} sendable >= ${metrics.target}). Skipping scraping completely.`, {
           pipelineRunId,
           target: metrics.target,
+          sendable: metrics.sendable,
           existingQualified: metrics.existingQualified,
         });
       } else if (!options.skipScraping) {
@@ -608,12 +665,13 @@ export class DailyPipelineService {
           pipelineRunId,
           target: metrics.target,
           existingQualified: metrics.existingQualified,
+          sendable: metrics.sendable,
           shortage: metrics.remainingRequired,
           activeSources: activeSources.map((s) => s.name),
         });
 
-        // Loop until target fulfilled OR safety limit reached
-        while (allEligibleQualifiedIds.size < metrics.target) {
+        // Loop until SENDABLE count >= target OR safety limit reached (P6.3 Section 6)
+        while (allEligibleSendableIds.size < metrics.target) {
           // Safety Check 1: Max businesses reached
           if (metrics.scraped >= maxBusinessesToScrapePerRun) {
             metrics.stopReason = PipelineStopReason.MAX_BUSINESSES_REACHED;
@@ -772,13 +830,39 @@ export class DailyPipelineService {
                   accumulatedNewlyQualifiedIds.push(item.business.id);
                 }
               }
+
+              // P6.3: WhatsApp Number Availability Check on Newly Qualified Leads
+              const batchAvailResults = await whatsappAvailabilityService.checkBatchAvailability(
+                newEligibleCheck.eligiblePool.map((item) => ({
+                  id: item.business.id,
+                  phone: item.cleanPhone || item.business.phone,
+                  city: item.business.city,
+                  country: item.business.country,
+                  name: item.business.name,
+                })),
+                { forceRefresh: false }
+              );
+
+              metrics.whatsappChecked += newEligibleCheck.eligiblePool.length;
+
+              for (const item of newEligibleCheck.eligiblePool) {
+                const avail = batchAvailResults.get(item.business.id);
+                const status = avail?.status || (item.business as any).whatsappStatus;
+                if (status === 'AVAILABLE') {
+                  metrics.whatsappAvailable++;
+                  allEligibleSendableIds.add(item.business.id);
+                } else if (status === 'NOT_AVAILABLE') {
+                  metrics.whatsappUnavailable++;
+                }
+              }
             }
           }
 
           // Recalculate target metrics after batch
           metrics.newQualified = accumulatedNewlyQualifiedIds.length;
           metrics.qualified = allEligibleQualifiedIds.size;
-          metrics.remainingRequired = Math.max(0, metrics.target - metrics.qualified);
+          metrics.sendable = allEligibleSendableIds.size;
+          metrics.remainingRequired = Math.max(0, metrics.target - metrics.sendable);
           metrics.qualificationRate =
             metrics.analyzed > 0
               ? parseFloat(((metrics.newQualified / metrics.analyzed) * 100).toFixed(2))
@@ -786,6 +870,10 @@ export class DailyPipelineService {
 
           recordCheckpoint(PipelineCheckpoint.TARGET_RECALCULATED, {
             totalQualified: metrics.qualified,
+            sendable: metrics.sendable,
+            whatsappChecked: metrics.whatsappChecked,
+            whatsappAvailable: metrics.whatsappAvailable,
+            whatsappUnavailable: metrics.whatsappUnavailable,
             existingQualified: metrics.existingQualified,
             newQualified: metrics.newQualified,
             remainingRequired: metrics.remainingRequired,
@@ -806,26 +894,33 @@ export class DailyPipelineService {
               newQualified: metrics.newQualified,
               remainingRequired: metrics.remainingRequired,
               qualificationRate: metrics.qualificationRate,
+              whatsappChecked: metrics.whatsappChecked,
+              whatsappAvailable: metrics.whatsappAvailable,
+              whatsappUnavailable: metrics.whatsappUnavailable,
+              sendable: metrics.sendable,
             },
           }).catch(() => null);
 
-          // Check if target fulfilled mid-batch
-          if (allEligibleQualifiedIds.size >= metrics.target) {
+          // Check if sendable target fulfilled mid-batch
+          if (allEligibleSendableIds.size >= metrics.target) {
             metrics.targetStatus = TargetFulfillmentStatus.REACHED;
             metrics.stopReason = PipelineStopReason.TARGET_REACHED;
             currentStage = PipelineStage.TARGET_REACHED;
             await this.updateRunStage(pipelineRunId, currentStage);
 
             recordCheckpoint(PipelineCheckpoint.TARGET_REACHED, {
-              totalQualified: metrics.qualified,
               target: metrics.target,
+              sendable: metrics.sendable,
+              whatsappAvailable: metrics.whatsappAvailable,
+              totalQualified: metrics.qualified,
               existingQualified: metrics.existingQualified,
               newQualified: metrics.newQualified,
             });
 
-            logger.info('TARGET_REACHED', `Daily qualified lead target satisfied (${metrics.qualified}/${metrics.target}). Halting discovery.`, {
+            logger.info('TARGET_REACHED', `Daily sendable qualified lead target satisfied (${metrics.sendable}/${metrics.target}). Halting discovery.`, {
               pipelineRunId,
               target: metrics.target,
+              sendable: metrics.sendable,
               totalQualified: metrics.qualified,
             });
             break; // Stop scraping immediately. Do not overscrape!
@@ -839,16 +934,17 @@ export class DailyPipelineService {
           }
         }
 
-        // Post-loop status determination
-        if (metrics.qualified >= metrics.target) {
+        // Post-loop status determination based on SENDABLE qualified leads (Section 5 & 6)
+        if (metrics.sendable >= metrics.target) {
           metrics.targetStatus = TargetFulfillmentStatus.REACHED;
           if (!metrics.stopReason) metrics.stopReason = PipelineStopReason.TARGET_REACHED;
-        } else if (metrics.qualified > 0) {
+        } else if (metrics.sendable > 0) {
           metrics.targetStatus = TargetFulfillmentStatus.PARTIAL;
           if (!metrics.stopReason) metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
 
           recordCheckpoint(PipelineCheckpoint.TARGET_NOT_REACHED, {
             qualified: metrics.qualified,
+            sendable: metrics.sendable,
             target: metrics.target,
             shortage: metrics.remainingRequired,
             stopReason: metrics.stopReason,
@@ -858,7 +954,8 @@ export class DailyPipelineService {
           if (!metrics.stopReason) metrics.stopReason = PipelineStopReason.ZERO_QUALIFIED_LEADS;
 
           recordCheckpoint(PipelineCheckpoint.TARGET_NOT_REACHED, {
-            qualified: 0,
+            qualified: metrics.qualified,
+            sendable: 0,
             target: metrics.target,
             stopReason: metrics.stopReason,
           });
@@ -868,10 +965,10 @@ export class DailyPipelineService {
       } else {
         // Scraping skipped via options
         metrics.sourceSummaries = [];
-        if (metrics.qualified >= metrics.target) {
+        if (metrics.sendable >= metrics.target) {
           metrics.targetStatus = TargetFulfillmentStatus.REACHED;
           metrics.stopReason = PipelineStopReason.TARGET_REACHED;
-        } else if (metrics.qualified > 0) {
+        } else if (metrics.sendable > 0) {
           metrics.targetStatus = TargetFulfillmentStatus.PARTIAL;
           metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
         } else {
@@ -881,23 +978,29 @@ export class DailyPipelineService {
       }
 
       // ─────────────────────────────────────────────────────────────
-      // STAGE 4: FINAL OUTREACH DECISION (P5.13 Section 17, 18, 47, 48)
+      // STAGE 4: FINAL OUTREACH DECISION (P5.13 & P6.3 Section 5 Target Logic)
       // ─────────────────────────────────────────────────────────────
-      if (metrics.targetStatus !== TargetFulfillmentStatus.REACHED) {
+      const isSendableTargetSatisfied = metrics.sendable >= metrics.target;
+      if (!isSendableTargetSatisfied) {
+        const partialMessage = `${metrics.target} qualified leads were requested, but only ${metrics.sendable} qualified leads with available WhatsApp numbers were found.`;
+
         if (!allowPartialOutreach) {
-          const msg = `Daily qualified lead target not fulfilled (${metrics.qualified}/${metrics.target} leads available, shortage of ${metrics.remainingRequired}). Outreach halted because allowPartialOutreach is false. Stop reason: ${metrics.stopReason}`;
-          logger.warn('PARTIAL_OUTREACH_HALTED', msg, {
+          logger.warn('PARTIAL_OUTREACH_HALTED', partialMessage, {
             pipelineRunId,
             tenantId,
             target: metrics.target,
             qualified: metrics.qualified,
+            sendable: metrics.sendable,
             shortage: metrics.remainingRequired,
             stopReason: metrics.stopReason,
           });
 
-          addAlert('INSUFFICIENT_LEADS', msg, PipelineStage.SELECTION, {
+          addAlert('INSUFFICIENT_LEADS', partialMessage, PipelineStage.SELECTION, {
             target: metrics.target,
             qualified: metrics.qualified,
+            whatsappAvailable: metrics.whatsappAvailable,
+            whatsappUnavailable: metrics.whatsappUnavailable,
+            sendable: metrics.sendable,
             shortage: metrics.remainingRequired,
             stopReason: metrics.stopReason,
           });
@@ -910,14 +1013,14 @@ export class DailyPipelineService {
             checkpoints,
             alerts,
             campaignId,
-            [msg],
+            [partialMessage],
             undefined,
             pipelineContext
           );
         } else {
           // allowPartialOutreach is explicitly enabled
-          if (metrics.qualified === 0) {
-            const msg = `Zero qualified leads available for outreach on ${istDate}. Outreach halted.`;
+          if (metrics.sendable === 0) {
+            const msg = `Zero qualified leads with available WhatsApp numbers were found on ${istDate}. Outreach halted.`;
             addAlert('INSUFFICIENT_LEADS', msg, PipelineStage.SELECTION);
             return await this.finalizePipelineRun(
               pipelineRunId,
@@ -933,9 +1036,10 @@ export class DailyPipelineService {
             );
           }
 
-          logger.info('PARTIAL_OUTREACH_PROCEEDING', `allowPartialOutreach is enabled. Proceeding with ${metrics.qualified} qualified leads against target ${metrics.target}.`, {
+          logger.info('PARTIAL_OUTREACH_PROCEEDING', `allowPartialOutreach is enabled. Proceeding with ${metrics.sendable} sendable leads against target ${metrics.target}.`, {
             pipelineRunId,
             tenantId,
+            sendable: metrics.sendable,
             qualified: metrics.qualified,
             target: metrics.target,
           });
@@ -943,13 +1047,13 @@ export class DailyPipelineService {
       }
 
       // ─────────────────────────────────────────────────────────────
-      // STAGE 5: DAILY LEAD SELECTION & TARGET CONTROL (P5.6 / P5.13)
+      // STAGE 5: DAILY LEAD SELECTION & TARGET CONTROL (P5.6 / P6.3 Sendable Pool)
       // ─────────────────────────────────────────────────────────────
       currentStage = PipelineStage.SELECTION;
       await this.updateRunStage(pipelineRunId, currentStage);
 
-      const candidateQualifiedIds = Array.from(allEligibleQualifiedIds);
-      const selectionLimit = Math.min(candidateQualifiedIds.length, dailySendLimit);
+      const candidateSendableIds = Array.from(allEligibleSendableIds);
+      const selectionLimit = Math.min(candidateSendableIds.length, dailySendLimit, metrics.target);
       const selectionHandoff = await leadSelectionService.executeLeadSelection({
         pipelineRunId,
         tenantId,
@@ -957,7 +1061,7 @@ export class DailyPipelineService {
         dailyLeadTarget: selectionLimit,
         userId,
         campaignId,
-        candidateQualifiedBusinessIds: candidateQualifiedIds,
+        candidateQualifiedBusinessIds: candidateSendableIds,
       });
 
       metrics.selected = selectionHandoff.selectedCount;
@@ -1324,6 +1428,10 @@ export class DailyPipelineService {
         scraped: metrics.scraped,
         analyzed: metrics.analyzed,
         qualified: metrics.qualified,
+        whatsappChecked: metrics.whatsappChecked,
+        whatsappAvailable: metrics.whatsappAvailable,
+        whatsappUnavailable: metrics.whatsappUnavailable,
+        sendable: metrics.sendable,
         selected: metrics.selected,
         generated: metrics.generated,
         queued: metrics.queued,
@@ -1388,29 +1496,29 @@ export class DailyPipelineService {
   }
 
   /**
-   * Builds the formatted P5.13 daily summary
+   * Builds the formatted P5.13 & P6.3 daily summary
    */
   public buildSummaryText(target: number, m: DailyPipelineMetrics): string {
     return [
-      'Daily Outreach Summary (P5.13 Qualified Lead Target)',
+      'Daily Outreach Summary (P6.3 WhatsApp Verification & Target Control)',
       '',
-      `Daily Qualified Target: ${target}`,
-      `Existing Qualified Available: ${m.existingQualified}`,
-      `New Qualified Discovered: ${m.newQualified}`,
-      `Total Qualified Leads: ${m.qualified}`,
-      `Remaining Required: ${m.remainingRequired}`,
-      `Qualification Conversion Rate: ${m.qualificationRate.toFixed(1)}%`,
-      `Target Status: ${m.targetStatus || 'UNKNOWN'}`,
-      `Stop Reason: ${m.stopReason || 'N/A'}`,
-      `Selected for Outreach: ${m.selected}`,
-      `Messages Generated: ${m.generated}`,
-      `Queued: ${m.queued}`,
-      `Sent: ${m.sent}`,
-      `Delivered: ${m.delivered}`,
-      `Replies: ${m.replied}`,
-      `Opportunities: ${m.opportunities}`,
-      `Customers: ${m.customers}`,
-      `Revenue: ₹${m.revenue.toLocaleString('en-IN')}`,
+      `Target:                  ${target}`,
+      `Discovered:              ${m.discovered}`,
+      `Scraped:                 ${m.scraped}`,
+      `Analyzed:                ${m.analyzed}`,
+      `Qualified:               ${m.qualified}`,
+      `WhatsApp Checked:        ${m.whatsappChecked}`,
+      `WhatsApp Available:      ${m.whatsappAvailable}`,
+      `WhatsApp Unavailable:    ${m.whatsappUnavailable}`,
+      `Sendable:                ${m.sendable}`,
+      `Selected:                ${m.selected}`,
+      `Queued:                  ${m.queued}`,
+      `Sent:                    ${m.sent}`,
+      `Delivered:               ${m.delivered}`,
+      `Replies:                 ${m.replied}`,
+      `Target Status:           ${m.targetStatus || 'UNKNOWN'}`,
+      `Stop Reason:             ${m.stopReason || 'N/A'}`,
+      `Revenue:                 ₹${m.revenue.toLocaleString('en-IN')}`,
     ].join('\n');
   }
 
@@ -1429,6 +1537,10 @@ export class DailyPipelineService {
         scraped: 0,
         analyzed: 0,
         qualified: 0,
+        whatsappChecked: 0,
+        whatsappAvailable: 0,
+        whatsappUnavailable: 0,
+        sendable: 0,
         selected: 0,
         generated: 0,
         queued: 0,
@@ -1462,6 +1574,10 @@ export class DailyPipelineService {
       scraped: db.scraped ?? 0,
       analyzed: db.analyzed ?? 0,
       qualified: db.qualified ?? 0,
+      whatsappChecked: db.whatsappChecked ?? db.qualified ?? 0,
+      whatsappAvailable: db.whatsappAvailable ?? db.selected ?? 0,
+      whatsappUnavailable: db.whatsappUnavailable ?? 0,
+      sendable: db.sendable ?? db.selected ?? 0,
       selected: db.selected ?? 0,
       generated: db.generated ?? 0,
       queued: db.queued ?? 0,

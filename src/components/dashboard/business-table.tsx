@@ -64,8 +64,108 @@ interface Business {
   pipelineStage?: string | null;
   leadValue: number | null;
   priority: string | null;
+  whatsappStatus?: string | null;
+  whatsappCheckedAt?: string | null;
+  whatsappCheckError?: string | null;
   images?: string[];
   createdAt: string;
+}
+
+function WhatsAppStatusBadge({
+  business,
+  onUpdated,
+}: {
+  business: Business;
+  onUpdated: (id: number, status: string, checkedAt: string, error?: string) => void;
+}) {
+  const [checking, setChecking] = useState(false);
+  const status = business.whatsappStatus || 'UNKNOWN';
+
+  const handleVerify = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!business.phone || checking) return;
+    setChecking(true);
+    try {
+      const res = await fetch(`/api/leads/${business.id}/whatsapp-availability`, { method: 'POST' });
+      const data = await res.json();
+      if (data.status) {
+        onUpdated(business.id, data.status, data.checkedAt, data.error);
+      }
+    } catch (err) {
+      console.error('WhatsApp verify failed:', err);
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  if (!business.phone) {
+    return (
+      <span className="text-[8px] font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest italic">
+        No Phone
+      </span>
+    );
+  }
+
+  if (checking) {
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-blue-500/10 text-blue-500 border border-blue-500/20">
+        <Loader2 className="h-2.5 w-2.5 animate-spin" />
+        Checking
+      </span>
+    );
+  }
+
+  switch (status) {
+    case 'AVAILABLE':
+      return (
+        <button
+          type="button"
+          onClick={handleVerify}
+          title="Verified Available on WhatsApp (Click to re-verify)"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all cursor-pointer shadow-sm"
+        >
+          <span>🟢</span>
+          <span>Available</span>
+        </button>
+      );
+    case 'NOT_AVAILABLE':
+      return (
+        <button
+          type="button"
+          onClick={handleVerify}
+          title="Verified Not Available on WhatsApp (Click to re-verify)"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition-all cursor-pointer shadow-sm"
+        >
+          <span>🔴</span>
+          <span>Not Available</span>
+        </button>
+      );
+    case 'CHECK_FAILED':
+      return (
+        <button
+          type="button"
+          onClick={handleVerify}
+          title={business.whatsappCheckError || 'Check Failed (Click to retry verification)'}
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-all cursor-pointer shadow-sm"
+        >
+          <span>⚠️</span>
+          <span>Check Failed</span>
+        </button>
+      );
+    case 'UNKNOWN':
+    default:
+      return (
+        <button
+          type="button"
+          onClick={handleVerify}
+          title="Not Checked (Click to verify on WhatsApp)"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-zinc-500/10 text-zinc-500 border border-zinc-500/20 hover:bg-zinc-500/20 transition-all cursor-pointer shadow-sm"
+        >
+          <span>🟡</span>
+          <span>Not Checked</span>
+        </button>
+      );
+  }
 }
 
 export function BusinessTable() {
@@ -79,6 +179,7 @@ export function BusinessTable() {
     categoryFilter, setCategoryFilter,
     jobIdFilter, setJobIdFilter,
     statusFilter, setStatusFilter,
+    whatsappStatusFilter, setWhatsappStatusFilter,
     userFilter, setUserFilter,
     hasMore, setHasMore
   } = useBusinessTable();
@@ -107,28 +208,40 @@ export function BusinessTable() {
         page: currentPage.toString(),
         limit: '10' // Updated to 10 per batch
       });
+      if (whatsappStatusFilter) {
+        params.set('whatsappStatus', whatsappStatusFilter);
+      }
       const res = await fetch(`/api/businesses?${params}`);
       const d = await res.json();
       
       // Intentional delay for smooth cinematic loading
       await new Promise(resolve => setTimeout(resolve, 800));
 
+      if (!res.ok || !d || !d.meta) {
+        console.warn('API returned non-success or missing meta:', d);
+        if (isNewSearch) {
+          setBusinesses(Array.isArray(d?.businesses) ? d.businesses : []);
+        }
+        setHasMore(false);
+        return;
+      }
+
       if (isNewSearch) {
-        setBusinesses(d.businesses);
+        setBusinesses(Array.isArray(d.businesses) ? d.businesses : []);
         setPage(2);
       } else {
-        setBusinesses([...businesses, ...d.businesses]);
+        setBusinesses([...businesses, ...(Array.isArray(d.businesses) ? d.businesses : [])]);
         setPage(currentPage + 1);
       }
       
       setMeta(d.meta);
-      setHasMore(d.meta.page < d.meta.totalPages);
+      setHasMore(Boolean(d.meta?.page && d.meta?.totalPages && d.meta.page < d.meta.totalPages));
     } catch (e) {
       console.error('Fetch failed:', e);
     } finally {
       setLoading(false);
     }
-  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, userFilter, page, loading, businesses]);
+  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, whatsappStatusFilter, userFilter, page, loading, businesses]);
 
   // Initial and Search trigger
   useEffect(() => {
@@ -201,7 +314,7 @@ export function BusinessTable() {
             scrollRestored.current = true;
         });
     }
-  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, userFilter]);
+  }, [search, locationFilter, categoryFilter, jobIdFilter, statusFilter, whatsappStatusFilter, userFilter]);
 
   // Track scroll position
   useEffect(() => {
@@ -361,6 +474,7 @@ export function BusinessTable() {
           {row.original.phone && (
             <button 
               onClick={() => {
+                if (row.original.whatsappStatus === 'NOT_AVAILABLE') return;
                 logActivity(row.original.id, 'WHATSAPP', 'SYSTEM', 'WhatsApp direct send initiated');
                 setWhatsAppModalData({
                   id: row.original.id,
@@ -370,13 +484,32 @@ export function BusinessTable() {
                   category: row.original.category || undefined,
                 });
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border border-emerald-500/20 text-[8px] font-semibold uppercase tracking-widest transition-all hover:bg-emerald-500 hover:text-white shadow-sm cursor-pointer"
+              disabled={row.original.whatsappStatus === 'NOT_AVAILABLE'}
+              title={row.original.whatsappStatus === 'NOT_AVAILABLE' ? 'Blocked: Verified as not on WhatsApp' : 'Open WhatsApp Direct Modal'}
+              className={cn(
+                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[8px] font-semibold uppercase tracking-widest transition-all shadow-sm",
+                row.original.whatsappStatus === 'NOT_AVAILABLE'
+                  ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700 cursor-not-allowed opacity-50"
+                  : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500 hover:text-white cursor-pointer"
+              )}
             >
               <MessageSquare className="h-2.5 w-2.5" />
-              WhatsApp Direct
+              {row.original.whatsappStatus === 'NOT_AVAILABLE' ? 'WA Blocked' : 'WhatsApp Direct'}
             </button>
           )}
         </div>
+      ),
+    },
+    {
+      id: "whatsapp",
+      header: "WhatsApp",
+      cell: ({ row }) => (
+        <WhatsAppStatusBadge
+          business={row.original}
+          onUpdated={(id, status, checkedAt, error) => {
+            setBusinesses(businesses.map(b => b.id === id ? { ...b, whatsappStatus: status, whatsappCheckedAt: checkedAt, whatsappCheckError: error } : b));
+          }}
+        />
       ),
     },
     {
@@ -608,8 +741,8 @@ export function BusinessTable() {
           <div className={cn(
             "p-8 grid gap-4 bg-zinc-50 dark:bg-[#0c0c0e] border-y border-zinc-100 dark:border-zinc-800/50",
             session?.role === 'SUPERADMIN' 
-              ? "grid-cols-1 md:grid-cols-3 lg:grid-cols-5" 
-              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+              ? "grid-cols-1 md:grid-cols-3 lg:grid-cols-6" 
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-5"
           )}>
             {session?.role === 'SUPERADMIN' && (
               <div className="relative">
@@ -675,6 +808,18 @@ export function BusinessTable() {
               {meta?.filters?.locations.map(l => (
                 <option key={l} value={l}>{l}</option>
               ))}
+            </select>
+
+            <select
+              value={whatsappStatusFilter}
+              onChange={(e) => setWhatsappStatusFilter(e.target.value)}
+              className="h-11 px-4 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-xl text-[10px] font-bold uppercase tracking-widest text-foreground outline-none focus:ring-4 focus:ring-primary/10 shadow-sm"
+            >
+              <option value="">WhatsApp: All</option>
+              <option value="AVAILABLE">🟢 WhatsApp Available</option>
+              <option value="NOT_AVAILABLE">🔴 WhatsApp Unavailable</option>
+              <option value="UNKNOWN">🟡 Not Checked</option>
+              <option value="CHECK_FAILED">⚠️ Check Failed</option>
             </select>
           </div>
 

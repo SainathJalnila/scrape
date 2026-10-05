@@ -70,11 +70,18 @@ model Business {
   screenshotMobile  String?   @db.Text
 
   // Autosender & Lifecycle fields
-  businessType     String? // e.g. restaurant, hotel, ecommerce
-  demoUrl          String? // demo URL of our AI product to pitch
-  messageSent      Boolean              @default(false)
-  lastMessageAt    DateTime?
-  lifecycleStatus  String? // DISCOVERED, ANALYZED, QUALIFIED, OUTREACH_READY, QUEUED, SENDING, SENT, DELIVERED, READ, REPLIED, INTERESTED, OPPORTUNITY, CUSTOMER, LOST
+  businessType    String? // e.g. restaurant, hotel, ecommerce
+  demoUrl         String? // demo URL of our AI product to pitch
+  messageSent     Boolean   @default(false)
+  lastMessageAt   DateTime?
+  lifecycleStatus String? // DISCOVERED, ANALYZED, QUALIFIED, OUTREACH_READY, QUEUED, SENDING, SENT, DELIVERED, READ, REPLIED, INTERESTED, OPPORTUNITY, CUSTOMER, LOST
+
+  // WhatsApp Availability Verification (P6.3)
+  whatsappStatus     String    @default("UNKNOWN") // UNKNOWN, AVAILABLE, NOT_AVAILABLE, CHECK_FAILED
+  whatsappCheckedAt  DateTime?
+  whatsappCheckError String?   @db.Text
+  whatsappJid        String?
+
   autoLogs         AutosenderLog[]
   lifecycleEvents  LeadLifecycleEvent[]
   dailySelections  DailyLeadSelection[]
@@ -95,6 +102,7 @@ model Business {
   @@index([businessScore])
   @@index([isHotLead])
   @@index([pipelineStage])
+  @@index([whatsappStatus])
 }
 
 model BusinessReview {
@@ -336,6 +344,10 @@ model DailyPipelineRun {
   scraped              Int               @default(0)
   analyzed             Int               @default(0)
   qualified            Int               @default(0)
+  whatsappChecked      Int               @default(0)
+  whatsappAvailable    Int               @default(0)
+  whatsappUnavailable  Int               @default(0)
+  sendable             Int               @default(0)
   selected             Int               @default(0)
   generated            Int               @default(0)
   queued               Int               @default(0)

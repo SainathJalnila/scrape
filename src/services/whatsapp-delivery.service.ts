@@ -20,6 +20,7 @@ import crypto from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 import { normalizePhoneNumberSync } from '@/lib/phone-normalizer';
+import { whatsappAvailabilityService } from './whatsapp-availability.service';
 import { leadLifecycleService } from './lead-lifecycle.service';
 import { LeadLifecycleStatus } from '@/contracts/lead-lifecycle-contract';
 import {
@@ -233,6 +234,46 @@ export class WhatsAppDeliveryService {
       };
     }
 
+    // P6.3: WhatsApp Availability Verification (Section 11)
+    let whatsappStatus: string = business.whatsappStatus || 'UNKNOWN';
+    let checkError: string | null | undefined = business.whatsappCheckError;
+
+    const isCacheValid = whatsappAvailabilityService.isCacheValid(
+      business.whatsappCheckedAt,
+      whatsappStatus
+    );
+
+    if (!isCacheValid || whatsappStatus === 'UNKNOWN') {
+      const availResult = await whatsappAvailabilityService.checkAvailability(normalizedPhone, {
+        leadId: business.id,
+        context: {
+          city: business.city,
+          country: business.country || 'India',
+          name: business.name,
+        },
+      });
+      whatsappStatus = availResult.status;
+      checkError = availResult.error;
+    }
+
+    if (whatsappStatus === 'NOT_AVAILABLE') {
+      return {
+        eligible: false,
+        failureReason: DeliveryFailureReason.WHATSAPP_NOT_AVAILABLE,
+        failureMessage: `Recipient phone '${normalizedPhone}' is not available on WhatsApp. Normal outreach skipped.`,
+        business,
+      };
+    }
+
+    if (whatsappStatus === 'CHECK_FAILED') {
+      return {
+        eligible: false,
+        failureReason: DeliveryFailureReason.WHATSAPP_DISCONNECTED,
+        failureMessage: `WhatsApp availability check failed: ${checkError || 'Provider session error'}. Sending suspended.`,
+        business,
+      };
+    }
+
     return {
       eligible: true,
       normalizedPhone,
@@ -423,6 +464,17 @@ export class WhatsAppDeliveryService {
               status: WhatsAppDeliveryStatus.SKIPPED,
               internalStatus: InternalMessageStatus.QUEUED,
               failureReason: DeliveryFailureReason.OPTED_OUT,
+            });
+          } else if (resolution.failureReason === DeliveryFailureReason.WHATSAPP_NOT_AVAILABLE) {
+            metrics.skipped++;
+            deliveryResults.push({
+              leadId,
+              businessName: msgInput.businessName || resolution.business?.name || `Lead #${leadId}`,
+              phone: msgInput.recipient.phone,
+              messageId: internalMessageId,
+              status: WhatsAppDeliveryStatus.SKIPPED,
+              internalStatus: InternalMessageStatus.QUEUED,
+              failureReason: DeliveryFailureReason.WHATSAPP_NOT_AVAILABLE,
             });
           } else if (resolution.failureReason === DeliveryFailureReason.TENANT_MISMATCH) {
             metrics.failed++;

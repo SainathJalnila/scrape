@@ -52,6 +52,10 @@ interface DailyRunHistoryItem {
   selected?: number;
   sent?: number;
   replied?: number;
+  whatsappChecked?: number;
+  whatsappAvailable?: number;
+  whatsappUnavailable?: number;
+  sendable?: number;
   stopReason?: string;
   targetStatus?: string;
   startedAt: string;
@@ -97,6 +101,10 @@ interface TodayRunRecord {
   queued?: number;
   sent?: number;
   replied?: number;
+  whatsappChecked?: number;
+  whatsappAvailable?: number;
+  whatsappUnavailable?: number;
+  sendable?: number;
   failed?: number;
   skipped?: number;
 }
@@ -180,6 +188,9 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
   const [qsMessage, setQsMessage] = useState('');
   const [qsLoading, setQsLoading] = useState(false);
   const [qsSending, setQsSending] = useState(false);
+  const [qsWaStatus, setQsWaStatus] = useState<string>('UNKNOWN');
+  const [qsWaChecking, setQsWaChecking] = useState(false);
+  const [qsWaError, setQsWaError] = useState<string | null>(null);
   const [activeDirectWhatsApp, setActiveDirectWhatsApp] = useState<BusinessSearchResult | null>(null);
 
   // AI Preview
@@ -497,6 +508,32 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
     }
   };
 
+  const checkQsAvailability = async (bizId: number, force = false) => {
+    setQsWaChecking(true);
+    setQsWaError(null);
+    try {
+      if (!force) {
+        const res = await fetch(`/api/leads/${bizId}/whatsapp-availability`);
+        const data = await res.json();
+        if (data.status && data.status !== 'UNKNOWN') {
+          setQsWaStatus(data.status);
+          if (data.error) setQsWaError(data.error);
+          setQsWaChecking(false);
+          return;
+        }
+      }
+      const postRes = await fetch(`/api/leads/${bizId}/whatsapp-availability`, { method: 'POST' });
+      const postData = await postRes.json();
+      setQsWaStatus(postData.status || 'CHECK_FAILED');
+      if (postData.error) setQsWaError(postData.error);
+    } catch (err: any) {
+      setQsWaStatus('CHECK_FAILED');
+      setQsWaError(err.message || 'Check failed');
+    } finally {
+      setQsWaChecking(false);
+    }
+  };
+
   const handleQsSelect = async (b: BusinessSearchResult) => {
     const cleanPhone = normalizePhoneNumberSync(b.phone || '', { city: b.city, location: config.location as string });
     const displayPhone = formatPhoneDisplay(cleanPhone);
@@ -504,6 +541,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
     setQsSearch('');
     setQsBusinesses([]);
     setQsLoading(true);
+    checkQsAvailability(b.id);
     try {
       const res = await fetch('/api/autosender/preview', {
         method: 'POST',
@@ -523,6 +561,14 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
 
   const handleQsSend = async () => {
     if (!qsSelected || !qsMessage) return;
+    if (qsWaStatus === 'NOT_AVAILABLE') {
+      alert('Outreach Blocked: Verified that this mobile number is NOT AVAILABLE on WhatsApp.');
+      return;
+    }
+    if (qsWaStatus === 'UNKNOWN') {
+      await checkQsAvailability(qsSelected.id);
+      return;
+    }
     setQsSending(true);
     try {
       const res = await fetch('/api/autosender/send-custom', {
@@ -535,6 +581,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
         alert('Message sent successfully!');
         setQsSelected(null);
         setQsMessage('');
+        setQsWaStatus('UNKNOWN');
         fetchLogs(1);
       } else {
         alert(`Failed to send: ${data.error}`);
@@ -951,8 +998,10 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
             { label: 'Deduplicate', val: todayRun?.skipped ? `-${todayRun.skipped}` : '0', active: isRunning },
             { label: 'Analyze', val: targetStatus?.analyzed ?? todayRun?.analyzed ?? 0, active: isRunning },
             { label: 'Qualify', val: currentQualified, active: currentQualified > 0 },
-            { label: 'Reached?', val: currentQualified >= totalTarget ? 'YES' : 'NO', active: currentQualified >= totalTarget },
-            { label: 'Select', val: Math.min(currentQualified, (config.dailySendLimit as number) || totalTarget), active: currentQualified >= totalTarget },
+            { label: 'WA Avail', val: targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0, active: (targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0) > 0 },
+            { label: 'Sendable', val: targetStatus?.sendable ?? todayRun?.sendable ?? 0, active: (targetStatus?.sendable ?? todayRun?.sendable ?? 0) > 0 },
+            { label: 'Reached?', val: (targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified) >= totalTarget ? 'YES' : 'NO', active: (targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified) >= totalTarget },
+            { label: 'Select', val: Math.min(targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified, (config.dailySendLimit as number) || totalTarget), active: (targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified) >= totalTarget },
             { label: 'Generate AI', val: todayRun?.generated ?? 0, active: (todayRun?.generated ?? 0) > 0 },
             { label: 'Queue WhatsApp', val: todayRun?.queued ?? 0, active: (todayRun?.queued ?? 0) > 0 },
             { label: 'Sent', val: todayRun?.sent ?? (logStats.SENT || 0), active: (todayRun?.sent || logStats.SENT || 0) > 0 },
@@ -979,6 +1028,18 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
           <div className="as-stat-num">{currentQualified}</div>
           <div className="as-stat-label">Eligible Qualified</div>
         </div>
+        <div className="as-stat-card as-stat-green">
+          <div className="as-stat-num">🟢 {targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0}</div>
+          <div className="as-stat-label">WhatsApp Available</div>
+        </div>
+        <div className="as-stat-card as-stat-red">
+          <div className="as-stat-num">🔴 {targetStatus?.whatsappUnavailable ?? todayRun?.whatsappUnavailable ?? 0}</div>
+          <div className="as-stat-label">WhatsApp Unavailable</div>
+        </div>
+        <div className="as-stat-card as-stat-blue">
+          <div className="as-stat-num">{targetStatus?.sendable ?? todayRun?.sendable ?? 0}</div>
+          <div className="as-stat-label">Sendable Leads</div>
+        </div>
         <div className="as-stat-card as-stat-purple">
           <div className="as-stat-num">{targetStatus?.scraped ?? todayRun?.scraped ?? 0}</div>
           <div className="as-stat-label">Scraped Businesses</div>
@@ -988,7 +1049,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
           <div className="as-stat-label">AI Analyzed</div>
         </div>
         <div className="as-stat-card as-stat-green">
-          <div className="as-stat-num">{todayRun?.selected ?? Math.min(currentQualified, (config.dailySendLimit as number) || totalTarget)}</div>
+          <div className="as-stat-num">{todayRun?.selected ?? Math.min(targetStatus?.sendable ?? currentQualified, (config.dailySendLimit as number) || totalTarget)}</div>
           <div className="as-stat-label">Selected for Send</div>
         </div>
         <div className="as-stat-card as-stat-green">
@@ -1828,15 +1889,52 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
                   <div className="flex items-center gap-2 text-sm text-zinc-400 mt-0.5">
                     <span className="font-mono text-emerald-400 font-semibold">{qsSelected.displayPhone || qsSelected.phone}</span>
                     {qsSelected.city && <span>• {qsSelected.city}</span>}
+                    <span className="ml-2">
+                      {qsWaChecking ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          🟡 Verifying WhatsApp...
+                        </span>
+                      ) : qsWaStatus === 'AVAILABLE' ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          🟢 WhatsApp Available
+                        </span>
+                      ) : qsWaStatus === 'NOT_AVAILABLE' ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                          🔴 Not Available
+                        </span>
+                      ) : qsWaStatus === 'CHECK_FAILED' ? (
+                        <button
+                          type="button"
+                          onClick={() => checkQsAvailability(qsSelected.id, true)}
+                          className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
+                        >
+                          ⚠️ Check Failed (Retry)
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => checkQsAvailability(qsSelected.id, true)}
+                          className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 hover:bg-zinc-500/20"
+                        >
+                          🟡 Verify Status
+                        </button>
+                      )}
+                    </span>
                   </div>
                 </div>
                 <button
                   className="as-btn as-btn-ghost text-xs py-1.5 px-3"
-                  onClick={() => { setQsSelected(null); setQsMessage(''); }}
+                  onClick={() => { setQsSelected(null); setQsMessage(''); setQsWaStatus('UNKNOWN'); }}
                 >
                   Change Business
                 </button>
               </div>
+
+              {qsWaStatus === 'NOT_AVAILABLE' && (
+                <div style={{ padding: 12, borderRadius: 10, background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.25)', fontSize: 12, color: '#f87171' }}>
+                  🚫 <b>Outreach Blocked:</b> Verified that this number does not exist on WhatsApp. Automated and manual dispatch are disabled.
+                </div>
+              )}
 
               {qsLoading ? (
                 <div className="flex items-center gap-3 text-zinc-400 p-4">
@@ -1862,6 +1960,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
                     <button
                       type="button"
                       className="as-btn as-btn-secondary text-xs"
+                      disabled={qsWaStatus === 'NOT_AVAILABLE'}
                       onClick={() => setActiveDirectWhatsApp({
                         id: qsSelected.id,
                         name: qsSelected.name,
@@ -1876,9 +1975,13 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
                     <button
                       className="as-btn as-btn-primary"
                       onClick={handleQsSend}
-                      disabled={qsSending || !qsMessage || !qsSelected.phone}
+                      disabled={qsSending || !qsMessage || !qsSelected.phone || qsWaChecking || qsWaStatus === 'NOT_AVAILABLE'}
                     >
-                      {qsSending ? <><span className="as-spinner-sm" /> Sending...</> : '🚀 Send via AutoSender'}
+                      {qsSending
+                        ? <><span className="as-spinner-sm" /> Sending...</>
+                        : qsWaStatus === 'NOT_AVAILABLE'
+                        ? 'Blocked (Not on WA)'
+                        : '🚀 Send via AutoSender'}
                     </button>
                   </div>
                 </div>
