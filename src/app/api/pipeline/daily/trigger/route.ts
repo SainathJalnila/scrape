@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
 
     const resolvedTarget = dailyQualifiedLeadTarget || target || dailyLeadTarget;
 
-    const result = await dailyPipelineService.executeDailyPipeline({
+    const executionPromise = dailyPipelineService.executeDailyPipeline({
       userId,
       dailyLeadTarget: resolvedTarget,
       dailyQualifiedLeadTarget: resolvedTarget,
@@ -95,9 +95,27 @@ export async function POST(req: NextRequest) {
       staleThresholdMinutes: staleThresholdMinutes ? Number(staleThresholdMinutes) : undefined,
     });
 
+    if (body.sync === true) {
+      const result = await executionPromise;
+      return NextResponse.json({
+        success: result.success,
+        data: result,
+      });
+    }
+
+    // Execute in background so that web proxies (Nginx/Cloudflare) don't hit 504 Gateway Timeout
+    executionPromise.catch((err) => {
+      console.error('[Daily Pipeline Trigger] Background execution error:', err);
+    });
+
     return NextResponse.json({
-      success: result.success,
-      data: result,
+      success: true,
+      message: 'Daily Pipeline successfully started in the background.',
+      data: {
+        status: 'RUNNING',
+        tenantId: resolvedTenantId,
+        target: resolvedTarget,
+      },
     });
   } catch (err: any) {
     return NextResponse.json(

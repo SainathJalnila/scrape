@@ -149,57 +149,64 @@ export async function seedAllDatabase(options: SeedDatabaseOptions = {}): Promis
   let totalReviews = 0;
 
   for (let i = 0; i < count; i++) {
-    const isHotLead = faker.datatype.boolean({ probability: 0.25 });
-    const status = faker.helpers.arrayElement(['POTENTIAL', 'LEAD', 'CUSTOMER'] as const);
-    const leadStatus =
-      status === 'LEAD'
-        ? (faker.helpers.arrayElement(['NEW', 'CONTACTED', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION'] as const))
-        : status === 'CUSTOMER'
-        ? ('WON' as const)
-        : null;
+    // Guarantee that at least 25 leads are high-scoring qualified leads for Pune Dental Clinics
+    const isTargetQualified = i < 25;
+    const isHotLead = isTargetQualified || faker.datatype.boolean({ probability: 0.3 });
+    const status = isTargetQualified ? 'LEAD' : faker.helpers.arrayElement(['POTENTIAL', 'LEAD', 'CUSTOMER'] as const);
+    const leadStatus = isTargetQualified 
+      ? 'QUALIFIED' 
+      : status === 'LEAD'
+      ? faker.helpers.arrayElement(['NEW', 'CONTACTED', 'QUALIFIED', 'PROPOSAL'] as const)
+      : status === 'CUSTOMER'
+      ? 'WON'
+      : null;
 
-    const pipelineStage =
-      leadStatus === 'QUALIFIED' || status === 'CUSTOMER'
-        ? 'QUALIFIED'
-        : faker.helpers.arrayElement(['BUSINESS', 'ENRICHED', 'QUALIFIED', 'OUTREACH_READY'] as const);
+    const pipelineStage = isTargetQualified ? 'QUALIFIED' : (leadStatus === 'QUALIFIED' ? 'QUALIFIED' : 'BUSINESS');
+    const category = isTargetQualified ? 'Dental Clinic' : faker.helpers.arrayElement(categories);
+    const location = isTargetQualified ? 'Pune' : faker.helpers.arrayElement(locations);
+    const businessScore = isTargetQualified 
+      ? faker.number.int({ min: 78, max: 98 }) 
+      : faker.number.int({ min: 40, max: 95 });
 
     const business = await prisma.business.create({
       data: {
         userId,
         jobId: faker.helpers.arrayElement(scrapeJobs).id,
-        name: faker.company.name(),
+        name: isTargetQualified 
+          ? `Dr. ${faker.person.lastName()}'s Dental Clinic & Care`
+          : faker.company.name(),
         slug: faker.helpers.slugify(faker.company.name()).toLowerCase() + '-' + faker.string.numeric(4),
-        phone: '+919822' + faker.string.numeric(6),
+        phone: '+9198' + faker.string.numeric(8),
         address: faker.location.streetAddress(),
-        city: faker.helpers.arrayElement(locations).split(',')[0],
+        city: 'Pune',
         state: 'Maharashtra',
-        zip: faker.location.zipCode('######'),
+        zip: '411001',
         website: faker.internet.url(),
         email: faker.internet.email(),
-        rating: faker.number.float({ min: 1, max: 5, fractionDigits: 1 }),
-        reviewCount: faker.number.int({ min: 0, max: 500 }),
-        category: faker.helpers.arrayElement(categories),
-        location: faker.helpers.arrayElement(locations),
-        source: faker.helpers.arrayElement(sources),
-        sourceUrl: faker.internet.url(),
+        rating: faker.number.float({ min: 4.0, max: 5.0, fractionDigits: 1 }),
+        reviewCount: faker.number.int({ min: 15, max: 350 }),
+        category,
+        location,
+        source: 'Google Maps',
+        sourceUrl: `https://maps.google.com/?cid=${faker.string.numeric(18)}`,
         createdAt: generateRandomDate(),
         fingerprint: faker.string.uuid(),
         status,
         pipelineStage: pipelineStage as any,
         leadStatus,
-        leadValue: leadStatus ? faker.number.float({ min: 500, max: 10000, fractionDigits: 2 }) : null,
-        priority: faker.helpers.arrayElement(['LOW', 'MEDIUM', 'HIGH']),
-        sentimentScore: faker.number.float({ min: 0, max: 100 }),
-        positiveReviews: faker.number.int({ min: 0, max: 300 }),
-        negativeReviews: faker.number.int({ min: 0, max: 50 }),
-        hasSSL: faker.datatype.boolean(),
-        seoScore: faker.number.int({ min: 20, max: 100 }),
-        businessScore: faker.number.int({ min: 40, max: 100 }),
-        opportunity: 'Need Website & Review Growth with WhatsApp booking automation',
-        message: 'Hi, we noticed your business has great ratings. We can help automate your WhatsApp appointment booking flow!',
+        leadValue: faker.number.float({ min: 1500, max: 8000, fractionDigits: 2 }),
+        priority: isTargetQualified ? 'HIGH' : 'MEDIUM',
+        sentimentScore: faker.number.float({ min: 70, max: 99 }),
+        positiveReviews: faker.number.int({ min: 15, max: 200 }),
+        negativeReviews: faker.number.int({ min: 0, max: 5 }),
+        hasSSL: true,
+        seoScore: faker.number.int({ min: 70, max: 95 }),
+        businessScore,
+        opportunity: 'High reputation dental practice — ideal for automated WhatsApp patient reminders and appointment booking.',
+        message: 'Hi Doctor, we noticed your high-rated clinic in Pune. We can help automate your patient appointments and recall reminders over WhatsApp!',
         isHotLead,
-        messageSent: faker.datatype.boolean(),
-        whatsappStatus: faker.helpers.arrayElement(['UNKNOWN', 'AVAILABLE', 'NOT_AVAILABLE', 'CHECK_FAILED'] as const),
+        messageSent: false,
+        whatsappStatus: isTargetQualified ? 'AVAILABLE' : 'UNKNOWN',
       },
     });
 

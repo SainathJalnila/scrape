@@ -413,14 +413,28 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
           force: true,
         }),
       });
-      const data = await res.json();
+
+      const rawText = await res.text();
+      let data: any = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        if (!res.ok) {
+          throw new Error(
+            res.status === 504 || res.status === 502
+              ? `Gateway Timeout (${res.status}): Server is busy or taking long to process. The pipeline may still be running in the background.`
+              : `Server returned status ${res.status}`
+          );
+        }
+      }
+
       if (data.success) {
         setShowRunConfirmModal(false);
         await fetchTargetStatus();
         await fetchHistoryRuns();
         alert('Daily Pipeline successfully started! Target fulfillment is now running.');
       } else {
-        alert(`Failed to start pipeline: ${data.error?.message || data.error}`);
+        alert(`Failed to start pipeline: ${data.error?.message || data.error || data.message || 'Unknown error'}`);
       }
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);
