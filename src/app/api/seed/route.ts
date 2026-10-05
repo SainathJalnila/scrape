@@ -8,10 +8,39 @@ const generateRandomDate = () => {
     return faker.date.between({ from: '2026-02-01T00:00:00.000Z', to: '2026-08-31T23:59:59.999Z' });
 };
 
+import { seedAllDatabase } from '@/lib/seed-service';
+
 export async function POST(request: NextRequest) {
     try {
+        let body: any = {};
+        try {
+            body = await request.json();
+        } catch {}
+
+        if (body.all || body.migrate) {
+            const seedResult = await seedAllDatabase({
+                businessCount: body.businessCount || 40,
+                cleanFirst: body.cleanFirst ?? true,
+            });
+            return NextResponse.json({
+                success: true,
+                message: 'Complete database seeded successfully.',
+                data: seedResult,
+            });
+        }
+
         const session = await getSession();
         if (!session || !session.id) {
+            // If table empty or bootstrap requested, run full seed
+            const userCount = await prisma.user.count().catch(() => 0);
+            if (userCount === 0 || body.bootstrap) {
+                const seedResult = await seedAllDatabase();
+                return NextResponse.json({
+                    success: true,
+                    message: 'Database bootstrapped with admin and seed data.',
+                    data: seedResult,
+                });
+            }
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
         const userId = session.id;
