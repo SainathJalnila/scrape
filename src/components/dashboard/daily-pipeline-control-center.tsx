@@ -91,6 +91,7 @@ interface TodayRunRecord {
   id: string;
   status: string;
   currentStage?: string;
+  target?: number;
   qualified?: number;
   existingQualified?: number;
   discovered?: number;
@@ -108,6 +109,9 @@ interface TodayRunRecord {
   failed?: number;
   skipped?: number;
   stopReason?: string;
+  targetStatus?: string;
+  error?: string | null;
+  metadata?: any;
 }
 
 export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initialTab?: string }) {
@@ -793,6 +797,111 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
           </button>
         </div>
       </div>
+
+      {/* ── STEP 2.5: PARTIAL RUN EXPLANATION BANNER ── */}
+      {todayRun?.status === 'PARTIAL' && (
+        <div
+          style={{
+            marginBottom: 20,
+            padding: '16px 20px',
+            borderRadius: 12,
+            background: 'linear-gradient(135deg, rgba(234, 179, 8, 0.12), rgba(245, 158, 11, 0.06))',
+            border: '1px solid rgba(234, 179, 8, 0.35)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+              <div
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 10,
+                  background: 'rgba(234, 179, 8, 0.2)',
+                  border: '1px solid rgba(234, 179, 8, 0.3)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#eab308',
+                  flexShrink: 0,
+                  marginTop: 2,
+                }}
+              >
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: '#fef08a' }}>
+                    Latest Pipeline Completed With Partial Target ({todayRun.qualified ?? currentQualified} / {todayRun.target ?? totalTarget} Qualified Leads)
+                  </span>
+                  <span
+                    style={{
+                      fontSize: 10,
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: 999,
+                      background: 'rgba(234, 179, 8, 0.2)',
+                      color: '#facc15',
+                      border: '1px solid rgba(234, 179, 8, 0.35)',
+                    }}
+                  >
+                    PARTIAL RUN
+                  </span>
+                </div>
+                <p style={{ fontSize: 12, color: '#fef9c3', margin: '4px 0 0', lineHeight: 1.5 }}>
+                  {todayRun.error || `Target of ${todayRun.target ?? totalTarget} qualified leads was not fully satisfied. Discovered and qualified ${todayRun.qualified ?? currentQualified} leads before stopping.`}
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setActiveTab('targeting')}
+              className="as-btn as-btn-secondary text-xs"
+              style={{ padding: '6px 14px', borderRadius: 8, background: '#1e1b4b', color: '#c7d2fe', border: '1px solid #3730a3', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              Adjust Safety Limits / Sources
+            </button>
+          </div>
+
+          <div
+            style={{
+              padding: '12px 14px',
+              borderRadius: 8,
+              background: 'rgba(0, 0, 0, 0.45)',
+              border: '1px solid rgba(234, 179, 8, 0.2)',
+              fontSize: 11,
+              color: '#d4d4d8',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: 10,
+            }}
+          >
+            <div>
+              <span style={{ color: '#facc15', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Why Acquisition Stopped: </span>
+              <span style={{ color: '#f4f4f5' }}>
+                {todayRun.stopReason === 'NO_MORE_CONFIGURED_SOURCES'
+                  ? 'All configured sources reached their page limits (Google Maps 5-page max & directory exhausted).'
+                  : todayRun.stopReason === 'MAX_BUSINESSES_REACHED'
+                  ? 'Safety limit reached: Maximum businesses to scrape per run exceeded.'
+                  : todayRun.stopReason === 'MAX_RUNTIME_REACHED'
+                  ? 'Safety limit reached: Maximum pipeline runtime in minutes exceeded.'
+                  : todayRun.stopReason === 'SCRAPER_FAILED'
+                  ? 'Scraper failure: Search source timed out or failed.'
+                  : (todayRun.stopReason || 'Configured sources exhausted.')}
+              </span>
+            </div>
+
+            <div>
+              <span style={{ color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Outreach Action: </span>
+              <span style={{ color: '#f4f4f5' }}>
+                Outreach was safely held because <em>&ldquo;Do not send partial outreach&rdquo;</em> is active. All {todayRun.qualified ?? currentQualified} qualified leads are saved in your database inventory.
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── STEP 16: Sandesh WhatsApp Connection Bar ── */}
       <div style={{ marginBottom: 20, padding: '14px 18px', borderRadius: 12, background: '#111', border: '1px solid #222', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
