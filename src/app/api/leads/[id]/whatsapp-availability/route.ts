@@ -43,6 +43,11 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
     return NextResponse.json({
       success: true,
+      status: business.whatsappStatus || 'UNKNOWN',
+      checkedAt: business.whatsappCheckedAt,
+      error: business.whatsappCheckError,
+      phone: business.phone,
+      jid: business.whatsappJid,
       data: {
         leadId: business.id,
         phone: business.phone,
@@ -98,6 +103,13 @@ export async function POST(req: NextRequest, context: RouteContext) {
 
     return NextResponse.json({
       success: true,
+      status: result.status,
+      checkedAt: result.checkedAt,
+      error: result.error,
+      phoneNumber: result.phoneNumber,
+      jid: result.jid,
+      fromCache: Boolean(result.fromCache),
+      provider: result.provider,
       data: {
         leadId,
         phoneNumber: result.phoneNumber,

@@ -79,7 +79,11 @@ function WhatsAppStatusBadge({
   onUpdated: (id: number, status: string, checkedAt: string, error?: string) => void;
 }) {
   const [checking, setChecking] = useState(false);
-  const status = business.whatsappStatus || 'UNKNOWN';
+  const [status, setStatus] = useState<string>(business.whatsappStatus || 'UNKNOWN');
+
+  useEffect(() => {
+    setStatus(business.whatsappStatus || 'UNKNOWN');
+  }, [business.whatsappStatus]);
 
   const handleVerify = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -88,8 +92,12 @@ function WhatsAppStatusBadge({
     try {
       const res = await fetch(`/api/leads/${business.id}/whatsapp-availability`, { method: 'POST' });
       const data = await res.json();
-      if (data.status) {
-        onUpdated(business.id, data.status, data.checkedAt, data.error);
+      const newStatus = data.status || data.data?.status;
+      const checkedAt = data.checkedAt || data.data?.checkedAt;
+      const error = data.error || data.data?.error;
+      if (newStatus) {
+        setStatus(newStatus);
+        onUpdated(business.id, newStatus, checkedAt, error);
       }
     } catch (err) {
       console.error('WhatsApp verify failed:', err);
@@ -507,7 +515,7 @@ export function BusinessTable() {
         <WhatsAppStatusBadge
           business={row.original}
           onUpdated={(id, status, checkedAt, error) => {
-            setBusinesses(businesses.map(b => b.id === id ? { ...b, whatsappStatus: status, whatsappCheckedAt: checkedAt, whatsappCheckError: error } : b));
+            setBusinesses(prev => prev.map(b => b.id === id ? { ...b, whatsappStatus: status, whatsappCheckedAt: checkedAt, whatsappCheckError: error } : b));
           }}
         />
       ),

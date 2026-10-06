@@ -44,3 +44,7 @@ next-env.d.ts
 
 .vercel
 .env*.local
+
+# analysis screenshots
+/public/analysis-screenshots/*.png
+!/public/analysis-screenshots/.gitkeep

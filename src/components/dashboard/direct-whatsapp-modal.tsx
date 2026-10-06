@@ -64,9 +64,11 @@ export function DirectWhatsAppModal({
       if (!force) {
         const res = await fetch(`/api/leads/${businessId}/whatsapp-availability`);
         const data = await res.json();
-        if (data.status && data.status !== 'UNKNOWN') {
-          setWaStatus(data.status);
-          if (data.error) setWaError(data.error);
+        const currentStatus = data.status || data.data?.status;
+        if (currentStatus && currentStatus !== 'UNKNOWN') {
+          setWaStatus(currentStatus);
+          const currentError = data.error || data.data?.error;
+          if (currentError) setWaError(currentError);
           setCheckingWa(false);
           return;
         }
@@ -74,8 +76,10 @@ export function DirectWhatsAppModal({
       // If UNKNOWN or forced, run availability check
       const postRes = await fetch(`/api/leads/${businessId}/whatsapp-availability`, { method: 'POST' });
       const postData = await postRes.json();
-      setWaStatus(postData.status || 'CHECK_FAILED');
-      if (postData.error) setWaError(postData.error);
+      const resolvedStatus = postData.status || postData.data?.status || 'CHECK_FAILED';
+      setWaStatus(resolvedStatus);
+      const resolvedError = postData.error || postData.data?.error;
+      if (resolvedError) setWaError(resolvedError);
     } catch (err: any) {
       console.error('Availability check failed:', err);
       setWaStatus('CHECK_FAILED');

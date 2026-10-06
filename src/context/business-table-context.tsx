@@ -46,7 +46,7 @@ interface Meta {
 
 interface BusinessTableContextType {
   businesses: Business[];
-  setBusinesses: (b: Business[]) => void;
+  setBusinesses: React.Dispatch<React.SetStateAction<Business[]>>;
   meta: Meta | null;
   setMeta: (m: Meta | null) => void;
   page: number;

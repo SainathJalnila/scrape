@@ -21,6 +21,7 @@ The platform includes **11 core modules** spanning **45+ enterprise features**:
 | **9. CRM Pipeline & Kanban Board** | Drag-and-drop lead stage progression from Potential to Converted | Full-stack state sync, Prisma ORM |
 | **10. Analytics & Business Reporting** | Interactive charts for conversion rates, SEO scores, and campaign metrics | Recharts, Tailwind CSS, Lucide Icons |
 | **11. Multi-Tenant Auth & Security** | User authentication, session tokens, and strict tenant data isolation | JWT (Jose), Bcrypt, HTTP-only Cookies |
+| **12. Autonomous Daily Pipeline** | Deterministic target fulfillment, WhatsApp availability verification, zero-waste scraping | [Full Documentation (DAILY_PIPELINE.md)](./docs/DAILY_PIPELINE.md) |
 
 ---
 
@@ -299,6 +300,48 @@ Open **[http://localhost:3001](http://localhost:3001)** (or configured port) in 
 | `/api/sandesh/messages` | `GET/POST` | Fetches conversation history and dispatches direct WhatsApp messages |
 | `/api/cron/daily-refresh` | `GET` | Scheduled daily marker refresh (protected by Bearer `CRON_SECRET`) |
 | `/api/cron/autosender` | `GET` | Scheduled campaign scraper and WhatsApp dispatch job |
+
+---
+
+## 🚀 Daily Pipeline Orchestration (P6.6)
+
+The Daily Pipeline operates as a strict **Stage-by-Stage Orchestrator** across existing platform modules, ensuring discovery always happens first before evaluating outreach criteria:
+
+```text
+START
+  ↓
+CONFIGURATION
+  ↓
+SCRAPE / DISCOVER (Phase A: Acquisition)
+  ↓
+PERSIST SCRAPED BUSINESSES
+  ↓
+ANALYZE (Technical Audit & Intelligence)
+  ↓
+QUALIFY (Opportunity Scoring)
+  ↓
+SAVE QUALIFIED LEADS
+  ↓
+CHECK QUALIFIED TARGET (Qualified Leads >= Target)
+  ↓
+WHATSAPP AVAILABILITY (Phase B: Outreach)
+  ↓
+MESSAGE GENERATION (AI Pitch Synthesis)
+  ↓
+OUTREACH QUEUE
+  ↓
+SEND (Sandesh WhatsApp Dispatch)
+  ↓
+TRACK (Revenue & Response Analytics)
+  ↓
+COMPLETE
+```
+
+### Key Orchestrator Guarantees:
+1. **Acquisition First:** Scraping always executes before WhatsApp connection checks or message generation. Existing inventory is cataloged but does not block or bypass fresh discovery.
+2. **Phase Decoupling:** Phase A (Acquisition) and Phase B (Outreach) are isolated. A disconnected WhatsApp gateway halts outreach in `WAITING_FOR_WHATSAPP` (`BLOCKED`) without invalidating or deleting qualified leads.
+3. **Qualified Target Evaluation:** Pipeline loops on `qualified >= target` (not sendable or WhatsApp available leads) with safety caps on runtime, pages, and businesses.
+4. **Stage Checkpoints & Failure Granularity:** Granular stage tracking (`SCRAPING_FAILED`, `ANALYSIS_FAILED`, `QUALIFICATION_FAILED`, `WHATSAPP_FAILED`, `OUTREACH_FAILED`) with UI progress visualization.
 
 ---
 

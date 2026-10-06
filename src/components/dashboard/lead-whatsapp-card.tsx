@@ -54,10 +54,11 @@ export function LeadWhatsAppCard({
       });
       const data = await res.json();
 
-      if (data.success && data.data) {
-        setStatus(data.data.status);
-        setCheckedAt(data.data.checkedAt);
-        setCheckError(data.data.error || null);
+      const newStatus = data.data?.status || data.status;
+      if (newStatus && (data.success || newStatus !== 'CHECK_FAILED')) {
+        setStatus(newStatus);
+        setCheckedAt(data.data?.checkedAt || data.checkedAt);
+        setCheckError(data.data?.error || data.error || null);
       } else {
         setStatus('CHECK_FAILED');
         setCheckError(data.error || 'Failed to verify WhatsApp status');

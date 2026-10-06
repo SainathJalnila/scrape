@@ -138,9 +138,10 @@ export function BusinessContactActions({ businessId, businessName, phone, isLead
                 body: JSON.stringify({ forceRefresh }),
             });
             const data = await res.json();
-            if (data.success && data.data) {
-                setQsWhatsappStatus(data.data.status);
-                setQsWhatsappError(data.data.error || null);
+            const newStatus = data.data?.status || data.status;
+            if (newStatus && (data.success || newStatus !== 'CHECK_FAILED')) {
+                setQsWhatsappStatus(newStatus);
+                setQsWhatsappError(data.data?.error || data.error || null);
             } else {
                 setQsWhatsappStatus('CHECK_FAILED');
                 setQsWhatsappError(data.error || 'Verification request failed');

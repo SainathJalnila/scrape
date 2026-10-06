@@ -107,6 +107,7 @@ interface TodayRunRecord {
   sendable?: number;
   failed?: number;
   skipped?: number;
+  stopReason?: string;
 }
 
 export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initialTab?: string }) {
@@ -529,17 +530,21 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
       if (!force) {
         const res = await fetch(`/api/leads/${bizId}/whatsapp-availability`);
         const data = await res.json();
-        if (data.status && data.status !== 'UNKNOWN') {
-          setQsWaStatus(data.status);
-          if (data.error) setQsWaError(data.error);
+        const currentStatus = data.status || data.data?.status;
+        if (currentStatus && currentStatus !== 'UNKNOWN') {
+          setQsWaStatus(currentStatus);
+          const currentError = data.error || data.data?.error;
+          if (currentError) setQsWaError(currentError);
           setQsWaChecking(false);
           return;
         }
       }
       const postRes = await fetch(`/api/leads/${bizId}/whatsapp-availability`, { method: 'POST' });
       const postData = await postRes.json();
-      setQsWaStatus(postData.status || 'CHECK_FAILED');
-      if (postData.error) setQsWaError(postData.error);
+      const resolvedStatus = postData.status || postData.data?.status || 'CHECK_FAILED';
+      setQsWaStatus(resolvedStatus);
+      const resolvedError = postData.error || postData.data?.error;
+      if (resolvedError) setQsWaError(resolvedError);
     } catch (err: any) {
       setQsWaStatus('CHECK_FAILED');
       setQsWaError(err.message || 'Check failed');
@@ -986,6 +991,119 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* ── STEP 5: P6.6 Stage-by-Stage Funnel Status (7 Stages) ── */}
+      <div className="dp-flow-card" style={{ marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Layers className="w-4 h-4 text-emerald-400" />
+            <h3 style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#f1f5f9', margin: 0 }}>
+              Stage Progression & Checkpoints
+            </h3>
+          </div>
+          <span style={{ fontSize: 11, color: '#94a3b8' }}>
+            Current Stage: <strong style={{ color: '#38bdf8' }}>{todayRun?.currentStage || (isRunning ? 'SCRAPING' : 'IDLE')}</strong>
+          </span>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 8 }}>
+          {(() => {
+            const isScrapingFailed = todayRun?.currentStage === 'SCRAPING_FAILED';
+            const isScrapingActive = isRunning && (todayRun?.currentStage === 'SCRAPING' || todayRun?.currentStage === 'DEDUPLICATION');
+            const isScrapingDone = (todayRun?.scraped ?? 0) > 0 || ['ANALYSIS', 'QUALIFICATION', 'TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+
+            const isAnalysisFailed = todayRun?.currentStage === 'ANALYSIS_FAILED';
+            const isAnalysisActive = isRunning && todayRun?.currentStage === 'ANALYSIS';
+            const isAnalysisDone = (todayRun?.analyzed ?? 0) > 0 || ['QUALIFICATION', 'TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+
+            const isQualFailed = todayRun?.currentStage === 'QUALIFICATION_FAILED';
+            const isQualActive = isRunning && todayRun?.currentStage === 'QUALIFICATION';
+            const isQualDone = currentQualified > 0 || ['TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+
+            const isTargetReached = currentQualified >= totalTarget;
+
+            const isWaDisconnected = todayRun?.status === 'BLOCKED' || todayRun?.stopReason === 'WAITING_FOR_WHATSAPP' || todayRun?.currentStage === 'WHATSAPP_FAILED';
+            const isWaActive = isRunning && (todayRun?.currentStage === 'WHATSAPP_CHECK' || todayRun?.currentStage === 'WHATSAPP_AVAILABILITY_CHECK');
+            const isWaDone = !isWaDisconnected && ((todayRun?.whatsappAvailable ?? 0) > 0 || ['SELECTION', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || ''));
+
+            const isMsgActive = isRunning && todayRun?.currentStage === 'MESSAGE_GENERATION';
+            const isMsgDone = (todayRun?.generated ?? 0) > 0 || ['SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+
+            const isSendActive = isRunning && todayRun?.currentStage === 'SENDING';
+            const isSendDone = (todayRun?.sent ?? (logStats.SENT || 0)) > 0 || todayRun?.currentStage === 'COMPLETE';
+
+            const stagesList = [
+              {
+                id: 'scraping',
+                label: '1. Scraping',
+                icon: isScrapingFailed ? '[!]' : isScrapingActive ? '[→]' : isScrapingDone ? '[✓]' : '[ ]',
+                color: isScrapingFailed ? '#ef4444' : isScrapingActive ? '#38bdf8' : isScrapingDone ? '#4ade80' : '#71717a',
+                detail: `${targetStatus?.scraped ?? todayRun?.scraped ?? 0} businesses discovered`,
+              },
+              {
+                id: 'analysis',
+                label: '2. Analysis',
+                icon: isAnalysisFailed ? '[!]' : isAnalysisActive ? '[→]' : isAnalysisDone ? '[✓]' : '[ ]',
+                color: isAnalysisFailed ? '#ef4444' : isAnalysisActive ? '#38bdf8' : isAnalysisDone ? '#4ade80' : '#71717a',
+                detail: `${targetStatus?.analyzed ?? todayRun?.analyzed ?? 0} analyzed`,
+              },
+              {
+                id: 'qualification',
+                label: '3. Qualification',
+                icon: isQualFailed ? '[!]' : isQualActive ? '[→]' : isQualDone ? '[✓]' : '[ ]',
+                color: isQualFailed ? '#ef4444' : isQualActive ? '#38bdf8' : isQualDone ? '#4ade80' : '#71717a',
+                detail: `${currentQualified} qualified`,
+              },
+              {
+                id: 'target',
+                label: '4. Target',
+                icon: isTargetReached ? '[✓]' : isRunning ? '[→]' : '[ ]',
+                color: isTargetReached ? '#4ade80' : isRunning ? '#38bdf8' : '#71717a',
+                detail: `${currentQualified} / ${totalTarget} ${isTargetReached ? 'reached' : 'needed'}`,
+              },
+              {
+                id: 'whatsapp',
+                label: '5. WhatsApp',
+                icon: isWaDisconnected ? '[!]' : isWaActive ? '[→]' : isWaDone ? '[✓]' : '[ ]',
+                color: isWaDisconnected ? '#facc15' : isWaActive ? '#38bdf8' : isWaDone ? '#4ade80' : '#71717a',
+                detail: isWaDisconnected ? 'Disconnected (waiting)' : (isWaActive ? 'Checking availability' : `${targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0} available`),
+              },
+              {
+                id: 'message',
+                label: '6. Message Gen',
+                icon: isMsgActive ? '[→]' : isMsgDone ? '[✓]' : '[ ]',
+                color: isMsgActive ? '#38bdf8' : isMsgDone ? '#4ade80' : '#71717a',
+                detail: `${todayRun?.generated ?? 0} generated`,
+              },
+              {
+                id: 'sending',
+                label: '7. Sending',
+                icon: isSendActive ? '[→]' : isSendDone ? '[✓]' : '[ ]',
+                color: isSendActive ? '#38bdf8' : isSendDone ? '#4ade80' : '#71717a',
+                detail: `${todayRun?.sent ?? (logStats.SENT || 0)} sent`,
+              },
+            ];
+
+            return stagesList.map((stg) => (
+              <div
+                key={stg.id}
+                style={{
+                  background: '#141418',
+                  border: `1px solid ${stg.color === '#71717a' ? '#22222b' : stg.color + '44'}`,
+                  borderRadius: 8,
+                  padding: '8px 10px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#f4f4f5' }}>{stg.label}</span>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: stg.color }}>{stg.icon}</span>
+                </div>
+                <div style={{ fontSize: 10, color: '#94a3b8', lineHeight: 1.3 }}>{stg.detail}</div>
+              </div>
+            ));
+          })()}
         </div>
       </div>
 
