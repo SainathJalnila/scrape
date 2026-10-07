@@ -514,9 +514,9 @@ export class DailyPipelineService {
       const existingCheck = await leadSelectionService.getExistingEligibleQualifiedLeads({
         userId,
         tenantId,
-        channel: 'WHATSAPP',
+        channel: 'ACQUISITION',
         minimumScore: minimumQualificationScore,
-        requireValidPhone: options.requireValidPhone ?? autosenderConfig?.requireValidPhone ?? true,
+        requireValidPhone: false,
         excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
         excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
         excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
@@ -586,7 +586,18 @@ export class DailyPipelineService {
 
       if (!options.skipScraping) {
         // Load active sources for this tenant (respecting maxSourcesPerRun)
-        const rawSources = await automatedDiscoveryService.loadTenantSources(tenantId, options);
+        const effectiveSourceList =
+          options.sources && options.sources.length > 0
+            ? options.sources
+            : Array.isArray(autosenderConfig?.configuredSources) &&
+              (autosenderConfig.configuredSources as string[]).length > 0
+            ? (autosenderConfig.configuredSources as string[])
+            : undefined;
+
+        const rawSources = await automatedDiscoveryService.loadTenantSources(tenantId, {
+          ...options,
+          sources: effectiveSourceList,
+        });
         const activeSources = rawSources.slice(0, maxSourcesPerRun);
 
         let currentSourceIdx = 0;
@@ -605,8 +616,8 @@ export class DailyPipelineService {
 
         // Loop until QUALIFIED lead target is reached OR safety limits reached
         while (true) {
-          // Check target fulfillment after at least one batch has executed
-          if (batchesExecuted > 0 && allEligibleQualifiedIds.size >= metrics.target) {
+          // Check target fulfillment
+          if (allEligibleQualifiedIds.size >= metrics.target) {
             metrics.targetStatus = TargetFulfillmentStatus.REACHED;
             metrics.stopReason = PipelineStopReason.TARGET_REACHED;
             break;
@@ -635,7 +646,15 @@ export class DailyPipelineService {
 
           // Safety Check 4: All sources exhausted
           if (activeSources.length === 0 || currentSourceIdx >= activeSources.length) {
-            metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
+            const anySourceFailed = sourceSummaries.some((s) => s.status === 'FAILED');
+            const anySourceDiscovered = sourceSummaries.some((s) => s.businessesDiscovered > 0);
+
+            if (anySourceFailed && !anySourceDiscovered && metrics.scraped === 0) {
+              metrics.stopReason = PipelineStopReason.SCRAPER_FAILED;
+            } else {
+              metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
+            }
+
             if (allEligibleQualifiedIds.size < metrics.target) {
               addAlert('INSUFFICIENT_LEADS', `All ${activeSources.length} configured sources have been exhausted without reaching target.`, PipelineStage.SCRAPING);
             }
@@ -665,6 +684,9 @@ export class DailyPipelineService {
 
           summary.attempts++;
           let batchResult;
+          let scrapeFailed = false;
+          let scrapeFailureMsg = '';
+
           try {
             batchResult = await automatedDiscoveryService.executeSingleSource(
               currentSource,
@@ -675,26 +697,35 @@ export class DailyPipelineService {
               currentPage
             );
           } catch (scrapeErr: any) {
-            const errDetail = scrapeErr?.message || String(scrapeErr);
+            scrapeFailed = true;
+            scrapeFailureMsg = scrapeErr?.message || String(scrapeErr);
+          }
+
+          if (!scrapeFailed && (batchResult?.status === 'FAILED' || batchResult?.status === 'TIMEOUT')) {
+            scrapeFailed = true;
+            scrapeFailureMsg = batchResult?.error || `Source returned ${batchResult?.status}`;
+          }
+
+          if (scrapeFailed) {
             summary.status = 'FAILED';
-            summary.error = errDetail;
-            addAlert('SCRAPER_FAILURE', `Scraper error on source ${currentSource.name}: ${errDetail}`, PipelineStage.SCRAPING_FAILED);
+            summary.error = scrapeFailureMsg;
+            addAlert('SCRAPER_FAILURE', `Source ${currentSource.name} failed on page ${currentPage}: ${scrapeFailureMsg}`, PipelineStage.SCRAPING_FAILED);
+
+            if (summary.attempts < maxScrapeAttemptsPerSource) {
+              logger.warn('SCRAPER_RETRY_SCHEDULED', `Retrying source ${currentSource.name} page ${currentPage} (attempt ${summary.attempts}/${maxScrapeAttemptsPerSource})`, { pipelineRunId });
+              await new Promise((r) => setTimeout(r, 2000));
+              continue;
+            }
+
+            // Move to next configured source after retries exhausted
             currentSourceIdx++;
             currentPage = 1;
             continue;
           }
+
+          if (!batchResult) continue;
 
           totalPagesScraped++;
-
-          if (batchResult.status === 'FAILED' || batchResult.status === 'TIMEOUT') {
-            summary.status = 'FAILED';
-            summary.error = batchResult.error;
-            addAlert('SCRAPER_FAILURE', `Source ${currentSource.name} failed on page ${currentPage}: ${batchResult.error}`, PipelineStage.SCRAPING_FAILED);
-            // Move to next configured source
-            currentSourceIdx++;
-            currentPage = 1;
-            continue;
-          }
 
           if (batchResult.recordsStored === 0) {
             summary.status = 'EXHAUSTED';
@@ -799,10 +830,10 @@ export class DailyPipelineService {
               const newEligibleCheck = await leadSelectionService.getExistingEligibleQualifiedLeads({
                 userId,
                 tenantId,
-                channel: 'WHATSAPP',
+                channel: 'ACQUISITION',
                 candidateQualifiedBusinessIds: analysisRes.qualifiedBusinessIds,
                 minimumScore: minimumQualificationScore,
-                requireValidPhone: options.requireValidPhone ?? autosenderConfig?.requireValidPhone ?? true,
+                requireValidPhone: false,
                 excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
                 excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
                 excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
@@ -933,6 +964,37 @@ export class DailyPipelineService {
       // ─────────────────────────────────────────────────────────────
       // EVALUATE ACQUISITION RESULT BEFORE OUTREACH
       // ─────────────────────────────────────────────────────────────
+      if (metrics.qualified === 0) {
+        const zeroMsg = `Zero qualified leads were found on ${istDate}. Outreach halted because no qualified leads are available.`;
+        logger.warn('ZERO_QUALIFIED_LEADS_HALTED', zeroMsg, {
+          pipelineRunId,
+          tenantId,
+          target: metrics.target,
+          qualified: 0,
+          stopReason: metrics.stopReason || PipelineStopReason.ZERO_QUALIFIED_LEADS,
+        });
+
+        addAlert('INSUFFICIENT_LEADS', zeroMsg, PipelineStage.SELECTION, {
+          target: metrics.target,
+          qualified: 0,
+          shortage: metrics.target,
+          stopReason: metrics.stopReason || PipelineStopReason.ZERO_QUALIFIED_LEADS,
+        });
+
+        return await this.finalizePipelineRun(
+          pipelineRunId,
+          PipelineRunStatus.PARTIAL,
+          PipelineStage.COMPLETE,
+          metrics,
+          checkpoints,
+          alerts,
+          campaignId,
+          [zeroMsg],
+          undefined,
+          pipelineContext
+        );
+      }
+
       if (metrics.qualified < metrics.target && !allowPartialOutreach) {
         const partialMessage = `${metrics.target} qualified leads were requested, but only ${metrics.qualified} qualified leads were found. Acquisition completed with partial inventory.`;
 
@@ -961,23 +1023,6 @@ export class DailyPipelineService {
           alerts,
           campaignId,
           [partialMessage],
-          undefined,
-          pipelineContext
-        );
-      }
-
-      if (metrics.qualified === 0) {
-        const zeroMsg = `Zero qualified leads were found on ${istDate}. Outreach halted.`;
-        addAlert('INSUFFICIENT_LEADS', zeroMsg, PipelineStage.SELECTION);
-        return await this.finalizePipelineRun(
-          pipelineRunId,
-          PipelineRunStatus.PARTIAL,
-          PipelineStage.COMPLETE,
-          metrics,
-          checkpoints,
-          alerts,
-          campaignId,
-          [zeroMsg],
           undefined,
           pipelineContext
         );

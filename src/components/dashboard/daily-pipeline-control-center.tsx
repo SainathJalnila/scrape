@@ -882,13 +882,17 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
               <span style={{ color: '#facc15', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Why Acquisition Stopped: </span>
               <span style={{ color: '#f4f4f5' }}>
                 {todayRun.stopReason === 'NO_MORE_CONFIGURED_SOURCES'
-                  ? 'All configured sources reached their page limits (Google Maps 5-page max & directory exhausted).'
+                  ? ((todayRun.qualified ?? currentQualified) === 0
+                      ? 'All configured sources exhausted without discovering new qualified leads.'
+                      : 'All configured sources processed before reaching target.')
+                  : todayRun.stopReason === 'SCRAPER_FAILED'
+                  ? 'Scraper failure: Search source timed out or failed to return listings.'
                   : todayRun.stopReason === 'MAX_BUSINESSES_REACHED'
                   ? 'Safety limit reached: Maximum businesses to scrape per run exceeded.'
                   : todayRun.stopReason === 'MAX_RUNTIME_REACHED'
                   ? 'Safety limit reached: Maximum pipeline runtime in minutes exceeded.'
-                  : todayRun.stopReason === 'SCRAPER_FAILED'
-                  ? 'Scraper failure: Search source timed out or failed.'
+                  : todayRun.stopReason === 'ZERO_QUALIFIED_LEADS'
+                  ? 'Zero qualified leads discovered during acquisition.'
                   : (todayRun.stopReason || 'Configured sources exhausted.')}
               </span>
             </div>
@@ -896,7 +900,13 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
             <div>
               <span style={{ color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Outreach Action: </span>
               <span style={{ color: '#f4f4f5' }}>
-                Outreach was safely held because <em>&ldquo;Do not send partial outreach&rdquo;</em> is active. All {todayRun.qualified ?? currentQualified} qualified leads are saved in your database inventory.
+                {(todayRun.qualified ?? currentQualified) === 0
+                  ? 'Outreach was not started because 0 qualified leads were found in acquisition.'
+                  : (
+                    <>
+                      Outreach was safely held because <em>&ldquo;Do not send partial outreach&rdquo;</em> is active. All {todayRun.qualified ?? currentQualified} qualified leads are saved in your database inventory.
+                    </>
+                  )}
               </span>
             </div>
           </div>

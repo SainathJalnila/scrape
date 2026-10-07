@@ -19,6 +19,7 @@ interface ScrapeOptions {
     requireWebsite?: boolean;   // Feature 1: only save if website exists
     scrapeReviews?: boolean;    // Feature 2: also scrape full reviews per business
     autoAnalyze?: boolean;      // Feature 3: automatically run analysis after saving
+    page?: number;              // Feature 4: optional pagination / batch page number
 }
 
 interface RawReview {
@@ -855,8 +856,9 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                 data: { current: `Switching to: ${currentCat}...` },
             });
 
-            let start = 0;
-            let currentPage = 1;
+            const requestedPage = Math.max(1, opts.page || 1);
+            let start = (requestedPage - 1) * 10;
+            let currentPage = requestedPage;
 
             // ================================================================
             // GOOGLE MAPS
@@ -966,6 +968,12 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                 // Multi-result: collect URLs, navigate to each using isolated worker tabs
                 const processedUrls = new Set<string>();
                 let noProgressCount = 0;
+                const pageNumber = Math.max(1, opts.page || 1);
+                const startIndex = (pageNumber - 1) * limit;
+                if (pageNumber > 1) {
+                    console.log(`[Job ${jobId}] Google Maps page ${pageNumber}: scrolling down to offset ${startIndex}...`);
+                    await scrollGoogleMapsSidebar(page, pageNumber * limit, jobId);
+                }
 
                 while (true) {
                     const status = await (prisma as any).scrapeJob.findUnique({ where: { id: jobId } });
@@ -989,7 +997,11 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                         })).filter(item => item.href && item.href.includes('google.com/maps'));
                     }, itemSelector);
 
-                    const newUrls = allUrls.filter(item => !processedUrls.has(item.href));
+                    let candidateUrls = allUrls.filter(item => !processedUrls.has(item.href));
+                    if (pageNumber > 1 && processedUrls.size === 0 && candidateUrls.length > startIndex) {
+                        candidateUrls = candidateUrls.slice(startIndex);
+                    }
+                    const newUrls = candidateUrls;
 
                     if (newUrls.length === 0) {
                         const prevCount = allUrls.length;

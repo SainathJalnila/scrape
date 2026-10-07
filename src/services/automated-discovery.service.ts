@@ -30,7 +30,7 @@ import { startScrapeJob } from '@/lib/scraper-core';
 import { pipelineRunService } from './pipeline-run.service';
 
 // Default configuration constants
-export const DEFAULT_SCRAPER_TIMEOUT_MS = 60 * 1000; // 60 seconds per source
+export const DEFAULT_SCRAPER_TIMEOUT_MS = 300 * 1000; // 5 minutes per source (allows realistic browser discovery & detail scraping)
 export const DEFAULT_SCRAPER_MAX_RETRIES = 2; // Up to 2 retries on transient failure
 
 /**
@@ -51,6 +51,7 @@ export class AutomatedDiscoveryService {
         type: 'google-maps',
         enabled: true,
         priority: 1,
+        maxPages: 5,
         timeoutMs: DEFAULT_SCRAPER_TIMEOUT_MS,
         maxRetries: DEFAULT_SCRAPER_MAX_RETRIES,
       },
@@ -478,6 +479,7 @@ export class AutomatedDiscoveryService {
               requireWebsite,
               scrapeReviews: false,
               autoAnalyze: false,
+              page,
             });
 
             // Fetch stored businesses
