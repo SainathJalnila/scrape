@@ -68,15 +68,9 @@ describe('P6.6: Daily Pipeline Orchestrator Test Suite', () => {
       },
     }).catch(() => null);
 
-    if (createdBusinessIds.length > 0) {
-      await prisma.autosenderLog.deleteMany({
-        where: { businessId: { in: createdBusinessIds } },
-      }).catch(() => null);
-
-      await prisma.business.deleteMany({
-        where: { id: { in: createdBusinessIds } },
-      }).catch(() => null);
-    }
+    await prisma.business.deleteMany({
+      where: { userId: testUserId },
+    }).catch(() => null);
   }
 
   // Helper to create an existing qualified business in DB

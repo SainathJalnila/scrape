@@ -3,7 +3,11 @@ import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { assertPermission, PIPELINE_PERMISSIONS, assertWorkspaceAccess } from '@/lib/rbac';
 import { leadSelectionService } from '@/services/lead-selection.service';
-import { DEFAULT_DAILY_LEAD_TARGET, PipelineTargetStatusResponse } from '@/contracts/daily-pipeline-contract';
+import {
+  DEFAULT_DAILY_LEAD_TARGET,
+  DEFAULT_MINIMUM_QUALIFICATION_SCORE,
+  PipelineTargetStatusResponse,
+} from '@/contracts/daily-pipeline-contract';
 import { getCurrentISTDate } from '@/services/pipeline-run.service';
 
 export async function GET(req: NextRequest) {
@@ -32,9 +36,9 @@ export async function GET(req: NextRequest) {
     const existingCheck = await leadSelectionService.getExistingEligibleQualifiedLeads({
       userId,
       tenantId,
-      channel: 'WHATSAPP',
-      minimumScore: config?.minimumQualificationScore ?? 70,
-      requireValidPhone: config?.requireValidPhone ?? true,
+      channel: 'ACQUISITION',
+      minimumScore: config?.minimumQualificationScore ?? DEFAULT_MINIMUM_QUALIFICATION_SCORE,
+      requireValidPhone: false,
       excludeDuplicates: config?.excludeDuplicates ?? true,
       excludeRecentlyContacted: config?.excludeRecentlyContacted ?? true,
       excludeBlocked: config?.excludeBlocked ?? true,
@@ -109,6 +113,9 @@ export async function GET(req: NextRequest) {
         maxRuntime: config?.maxPipelineRuntimeMinutes ?? 60,
         allowPartialOutreach: config?.allowPartialOutreach ?? false,
       },
+      stageStatuses: (latestRun?.metadata as any)?.stageStatuses || undefined,
+      retryCounts: (latestRun?.metadata as any)?.retryCounts || undefined,
+      runStatus: latestRun?.stopReason === 'WAITING_FOR_WHATSAPP' ? 'WAITING' : latestRun?.status || undefined,
     };
 
     return NextResponse.json({

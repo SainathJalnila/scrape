@@ -59,7 +59,21 @@ import { analysisQualificationService } from './analysis-qualification.service';
 import { leadSelectionService } from './lead-selection.service';
 import { messageGenerationService } from './message-generation.service';
 import { whatsappDeliveryService } from './whatsapp-delivery.service';
+import type { WhatsAppConnectionState } from '@/contracts/whatsapp-delivery-contract';
 import { whatsappAvailabilityService } from './whatsapp-availability.service';
+import {
+  CanonicalStage,
+  CanonicalStageType,
+  StageExecutionStatus,
+  StageExecutionStatusType,
+} from '@/contracts/daily-pipeline-contract';
+import {
+  StageTracker,
+  executeWithRetry,
+  isRetryableError,
+  calculateBackoff,
+  DEFAULT_RETRY_POLICY,
+} from '@/lib/retry-engine';
 
 /**
  * Helper to get current date formatted in Asia/Kolkata timezone (YYYY-MM-DD)
@@ -474,11 +488,22 @@ export class DailyPipelineService {
       context: pipelineContext,
     });
 
+    const stageTracker = new StageTracker();
+
+    const checkCancellation = async (): Promise<boolean> => {
+      const currentDb = await prisma.dailyPipelineRun.findUnique({
+        where: { id: pipelineRunId },
+        select: { status: true, stopReason: true },
+      }).catch(() => null);
+      return currentDb?.status === PipelineRunStatus.CANCELLED || currentDb?.stopReason === PipelineStopReason.CANCELLED;
+    };
+
     try {
       // ─────────────────────────────────────────────────────────────
       // STAGE 1: CONFIGURATION CHECK (P5.13 Safety & Target Config)
       // ─────────────────────────────────────────────────────────────
       currentStage = PipelineStage.CONFIG_CHECK;
+      stageTracker.setRunning(CanonicalStage.CONFIGURATION);
       await this.updateRunStage(pipelineRunId, currentStage);
 
       const category = options.category || autosenderConfig?.businessType || 'restaurant';
@@ -502,6 +527,7 @@ export class DailyPipelineService {
         enableDailyBackfill,
         isTestMode,
       });
+      stageTracker.setCompleted(CanonicalStage.CONFIGURATION);
 
       // ─────────────────────────────────────────────────────────────
       // STAGE 2: INVENTORY & DISCOVERY INITIALIZATION
@@ -616,10 +642,30 @@ export class DailyPipelineService {
 
         // Loop until QUALIFIED lead target is reached OR safety limits reached
         while (true) {
+          // Check cancellation at every cycle
+          if (await checkCancellation()) {
+            metrics.stopReason = PipelineStopReason.CANCELLED;
+            return await this.finalizePipelineRun(
+              pipelineRunId,
+              PipelineRunStatus.CANCELLED,
+              currentStage,
+              metrics,
+              checkpoints,
+              alerts,
+              campaignId,
+              ['Pipeline cancelled by user.'],
+              undefined,
+              pipelineContext,
+              stageTracker
+            );
+          }
+
+          stageTracker.setRunning(CanonicalStage.TARGET_CHECK);
           // Check target fulfillment
           if (allEligibleQualifiedIds.size >= metrics.target) {
             metrics.targetStatus = TargetFulfillmentStatus.REACHED;
             metrics.stopReason = PipelineStopReason.TARGET_REACHED;
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
             break;
           }
 
@@ -627,6 +673,8 @@ export class DailyPipelineService {
           if (metrics.scraped >= maxBusinessesToScrapePerRun) {
             metrics.stopReason = PipelineStopReason.MAX_BUSINESSES_REACHED;
             addAlert('SAFETY_LIMIT_REACHED', `Reached maximum scraping limit (${maxBusinessesToScrapePerRun} businesses).`, PipelineStage.SCRAPING);
+            stageTracker.setPartial(CanonicalStage.DISCOVERY, 'Max businesses reached');
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
             break;
           }
 
@@ -634,6 +682,8 @@ export class DailyPipelineService {
           if (totalPagesScraped >= maxPagesPerRun) {
             metrics.stopReason = PipelineStopReason.MAX_PAGES_REACHED;
             addAlert('SAFETY_LIMIT_REACHED', `Reached maximum pages limit (${maxPagesPerRun} pages).`, PipelineStage.SCRAPING);
+            stageTracker.setPartial(CanonicalStage.DISCOVERY, 'Max pages reached');
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
             break;
           }
 
@@ -641,6 +691,8 @@ export class DailyPipelineService {
           if (Date.now() - pipelineStartTime >= maxRuntimeMs) {
             metrics.stopReason = PipelineStopReason.MAX_RUNTIME_REACHED;
             addAlert('SAFETY_LIMIT_REACHED', `Reached maximum pipeline runtime limit (${maxPipelineRuntimeMinutes} minutes).`, PipelineStage.SCRAPING);
+            stageTracker.setPartial(CanonicalStage.DISCOVERY, 'Max runtime reached');
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
             break;
           }
 
@@ -651,15 +703,20 @@ export class DailyPipelineService {
 
             if (anySourceFailed && !anySourceDiscovered && metrics.scraped === 0) {
               metrics.stopReason = PipelineStopReason.SCRAPER_FAILED;
+              stageTracker.setFailed(CanonicalStage.DISCOVERY, 'All sources failed');
             } else {
               metrics.stopReason = PipelineStopReason.NO_MORE_CONFIGURED_SOURCES;
+              stageTracker.setPartial(CanonicalStage.DISCOVERY, 'Configured sources exhausted');
             }
 
             if (allEligibleQualifiedIds.size < metrics.target) {
               addAlert('INSUFFICIENT_LEADS', `All ${activeSources.length} configured sources have been exhausted without reaching target.`, PipelineStage.SCRAPING);
             }
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
             break;
           }
+
+          stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
 
           const currentSource = activeSources[currentSourceIdx];
           const summary = getSourceSummary(currentSource, currentPage);
@@ -680,6 +737,7 @@ export class DailyPipelineService {
           });
 
           currentStage = PipelineStage.SCRAPING;
+          stageTracker.setRunning(CanonicalStage.DISCOVERY);
           await this.updateRunStage(pipelineRunId, currentStage);
 
           summary.attempts++;
@@ -709,11 +767,20 @@ export class DailyPipelineService {
           if (scrapeFailed) {
             summary.status = 'FAILED';
             summary.error = scrapeFailureMsg;
+            stageTracker.setRetrying(CanonicalStage.DISCOVERY, summary.attempts, scrapeFailureMsg);
+            recordCheckpoint(PipelineCheckpoint.DISCOVERY_RETRY_ATTEMPT, {
+              sourceId: currentSource.sourceId,
+              page: currentPage,
+              attempt: summary.attempts,
+              maxAttempts: maxScrapeAttemptsPerSource,
+              error: scrapeFailureMsg,
+            });
             addAlert('SCRAPER_FAILURE', `Source ${currentSource.name} failed on page ${currentPage}: ${scrapeFailureMsg}`, PipelineStage.SCRAPING_FAILED);
 
             if (summary.attempts < maxScrapeAttemptsPerSource) {
-              logger.warn('SCRAPER_RETRY_SCHEDULED', `Retrying source ${currentSource.name} page ${currentPage} (attempt ${summary.attempts}/${maxScrapeAttemptsPerSource})`, { pipelineRunId });
-              await new Promise((r) => setTimeout(r, 2000));
+              const backoffDelay = calculateBackoff(summary.attempts);
+              logger.warn('SCRAPER_RETRY_SCHEDULED', `Retrying source ${currentSource.name} page ${currentPage} (attempt ${summary.attempts}/${maxScrapeAttemptsPerSource}) after ${backoffDelay}ms`, { pipelineRunId });
+              await new Promise((r) => setTimeout(r, backoffDelay));
               continue;
             }
 
@@ -735,6 +802,15 @@ export class DailyPipelineService {
             continue;
           }
 
+          if (summary.attempts > 1) {
+            recordCheckpoint(PipelineCheckpoint.DISCOVERY_RESUMED, {
+              sourceId: currentSource.sourceId,
+              page: currentPage,
+              recordsFound: batchResult.recordsFound,
+            });
+          }
+          stageTracker.setCompleted(CanonicalStage.DISCOVERY);
+
           const rawBizIds = batchResult.businessIds;
           metrics.scraped += rawBizIds.length;
           metrics.discovered += batchResult.recordsFound;
@@ -747,6 +823,8 @@ export class DailyPipelineService {
             totalScraped: metrics.scraped,
           });
 
+          // Stage 3: Business Persistence (Never discard work)
+          stageTracker.setCompleted(CanonicalStage.BUSINESS_PERSISTENCE);
           recordCheckpoint(PipelineCheckpoint.BUSINESSES_PERSISTED, {
             sourceId: currentSource.sourceId,
             page: currentPage,
@@ -779,6 +857,7 @@ export class DailyPipelineService {
           // Stage 5 & 6: Analysis & Lead Qualification on new eligible candidates
           if (dedupResult.eligibleBusinessIds.length > 0) {
             currentStage = PipelineStage.ANALYSIS;
+            stageTracker.setRunning(CanonicalStage.ANALYSIS);
             await this.updateRunStage(pipelineRunId, currentStage);
             recordCheckpoint(PipelineCheckpoint.ANALYSIS_STARTED, {
               candidatesCount: dedupResult.eligibleBusinessIds.length,
@@ -795,10 +874,71 @@ export class DailyPipelineService {
                 candidateBusinessIds: dedupResult.eligibleBusinessIds,
               });
             } catch (analysisErr: any) {
-              const errDetail = analysisErr?.message || String(analysisErr);
-              addAlert('ANALYSIS_FAILURE', `Analysis failed: ${errDetail}`, PipelineStage.ANALYSIS_FAILED);
-              throw analysisErr;
+              if (isRetryableError(analysisErr)) {
+                stageTracker.setRetrying(CanonicalStage.ANALYSIS, 1, analysisErr.message);
+                recordCheckpoint(PipelineCheckpoint.ANALYSIS_RETRY_ATTEMPT, {
+                  candidatesCount: dedupResult.eligibleBusinessIds.length,
+                  attempt: 1,
+                  error: analysisErr.message,
+                });
+                await new Promise((r) => setTimeout(r, 2000));
+                analysisRes = await analysisQualificationService.executeAnalysisAndQualification({
+                  pipelineRunId,
+                  tenantId,
+                  runDate: istDate,
+                  target: metrics.target,
+                  userId,
+                  candidateBusinessIds: dedupResult.eligibleBusinessIds,
+                });
+              } else {
+                const errDetail = analysisErr?.message || String(analysisErr);
+                addAlert('ANALYSIS_FAILURE', `Analysis failed: ${errDetail}`, PipelineStage.ANALYSIS_FAILED);
+                throw analysisErr;
+              }
             }
+
+            // Section 7: Retry failed analyses
+            if (analysisRes && analysisRes.failedCount > 0) {
+              const failedBizIds = analysisRes.results
+                .filter((r) => r.analysisStatus === 'FAILED' || (r.analysisStatus as string) === 'ANALYSIS_FAILED')
+                .map((r) => r.businessId);
+
+              if (failedBizIds.length > 0) {
+                logger.warn('ANALYSIS_PARTIAL_FAILURES_RETRYING', `Retrying ${failedBizIds.length} failed analyses out of ${dedupResult.eligibleBusinessIds.length}`, { pipelineRunId, failedBizIds });
+                stageTracker.setRetrying(CanonicalStage.ANALYSIS, 1, `${failedBizIds.length} analyses failed`);
+                recordCheckpoint(PipelineCheckpoint.ANALYSIS_RETRY_ATTEMPT, {
+                  failedCount: failedBizIds.length,
+                  failedBizIds,
+                  attempt: 1,
+                });
+
+                try {
+                  await new Promise((r) => setTimeout(r, 1500));
+                  const retryRes = await analysisQualificationService.executeAnalysisAndQualification({
+                    pipelineRunId,
+                    tenantId,
+                    runDate: istDate,
+                    target: metrics.target,
+                    userId,
+                    candidateBusinessIds: failedBizIds,
+                  });
+
+                  if (retryRes && retryRes.successfulCount > 0) {
+                    analysisRes.analyzedCount += retryRes.successfulCount;
+                    analysisRes.successfulCount += retryRes.successfulCount;
+                    analysisRes.failedCount = Math.max(0, analysisRes.failedCount - retryRes.successfulCount);
+                    if (retryRes.qualifiedCount > 0) {
+                      analysisRes.qualifiedCount += retryRes.qualifiedCount;
+                      analysisRes.qualifiedBusinessIds.push(...retryRes.qualifiedBusinessIds);
+                    }
+                  }
+                } catch (retryErr: any) {
+                  logger.warn('ANALYSIS_RETRY_FAILED', `Retry of failed analyses finished with: ${retryErr.message}`);
+                }
+              }
+            }
+
+            stageTracker.setCompleted(CanonicalStage.ANALYSIS);
 
             metrics.analyzed += analysisRes.analyzedCount;
             summary.businessesAnalyzed += analysisRes.analyzedCount;
@@ -810,6 +950,7 @@ export class DailyPipelineService {
             });
 
             currentStage = PipelineStage.QUALIFICATION;
+            stageTracker.setRunning(CanonicalStage.QUALIFICATION);
             await this.updateRunStage(pipelineRunId, currentStage);
             recordCheckpoint(PipelineCheckpoint.QUALIFICATION_STARTED, {
               analyzedCount: analysisRes.analyzedCount,
@@ -851,8 +992,10 @@ export class DailyPipelineService {
                 }
               }
             }
+            stageTracker.setCompleted(CanonicalStage.QUALIFICATION);
           }
 
+          stageTracker.setRunning(CanonicalStage.TARGET_CHECK);
           // Recalculate target metrics after batch
           metrics.newQualified = accumulatedNewlyQualifiedIds.length;
           metrics.qualified = allEligibleQualifiedIds.size;
@@ -895,6 +1038,7 @@ export class DailyPipelineService {
             metrics.stopReason = PipelineStopReason.TARGET_REACHED;
             currentStage = PipelineStage.TARGET_REACHED;
             await this.updateRunStage(pipelineRunId, currentStage);
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
 
             recordCheckpoint(PipelineCheckpoint.TARGET_REACHED, {
               target: metrics.target,
@@ -911,6 +1055,8 @@ export class DailyPipelineService {
               existingQualified: metrics.existingQualified,
             });
             break; // Stop acquisition immediately! Do NOT scrape another batch!
+          } else {
+            stageTracker.setCompleted(CanonicalStage.TARGET_CHECK);
           }
 
           // Advance to next page or rotate source
@@ -991,7 +1137,8 @@ export class DailyPipelineService {
           campaignId,
           [zeroMsg],
           undefined,
-          pipelineContext
+          pipelineContext,
+          stageTracker
         );
       }
 
@@ -1024,7 +1171,8 @@ export class DailyPipelineService {
           campaignId,
           [partialMessage],
           undefined,
-          pipelineContext
+          pipelineContext,
+          stageTracker
         );
       }
 
@@ -1032,20 +1180,54 @@ export class DailyPipelineService {
       // PHASE B: OUTREACH (WHATSAPP -> MESSAGE -> QUEUE -> SEND -> TRACK)
       // ─────────────────────────────────────────────────────────────
 
-      // 1. WhatsApp Connection Check (Section 8 & 9)
+      // 1. WhatsApp Connection Check (Section 11)
       currentStage = PipelineStage.WHATSAPP_CHECK;
+      stageTracker.setRunning(CanonicalStage.WHATSAPP_CONNECTION);
       await this.updateRunStage(pipelineRunId, currentStage);
 
-      const connCheck = await whatsappDeliveryService.checkConnection({
-        tenantId,
-        apiUrl: options.apiUrl,
-        apiKey: options.apiKey,
-        testMode: isTestMode,
-      });
+      let connCheck: WhatsAppConnectionState;
+      try {
+        connCheck = await executeWithRetry(
+          async () => {
+            const res = await whatsappDeliveryService.checkConnection({
+              tenantId,
+              apiUrl: options.apiUrl,
+              apiKey: options.apiKey,
+              testMode: isTestMode,
+            });
+            if (!res.isConnected && !isTestMode) {
+              throw new Error(`WhatsApp disconnected: ${res.status} (${res.error || 'No active connected session'})`);
+            }
+            return res;
+          },
+          {
+            maxAttempts: 3,
+            initialBackoffMs: 1500,
+            maxBackoffMs: 5000,
+            backoffFactor: 2,
+            retryableErrorPatterns: [/disconnected/i, /timeout/i, /session/i, /econnrefused/i, /socket/i],
+          },
+          (attempt, err) => {
+            stageTracker.setRetrying(CanonicalStage.WHATSAPP_CONNECTION, attempt, err.message);
+            recordCheckpoint(PipelineCheckpoint.WHATSAPP_CONNECTION_WAITING, {
+              attempt,
+              error: err.message,
+            });
+          }
+        );
+      } catch (connErr: any) {
+        connCheck = {
+          isConnected: false,
+          status: 'DISCONNECTED',
+          tenantId,
+          error: connErr.message,
+        };
+      }
 
       if (!connCheck.isConnected && !isTestMode) {
         const msg = `WhatsApp connection check failed: ${connCheck.status} (${connCheck.error || 'No active connected session'}). Outreach paused in WAITING_FOR_WHATSAPP state.`;
         addAlert('WHATSAPP_DISCONNECTED', msg, PipelineStage.WHATSAPP_CHECK);
+        stageTracker.setWaiting(CanonicalStage.WHATSAPP_CONNECTION, msg);
         recordCheckpoint(PipelineCheckpoint.OUTREACH_WAITING_FOR_WHATSAPP, {
           qualifiedLeadsSaved: metrics.qualified,
           reason: 'WhatsApp disconnected. Outreach paused without affecting saved acquisition leads.',
@@ -1063,17 +1245,20 @@ export class DailyPipelineService {
           campaignId,
           [msg],
           undefined,
-          pipelineContext
+          pipelineContext,
+          stageTracker
         );
       }
 
+      stageTracker.setCompleted(CanonicalStage.WHATSAPP_CONNECTION);
       recordCheckpoint(PipelineCheckpoint.WHATSAPP_VERIFIED, {
         connectionId: connCheck.connectionId,
         status: connCheck.status,
       });
 
-      // 2. WhatsApp Availability Check on Qualified Leads (Section 8)
+      // 2. WhatsApp Availability Check on Qualified Leads (Section 12)
       currentStage = PipelineStage.WHATSAPP_AVAILABILITY_CHECK;
+      stageTracker.setRunning(CanonicalStage.WHATSAPP_AVAILABILITY);
       await this.updateRunStage(pipelineRunId, currentStage);
       recordCheckpoint(PipelineCheckpoint.WHATSAPP_AVAILABILITY_CHECK_STARTED, {
         candidatesCount: allEligibleQualifiedIds.size,
@@ -1094,6 +1279,37 @@ export class DailyPipelineService {
         { forceRefresh: false }
       );
 
+      // Section 12: Retry CHECK_FAILED leads
+      const failedAvailabilityLeads = candidateBizRecords.filter((b) => {
+        const checkRes = availMap.get(b.id);
+        return checkRes?.status === 'CHECK_FAILED';
+      });
+
+      if (failedAvailabilityLeads.length > 0) {
+        logger.warn('WHATSAPP_AVAILABILITY_RETRYING', `Retrying availability for ${failedAvailabilityLeads.length} leads`, { pipelineRunId });
+        stageTracker.setRetrying(CanonicalStage.WHATSAPP_AVAILABILITY, 1, `${failedAvailabilityLeads.length} leads returned CHECK_FAILED`);
+        recordCheckpoint(PipelineCheckpoint.WHATSAPP_AVAILABILITY_RETRY, {
+          retryCount: failedAvailabilityLeads.length,
+          attempt: 1,
+        });
+
+        await new Promise((r) => setTimeout(r, 1500));
+        const retryAvailMap = await whatsappAvailabilityService.checkBatchAvailability(
+          failedAvailabilityLeads.map((b) => ({
+            id: b.id,
+            phone: b.phone,
+            city: b.city,
+            country: b.country,
+            name: b.name,
+          })),
+          { forceRefresh: true }
+        );
+
+        for (const [id, res] of retryAvailMap.entries()) {
+          availMap.set(id, res);
+        }
+      }
+
       const allEligibleSendableIds = new Set<number>();
       for (const biz of candidateBizRecords) {
         const checkRes = availMap.get(biz.id);
@@ -1103,11 +1319,14 @@ export class DailyPipelineService {
           allEligibleSendableIds.add(biz.id);
         } else if (status === 'NOT_AVAILABLE') {
           metrics.whatsappUnavailable++;
+        } else if (status === 'CHECK_FAILED') {
+          metrics.blocked++;
         }
       }
 
       metrics.whatsappChecked = candidateBizRecords.length;
       metrics.sendable = allEligibleSendableIds.size;
+      stageTracker.setCompleted(CanonicalStage.WHATSAPP_AVAILABILITY);
 
       recordCheckpoint(PipelineCheckpoint.WHATSAPP_AVAILABILITY_CHECK_COMPLETED, {
         checked: metrics.whatsappChecked,
@@ -1137,7 +1356,8 @@ export class DailyPipelineService {
           campaignId,
           [noSendableMsg],
           undefined,
-          pipelineContext
+          pipelineContext,
+          stageTracker
         );
       }
 
@@ -1179,7 +1399,8 @@ export class DailyPipelineService {
           campaignId,
           [msg],
           undefined,
-          pipelineContext
+          pipelineContext,
+          stageTracker
         );
       }
 
@@ -1194,31 +1415,52 @@ export class DailyPipelineService {
         target: metrics.target,
       });
 
-      // 4. Message Generation & Validation
+      // 4. Message Generation & Validation (Section 13 & 14)
       currentStage = PipelineStage.MESSAGE_GENERATION;
+      stageTracker.setRunning(CanonicalStage.MESSAGE_GENERATION);
       await this.updateRunStage(pipelineRunId, currentStage);
 
       let msgHandoff;
       try {
-        msgHandoff = await messageGenerationService.generateMessagesForSelectedLeads({
-          pipelineRunId,
-          tenantId,
-          runDate: istDate,
-          leadIds: selectionHandoff.leadIds,
-          userId,
-          campaignId,
-          useAI: true,
-        });
+        msgHandoff = await executeWithRetry(
+          async () => {
+            return await messageGenerationService.generateMessagesForSelectedLeads({
+              pipelineRunId,
+              tenantId,
+              runDate: istDate,
+              leadIds: selectionHandoff.leadIds,
+              userId,
+              campaignId,
+              useAI: true,
+            });
+          },
+          {
+            maxAttempts: 2,
+            initialBackoffMs: 1000,
+            retryableErrorPatterns: [/timeout/i, /rate-limit/i, /econnreset/i, /network/i, /5\d{2}/i],
+          },
+          (attempt, err) => {
+            stageTracker.setRetrying(CanonicalStage.MESSAGE_GENERATION, attempt, err.message);
+            recordCheckpoint(PipelineCheckpoint.MESSAGE_GENERATION_RETRY, {
+              attempt,
+              error: err.message,
+            });
+          }
+        );
       } catch (genErr: any) {
         const errDetail = genErr?.message || String(genErr);
         addAlert('MESSAGE_GENERATION_FAILURE', `Message generation failed: ${errDetail}`, PipelineStage.MESSAGE_GENERATION_FAILED);
+        stageTracker.setFailed(CanonicalStage.MESSAGE_GENERATION, errDetail);
         throw genErr;
       }
 
-      metrics.generated = msgHandoff.generatedCount;
+      metrics.generated = msgHandoff?.generatedCount || 0;
+      stageTracker.setCompleted(CanonicalStage.MESSAGE_GENERATION);
 
+      // Stage 10: Message Validation
+      stageTracker.setRunning(CanonicalStage.MESSAGE_VALIDATION);
       const validatedLeadBatch: PipelineLeadItem[] = [];
-      for (const item of msgHandoff.readyToSendLeads) {
+      for (const item of (msgHandoff?.readyToSendLeads || [])) {
         const lead = businessMap.get(item.businessId);
         if (!lead) continue;
         validatedLeadBatch.push({
@@ -1239,6 +1481,8 @@ export class DailyPipelineService {
         });
       }
 
+      stageTracker.setCompleted(CanonicalStage.MESSAGE_VALIDATION);
+
       recordCheckpoint(PipelineCheckpoint.MESSAGE_GENERATION_COMPLETED, {
         generated: metrics.generated,
         validated: validatedLeadBatch.length,
@@ -1251,8 +1495,12 @@ export class DailyPipelineService {
         target: metrics.target,
       });
 
-      // 5. WhatsApp Queue & Sending
+      // 5. WhatsApp Queue & Sending (Section 15, 16, 17)
+      stageTracker.setRunning(CanonicalStage.OUTREACH_QUEUE);
+      stageTracker.setCompleted(CanonicalStage.OUTREACH_QUEUE);
+
       currentStage = PipelineStage.SENDING;
+      stageTracker.setRunning(CanonicalStage.SEND);
       await this.updateRunStage(pipelineRunId, currentStage);
 
       let deliveryHandoff;
@@ -1284,6 +1532,7 @@ export class DailyPipelineService {
       } catch (deliveryErr: any) {
         const errDetail = deliveryErr?.message || String(deliveryErr);
         addAlert('SEND_FAILURE', `Delivery failed: ${errDetail}`, PipelineStage.OUTREACH_FAILED);
+        stageTracker.setFailed(CanonicalStage.SEND, errDetail);
         throw deliveryErr;
       }
 
@@ -1291,6 +1540,106 @@ export class DailyPipelineService {
       metrics.sent = deliveryHandoff.metrics.sent;
       metrics.failed += deliveryHandoff.metrics.failed;
       metrics.skipped += deliveryHandoff.metrics.skipped;
+
+      // Section 17: Daily target must not be lost because of one failed lead
+      // If sends failed during live execution and we still have reserve inventory from poolForSelection, select replacements!
+      if (!isTestMode && !options.dryRun && metrics.sent < metrics.target && deliveryHandoff.metrics.failed > 0) {
+        const selectedIdSet = new Set(selectionHandoff.leadIds);
+        const reservePool = poolForSelection.filter((id) => !selectedIdSet.has(id));
+
+        if (reservePool.length > 0) {
+          const replacementShortage = Math.min(reservePool.length, metrics.target - metrics.sent);
+          const replacementIds = reservePool.slice(0, replacementShortage);
+
+          logger.info('LEAD_REPLACEMENT_TRIGGERED', `Selecting ${replacementIds.length} reserve qualified leads to replace failed sends and fulfill target`, {
+            pipelineRunId,
+            replacementIds,
+            currentSent: metrics.sent,
+            target: metrics.target,
+          });
+
+          recordCheckpoint(PipelineCheckpoint.LEAD_REPLACEMENT_SELECTED, {
+            replacementCount: replacementIds.length,
+            replacementIds,
+            target: metrics.target,
+            alreadySent: metrics.sent,
+          });
+
+          const replacementBizRecords = await prisma.business.findMany({
+            where: { id: { in: replacementIds } },
+          });
+          const replBizMap = new Map(replacementBizRecords.map((b) => [b.id, b]));
+
+          try {
+            const replMsgHandoff = await messageGenerationService.generateMessagesForSelectedLeads({
+              pipelineRunId,
+              tenantId,
+              runDate: istDate,
+              leadIds: replacementIds,
+              userId,
+              campaignId,
+              useAI: true,
+            });
+
+            const replValidatedBatch: PipelineLeadItem[] = [];
+            for (const item of (replMsgHandoff?.readyToSendLeads || [])) {
+              const lead = replBizMap.get(item.businessId);
+              if (!lead) continue;
+              replValidatedBatch.push({
+                id: lead.id,
+                name: lead.name,
+                phone: lead.phone || '',
+                normalizedPhone: item.normalizedPhone,
+                website: lead.website,
+                category: lead.category,
+                city: lead.city,
+                opportunity: lead.opportunity,
+                businessScore: lead.businessScore,
+                pipelineStage: lead.pipelineStage,
+                isHotLead: Boolean(lead.isHotLead),
+                message: item.message,
+                valid: true,
+                jobId: lead.jobId || undefined,
+              });
+            }
+
+            if (replValidatedBatch.length > 0) {
+              const replDelivery = await whatsappDeliveryService.deliverValidatedMessages({
+                pipelineRunId,
+                tenantId,
+                campaignId,
+                runDate: istDate,
+                messages: replValidatedBatch.map((lead) => ({
+                  tenantId,
+                  pipelineRunId,
+                  leadId: lead.id,
+                  businessId: lead.id,
+                  messageId: `msg_repl_${pipelineRunId}_${lead.id}`,
+                  recipient: {
+                    phone: lead.normalizedPhone || lead.phone,
+                    name: lead.name,
+                  },
+                  message: lead.message || '',
+                  campaignId,
+                  businessName: lead.name,
+                })),
+                policy: {
+                  dailyLimit: metrics.target,
+                  testMode: false,
+                },
+              });
+
+              metrics.queued += replDelivery.metrics.queued;
+              metrics.sent += replDelivery.metrics.sent;
+              metrics.failed += replDelivery.metrics.failed;
+            }
+          } catch (replErr: any) {
+            logger.warn('REPLACEMENT_LEAD_SEND_ERROR', `Failed to send replacement leads: ${replErr.message}`);
+          }
+        }
+      }
+
+      stageTracker.setCompleted(CanonicalStage.SEND);
 
       recordCheckpoint(PipelineCheckpoint.SEND_QUEUED, { queued: metrics.queued });
       recordCheckpoint(PipelineCheckpoint.SEND_COMPLETED, {
@@ -1300,8 +1649,9 @@ export class DailyPipelineService {
         report: deliveryHandoff.report,
       });
 
-      // 6. Track Outcomes & Analytics Update
+      // 6. Track Outcomes & Analytics Update (Section 13 & 14)
       currentStage = PipelineStage.ANALYTICS_UPDATE;
+      stageTracker.setRunning(CanonicalStage.DELIVERY_TRACKING);
       await this.updateRunStage(pipelineRunId, currentStage);
 
       try {
@@ -1321,6 +1671,10 @@ export class DailyPipelineService {
         logger.warn('ANALYTICS_WARNING', `Could not refresh analytics: ${analyticsErr.message}`);
       }
 
+      stageTracker.setCompleted(CanonicalStage.DELIVERY_TRACKING);
+      stageTracker.setRunning(CanonicalStage.REPLY_TRACKING);
+      stageTracker.setCompleted(CanonicalStage.REPLY_TRACKING);
+
       recordCheckpoint(PipelineCheckpoint.ANALYTICS_COMPLETED, {
         replies: metrics.replied,
         opportunities: metrics.opportunities,
@@ -1330,7 +1684,7 @@ export class DailyPipelineService {
 
       // 7. Final Pipeline Status Determination
       let finalStatus: PipelineRunStatus = PipelineRunStatus.COMPLETED;
-      if (metrics.targetStatus === TargetFulfillmentStatus.PARTIAL || metrics.sent < metrics.target) {
+      if (metrics.targetStatus === TargetFulfillmentStatus.PARTIAL || (metrics.sent < metrics.target && !isTestMode && poolForSelection.length < metrics.target)) {
         finalStatus = PipelineRunStatus.PARTIAL;
       }
 
@@ -1344,7 +1698,8 @@ export class DailyPipelineService {
         campaignId,
         errors,
         undefined,
-        pipelineContext
+        pipelineContext,
+        stageTracker
       );
     } catch (unhandledErr: any) {
       const errMsg = unhandledErr?.message || String(unhandledErr);
@@ -1353,21 +1708,27 @@ export class DailyPipelineService {
       let failureStage: PipelineStage = currentStage;
       if (currentStage === PipelineStage.SCRAPING) {
         failureStage = PipelineStage.SCRAPING_FAILED;
+        stageTracker.setFailed(CanonicalStage.DISCOVERY, errMsg);
         addAlert('SCRAPER_FAILURE', `Scraping failed: ${errMsg}`, failureStage);
       } else if (currentStage === PipelineStage.ANALYSIS) {
         failureStage = PipelineStage.ANALYSIS_FAILED;
+        stageTracker.setFailed(CanonicalStage.ANALYSIS, errMsg);
         addAlert('ANALYSIS_FAILURE', `Analysis failed: ${errMsg}`, failureStage);
       } else if (currentStage === PipelineStage.QUALIFICATION) {
         failureStage = PipelineStage.QUALIFICATION_FAILED;
+        stageTracker.setFailed(CanonicalStage.QUALIFICATION, errMsg);
         addAlert('QUALIFICATION_FAILURE', `Qualification failed: ${errMsg}`, failureStage);
       } else if (currentStage === PipelineStage.WHATSAPP_CHECK || currentStage === PipelineStage.WHATSAPP_AVAILABILITY_CHECK) {
         failureStage = PipelineStage.WHATSAPP_FAILED;
+        stageTracker.setFailed(CanonicalStage.WHATSAPP_CONNECTION, errMsg);
         addAlert('WHATSAPP_FAILED', `WhatsApp check failed: ${errMsg}`, failureStage);
       } else if (currentStage === PipelineStage.MESSAGE_GENERATION) {
         failureStage = PipelineStage.MESSAGE_GENERATION_FAILED;
+        stageTracker.setFailed(CanonicalStage.MESSAGE_GENERATION, errMsg);
         addAlert('MESSAGE_GENERATION_FAILURE', `Message generation failed: ${errMsg}`, failureStage);
       } else if (currentStage === PipelineStage.SENDING) {
         failureStage = PipelineStage.OUTREACH_FAILED;
+        stageTracker.setFailed(CanonicalStage.SEND, errMsg);
         addAlert('SEND_FAILURE', `Sending failed: ${errMsg}`, failureStage);
       } else {
         addAlert('PIPELINE_FAILURE', `Unhandled pipeline crash: ${errMsg}`, failureStage);
@@ -1383,7 +1744,8 @@ export class DailyPipelineService {
         campaignId,
         errors,
         errMsg,
-        pipelineContext
+        pipelineContext,
+        stageTracker
       );
     } finally {
       if (stopHeartbeat) {
@@ -1425,15 +1787,24 @@ export class DailyPipelineService {
     campaignId?: string,
     errors: string[] = [],
     errorDetail?: string,
-    context?: PipelineContext
+    context?: PipelineContext,
+    stageTracker?: StageTracker
   ): Promise<DailyPipelineRunResult> {
     const completedAt = new Date();
     const summaryText = this.buildSummaryText(metrics.target, metrics);
 
+    if (stageTracker) {
+      metrics.stageStatuses = stageTracker.getAllStatuses();
+      metrics.retryCounts = stageTracker.getRetryCounts();
+    }
+
+    // Prisma DB enum only allows: PENDING, RUNNING, PARTIAL, COMPLETED, FAILED, CANCELLED, BLOCKED
+    const dbStatus = ((status as string) === 'WAITING' ? PipelineRunStatus.BLOCKED : status) as any;
+
     const record = await prisma.dailyPipelineRun.update({
       where: { id: pipelineRunId },
       data: {
-        status,
+        status: dbStatus,
         currentStage,
         target: metrics.target,
         existingQualified: metrics.existingQualified,
@@ -1476,11 +1847,16 @@ export class DailyPipelineService {
           alerts,
           errors,
           sourceSummaries: metrics.sourceSummaries,
+          stageStatuses: metrics.stageStatuses,
+          retryCounts: metrics.retryCounts,
         } as any,
       },
     });
 
-    const isSuccess = status === PipelineRunStatus.COMPLETED || status === PipelineRunStatus.PARTIAL;
+    const isSuccess =
+      status === PipelineRunStatus.COMPLETED ||
+      status === PipelineRunStatus.PARTIAL ||
+      (status as string) === 'WAITING';
 
     logger.info(
       isSuccess ? 'PIPELINE_COMPLETED' : 'PIPELINE_FAILED',
@@ -1515,6 +1891,8 @@ export class DailyPipelineService {
       errors: errors.length > 0 ? errors : undefined,
       context,
       sourceSummaries: metrics.sourceSummaries,
+      stageStatuses: metrics.stageStatuses,
+      retryCounts: metrics.retryCounts,
     };
   }
 

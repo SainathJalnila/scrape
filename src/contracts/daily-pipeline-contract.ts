@@ -20,7 +20,7 @@ export const DEFAULT_MAX_SCRAPE_ATTEMPTS_PER_SOURCE = 3;
 export const DEFAULT_ALLOW_PARTIAL_OUTREACH = false;
 
 // P5.14 Configuration Defaults
-export const DEFAULT_MINIMUM_QUALIFICATION_SCORE = 70;
+export const DEFAULT_MINIMUM_QUALIFICATION_SCORE = 40;
 export const DEFAULT_SCRAPE_BATCH_SIZE = 20;
 export const DEFAULT_MAX_AI_ANALYSES = 200;
 export const DEFAULT_DAILY_SEND_LIMIT = 10;
@@ -39,6 +39,7 @@ export const PipelineRunStatus = {
   FAILED: 'FAILED',
   CANCELLED: 'CANCELLED',
   BLOCKED: 'BLOCKED',
+  WAITING: 'WAITING',
 } as const;
 
 export type PipelineRunStatus = (typeof PipelineRunStatus)[keyof typeof PipelineRunStatus];
@@ -67,6 +68,44 @@ export const PipelineStopReason = {
 
 export type PipelineStopReason = (typeof PipelineStopReason)[keyof typeof PipelineStopReason];
 
+/**
+ * The 14 Canonical Stages of the Global Daily Target Engine
+ */
+export const CanonicalStage = {
+  CONFIGURATION: 'CONFIGURATION',
+  DISCOVERY: 'DISCOVERY',
+  BUSINESS_PERSISTENCE: 'BUSINESS_PERSISTENCE',
+  ANALYSIS: 'ANALYSIS',
+  QUALIFICATION: 'QUALIFICATION',
+  TARGET_CHECK: 'TARGET_CHECK',
+  WHATSAPP_CONNECTION: 'WHATSAPP_CONNECTION',
+  WHATSAPP_AVAILABILITY: 'WHATSAPP_AVAILABILITY',
+  MESSAGE_GENERATION: 'MESSAGE_GENERATION',
+  MESSAGE_VALIDATION: 'MESSAGE_VALIDATION',
+  OUTREACH_QUEUE: 'OUTREACH_QUEUE',
+  SEND: 'SEND',
+  DELIVERY_TRACKING: 'DELIVERY_TRACKING',
+  REPLY_TRACKING: 'REPLY_TRACKING',
+} as const;
+
+export type CanonicalStageType = (typeof CanonicalStage)[keyof typeof CanonicalStage];
+
+/**
+ * Canonical Stage Execution Statuses (Section 2)
+ */
+export const StageExecutionStatus = {
+  PENDING: 'PENDING',
+  RUNNING: 'RUNNING',
+  RETRYING: 'RETRYING',
+  COMPLETED: 'COMPLETED',
+  PARTIAL: 'PARTIAL',
+  WAITING: 'WAITING',
+  FAILED: 'FAILED',
+  SKIPPED: 'SKIPPED',
+} as const;
+
+export type StageExecutionStatusType = (typeof StageExecutionStatus)[keyof typeof StageExecutionStatus];
+
 export const PipelineStage = {
   START: 'START',
   CONFIG_CHECK: 'CONFIG_CHECK',
@@ -93,12 +132,23 @@ export const PipelineStage = {
   LIFECYCLE_UPDATE: 'LIFECYCLE_UPDATE',
   ANALYTICS_UPDATE: 'ANALYTICS_UPDATE',
   COMPLETE: 'COMPLETE',
+  // Canonical 14 aliases
+  CONFIGURATION: 'CONFIGURATION',
+  DISCOVERY: 'DISCOVERY',
+  BUSINESS_PERSISTENCE: 'BUSINESS_PERSISTENCE',
+  TARGET_CHECK: 'TARGET_CHECK',
+  WHATSAPP_CONNECTION: 'WHATSAPP_CONNECTION',
+  WHATSAPP_AVAILABILITY: 'WHATSAPP_AVAILABILITY',
+  OUTREACH_QUEUE: 'OUTREACH_QUEUE',
+  SEND: 'SEND',
+  DELIVERY_TRACKING: 'DELIVERY_TRACKING',
+  REPLY_TRACKING: 'REPLY_TRACKING',
 } as const;
 
 export type PipelineStage = (typeof PipelineStage)[keyof typeof PipelineStage];
 
 // ─────────────────────────────────────────────────────────────
-// 2. STAGE CHECKPOINTS (P5.13 Checkpoints)
+// 2. STAGE CHECKPOINTS (P5.13 Checkpoints & Global Retry Engine)
 // ─────────────────────────────────────────────────────────────
 
 export const PipelineCheckpoint = {
@@ -136,6 +186,21 @@ export const PipelineCheckpoint = {
   SEND_COMPLETED: 'SEND_COMPLETED',
   LIFECYCLE_SYNCHRONIZED: 'LIFECYCLE_SYNCHRONIZED',
   ANALYTICS_COMPLETED: 'ANALYTICS_COMPLETED',
+  // Retry & Recovery Checkpoints (Sections 2..26)
+  STAGE_RETRYING: 'STAGE_RETRYING',
+  STAGE_RESUMED: 'STAGE_RESUMED',
+  DISCOVERY_RETRY_ATTEMPT: 'DISCOVERY_RETRY_ATTEMPT',
+  DISCOVERY_RESUMED: 'DISCOVERY_RESUMED',
+  PERSISTENCE_RETRY_ATTEMPT: 'PERSISTENCE_RETRY_ATTEMPT',
+  ANALYSIS_RETRY_ATTEMPT: 'ANALYSIS_RETRY_ATTEMPT',
+  QUALIFICATION_RETRY_ATTEMPT: 'QUALIFICATION_RETRY_ATTEMPT',
+  WHATSAPP_CONNECTION_WAITING: 'WHATSAPP_CONNECTION_WAITING',
+  WHATSAPP_AVAILABILITY_RETRY: 'WHATSAPP_AVAILABILITY_RETRY',
+  MESSAGE_GENERATION_RETRY: 'MESSAGE_GENERATION_RETRY',
+  MESSAGE_VALIDATION_RETRY: 'MESSAGE_VALIDATION_RETRY',
+  QUEUE_RETRY_ATTEMPT: 'QUEUE_RETRY_ATTEMPT',
+  SEND_RETRY_ATTEMPT: 'SEND_RETRY_ATTEMPT',
+  LEAD_REPLACEMENT_SELECTED: 'LEAD_REPLACEMENT_SELECTED',
 } as const;
 
 export type PipelineCheckpoint = (typeof PipelineCheckpoint)[keyof typeof PipelineCheckpoint];
@@ -293,6 +358,9 @@ export interface PipelineTargetStatusResponse {
     maxRuntime: number;
     allowPartialOutreach: boolean;
   };
+  stageStatuses?: Record<string, string>;
+  retryCounts?: Record<string, number>;
+  runStatus?: string;
 }
 
 export interface PipelineContext {
@@ -389,6 +457,10 @@ export interface DailyPipelineMetrics {
   maxRuntime?: number;
   allowPartialOutreach?: boolean;
   sourceSummaries?: SourceProgressSummary[];
+  stageStatuses?: Record<string, any>;
+  retryCounts?: Record<string, number>;
+  retriedStages?: number;
+  totalRetryAttempts?: number;
 }
 
 export interface DailyPipelineRunResult {
@@ -412,4 +484,6 @@ export interface DailyPipelineRunResult {
   errors?: string[];
   context?: PipelineContext;
   sourceSummaries?: SourceProgressSummary[];
+  stageStatuses?: Record<string, any>;
+  retryCounts?: Record<string, number>;
 }

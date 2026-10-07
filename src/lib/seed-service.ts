@@ -253,7 +253,7 @@ export async function seedAllDatabase(options: SeedDatabaseOptions = {}): Promis
       isActive: true,
       dailySendLimit: 10,
       dailyQualifiedLeadTarget: 10,
-      minimumQualificationScore: 70,
+      minimumQualificationScore: 40,
       businessType: 'Dental Clinic',
       location: 'Pune',
       configuredSources: ['google-maps', 'yellowpages.in'],

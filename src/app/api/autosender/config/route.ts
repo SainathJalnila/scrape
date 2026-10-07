@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
         dailySendLimit: (dailySendLimit || dailyOutreachTarget) ? Number(dailySendLimit || dailyOutreachTarget) : 10,
         dailyOutreachTarget: (dailySendLimit || dailyOutreachTarget) ? Number(dailySendLimit || dailyOutreachTarget) : 10,
         scrapeUntilTarget: scrapeUntilTarget !== undefined ? Boolean(scrapeUntilTarget) : true,
-        minimumQualificationScore: minimumQualificationScore !== undefined ? Number(minimumQualificationScore) : 70,
+        minimumQualificationScore: minimumQualificationScore !== undefined ? Number(minimumQualificationScore) : 40,
         requireValidPhone: requireValidPhone !== undefined ? Boolean(requireValidPhone) : true,
         excludeDuplicates: excludeDuplicates !== undefined ? Boolean(excludeDuplicates) : true,
         excludeRecentlyContacted: excludeRecentlyContacted !== undefined ? Boolean(excludeRecentlyContacted) : true,

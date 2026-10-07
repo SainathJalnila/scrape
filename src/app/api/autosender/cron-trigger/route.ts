@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       category: config.businessType || 'restaurant',
       location: config.location || 'Pune',
       scrapeUntilTarget: config.scrapeUntilTarget ?? true,
-      minimumQualificationScore: config.minimumQualificationScore ?? 70,
+      minimumQualificationScore: config.minimumQualificationScore ?? 40,
       requireValidPhone: config.requireValidPhone ?? true,
       excludeDuplicates: config.excludeDuplicates ?? true,
       excludeRecentlyContacted: config.excludeRecentlyContacted ?? true,

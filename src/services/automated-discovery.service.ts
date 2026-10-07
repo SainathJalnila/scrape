@@ -28,6 +28,7 @@ import {
 } from '@/contracts/automated-discovery-contract';
 import { startScrapeJob } from '@/lib/scraper-core';
 import { pipelineRunService } from './pipeline-run.service';
+import { isRetryableError, calculateBackoff } from '@/lib/retry-engine';
 
 // Default configuration constants
 export const DEFAULT_SCRAPER_TIMEOUT_MS = 300 * 1000; // 5 minutes per source (allows realistic browser discovery & detail scraping)
@@ -539,84 +540,90 @@ export class AutomatedDiscoveryService {
         };
       } catch (err: unknown) {
         lastError = err instanceof Error ? err : new Error(String(err));
-        const isTimeout = lastError.message.includes('SCRAPER_TIMEOUT');
+        const retryable = isRetryableError(lastError);
 
-        logger.warn('SOURCE_EXECUTION_ATTEMPT_FAILED', `Source ${source.sourceId} attempt ${attempt + 1} failed: ${lastError.message}`, {
+        // Fetch any partial businesses that may have been saved before failure (Section 4)
+        const partialSaved = await prisma.business.findMany({
+          where: { jobId: scrapeJobId, userId },
+          select: { id: true },
+        }).catch(() => []);
+        if (partialSaved.length > 0) {
+          savedBusinessIds = partialSaved.map((b) => b.id);
+        }
+
+        logger.warn('SOURCE_EXECUTION_ATTEMPT_FAILED', `Source ${source.sourceId} attempt ${attempt + 1}/${maxRetries + 1} failed: ${lastError.message}`, {
           tenantId: context.tenantId,
           pipelineRunId: context.pipelineRunId,
           sourceId: source.sourceId,
           attempt: attempt + 1,
-          isTimeout,
+          maxRetries,
+          isRetryable: retryable,
+          partialSavedCount: savedBusinessIds.length,
         });
 
-        if (isTimeout) {
-          // Timeout should not be retried indefinitely
-          await prisma.scrapeJob.update({
-            where: { id: scrapeJobId },
-            data: {
-              status: 'failed',
-              error: lastError.message,
-              current: `Source timed out after ${timeoutMs}ms`,
-            },
-          }).catch(() => null);
-
-          logger.error('SOURCE_FAILED', `Source ${source.name} failed due to timeout: ${lastError.message}`, lastError, {
-            tenantId: context.tenantId,
-            pipelineRunId: context.pipelineRunId,
-            sourceId: source.sourceId,
-          });
-
-          return {
-            jobId: scrapeJobId,
-            sourceId: source.sourceId,
-            sourceName: source.name,
-            status: 'TIMEOUT',
-            recordsFound: 0,
-            recordsStored: 0,
-            durationMs: Date.now() - startTime,
-            retryCount: attempt,
-            error: lastError.message,
-            businessIds: [],
-          };
-        }
-
         attempt++;
-        if (attempt <= maxRetries) {
-          const backoffMs = attempt * 500;
+        if (attempt <= maxRetries && retryable) {
+          const backoffMs = calculateBackoff(attempt, {
+            initialBackoffMs: 1000,
+            maxBackoffMs: 8000,
+            backoffFactor: 2.0,
+            jitter: true,
+          });
+          logger.info('SOURCE_RETRY_WAITING', `Retrying source ${source.sourceId} (attempt ${attempt}/${maxRetries}) after ${backoffMs}ms`, {
+            pipelineRunId: context.pipelineRunId,
+            delayMs: backoffMs,
+          });
           await new Promise((r) => setTimeout(r, backoffMs));
+          continue;
         }
+
+        // Retries exhausted or non-retryable error
+        break;
       }
     }
 
     // Retries exhausted
     const errMsg = lastError?.message || 'Unknown scraping error';
+    const isTimeout = errMsg.includes('SCRAPER_TIMEOUT') || errMsg.toLowerCase().includes('timeout');
+
+    // Section 4: Ensure work that succeeded before error is preserved
+    if (savedBusinessIds.length === 0) {
+      const partialFromDb = await prisma.business.findMany({
+        where: { jobId: scrapeJobId, userId },
+        select: { id: true },
+      }).catch(() => []);
+      savedBusinessIds = partialFromDb.map((b) => b.id);
+    }
+
     await prisma.scrapeJob.update({
       where: { id: scrapeJobId },
       data: {
-        status: 'failed',
+        status: savedBusinessIds.length > 0 ? 'partial' : (isTimeout ? 'timeout' : 'failed'),
+        saved: savedBusinessIds.length,
         error: errMsg,
-        current: `Source failed after ${maxRetries} retries: ${errMsg}`,
+        current: `Source ${isTimeout ? 'timed out' : 'failed'} after ${attempt} attempts: ${errMsg}`,
       },
     }).catch(() => null);
 
-    logger.error('SOURCE_FAILED', `Source ${source.name} failed after ${maxRetries} retries: ${errMsg}`, lastError || undefined, {
+    logger.error('SOURCE_FAILED', `Source ${source.name} ended after ${attempt} attempts: ${errMsg}`, lastError || undefined, {
       tenantId: context.tenantId,
       pipelineRunId: context.pipelineRunId,
       sourceId: source.sourceId,
-      retries: maxRetries,
+      retries: attempt - 1,
+      savedRecords: savedBusinessIds.length,
     });
 
     return {
       jobId: scrapeJobId,
       sourceId: source.sourceId,
       sourceName: source.name,
-      status: 'FAILED',
-      recordsFound: 0,
-      recordsStored: 0,
+      status: isTimeout ? 'TIMEOUT' : 'FAILED',
+      recordsFound: recordsToRetrieve,
+      recordsStored: savedBusinessIds.length,
       durationMs: Date.now() - startTime,
-      retryCount: maxRetries,
+      retryCount: attempt - 1,
       error: errMsg,
-      businessIds: [],
+      businessIds: savedBusinessIds,
     };
   }
 

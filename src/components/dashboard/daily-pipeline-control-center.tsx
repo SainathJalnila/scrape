@@ -128,7 +128,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
     dailyQualifiedLeadTarget: 10,
     dailySendLimit: 10,
     scrapeUntilTarget: true,
-    minimumQualificationScore: 70,
+    minimumQualificationScore: 40,
     requireValidPhone: true,
     excludeDuplicates: true,
     excludeRecentlyContacted: true,
@@ -639,6 +639,9 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
       pipelineDisplayStatus = 'FINDING_MORE_LEADS';
       badgeClass = 'dp-status-finding';
     }
+  } else if (todayRun?.stopReason === 'WAITING_FOR_WHATSAPP' || targetStatus?.runStatus === 'WAITING' || (todayRun?.status === 'BLOCKED' && todayRun?.stopReason === 'WAITING_FOR_WHATSAPP')) {
+    pipelineDisplayStatus = 'WAITING_FOR_WHATSAPP';
+    badgeClass = 'dp-status-waiting';
   } else if (todayRun?.status === 'COMPLETED' || currentQualified >= totalTarget) {
     pipelineDisplayStatus = 'TARGET_REACHED';
     badgeClass = 'dp-status-completed';
@@ -1129,51 +1132,67 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 8 }}>
           {(() => {
-            const isScrapingFailed = todayRun?.currentStage === 'SCRAPING_FAILED';
-            const isScrapingActive = isRunning && (todayRun?.currentStage === 'SCRAPING' || todayRun?.currentStage === 'DEDUPLICATION');
-            const isScrapingDone = (todayRun?.scraped ?? 0) > 0 || ['ANALYSIS', 'QUALIFICATION', 'TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+            const stageStatuses: Record<string, string> = targetStatus?.stageStatuses || todayRun?.metadata?.stageStatuses || {};
+            const retryCounts: Record<string, number> = targetStatus?.retryCounts || todayRun?.metadata?.retryCounts || {};
+            const timelineEntries: any[] = todayRun?.metadata?.timeline || [];
 
-            const isAnalysisFailed = todayRun?.currentStage === 'ANALYSIS_FAILED';
-            const isAnalysisActive = isRunning && todayRun?.currentStage === 'ANALYSIS';
-            const isAnalysisDone = (todayRun?.analyzed ?? 0) > 0 || ['QUALIFICATION', 'TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+            const isScrapingFailed = todayRun?.currentStage === 'SCRAPING_FAILED' || stageStatuses['DISCOVERY'] === 'FAILED';
+            const isScrapingRetrying = stageStatuses['DISCOVERY'] === 'RETRYING' || stageStatuses['BUSINESS_PERSISTENCE'] === 'RETRYING';
+            const isScrapingActive = isRunning && (todayRun?.currentStage === 'SCRAPING' || todayRun?.currentStage === 'DEDUPLICATION' || stageStatuses['DISCOVERY'] === 'RUNNING');
+            const isScrapingDone = (todayRun?.scraped ?? 0) > 0 || ['ANALYSIS', 'QUALIFICATION', 'TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '') || stageStatuses['DISCOVERY'] === 'COMPLETED';
+            const scrapeRetries = (retryCounts['DISCOVERY'] || 0) + (retryCounts['BUSINESS_PERSISTENCE'] || 0);
 
-            const isQualFailed = todayRun?.currentStage === 'QUALIFICATION_FAILED';
-            const isQualActive = isRunning && todayRun?.currentStage === 'QUALIFICATION';
-            const isQualDone = currentQualified > 0 || ['TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+            const isAnalysisFailed = todayRun?.currentStage === 'ANALYSIS_FAILED' || stageStatuses['ANALYSIS'] === 'FAILED';
+            const isAnalysisRetrying = stageStatuses['ANALYSIS'] === 'RETRYING';
+            const isAnalysisActive = isRunning && (todayRun?.currentStage === 'ANALYSIS' || stageStatuses['ANALYSIS'] === 'RUNNING');
+            const isAnalysisDone = (todayRun?.analyzed ?? 0) > 0 || ['QUALIFICATION', 'TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '') || stageStatuses['ANALYSIS'] === 'COMPLETED';
+            const analysisRetries = retryCounts['ANALYSIS'] || 0;
+
+            const isQualFailed = todayRun?.currentStage === 'QUALIFICATION_FAILED' || stageStatuses['QUALIFICATION'] === 'FAILED';
+            const isQualRetrying = stageStatuses['QUALIFICATION'] === 'RETRYING';
+            const isQualActive = isRunning && (todayRun?.currentStage === 'QUALIFICATION' || stageStatuses['QUALIFICATION'] === 'RUNNING');
+            const isQualDone = currentQualified > 0 || ['TARGET_REACHED', 'SELECTION', 'WHATSAPP_CHECK', 'WHATSAPP_AVAILABILITY_CHECK', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '') || stageStatuses['QUALIFICATION'] === 'COMPLETED';
+            const qualRetries = retryCounts['QUALIFICATION'] || 0;
 
             const isTargetReached = currentQualified >= totalTarget;
 
-            const isWaDisconnected = todayRun?.status === 'BLOCKED' || todayRun?.stopReason === 'WAITING_FOR_WHATSAPP' || todayRun?.currentStage === 'WHATSAPP_FAILED';
-            const isWaActive = isRunning && (todayRun?.currentStage === 'WHATSAPP_CHECK' || todayRun?.currentStage === 'WHATSAPP_AVAILABILITY_CHECK');
-            const isWaDone = !isWaDisconnected && ((todayRun?.whatsappAvailable ?? 0) > 0 || ['SELECTION', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || ''));
+            const isWaDisconnected = todayRun?.status === 'BLOCKED' || todayRun?.stopReason === 'WAITING_FOR_WHATSAPP' || todayRun?.currentStage === 'WHATSAPP_FAILED' || stageStatuses['WHATSAPP_CONNECTION'] === 'WAITING';
+            const isWaRetrying = stageStatuses['WHATSAPP_AVAILABILITY'] === 'RETRYING' || stageStatuses['WHATSAPP_CONNECTION'] === 'RETRYING';
+            const isWaActive = isRunning && (todayRun?.currentStage === 'WHATSAPP_CHECK' || todayRun?.currentStage === 'WHATSAPP_AVAILABILITY_CHECK' || stageStatuses['WHATSAPP_AVAILABILITY'] === 'RUNNING');
+            const isWaDone = !isWaDisconnected && ((todayRun?.whatsappAvailable ?? 0) > 0 || ['SELECTION', 'MESSAGE_GENERATION', 'SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '') || stageStatuses['WHATSAPP_AVAILABILITY'] === 'COMPLETED');
+            const waRetries = (retryCounts['WHATSAPP_CONNECTION'] || 0) + (retryCounts['WHATSAPP_AVAILABILITY'] || 0);
 
-            const isMsgActive = isRunning && todayRun?.currentStage === 'MESSAGE_GENERATION';
-            const isMsgDone = (todayRun?.generated ?? 0) > 0 || ['SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '');
+            const isMsgRetrying = stageStatuses['MESSAGE_GENERATION'] === 'RETRYING' || stageStatuses['MESSAGE_VALIDATION'] === 'RETRYING';
+            const isMsgActive = isRunning && (todayRun?.currentStage === 'MESSAGE_GENERATION' || stageStatuses['MESSAGE_GENERATION'] === 'RUNNING');
+            const isMsgDone = (todayRun?.generated ?? 0) > 0 || ['SENDING', 'COMPLETE'].includes(todayRun?.currentStage || '') || stageStatuses['MESSAGE_GENERATION'] === 'COMPLETED';
+            const msgRetries = (retryCounts['MESSAGE_GENERATION'] || 0) + (retryCounts['MESSAGE_VALIDATION'] || 0);
 
-            const isSendActive = isRunning && todayRun?.currentStage === 'SENDING';
-            const isSendDone = (todayRun?.sent ?? (logStats.SENT || 0)) > 0 || todayRun?.currentStage === 'COMPLETE';
+            const isSendRetrying = stageStatuses['SEND'] === 'RETRYING' || stageStatuses['OUTREACH_QUEUE'] === 'RETRYING';
+            const isSendActive = isRunning && (todayRun?.currentStage === 'SENDING' || stageStatuses['SEND'] === 'RUNNING');
+            const isSendDone = (todayRun?.sent ?? (logStats.SENT || 0)) > 0 || todayRun?.currentStage === 'COMPLETE' || stageStatuses['SEND'] === 'COMPLETED';
+            const sendRetries = (retryCounts['SEND'] || 0) + (retryCounts['OUTREACH_QUEUE'] || 0);
 
             const stagesList = [
               {
                 id: 'scraping',
                 label: '1. Scraping',
-                icon: isScrapingFailed ? '[!]' : isScrapingActive ? '[→]' : isScrapingDone ? '[✓]' : '[ ]',
-                color: isScrapingFailed ? '#ef4444' : isScrapingActive ? '#38bdf8' : isScrapingDone ? '#4ade80' : '#71717a',
-                detail: `${targetStatus?.scraped ?? todayRun?.scraped ?? 0} businesses discovered`,
+                icon: isScrapingFailed ? '[!]' : isScrapingRetrying ? '[↻]' : isScrapingActive ? '[→]' : isScrapingDone ? '[✓]' : '[ ]',
+                color: isScrapingFailed ? '#ef4444' : isScrapingRetrying ? '#38bdf8' : isScrapingActive ? '#38bdf8' : isScrapingDone ? '#4ade80' : '#71717a',
+                detail: isScrapingRetrying ? `Retrying discovery...` : `${targetStatus?.scraped ?? todayRun?.scraped ?? 0} found${scrapeRetries > 0 ? ` (${scrapeRetries} retries)` : ''}`,
               },
               {
                 id: 'analysis',
                 label: '2. Analysis',
-                icon: isAnalysisFailed ? '[!]' : isAnalysisActive ? '[→]' : isAnalysisDone ? '[✓]' : '[ ]',
-                color: isAnalysisFailed ? '#ef4444' : isAnalysisActive ? '#38bdf8' : isAnalysisDone ? '#4ade80' : '#71717a',
-                detail: `${targetStatus?.analyzed ?? todayRun?.analyzed ?? 0} analyzed`,
+                icon: isAnalysisFailed ? '[!]' : isAnalysisRetrying ? '[↻]' : isAnalysisActive ? '[→]' : isAnalysisDone ? '[✓]' : '[ ]',
+                color: isAnalysisFailed ? '#ef4444' : isAnalysisRetrying ? '#38bdf8' : isAnalysisActive ? '#38bdf8' : isAnalysisDone ? '#4ade80' : '#71717a',
+                detail: isAnalysisRetrying ? `Retrying failed items...` : `${targetStatus?.analyzed ?? todayRun?.analyzed ?? 0} analyzed${analysisRetries > 0 ? ` (${analysisRetries} retries)` : ''}`,
               },
               {
                 id: 'qualification',
                 label: '3. Qualification',
-                icon: isQualFailed ? '[!]' : isQualActive ? '[→]' : isQualDone ? '[✓]' : '[ ]',
-                color: isQualFailed ? '#ef4444' : isQualActive ? '#38bdf8' : isQualDone ? '#4ade80' : '#71717a',
-                detail: `${currentQualified} qualified`,
+                icon: isQualFailed ? '[!]' : isQualRetrying ? '[↻]' : isQualActive ? '[→]' : isQualDone ? '[✓]' : '[ ]',
+                color: isQualFailed ? '#ef4444' : isQualRetrying ? '#38bdf8' : isQualActive ? '#38bdf8' : isQualDone ? '#4ade80' : '#71717a',
+                detail: isQualRetrying ? `Retrying qualification...` : `${currentQualified} qualified${qualRetries > 0 ? ` (${qualRetries} retries)` : ''}`,
               },
               {
                 id: 'target',
@@ -1185,43 +1204,83 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
               {
                 id: 'whatsapp',
                 label: '5. WhatsApp',
-                icon: isWaDisconnected ? '[!]' : isWaActive ? '[→]' : isWaDone ? '[✓]' : '[ ]',
-                color: isWaDisconnected ? '#facc15' : isWaActive ? '#38bdf8' : isWaDone ? '#4ade80' : '#71717a',
-                detail: isWaDisconnected ? 'Disconnected (waiting)' : (isWaActive ? 'Checking availability' : `${targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0} available`),
+                icon: isWaDisconnected ? '[⏸]' : isWaRetrying ? '[↻]' : isWaActive ? '[→]' : isWaDone ? '[✓]' : '[ ]',
+                color: isWaDisconnected ? '#facc15' : isWaRetrying ? '#38bdf8' : isWaActive ? '#38bdf8' : isWaDone ? '#4ade80' : '#71717a',
+                detail: isWaDisconnected ? 'Disconnected (waiting)' : isWaRetrying ? 'Retrying check...' : (isWaActive ? 'Checking availability' : `${targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0} available`),
               },
               {
                 id: 'message',
                 label: '6. Message Gen',
-                icon: isMsgActive ? '[→]' : isMsgDone ? '[✓]' : '[ ]',
-                color: isMsgActive ? '#38bdf8' : isMsgDone ? '#4ade80' : '#71717a',
-                detail: `${todayRun?.generated ?? 0} generated`,
+                icon: isMsgRetrying ? '[↻]' : isMsgActive ? '[→]' : isMsgDone ? '[✓]' : '[ ]',
+                color: isMsgRetrying ? '#38bdf8' : isMsgActive ? '#38bdf8' : isMsgDone ? '#4ade80' : '#71717a',
+                detail: isMsgRetrying ? 'Regenerating failed...' : `${todayRun?.generated ?? 0} generated${msgRetries > 0 ? ` (${msgRetries} retries)` : ''}`,
               },
               {
                 id: 'sending',
                 label: '7. Sending',
-                icon: isSendActive ? '[→]' : isSendDone ? '[✓]' : '[ ]',
-                color: isSendActive ? '#38bdf8' : isSendDone ? '#4ade80' : '#71717a',
-                detail: `${todayRun?.sent ?? (logStats.SENT || 0)} sent`,
+                icon: isSendRetrying ? '[↻]' : isSendActive ? '[→]' : isSendDone ? '[✓]' : '[ ]',
+                color: isSendRetrying ? '#38bdf8' : isSendActive ? '#38bdf8' : isSendDone ? '#4ade80' : '#71717a',
+                detail: isSendRetrying ? 'Retrying send...' : `${todayRun?.sent ?? (logStats.SENT || 0)} sent${sendRetries > 0 ? ` (${sendRetries} retries)` : ''}`,
               },
             ];
 
-            return stagesList.map((stg) => (
-              <div
-                key={stg.id}
-                style={{
-                  background: '#141418',
-                  border: `1px solid ${stg.color === '#71717a' ? '#22222b' : stg.color + '44'}`,
-                  borderRadius: 8,
-                  padding: '8px 10px',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#f4f4f5' }}>{stg.label}</span>
-                  <span style={{ fontSize: 11, fontWeight: 800, color: stg.color }}>{stg.icon}</span>
-                </div>
-                <div style={{ fontSize: 10, color: '#94a3b8', lineHeight: 1.3 }}>{stg.detail}</div>
-              </div>
-            ));
+            return (
+              <>
+                {stagesList.map((stg) => (
+                  <div
+                    key={stg.id}
+                    style={{
+                      background: '#141418',
+                      border: `1px solid ${stg.color === '#71717a' ? '#22222b' : stg.color + '44'}`,
+                      borderRadius: 8,
+                      padding: '8px 10px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#f4f4f5' }}>{stg.label}</span>
+                      <span style={{ fontSize: 11, fontWeight: 800, color: stg.color }}>{stg.icon}</span>
+                    </div>
+                    <div style={{ fontSize: 10, color: '#94a3b8', lineHeight: 1.3 }}>{stg.detail}</div>
+                  </div>
+                ))}
+
+                {timelineEntries && timelineEntries.length > 0 && (
+                  <div style={{ gridColumn: '1 / -1', marginTop: 10, paddingTop: 10, borderTop: '1px solid #22222b' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#e2e8f0', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        Recovery & Retry Timeline
+                      </span>
+                      <span style={{ fontSize: 10, color: '#64748b' }}>
+                        {timelineEntries.length} checkpoint events
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 150, overflowY: 'auto' }}>
+                      {timelineEntries.slice(-6).map((entry: any, i: number) => {
+                        const isErr = entry.status === 'FAILED' || Boolean(entry.error);
+                        const isRetry = entry.status === 'RETRYING' || (entry.attempt && entry.attempt > 1);
+                        const isSuccess = entry.status === 'COMPLETED';
+                        const isWait = entry.status === 'WAITING';
+                        const color = isErr ? '#ef4444' : isRetry ? '#38bdf8' : isWait ? '#facc15' : isSuccess ? '#4ade80' : '#94a3b8';
+                        const icon = isErr ? '✕' : isRetry ? '↻' : isWait ? '⏸' : isSuccess ? '✓' : '•';
+                        return (
+                          <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, background: '#101014', padding: '4px 8px', borderRadius: 6, border: '1px solid #1c1c24' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
+                              <span style={{ color, fontWeight: 800, width: 14 }}>{icon}</span>
+                              <span style={{ color: '#f4f4f5', fontWeight: 600 }}>{entry.stage}</span>
+                              {entry.attempt ? <span style={{ color: '#38bdf8', fontSize: 10 }}>(Attempt {entry.attempt})</span> : null}
+                              {entry.message ? <span style={{ color: '#94a3b8', fontSize: 10, textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: 280 }}>{entry.message}</span> : null}
+                            </div>
+                            <span style={{ color: '#64748b', fontSize: 10, flexShrink: 0 }}>
+                              {entry.timestamp ? new Date(entry.timestamp).toLocaleTimeString() : ''}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </>
+            );
           })()}
         </div>
       </div>
@@ -1251,7 +1310,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
             { label: 'Qualify', val: currentQualified, active: currentQualified > 0 },
             { label: 'WA Avail', val: targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0, active: (targetStatus?.whatsappAvailable ?? todayRun?.whatsappAvailable ?? 0) > 0 },
             { label: 'Sendable', val: targetStatus?.sendable ?? todayRun?.sendable ?? 0, active: (targetStatus?.sendable ?? todayRun?.sendable ?? 0) > 0 },
-            { label: 'Reached?', val: (targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified) >= totalTarget ? 'YES' : 'NO', active: (targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified) >= totalTarget },
+            { label: 'Reached?', val: currentQualified >= totalTarget ? 'YES' : 'NO', active: currentQualified >= totalTarget },
             { label: 'Select', val: Math.min(targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified, (config.dailySendLimit as number) || totalTarget), active: (targetStatus?.sendable ?? todayRun?.sendable ?? currentQualified) >= totalTarget },
             { label: 'Generate AI', val: todayRun?.generated ?? 0, active: (todayRun?.generated ?? 0) > 0 },
             { label: 'Queue WhatsApp', val: todayRun?.queued ?? 0, active: (todayRun?.queued ?? 0) > 0 },
@@ -1524,8 +1583,8 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
                 min="0"
                 max="100"
                 className="as-input"
-                value={config.minimumQualificationScore ?? 70}
-                onChange={(e) => setConfig((p) => ({ ...p, minimumQualificationScore: parseInt(e.target.value, 10) || 70 }))}
+                value={config.minimumQualificationScore ?? 40}
+                onChange={(e) => setConfig((p) => ({ ...p, minimumQualificationScore: parseInt(e.target.value, 10) || 40 }))}
               />
               <span className="as-hint">AI scoring threshold calculated during business & website analysis</span>
             </div>

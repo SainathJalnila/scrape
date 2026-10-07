@@ -238,7 +238,7 @@ model AutosenderConfig {
   allowPartialOutreach        Boolean  @default(false)
   // P5.14: Daily Pipeline Configuration Fields
   scrapeUntilTarget           Boolean  @default(true)
-  minimumQualificationScore   Int      @default(70)
+  minimumQualificationScore   Int      @default(40)
   requireValidPhone           Boolean  @default(true)
   excludeDuplicates           Boolean  @default(true)
   excludeRecentlyContacted    Boolean  @default(true)
