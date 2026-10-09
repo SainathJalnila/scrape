@@ -43,6 +43,11 @@ import {
   handoffBusinessRecordToWhatsApp,
 } from './lead-handoff.service';
 import { ExtractlyBusinessInput } from '@/contracts/extractly-whatsapp-contract';
+import {
+  sendSandeshMessage,
+  findOrCreateSandeshContact,
+  getSandeshConnections,
+} from '@/lib/sandesh';
 
 export class WhatsAppDeliveryService {
   private static instance: WhatsAppDeliveryService;
@@ -718,6 +723,42 @@ export class WhatsAppDeliveryService {
       }
 
       try {
+        // Step A: Dispatch directly to Sandesh Real-Time WhatsApp Message API for immediate sending
+        try {
+          const contact = await findOrCreateSandeshContact({
+            phoneNumber: params.phone,
+            firstName: params.businessName || `Lead #${params.leadId}`,
+          });
+
+          let connectionId = params.connectionId;
+          if (!connectionId) {
+            const connections = await getSandeshConnections();
+            const active = connections.find((c) => c.status === 'CONNECTED') || connections[0];
+            if (active) connectionId = active.id;
+          }
+
+          if (contact && connectionId) {
+            const sendRes = await sendSandeshMessage({
+              connectionId,
+              contactId: contact.id,
+              content: params.message,
+              idempotencyKey: params.idempotencyKey,
+            });
+
+            if (sendRes.success && sendRes.data) {
+              const pMsgId = sendRes.data.messageId || sendRes.data.id || `snd_${Date.now()}_${params.leadId}`;
+              return {
+                success: true,
+                providerMessageId: pMsgId,
+                attempt,
+              };
+            }
+          }
+        } catch (directErr) {
+          logger.warn('SANDESH_DIRECT_SEND_WARN', `Direct Sandesh send attempt encountered error: ${directErr instanceof Error ? directErr.message : String(directErr)}`);
+        }
+
+        // Step B: Fallback to lead handoff if direct dispatch did not complete
         const handoffResult = await handoffBusinessRecordToWhatsApp(
           {
             id: params.leadId,
