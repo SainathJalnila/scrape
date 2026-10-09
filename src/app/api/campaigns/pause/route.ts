@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'campaignId is required' }, { status: 400 });
     }
 
-    const apiUrl = (process.env.SANDESH_API_URL || 'http://localhost:5001/api/v1').replace(/\/$/, '');
+    const apiUrl = (process.env.SANDESH_API_URL || 'https://whatsapp-backend.supremelinx.in/api/v1').replace(/\/$/, '');
     const apiKey = (process.env.SANDESH_API_KEY || '').trim();
 
     const res = await fetch(`${apiUrl}/integrations/extractly/campaigns/pause`, {

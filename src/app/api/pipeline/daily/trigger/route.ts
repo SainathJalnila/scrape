@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       staleThresholdMinutes,
     } = body;
 
-    const resolvedTenantId = tenantId || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+    const resolvedTenantId = tenantId || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7';
     const wsError = assertWorkspaceAccess(session, null, resolvedTenantId);
     if (wsError) return wsError;
 
@@ -137,7 +137,7 @@ export async function GET(req: NextRequest) {
     if (permError) return permError;
 
     const todayDate = getCurrentISTDate();
-    const tenantId = req.nextUrl.searchParams.get('tenantId') || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+    const tenantId = req.nextUrl.searchParams.get('tenantId') || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7';
 
     const wsError = assertWorkspaceAccess(session, null, tenantId);
     if (wsError) return wsError;

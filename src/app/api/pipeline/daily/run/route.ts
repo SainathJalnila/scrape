@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     const action = body.action as string | undefined; // Optional: 'recover' to trigger recovery on stale run
     const runId = body.runId as string | undefined;
 
-    const resolvedTenant = (tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39').trim();
+    const resolvedTenant = (tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7').trim();
 
     // Support manual recovery action if requested
     if (action === 'recover' && runId) {
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     const todayDate = getCurrentISTDate();
-    const tenantId = req.nextUrl.searchParams.get('tenantId') || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+    const tenantId = req.nextUrl.searchParams.get('tenantId') || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7';
 
     const [todayRun, staleCheck] = await Promise.all([
       prisma.dailyPipelineRun.findFirst({

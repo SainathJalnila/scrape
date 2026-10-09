@@ -541,7 +541,7 @@ Return ONLY valid JSON matching:
     input: InboundMessageInput
   ): Promise<ProcessedReplyRecord> {
     const providerMessageId = input.messageId || `msg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    const tenantId = input.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39';
+    const tenantId = input.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7';
     const rawText = input.text || input.content || '';
     const timestampStr = input.timestamp
       ? new Date(input.timestamp).toISOString()

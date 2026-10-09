@@ -74,11 +74,11 @@ export class WhatsAppDeliveryService {
     const apiUrl = (
       options.apiUrl ||
       process.env.SANDESH_API_URL ||
-      'http://localhost:5001/api/v1'
+      'https://whatsapp-backend.supremelinx.in/api/v1'
     ).replace(/\/$/, '');
 
-    const apiKey = (options.apiKey || process.env.SANDESH_API_KEY || '').trim();
-    const tenantId = (options.tenantId || process.env.SANDESH_TENANT_ID || '').trim();
+    const apiKey = (options.apiKey || process.env.SANDESH_API_KEY || 'snd_live_4a823bab4a09b14219b0ba2270786c72cf23d54bdbce503a').trim();
+    const tenantId = (options.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7').trim();
 
     if (!apiKey) {
       return {

@@ -107,7 +107,7 @@ export class DailyPipelineService {
     const tenantId = pipelineRunService.validateTenant(
       options.tenantId ||
       process.env.SANDESH_TENANT_ID ||
-      'c493c7df-3a48-4f49-943a-08788e26dd39'
+      'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7'
     );
 
     const alerts: PipelineAlert[] = [];

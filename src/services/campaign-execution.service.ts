@@ -101,7 +101,7 @@ export async function validateWhatsAppConnection(options: LeadHandoffOptions = {
   const apiUrl = (
     options.apiUrl ||
     process.env.SANDESH_API_URL ||
-    'http://localhost:5001/api/v1'
+    'https://whatsapp-backend.supremelinx.in/api/v1'
   ).replace(/\/$/, '');
 
   const apiKey = (
@@ -204,7 +204,7 @@ export async function getCampaignSafetySummary(
   const apiUrl = (
     options.apiUrl ||
     process.env.SANDESH_API_URL ||
-    'http://localhost:5001/api/v1'
+    'https://whatsapp-backend.supremelinx.in/api/v1'
   ).replace(/\/$/, '');
 
   const apiKey = (
@@ -504,7 +504,7 @@ export async function executeCampaign(
   const apiUrl = (
     options.apiUrl ||
     process.env.SANDESH_API_URL ||
-    'http://localhost:5001/api/v1'
+    'https://whatsapp-backend.supremelinx.in/api/v1'
   ).replace(/\/$/, '');
 
   const apiKey = (
@@ -539,7 +539,7 @@ export async function executeCampaign(
           });
 
           // P4.6: Record SENT lifecycle transition for each dispatched business
-          const tenantId = (options.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39').trim();
+          const tenantId = (options.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7').trim();
           for (const bId of options.businessIds) {
             await leadLifecycleService.recordLifecycleTransition({
               leadId: bId,
@@ -601,7 +601,7 @@ export async function sendSingleTestMessage(
   const apiUrl = (
     options.apiUrl ||
     process.env.SANDESH_API_URL ||
-    'http://localhost:5001/api/v1'
+    'https://whatsapp-backend.supremelinx.in/api/v1'
   ).replace(/\/$/, '');
 
   const apiKey = (
@@ -742,7 +742,7 @@ export async function sendSingleTestMessage(
       });
 
       // P4.6: Synchronize lifecycle transition to SENT
-      const tenantId = (options.tenantId || process.env.SANDESH_TENANT_ID || 'c493c7df-3a48-4f49-943a-08788e26dd39').trim();
+      const tenantId = (options.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7').trim();
       await leadLifecycleService.recordLifecycleTransition({
         leadId: business.id,
         tenantId,
@@ -798,7 +798,7 @@ export async function executeWhatsAppCampaign(
   error?: string;
   statusCode?: number;
 }> {
-  const apiUrl = (options.apiUrl || process.env.SANDESH_API_URL || 'http://localhost:5001/api/v1').replace(/\/$/, '');
+  const apiUrl = (options.apiUrl || process.env.SANDESH_API_URL || 'https://whatsapp-backend.supremelinx.in/api/v1').replace(/\/$/, '');
   const apiKey = (options.apiKey || process.env.SANDESH_API_KEY || '').trim();
   const tenantId = (('tenantId' in req && req.tenantId) || options.tenantId || process.env.SANDESH_TENANT_ID || '').trim();
 
@@ -839,7 +839,7 @@ export async function executeWhatsAppCampaign(
 }
 
 export async function pauseCampaign(campaignId: string, options: LeadHandoffOptions = {}) {
-  const apiUrl = (options.apiUrl || process.env.SANDESH_API_URL || 'http://localhost:5001/api/v1').replace(/\/$/, '');
+  const apiUrl = (options.apiUrl || process.env.SANDESH_API_URL || 'https://whatsapp-backend.supremelinx.in/api/v1').replace(/\/$/, '');
   const apiKey = (options.apiKey || process.env.SANDESH_API_KEY || '').trim();
 
   const res = await fetch(`${apiUrl}/integrations/extractly/campaigns/pause`, {
@@ -856,7 +856,7 @@ export async function pauseCampaign(campaignId: string, options: LeadHandoffOpti
 }
 
 export async function resumeCampaign(campaignId: string, options: LeadHandoffOptions = {}) {
-  const apiUrl = (options.apiUrl || process.env.SANDESH_API_URL || 'http://localhost:5001/api/v1').replace(/\/$/, '');
+  const apiUrl = (options.apiUrl || process.env.SANDESH_API_URL || 'https://whatsapp-backend.supremelinx.in/api/v1').replace(/\/$/, '');
   const apiKey = (options.apiKey || process.env.SANDESH_API_KEY || '').trim();
 
   const res = await fetch(`${apiUrl}/integrations/extractly/campaigns/resume`, {
