@@ -156,6 +156,7 @@ export class LeadSelectionService {
           userId,
           OR: [
             { pipelineStage: 'QUALIFIED' },
+            { pipelineStage: 'OUTREACH_READY' },
             { leadStatus: 'QUALIFIED' },
           ],
           status: { not: 'CUSTOMER' },
