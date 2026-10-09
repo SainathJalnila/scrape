@@ -38,14 +38,13 @@ RUN npm install
 # and rely on the apt-get install above for the libraries.
 RUN npx playwright install chromium
 
-RUN npx playwright install --with-deps 
-
 COPY . .
 
 # Generate Prisma client
 RUN npx prisma generate
 
-# Build the application
+# Build the application with bounded memory to prevent OOM SIGKILL (code 137)
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN npm run build
 
 ENV NODE_ENV=production

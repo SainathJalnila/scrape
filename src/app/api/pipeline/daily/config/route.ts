@@ -19,7 +19,7 @@ import {
   PipelineConfigData,
 } from '@/contracts/daily-pipeline-contract';
 
-export function calculateNextScheduledRun(scheduleTime: string = '10:00', timezone: string = 'Asia/Kolkata'): string {
+function calculateNextScheduledRun(scheduleTime: string = '10:00', timezone: string = 'Asia/Kolkata'): string {
   try {
     const [hours, minutes] = scheduleTime.split(':').map((v) => parseInt(v, 10));
     const now = new Date();
