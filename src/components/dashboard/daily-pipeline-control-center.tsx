@@ -837,7 +837,9 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: '#fef08a' }}>
-                    Latest Pipeline Completed With Partial Target ({todayRun.qualified ?? currentQualified} / {todayRun.target ?? totalTarget} Qualified Leads)
+                    {(todayRun.qualified ?? currentQualified) >= (todayRun.target ?? totalTarget)
+                      ? `Acquisition Target Satisfied (${todayRun.qualified ?? currentQualified} / ${todayRun.target ?? totalTarget} Qualified Leads)`
+                      : `Pipeline Completed With Partial Leads (${todayRun.qualified ?? currentQualified} / ${todayRun.target ?? totalTarget} Qualified Leads)`}
                   </span>
                   <span
                     style={{
@@ -854,7 +856,11 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
                   </span>
                 </div>
                 <p style={{ fontSize: 12, color: '#fef9c3', margin: '4px 0 0', lineHeight: 1.5 }}>
-                  {todayRun.error || `Target of ${todayRun.target ?? totalTarget} qualified leads was not fully satisfied. Discovered and qualified ${todayRun.qualified ?? currentQualified} leads before stopping.`}
+                  {todayRun.error || (
+                    (todayRun.qualified ?? currentQualified) >= (todayRun.target ?? totalTarget)
+                      ? `All ${todayRun.target ?? totalTarget} qualified leads were secured in acquisition. Run marked partial due to outreach/availability delivery outcomes.`
+                      : `Target of ${todayRun.target ?? totalTarget} qualified leads was not fully satisfied. Discovered and qualified ${todayRun.qualified ?? currentQualified} leads before stopping.`
+                  )}
                 </p>
               </div>
             </div>
@@ -882,9 +888,11 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
             }}
           >
             <div>
-              <span style={{ color: '#facc15', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Why Acquisition Stopped: </span>
+              <span style={{ color: '#facc15', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Acquisition Status: </span>
               <span style={{ color: '#f4f4f5' }}>
-                {todayRun.stopReason === 'NO_MORE_CONFIGURED_SOURCES'
+                {todayRun.stopReason === 'TARGET_REACHED'
+                  ? 'Target reached: All qualified leads acquired.'
+                  : todayRun.stopReason === 'NO_MORE_CONFIGURED_SOURCES'
                   ? ((todayRun.qualified ?? currentQualified) === 0
                       ? 'All configured sources exhausted without discovering new qualified leads.'
                       : 'All configured sources processed before reaching target.')
@@ -896,20 +904,34 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
                   ? 'Safety limit reached: Maximum pipeline runtime in minutes exceeded.'
                   : todayRun.stopReason === 'ZERO_QUALIFIED_LEADS'
                   ? 'Zero qualified leads discovered during acquisition.'
-                  : (todayRun.stopReason || 'Configured sources exhausted.')}
+                  : (todayRun.stopReason || 'Configured sources processed.')}
               </span>
             </div>
 
             <div>
               <span style={{ color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Outreach Action: </span>
               <span style={{ color: '#f4f4f5' }}>
-                {(todayRun.qualified ?? currentQualified) === 0
-                  ? 'Outreach was not started because 0 qualified leads were found in acquisition.'
-                  : (
-                    <>
-                      Outreach was safely held because <em>&ldquo;Do not send partial outreach&rdquo;</em> is active. All {todayRun.qualified ?? currentQualified} qualified leads are saved in your database inventory.
-                    </>
-                  )}
+                {(todayRun.sent ?? 0) > 0 ? (
+                  <>Outreach dispatched to {todayRun.sent} verified WhatsApp leads (available inventory sent).</>
+                ) : (todayRun.failed ?? 0) > 0 ? (
+                  <>
+                    Outreach attempted for {todayRun.sendable ?? todayRun.selected ?? 1} sendable lead(s), but encountered delivery failure ({todayRun.error || 'Gateway/Tenant error'}). All {todayRun.qualified ?? currentQualified} qualified leads are saved in database inventory.
+                  </>
+                ) : (todayRun.whatsappAvailable === 0 && (todayRun.whatsappChecked ?? 0) > 0) ? (
+                  <>
+                    Outreach evaluated {todayRun.whatsappChecked} qualified leads: 0 had registered WhatsApp numbers ({todayRun.whatsappUnavailable ?? 0} numbers checked were unavailable). All leads remain saved in inventory.
+                  </>
+                ) : (todayRun.qualified ?? currentQualified) === 0 ? (
+                  'Outreach was not started because 0 qualified leads were found in acquisition.'
+                ) : Boolean(config.allowPartialOutreach ?? targetStatus?.safetyLimits?.allowPartialOutreach) ? (
+                  <>
+                    Partial outreach is active. Available qualified leads are dispatched to WhatsApp gateway. All {todayRun.qualified ?? currentQualified} qualified leads are saved in inventory.
+                  </>
+                ) : (
+                  <>
+                    Outreach was safely held because <em>&ldquo;Do not send partial outreach&rdquo;</em> is active. All {todayRun.qualified ?? currentQualified} qualified leads are saved in your database inventory.
+                  </>
+                )}
               </span>
             </div>
           </div>

@@ -398,6 +398,7 @@ export class WhatsAppDeliveryService {
     // Step 2: Section 10 Daily Limit Enforcement
     // Never send more than configured dailyLimit or selected count
     const messagesToProcess = messages.slice(0, policy.dailyLimit);
+    const effectiveTenantId = connectionState.tenantId || tenantId;
 
     for (const msgInput of messagesToProcess) {
       const leadId = Number(msgInput.leadId);
@@ -405,7 +406,7 @@ export class WhatsAppDeliveryService {
       const idempotencyKey =
         msgInput.idempotencyKey ||
         this.generateIdempotencyKey({
-          tenantId,
+          tenantId: effectiveTenantId,
           pipelineRunId,
           leadId,
           messageId: internalMessageId,
@@ -536,7 +537,7 @@ export class WhatsAppDeliveryService {
         // Step D: Send through WhatsApp Auto Sender (Section 14 & 21)
         metrics.messagesAttempted++;
         const sendOutcome = await this.dispatchWithRetry({
-          tenantId,
+          tenantId: effectiveTenantId,
           pipelineRunId,
           leadId,
           messageId: internalMessageId,
