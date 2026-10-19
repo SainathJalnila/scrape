@@ -29,6 +29,7 @@ import {
 import { startScrapeJob } from '@/lib/scraper-core';
 import { pipelineRunService } from './pipeline-run.service';
 import { isRetryableError, calculateBackoff } from '@/lib/retry-engine';
+import { matchesTargetCategory } from './lead-selection.service';
 
 // Default configuration constants
 export const DEFAULT_SCRAPER_TIMEOUT_MS = 300 * 1000; // 5 minutes per source (allows realistic browser discovery & detail scraping)
@@ -187,12 +188,23 @@ export class AutomatedDiscoveryService {
   public validateRawBusiness(biz: {
     name?: string | null;
     source?: string | null;
+    category?: string | null;
+    businessType?: string | null;
+    targetCategory?: string | null;
   }): { valid: boolean; reason?: string } {
     if (!biz.name || !biz.name.trim()) {
       return { valid: false, reason: 'Business name is missing or empty' };
     }
     if (!biz.source || !biz.source.trim()) {
       return { valid: false, reason: 'Source identifier is missing' };
+    }
+    if (biz.targetCategory && biz.category) {
+      if (!matchesTargetCategory(biz.category, biz.businessType, biz.name, biz.targetCategory)) {
+        return {
+          valid: false,
+          reason: `Discovered business category '${biz.category}' contradicts requested target '${biz.targetCategory}'.`,
+        };
+      }
     }
     return { valid: true };
   }
@@ -254,7 +266,7 @@ export class AutomatedDiscoveryService {
     const savedIds: number[] = [];
 
     for (const biz of businesses) {
-      const validation = this.validateRawBusiness(biz);
+      const validation = this.validateRawBusiness({ ...biz, targetCategory: category });
       if (!validation.valid) {
         logger.warn('INVALID_RAW_RECORD', `Skipping invalid raw record: ${validation.reason}`, {
           jobId,
@@ -294,6 +306,7 @@ export class AutomatedDiscoveryService {
             address: biz.address,
             city: biz.city || location,
             category: biz.category || category,
+            businessType: category || (biz as any).businessType || null,
             location: biz.location || location,
             source: biz.source,
             sourceUrl,
@@ -429,7 +442,7 @@ export class AutomatedDiscoveryService {
     let lastError: Error | null = null;
     let savedBusinessIds: number[] = [];
 
-    const category = options?.category || 'restaurant';
+    const category = options?.category || options?.businessType || 'Dental Clinic';
     const location = options?.location || 'Pune';
     const requireWebsite = Boolean(options?.requireWebsite);
 

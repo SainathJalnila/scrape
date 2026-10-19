@@ -102,4 +102,22 @@ export interface LeadSelectionParams {
   campaignId?: string;
   channel?: 'WHATSAPP' | 'OMNICHANNEL';
   force?: boolean;
+  category?: string | null;
+  businessType?: string | null;
+  location?: string | null;
+  minRating?: number | null;
+  maxRating?: number | null;
+  minReviews?: number | null;
+  onlyWithWebsite?: boolean;
+  onlyHotLeads?: boolean;
+  minimumScore?: number;
+  excludeCustomers?: boolean;
+  excludeBlocked?: boolean;
+  excludeOptedOut?: boolean;
+  excludeLost?: boolean;
+  excludeAlreadyContacted?: boolean;
+  excludeRecentlyContacted?: boolean;
+  excludeAlreadyReplied?: boolean;
+  requireValidPhone?: boolean;
 }
+

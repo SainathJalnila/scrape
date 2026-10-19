@@ -508,7 +508,23 @@ export class DailyPipelineService {
 
       const category = options.category || autosenderConfig?.businessType || 'restaurant';
       const location = options.location || autosenderConfig?.location || 'Pune';
+      const businessType = autosenderConfig?.businessType || category;
       const requireWebsite = options.requireWebsite ?? autosenderConfig?.onlyWithWebsite ?? false;
+      const minRating = options.minRating ?? autosenderConfig?.minRating ?? undefined;
+      const maxRating = options.maxRating ?? autosenderConfig?.maxRating ?? undefined;
+      const minReviews = options.minReviews ?? autosenderConfig?.minReviews ?? undefined;
+      const onlyHotLeads = options.onlyHotLeads ?? autosenderConfig?.onlyHotLeads ?? false;
+
+      // Ensure options object carries authoritative targeting criteria downstream
+      options.category = category;
+      options.location = location;
+      options.businessType = businessType;
+      options.requireWebsite = requireWebsite;
+      if (minRating !== undefined && options.minRating === undefined) options.minRating = minRating;
+      if (maxRating !== undefined && options.maxRating === undefined) options.maxRating = maxRating;
+      if (minReviews !== undefined && options.minReviews === undefined) options.minReviews = minReviews;
+      if (onlyHotLeads !== undefined && options.onlyHotLeads === undefined) options.onlyHotLeads = onlyHotLeads;
+
       const enableDailyBackfill = options.enableDailyBackfill ?? false;
       const isTestMode = options.testMode || process.env.SEND_MODE === 'test';
 
@@ -536,13 +552,21 @@ export class DailyPipelineService {
         target: metrics.target,
       });
 
-      // Load existing qualified leads inventory from database
+      // Load existing qualified leads inventory from database matching current targeting rules
       const existingCheck = await leadSelectionService.getExistingEligibleQualifiedLeads({
         userId,
         tenantId,
         channel: 'ACQUISITION',
         minimumScore: minimumQualificationScore,
         requireValidPhone: false,
+        category,
+        businessType,
+        location,
+        minRating: options.minRating,
+        maxRating: options.maxRating,
+        minReviews: options.minReviews,
+        onlyWithWebsite: requireWebsite,
+        onlyHotLeads: options.onlyHotLeads,
         excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
         excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
         excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
@@ -975,6 +999,14 @@ export class DailyPipelineService {
                 candidateQualifiedBusinessIds: analysisRes.qualifiedBusinessIds,
                 minimumScore: minimumQualificationScore,
                 requireValidPhone: false,
+                category,
+                businessType,
+                location,
+                minRating: options.minRating,
+                maxRating: options.maxRating,
+                minReviews: options.minReviews,
+                onlyWithWebsite: requireWebsite,
+                onlyHotLeads: options.onlyHotLeads,
                 excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
                 excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
                 excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
@@ -1370,6 +1402,14 @@ export class DailyPipelineService {
         userId,
         campaignId,
         candidateQualifiedBusinessIds: poolForSelection,
+        category,
+        businessType,
+        location,
+        minRating: options.minRating,
+        maxRating: options.maxRating,
+        minReviews: options.minReviews,
+        onlyWithWebsite: requireWebsite,
+        onlyHotLeads: options.onlyHotLeads,
       });
 
       metrics.selected = selectionHandoff.selectedCount;

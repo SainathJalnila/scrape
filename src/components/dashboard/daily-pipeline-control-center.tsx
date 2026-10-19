@@ -17,6 +17,13 @@ import {
   AlertCircle,
   HelpCircle,
   RefreshCw,
+  Building2,
+  MapPin,
+  Info,
+  Sliders,
+  Globe,
+  Star,
+  Flame,
 } from 'lucide-react';
 import { DirectWhatsAppModal } from '@/components/dashboard/direct-whatsapp-modal';
 import { normalizePhoneNumberSync, formatPhoneDisplay } from '@/lib/phone-normalizer';
@@ -214,6 +221,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
   const [showRunConfirmModal, setShowRunConfirmModal] = useState(false);
   const [showStopConfirmModal, setShowStopConfirmModal] = useState(false);
   const [showExplainModal, setShowExplainModal] = useState(false);
+  const [showTargetInfoModal, setShowTargetInfoModal] = useState(false);
   const [selectedRunDetails, setSelectedRunDetails] = useState<DailyRunHistoryItem | null>(null);
 
   // Permission Check Helpers
@@ -791,12 +799,124 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <button
+            onClick={() => setShowTargetInfoModal(true)}
+            className="as-btn as-btn-ghost text-xs"
+            style={{
+              padding: '6px 14px',
+              borderRadius: 8,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              color: '#38bdf8',
+              background: 'rgba(56, 189, 248, 0.08)',
+              border: '1px solid rgba(56, 189, 248, 0.25)',
+            }}
+          >
+            <Building2 className="w-3.5 h-3.5" />
+            <span>Target: <strong style={{ color: '#f4f4f5' }}>{((config.businessType as string) || 'Dental Clinic').toUpperCase()}</strong> in <strong style={{ color: '#f4f4f5' }}>{(config.location as string) || 'Pune'}</strong></span>
+          </button>
+          <button
             onClick={() => setShowExplainModal(true)}
             className="as-btn as-btn-ghost text-xs"
             style={{ padding: '6px 12px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', gap: 5, color: '#38bdf8' }}
           >
             <HelpCircle className="w-3.5 h-3.5" />
             Explain Numbers
+          </button>
+        </div>
+      </div>
+
+      {/* ── TODAY'S SCRAPING TARGET BANNER ── */}
+      <div
+        style={{
+          marginBottom: 20,
+          padding: '14px 18px',
+          borderRadius: 12,
+          background: 'linear-gradient(135deg, rgba(20, 20, 26, 0.95), rgba(28, 28, 38, 0.95))',
+          border: '1px solid rgba(56, 189, 248, 0.28)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 12,
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.35)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div
+            style={{
+              width: 42,
+              height: 42,
+              borderRadius: 10,
+              background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.2))',
+              border: '1px solid rgba(56, 189, 248, 0.4)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#38bdf8',
+            }}
+          >
+            <Target className="w-5 h-5" />
+          </div>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Today&apos;s Active Scraping Target:
+              </span>
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 800,
+                  padding: '2px 10px',
+                  borderRadius: 6,
+                  background: 'rgba(56, 189, 248, 0.15)',
+                  border: '1px solid rgba(56, 189, 248, 0.4)',
+                  color: '#38bdf8',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                🏢 {((config.businessType as string) || 'DENTAL CLINIC').toUpperCase()}
+              </span>
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  padding: '2px 10px',
+                  borderRadius: 6,
+                  background: 'rgba(244, 63, 94, 0.15)',
+                  border: '1px solid rgba(244, 63, 94, 0.4)',
+                  color: '#fb7185',
+                }}
+              >
+                📍 {(config.location as string) || 'Pune'}
+              </span>
+            </div>
+            <p style={{ fontSize: 12, color: '#cbd5e1', margin: '4px 0 0' }}>
+              Scraping Query:{' '}
+              <code style={{ color: '#a5f3fc', background: '#09090b', padding: '2px 6px', borderRadius: 4, fontSize: 11 }}>
+                {`"${((config.businessType as string) || 'DENTAL CLINIC').toUpperCase()} in ${(config.location as string) || 'Pune'}"`}
+              </code>{' '}
+              · Rating: {config.minRating as number}★–{config.maxRating as number}★ · Reviews: {config.minReviews as number}+ · Hot Leads Only: {config.onlyHotLeads ? 'Yes' : 'No'}
+            </p>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <button
+            onClick={() => setShowTargetInfoModal(true)}
+            className="as-btn as-btn-ghost text-xs"
+            style={{ padding: '7px 14px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', gap: 6, color: '#38bdf8', border: '1px solid #272733' }}
+          >
+            <Info className="w-3.5 h-3.5" />
+            Scraping Details
+          </button>
+          <button
+            onClick={() => setActiveTab('targeting')}
+            className="as-btn as-btn-ghost text-xs"
+            style={{ padding: '7px 14px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', gap: 6, color: '#a1a1aa', border: '1px solid #272733' }}
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            Change Target
           </button>
         </div>
       </div>
@@ -2325,61 +2445,252 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
 
       {/* ──────────────────────────── MODALS ──────────────────────────── */}
 
-      {/* STEP 14: Run Confirmation Modal */}
+      {/* STEP 14: Run Confirmation Modal — WITH CLEAR TARGET INFO */}
       {showRunConfirmModal && (
         <div className="dp-modal-overlay">
-          <div className="dp-modal-content">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}>
-                <Play className="w-5 h-5 fill-current" />
+          <div className="dp-modal-content" style={{ maxWidth: 620 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+              <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}>
+                <Play className="w-6 h-6 fill-current" />
               </div>
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f4f4f5', margin: 0 }}>Start Today&apos;s Daily Pipeline?</h3>
-                <p style={{ fontSize: 12, color: '#94a3b8', margin: '2px 0 0' }}>Verify target fulfillment before starting execution</p>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: '#f4f4f5', margin: 0 }}>Start Today&apos;s Daily Discovery & Outreach?</h3>
+                <p style={{ fontSize: 12, color: '#94a3b8', margin: '3px 0 0' }}>Review which business category we are scraping today before starting</p>
               </div>
             </div>
 
-            <div style={{ padding: 16, background: '#141418', borderRadius: 10, border: '1px solid #22222b', marginBottom: 20 }}>
+            {/* Target Business Banner Box */}
+            <div style={{ padding: 16, background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05))', borderRadius: 12, border: '1px solid rgba(56, 189, 248, 0.3)', marginBottom: 18 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Building2 className="w-4 h-4" />
+                Target Business We Are Scraping Today
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+                <div style={{ padding: '6px 14px', borderRadius: 8, background: 'rgba(56, 189, 248, 0.18)', border: '1px solid rgba(56, 189, 248, 0.45)', color: '#38bdf8', fontSize: 14, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span>🏢</span>
+                  <span>{((config.businessType as string) || 'DENTAL CLINIC').toUpperCase()}</span>
+                </div>
+                <div style={{ padding: '6px 14px', borderRadius: 8, background: 'rgba(244, 63, 94, 0.18)', border: '1px solid rgba(244, 63, 94, 0.45)', color: '#fb7185', fontSize: 14, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <MapPin className="w-4 h-4" />
+                  <span>{(config.location as string) || 'Pune'}</span>
+                </div>
+              </div>
+
+              <div style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div>
+                  <span style={{ color: '#94a3b8' }}>Search Query: </span>
+                  <code style={{ color: '#a5f3fc', background: '#09090b', padding: '2px 6px', borderRadius: 4, fontSize: 11 }}>
+                    {`https://www.google.com/maps/search/${((config.businessType as string) || 'DENTAL CLINIC').replace(/ /g, '+')}+in+${encodeURIComponent((config.location as string) || 'Pune')}/`}
+                  </code>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginTop: 4, fontSize: 11, color: '#94a3b8' }}>
+                  <span>⭐ Rating: <strong style={{ color: '#f4f4f5' }}>{config.minRating as number}★–{config.maxRating as number}★</strong></span>
+                  <span>💬 Min Reviews: <strong style={{ color: '#f4f4f5' }}>{config.minReviews as number}+</strong></span>
+                  <span>🔥 Hot Leads Only: <strong style={{ color: config.onlyHotLeads ? '#f43f5e' : '#94a3b8' }}>{config.onlyHotLeads ? 'Yes' : 'No'}</strong></span>
+                  <span>🌐 Website: <strong style={{ color: '#f4f4f5' }}>{config.onlyWithWebsite ? 'Verified Required' : 'Not Required'}</strong></span>
+                </div>
+              </div>
+            </div>
+
+            {/* Target Fulfillment Plan */}
+            <div style={{ padding: 14, background: '#141418', borderRadius: 10, border: '1px solid #22222b', marginBottom: 18 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 8 }}>
-                <span style={{ color: '#94a3b8' }}>Target:</span>
+                <span style={{ color: '#94a3b8' }}>Daily Target:</span>
                 <b style={{ color: '#38bdf8' }}>{totalTarget} qualified leads</b>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 8 }}>
-                <span style={{ color: '#94a3b8' }}>Current Qualified:</span>
-                <b style={{ color: '#4ade80' }}>{currentQualified} existing eligible</b>
+                <span style={{ color: '#94a3b8' }}>Existing Eligible {((config.businessType as string) || 'Dental Clinic').toUpperCase()} Leads:</span>
+                <b style={{ color: '#4ade80' }}>{currentQualified} in database</b>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 8 }}>
-                <span style={{ color: '#94a3b8' }}>Expected Remaining:</span>
-                <b style={{ color: remainingRequired > 0 ? '#facc15' : '#4ade80' }}>{remainingRequired}</b>
+                <span style={{ color: '#94a3b8' }}>Shortage to Scrape Live Today:</span>
+                <b style={{ color: remainingRequired > 0 ? '#facc15' : '#4ade80' }}>
+                  {remainingRequired > 0 ? `${remainingRequired} leads to be scraped` : '0 (Target already satisfied)'}
+                </b>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                <span style={{ color: '#94a3b8' }}>Outreach Send Limit:</span>
-                <b style={{ color: '#f4f4f5' }}>{(config.dailySendLimit as number) || totalTarget} leads</b>
+                <span style={{ color: '#94a3b8' }}>WhatsApp Outreach Cap:</span>
+                <b style={{ color: '#f4f4f5' }}>{(config.dailySendLimit as number) || totalTarget} sends</b>
               </div>
             </div>
 
-            <p style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 20 }}>
+            <p style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.5, marginBottom: 20 }}>
               {remainingRequired === 0
-                ? 'Enough qualified leads already exist in your database. The system will skip scraping completely and proceed straight to lead selection.'
-                : `The system will check existing leads, then scrape and qualify in adaptive batches until all ${totalTarget} qualified leads are available.`}
+                ? `✓ Satisified: ${currentQualified} matching ${(config.businessType as string) || 'Dental Clinic'} leads exist in your database. The pipeline will verify them and skip external scraping.`
+                : `🔍 Live Scraping: The scraper will search Google Maps for "${((config.businessType as string) || 'Dental Clinic').toUpperCase()} in ${(config.location as string) || 'Pune'}" to acquire ${remainingRequired} new qualified leads.`}
             </p>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
               <button
+                type="button"
                 className="as-btn as-btn-ghost text-xs"
-                onClick={() => setShowRunConfirmModal(false)}
+                onClick={() => {
+                  setShowRunConfirmModal(false);
+                  setActiveTab('targeting');
+                }}
                 disabled={triggering}
+                style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', gap: 6 }}
               >
-                Cancel
+                <Sliders className="w-3.5 h-3.5" />
+                Change Category / Filters
               </button>
+
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button
+                  className="as-btn as-btn-ghost text-xs"
+                  onClick={() => setShowRunConfirmModal(false)}
+                  disabled={triggering}
+                >
+                  Cancel
+                </button>
+                <button
+                  className="as-btn as-btn-primary text-xs"
+                  onClick={handleRunPipeline}
+                  disabled={triggering}
+                  style={{ background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none', padding: '8px 18px' }}
+                >
+                  {triggering ? 'Starting Live Pipeline...' : `Confirm & Scrape ${((config.businessType as string) || 'Dental Clinic').toUpperCase()}`}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DEDICATED DIALOG: Today's Scraping Target & Discovery Scope Details */}
+      {showTargetInfoModal && (
+        <div className="dp-modal-overlay">
+          <div className="dp-modal-content" style={{ maxWidth: 640 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38bdf8' }}>
+                  <Building2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 style={{ fontSize: 18, fontWeight: 700, color: '#f4f4f5', margin: 0 }}>Today&apos;s Scraping Target Information</h3>
+                  <p style={{ fontSize: 12, color: '#94a3b8', margin: '2px 0 0' }}>Detailed overview of active business category, location, and queries</p>
+                </div>
+              </div>
               <button
-                className="as-btn as-btn-primary text-xs"
-                onClick={handleRunPipeline}
-                disabled={triggering}
-                style={{ background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none' }}
+                onClick={() => setShowTargetInfoModal(false)}
+                className="as-btn as-btn-ghost text-xs"
+                style={{ padding: '4px 8px' }}
               >
-                {triggering ? 'Starting...' : 'Confirm & Run'}
+                ✕
               </button>
+            </div>
+
+            {/* Target Vertical Highlight */}
+            <div style={{ padding: 18, background: '#141418', borderRadius: 12, border: '1px solid #272733', marginBottom: 16 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
+                <div>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#71717a', textTransform: 'uppercase' }}>Target Industry / Vertical</span>
+                  <div style={{ fontSize: 16, fontWeight: 800, color: '#38bdf8', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span>🏢</span>
+                    <span>{((config.businessType as string) || 'DENTAL CLINIC').toUpperCase()}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#71717a', textTransform: 'uppercase' }}>Target Location / City</span>
+                  <div style={{ fontSize: 16, fontWeight: 700, color: '#fb7185', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <MapPin className="w-4 h-4" />
+                    <span>{(config.location as string) || 'Pune'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #22222b' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#71717a', textTransform: 'uppercase' }}>Search Query Being Executed</span>
+                <div style={{ marginTop: 6 }}>
+                  <code style={{ display: 'block', padding: '8px 12px', background: '#09090b', borderRadius: 6, fontSize: 12, color: '#a5f3fc', wordBreak: 'break-all' }}>
+                    {`https://www.google.com/maps/search/${((config.businessType as string) || 'DENTAL CLINIC').replace(/ /g, '+')}+in+${encodeURIComponent((config.location as string) || 'Pune')}/`}
+                  </code>
+                </div>
+              </div>
+            </div>
+
+            {/* Quality & Qualification Rules */}
+            <div style={{ padding: 16, background: '#141418', borderRadius: 12, border: '1px solid #22222b', marginBottom: 16 }}>
+              <h4 style={{ fontSize: 13, fontWeight: 700, color: '#f4f4f5', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                Active Lead Qualification Rules
+              </h4>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, fontSize: 12 }}>
+                <div style={{ padding: 10, background: '#0d0d12', borderRadius: 8, border: '1px solid #1e1e28' }}>
+                  <span style={{ color: '#94a3b8' }}>Google Rating Filter:</span>
+                  <div style={{ fontWeight: 700, color: '#f4f4f5', marginTop: 2 }}>{config.minRating as number}★ to {config.maxRating as number}★</div>
+                </div>
+                <div style={{ padding: 10, background: '#0d0d12', borderRadius: 8, border: '1px solid #1e1e28' }}>
+                  <span style={{ color: '#94a3b8' }}>Minimum Reviews:</span>
+                  <div style={{ fontWeight: 700, color: '#f4f4f5', marginTop: 2 }}>{config.minReviews as number}+ reviews</div>
+                </div>
+                <div style={{ padding: 10, background: '#0d0d12', borderRadius: 8, border: '1px solid #1e1e28' }}>
+                  <span style={{ color: '#94a3b8' }}>Verified Website:</span>
+                  <div style={{ fontWeight: 700, color: config.onlyWithWebsite ? '#4ade80' : '#a1a1aa', marginTop: 2 }}>
+                    {config.onlyWithWebsite ? 'Required (Active domain)' : 'Optional (Scrape anyway)'}
+                  </div>
+                </div>
+                <div style={{ padding: 10, background: '#0d0d12', borderRadius: 8, border: '1px solid #1e1e28' }}>
+                  <span style={{ color: '#94a3b8' }}>Hot Leads Priority:</span>
+                  <div style={{ fontWeight: 700, color: config.onlyHotLeads ? '#f43f5e' : '#a1a1aa', marginTop: 2 }}>
+                    {config.onlyHotLeads ? 'Active (Hot Leads Only)' : 'All Qualified Leads'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Inventory Status */}
+            <div style={{ padding: 14, background: '#141418', borderRadius: 10, border: '1px solid #22222b', marginBottom: 20 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 6 }}>
+                <span style={{ color: '#94a3b8' }}>Daily Target:</span>
+                <strong style={{ color: '#38bdf8' }}>{totalTarget} qualified leads</strong>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 6 }}>
+                <span style={{ color: '#94a3b8' }}>Currently Eligible in Database:</span>
+                <strong style={{ color: '#4ade80' }}>{currentQualified} leads</strong>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                <span style={{ color: '#94a3b8' }}>Live Scraping Shortage:</span>
+                <strong style={{ color: remainingRequired > 0 ? '#facc15' : '#4ade80' }}>
+                  {remainingRequired > 0 ? `${remainingRequired} more to scrape` : '0 (Fully satisfied)'}
+                </strong>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <button
+                onClick={() => {
+                  setShowTargetInfoModal(false);
+                  setActiveTab('targeting');
+                }}
+                className="as-btn as-btn-ghost text-xs"
+                style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                <Sliders className="w-3.5 h-3.5" />
+                Change Target Category / City
+              </button>
+
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button
+                  onClick={() => setShowTargetInfoModal(false)}
+                  className="as-btn as-btn-ghost text-xs"
+                >
+                  Close
+                </button>
+                <button
+                  onClick={() => {
+                    setShowTargetInfoModal(false);
+                    setShowRunConfirmModal(true);
+                  }}
+                  className="as-btn as-btn-primary text-xs"
+                  style={{ background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none', padding: '8px 16px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  Run Pipeline with This Target
+                </button>
+              </div>
             </div>
           </div>
         </div>

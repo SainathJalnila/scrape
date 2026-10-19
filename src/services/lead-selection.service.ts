@@ -26,6 +26,108 @@ import {
 } from '@/contracts/lead-selection-contract';
 import { Prisma, type Business, type DailyLeadSelection } from '@/generated/client';
 
+/**
+ * Validates whether a business record matches the configured target category / vertical.
+ * Excludes clearly unrelated categories (e.g., E-commerce when targeting Dental Clinic).
+ */
+export function matchesTargetCategory(
+  bizCategory: string | null | undefined,
+  bizType: string | null | undefined,
+  bizName: string | null | undefined,
+  targetCategory: string | null | undefined
+): boolean {
+  if (!targetCategory || !targetCategory.trim()) return true;
+
+  const target = targetCategory.trim().toLowerCase();
+  const cat = (bizCategory || '').trim().toLowerCase();
+  const type = (bizType || '').trim().toLowerCase();
+  const name = (bizName || '').trim().toLowerCase();
+
+  const verticalKeywords: Record<string, string[]> = {
+    dental: ['dental', 'dentist', 'orthodont', 'teeth', 'tooth', 'endodont', 'periodont', 'oral care', 'dental clinic'],
+    restaurant: ['restaurant', 'cafe', 'bistro', 'eatery', 'dining', 'food', 'bar & grill', 'kitchen', 'pizzeria'],
+    ecommerce: ['ecommerce', 'e-commerce', 'online store', 'clothing store', 'retailer', 'apparel', 'boutique', 'shop'],
+    healthcare: ['clinic', 'hospital', 'doctor', 'physician', 'medical', 'health', 'healthcare'],
+    realestate: ['real estate', 'realtor', 'property', 'properties', 'broker', 'realty'],
+  };
+
+  let targetFamily: string | null = null;
+  for (const [family, keywords] of Object.entries(verticalKeywords)) {
+    if (keywords.some((k) => target.includes(k) || k.includes(target))) {
+      targetFamily = family;
+      break;
+    }
+  }
+
+  const explicitRecordCategory = cat || type;
+  if (explicitRecordCategory) {
+    if (explicitRecordCategory.includes(target) || target.includes(explicitRecordCategory)) {
+      return true;
+    }
+
+    if (targetFamily && verticalKeywords[targetFamily]) {
+      const familyKws = verticalKeywords[targetFamily];
+      const matchesFamily = familyKws.some((k) => explicitRecordCategory.includes(k));
+      if (matchesFamily) return true;
+
+      for (const [otherFamily, otherKws] of Object.entries(verticalKeywords)) {
+        if (otherFamily !== targetFamily) {
+          const matchesOther = otherKws.some((k) => explicitRecordCategory.includes(k));
+          if (matchesOther) {
+            return false;
+          }
+        }
+      }
+    }
+
+    const targetTokens = target.split(/[\s,/-]+/).filter((t) => t.length > 2);
+    const hasTokenOverlap = targetTokens.some((t) => explicitRecordCategory.includes(t));
+    if (hasTokenOverlap) return true;
+
+    return false;
+  }
+
+  if (name && targetFamily && verticalKeywords[targetFamily]) {
+    const familyKws = verticalKeywords[targetFamily];
+    if (familyKws.some((k) => name.includes(k))) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Validates whether a business record matches the configured target location.
+ */
+export function matchesTargetLocation(
+  bizLocation: string | null | undefined,
+  bizCity: string | null | undefined,
+  bizAddress: string | null | undefined,
+  targetLocation: string | null | undefined
+): boolean {
+  if (!targetLocation || !targetLocation.trim()) return true;
+
+  const target = targetLocation.trim().toLowerCase();
+  const loc = (bizLocation || '').trim().toLowerCase();
+  const city = (bizCity || '').trim().toLowerCase();
+  const addr = (bizAddress || '').trim().toLowerCase();
+
+  if (city.includes(target) || target.includes(city && city.length > 2 ? city : '___not_matched___')) {
+    return true;
+  }
+  if (loc.includes(target) || addr.includes(target)) {
+    return true;
+  }
+
+  const targetTokens = target.split(/[\s,/-]+/).filter((t) => t.length > 2);
+  if (targetTokens.some((t) => city.includes(t) || loc.includes(t) || addr.includes(t))) {
+    return true;
+  }
+
+  return false;
+}
+
 export class LeadSelectionService {
   private static instance: LeadSelectionService;
 
@@ -130,6 +232,14 @@ export class LeadSelectionService {
     excludeAlreadyReplied?: boolean;
     excludeCustomers?: boolean;
     excludeLost?: boolean;
+    category?: string | null;
+    businessType?: string | null;
+    location?: string | null;
+    minRating?: number | null;
+    maxRating?: number | null;
+    minReviews?: number | null;
+    onlyWithWebsite?: boolean | null;
+    onlyHotLeads?: boolean | null;
   }): Promise<{
     candidateCount: number;
     eligiblePool: Array<{ business: Business; cleanPhone: string }>;
@@ -293,6 +403,95 @@ export class LeadSelectionService {
         }
       }
 
+      // Check G: Target Category / Vertical Match
+      const targetCategory = params.category || params.businessType;
+      if (targetCategory && !matchesTargetCategory(business.category, business.businessType, business.name, targetCategory)) {
+        excludedRecords.push({
+          business,
+          status: SelectionStatus.EXCLUDED_INELIGIBLE,
+          reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+          reason: `Business category '${business.category || business.businessType || 'UNKNOWN'}' does not match target category '${targetCategory}'.`,
+        });
+        continue;
+      }
+
+      // Check H: Target Location Match
+      if (params.location && !matchesTargetLocation(business.location, business.city, business.address, params.location)) {
+        excludedRecords.push({
+          business,
+          status: SelectionStatus.EXCLUDED_INELIGIBLE,
+          reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+          reason: `Business location '${business.city || business.location || 'UNKNOWN'}' does not match target location '${params.location}'.`,
+        });
+        continue;
+      }
+
+      // Check I: Rating Range
+      if (params.minRating != null && params.minRating > 0) {
+        if (business.rating === null || business.rating === undefined || business.rating < params.minRating) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_INELIGIBLE,
+            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+            reason: `Business rating (${business.rating ?? 'none'}) is below minimum requirement (${params.minRating}).`,
+          });
+          continue;
+        }
+      }
+      if (params.maxRating != null && params.maxRating > 0) {
+        if (business.rating !== null && business.rating !== undefined && business.rating > params.maxRating) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_INELIGIBLE,
+            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+            reason: `Business rating (${business.rating}) exceeds maximum limit (${params.maxRating}).`,
+          });
+          continue;
+        }
+      }
+
+      // Check J: Review Count
+      if (params.minReviews != null && params.minReviews > 0) {
+        const reviews = business.reviewCount ?? 0;
+        if (reviews < params.minReviews) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_INELIGIBLE,
+            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+            reason: `Business review count (${reviews}) is below minimum requirement (${params.minReviews}).`,
+          });
+          continue;
+        }
+      }
+
+      // Check K: Require Verified Website
+      if (params.onlyWithWebsite === true) {
+        const hasWebsite = Boolean(business.website && business.website.trim().length > 0 && business.websiteStatus !== 'INVALID');
+        if (!hasWebsite) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_INELIGIBLE,
+            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+            reason: `Business does not have a verified website as required by pipeline configuration.`,
+          });
+          continue;
+        }
+      }
+
+      // Check L: Hot Leads Only
+      if (params.onlyHotLeads === true) {
+        const isHot = Boolean(business.isHotLead || (business.businessScore ?? 0) >= 80);
+        if (!isHot) {
+          excludedRecords.push({
+            business,
+            status: SelectionStatus.EXCLUDED_INELIGIBLE,
+            reasonCode: SelectionReasonCode.INELIGIBLE_STATUS,
+            reason: `Business is not classified as a Hot Lead.`,
+          });
+          continue;
+        }
+      }
+
       // Check F: WhatsApp Contactability
       if (channel === 'WHATSAPP') {
         const rawPhone = business.phone?.trim();
@@ -441,6 +640,23 @@ export class LeadSelectionService {
           tenantId,
           channel,
           candidateQualifiedBusinessIds: params.candidateQualifiedBusinessIds,
+          category: params.category,
+          businessType: params.businessType,
+          location: params.location,
+          minRating: params.minRating,
+          maxRating: params.maxRating,
+          minReviews: params.minReviews,
+          onlyWithWebsite: params.onlyWithWebsite,
+          onlyHotLeads: params.onlyHotLeads,
+          minimumScore: params.minimumScore,
+          excludeCustomers: params.excludeCustomers,
+          excludeBlocked: params.excludeBlocked,
+          excludeOptedOut: params.excludeOptedOut,
+          excludeLost: params.excludeLost,
+          excludeAlreadyContacted: params.excludeAlreadyContacted,
+          excludeRecentlyContacted: params.excludeRecentlyContacted,
+          excludeAlreadyReplied: params.excludeAlreadyReplied,
+          requireValidPhone: params.requireValidPhone,
         });
 
       const qualifiedPoolCount = candidateCount;

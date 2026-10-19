@@ -603,8 +603,9 @@ async function saveBusinessBatch(
             userId,
             slug: data.slug || generateSlug(data.name, data.location || location),
             fingerprint: generateFingerprint(data.name, data.phone, data.address),
-            category,
-            location,
+            category: data.category || category,
+            businessType: category || null,
+            location: data.location || location,
             source,
             jobId,
             sourceUrl: (data.sourceUrl || `generated-${Date.now()}-${Math.random()}`).substring(0, 190),
@@ -1092,12 +1093,12 @@ async function startScrapeJob(jobId: string, opts: ScrapeOptions): Promise<void>
                                 const webEl = document.querySelector('button[data-item-id="authority"], a[data-item-id="authority"], [data-item-id="authority"]');
                                 const webText = webEl?.querySelector('.Io6YTe, .fontBodyMedium, .fontBodyLarge')?.textContent?.trim()
                                     || (webEl as HTMLElement)?.innerText?.trim();
-                                if (webText) {
-                                    website = webText;
-                                }
+                                const categoryEl = document.querySelector('button[jsaction*="category"], .DkEaL, .fontBodyMedium button');
+                                const category = categoryEl?.textContent?.trim() || null;
 
                                 return {
                                     name: titleEl?.textContent?.trim() || '',
+                                    category,
                                     address,
                                     phone,
                                     website,

@@ -278,9 +278,14 @@ export interface PipelineExecutionOptions {
   outreachSendMessages?: boolean;
   outreachTrackAnalytics?: boolean;
   category?: string;
+  businessType?: string;
   location?: string;
   sources?: string[];        // ['google-maps', 'yellowpages.in']
   requireWebsite?: boolean;
+  minRating?: number | null;
+  maxRating?: number | null;
+  minReviews?: number | null;
+  onlyHotLeads?: boolean;
   enableDailyBackfill?: boolean;
   testMode?: boolean;
   dryRun?: boolean;

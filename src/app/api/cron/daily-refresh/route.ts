@@ -53,7 +53,10 @@ export async function GET(req: NextRequest) {
         phone: { not: null },
       };
       if (cfg.businessType) {
-        where.businessType = cfg.businessType;
+        where.OR = [
+          { businessType: cfg.businessType },
+          { category: { contains: cfg.businessType } },
+        ];
       }
       const count = await prisma.business.count({ where });
       pendingByUser[cfg.userId] = count;
