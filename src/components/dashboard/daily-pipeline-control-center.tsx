@@ -1618,14 +1618,38 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
               <label className="as-label">Business Category / Industry</label>
               <select
                 className="as-input as-select"
-                value={(config.businessType as string) || ''}
-                onChange={(e) => setConfig((p) => ({ ...p, businessType: e.target.value }))}
+                value={
+                  BUSINESS_TYPES.includes(((config.businessType as string) || '').toLowerCase())
+                    ? ((config.businessType as string) || '').toLowerCase()
+                    : (config.businessType ? 'custom' : '')
+                }
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val === 'custom') {
+                    setConfig((p) => ({ ...p, businessType: p.businessType && !BUSINESS_TYPES.includes(String(p.businessType).toLowerCase()) ? p.businessType : '' }));
+                  } else {
+                    setConfig((p) => ({ ...p, businessType: val }));
+                  }
+                }}
               >
                 <option value="">— All Business Types —</option>
                 {BUSINESS_TYPES.map((t) => (
                   <option key={t} value={t}>{t.toUpperCase()}</option>
                 ))}
               </select>
+
+              {(!BUSINESS_TYPES.includes(((config.businessType as string) || '').toLowerCase()) ||
+                ((config.businessType as string) || '').toLowerCase() === 'custom') && (
+                <div style={{ marginTop: 8 }}>
+                  <input
+                    type="text"
+                    className="as-input"
+                    value={(config.businessType as string) === 'custom' ? '' : (config.businessType as string) || ''}
+                    onChange={(e) => setConfig((p) => ({ ...p, businessType: e.target.value }))}
+                    placeholder="Type custom business category (e.g. Dental Clinic, Orthodontist)"
+                  />
+                </div>
+              )}
               <span className="as-hint">Industry vertical to prioritize during automated search</span>
             </div>
 
