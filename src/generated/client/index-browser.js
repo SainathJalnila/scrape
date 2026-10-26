@@ -571,6 +571,85 @@ exports.Prisma.WhatsAppSecurityLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.OpportunitySearchProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tenantId: 'tenantId',
+  name: 'name',
+  category: 'category',
+  keywords: 'keywords',
+  negativeKeywords: 'negativeKeywords',
+  location: 'location',
+  publicationWindow: 'publicationWindow',
+  activeIntentRules: 'activeIntentRules',
+  emailPolicy: 'emailPolicy',
+  resultLimit: 'resultLimit',
+  isEnabled: 'isEnabled',
+  sources: 'sources',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OpportunityRecordScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tenantId: 'tenantId',
+  profileId: 'profileId',
+  runId: 'runId',
+  category: 'category',
+  source: 'source',
+  externalId: 'externalId',
+  sourceUrl: 'sourceUrl',
+  canonicalUrl: 'canonicalUrl',
+  fingerprint: 'fingerprint',
+  title: 'title',
+  description: 'description',
+  organizationName: 'organizationName',
+  authorName: 'authorName',
+  authorProfileUrl: 'authorProfileUrl',
+  authorHeadline: 'authorHeadline',
+  location: 'location',
+  remoteType: 'remoteType',
+  budgetOrSalary: 'budgetOrSalary',
+  projectScope: 'projectScope',
+  primaryEmail: 'primaryEmail',
+  hasQualifyingEmail: 'hasQualifyingEmail',
+  emailEvidence: 'emailEvidence',
+  intentScore: 'intentScore',
+  intentEvidence: 'intentEvidence',
+  outreachDraft: 'outreachDraft',
+  status: 'status',
+  exclusionReason: 'exclusionReason',
+  publishedAt: 'publishedAt',
+  dateConfidence: 'dateConfidence',
+  firstSeenAt: 'firstSeenAt',
+  lastObservedAt: 'lastObservedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OpportunitySearchRunScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tenantId: 'tenantId',
+  profileId: 'profileId',
+  status: 'status',
+  totalDiscovered: 'totalDiscovered',
+  totalQualified: 'totalQualified',
+  totalExcludedNoEmail: 'totalExcludedNoEmail',
+  totalExcludedLowIntent: 'totalExcludedLowIntent',
+  totalExcludedOutsideWindow: 'totalExcludedOutsideWindow',
+  totalExcludedCategoryMismatch: 'totalExcludedCategoryMismatch',
+  totalDuplicates: 'totalDuplicates',
+  totalEnriched: 'totalEnriched',
+  currentStep: 'currentStep',
+  errorMessage: 'errorMessage',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -578,6 +657,10 @@ exports.Prisma.SortOrder = {
 
 exports.Prisma.NullableJsonNullValueInput = {
   DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
@@ -834,6 +917,46 @@ exports.Prisma.WhatsAppSecurityLogOrderByRelevanceFieldEnum = {
   eventType: 'eventType',
   details: 'details'
 };
+
+exports.Prisma.OpportunitySearchProfileOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  location: 'location',
+  publicationWindow: 'publicationWindow'
+};
+
+exports.Prisma.OpportunityRecordOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  profileId: 'profileId',
+  runId: 'runId',
+  source: 'source',
+  externalId: 'externalId',
+  sourceUrl: 'sourceUrl',
+  canonicalUrl: 'canonicalUrl',
+  fingerprint: 'fingerprint',
+  title: 'title',
+  description: 'description',
+  organizationName: 'organizationName',
+  authorName: 'authorName',
+  authorProfileUrl: 'authorProfileUrl',
+  authorHeadline: 'authorHeadline',
+  location: 'location',
+  budgetOrSalary: 'budgetOrSalary',
+  projectScope: 'projectScope',
+  primaryEmail: 'primaryEmail',
+  exclusionReason: 'exclusionReason'
+};
+
+exports.Prisma.OpportunitySearchRunOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  profileId: 'profileId',
+  status: 'status',
+  currentStep: 'currentStep',
+  errorMessage: 'errorMessage'
+};
 exports.BusinessStatus = exports.$Enums.BusinessStatus = {
   POTENTIAL: 'POTENTIAL',
   LEAD: 'LEAD',
@@ -901,6 +1024,44 @@ exports.ScheduledActionStatus = exports.$Enums.ScheduledActionStatus = {
   FAILED: 'FAILED'
 };
 
+exports.OpportunityCategory = exports.$Enums.OpportunityCategory = {
+  JOB_POSTING: 'JOB_POSTING',
+  PUBLIC_HIRING_POST: 'PUBLIC_HIRING_POST',
+  PROJECT_REQUEST: 'PROJECT_REQUEST'
+};
+
+exports.EmailRequirementPolicy = exports.$Enums.EmailRequirementPolicy = {
+  REQUIRE_ANY_VALID: 'REQUIRE_ANY_VALID',
+  REQUIRE_CORPORATE_ONLY: 'REQUIRE_CORPORATE_ONLY',
+  OPTIONAL: 'OPTIONAL'
+};
+
+exports.RemoteType = exports.$Enums.RemoteType = {
+  REMOTE: 'REMOTE',
+  HYBRID: 'HYBRID',
+  ONSITE: 'ONSITE',
+  UNKNOWN: 'UNKNOWN'
+};
+
+exports.OpportunityStatus = exports.$Enums.OpportunityStatus = {
+  DISCOVERED: 'DISCOVERED',
+  QUALIFIED: 'QUALIFIED',
+  EXCLUDED_NO_QUALIFYING_EMAIL: 'EXCLUDED_NO_QUALIFYING_EMAIL',
+  EXCLUDED_LOW_INTENT: 'EXCLUDED_LOW_INTENT',
+  EXCLUDED_OUTSIDE_WINDOW: 'EXCLUDED_OUTSIDE_WINDOW',
+  EXCLUDED_CATEGORY_MISMATCH: 'EXCLUDED_CATEGORY_MISMATCH',
+  EXCLUDED_DUPLICATE: 'EXCLUDED_DUPLICATE',
+  EXCLUDED_BLOCKED: 'EXCLUDED_BLOCKED',
+  CONTACTED: 'CONTACTED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+exports.DateConfidence = exports.$Enums.DateConfidence = {
+  CONFIRMED: 'CONFIRMED',
+  ESTIMATED: 'ESTIMATED',
+  UNKNOWN: 'UNKNOWN'
+};
+
 exports.Prisma.ModelName = {
   Business: 'Business',
   BusinessReview: 'BusinessReview',
@@ -921,7 +1082,10 @@ exports.Prisma.ModelName = {
   TaskNotification: 'TaskNotification',
   ConversationControl: 'ConversationControl',
   WhatsAppExecutionLog: 'WhatsAppExecutionLog',
-  WhatsAppSecurityLog: 'WhatsAppSecurityLog'
+  WhatsAppSecurityLog: 'WhatsAppSecurityLog',
+  OpportunitySearchProfile: 'OpportunitySearchProfile',
+  OpportunityRecord: 'OpportunityRecord',
+  OpportunitySearchRun: 'OpportunitySearchRun'
 };
 
 /**

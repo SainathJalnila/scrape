@@ -54,6 +54,7 @@ const NAVIGATION_SECTIONS: NavSection[] = [
       { label: 'Daily Pipeline', icon: Play, href: '/daily-pipeline' },
       { label: 'Pipeline Config', icon: SlidersHorizontal, href: '/daily-pipeline/configuration' },
       { label: 'Lead Pipeline', icon: Activity, href: '/pipeline' },
+      { label: 'Opportunities', icon: Briefcase, href: '/opportunities' },
       { label: 'Lead Targeting', icon: Target, href: '/lead-targeting' },
       { label: 'Upcoming Follow-ups', icon: PhoneCall, href: '/follow-ups' },
     ],

@@ -159,6 +159,9 @@ model User {
   autoLogs        AutosenderLog[]
   autosenderConfig AutosenderConfig?
   salesTasks       SalesTask[]
+  opportunityProfiles OpportunitySearchProfile[]
+  opportunityRecords  OpportunityRecord[]
+  opportunityRuns     OpportunitySearchRun[]
 }
 
 enum BusinessStatus {
@@ -691,6 +694,164 @@ model WhatsAppSecurityLog {
   @@index([createdAt])
 }
 
+// ============================================================================
+// OPPORTUNITIES ENGINE MODELS (Extractly Phase 1C)
+// ============================================================================
 
+enum OpportunityCategory {
+  JOB_POSTING
+  PUBLIC_HIRING_POST
+  PROJECT_REQUEST
+}
 
+enum OpportunityStatus {
+  DISCOVERED
+  QUALIFIED
+  EXCLUDED_NO_QUALIFYING_EMAIL
+  EXCLUDED_LOW_INTENT
+  EXCLUDED_OUTSIDE_WINDOW
+  EXCLUDED_CATEGORY_MISMATCH
+  EXCLUDED_DUPLICATE
+  EXCLUDED_BLOCKED
+  CONTACTED
+  ARCHIVED
+}
 
+enum RemoteType {
+  REMOTE
+  HYBRID
+  ONSITE
+  UNKNOWN
+}
+
+enum EmailRequirementPolicy {
+  REQUIRE_ANY_VALID
+  REQUIRE_CORPORATE_ONLY
+  OPTIONAL
+}
+
+enum DateConfidence {
+  CONFIRMED
+  ESTIMATED
+  UNKNOWN
+}
+
+model OpportunitySearchProfile {
+  id                String                 @id @default(uuid())
+  userId            Int
+  tenantId          String                 @default("default")
+  name              String
+  category          OpportunityCategory    @default(PROJECT_REQUEST)
+  keywords          Json                   // Array of string search terms
+  negativeKeywords  Json?                  // Array of exclusion tokens
+  location          String?
+  publicationWindow String                 @default("PAST_7_DAYS") // PAST_24_HOURS, PAST_3_DAYS, PAST_7_DAYS, PAST_30_DAYS, ANY
+  activeIntentRules Json?                  // { minConfidenceScore, requiredTriggerKeywords, negativeKeywords, excludeAgencies, minBudgetUsd }
+  emailPolicy       EmailRequirementPolicy @default(REQUIRE_ANY_VALID)
+  resultLimit       Int                    @default(25)
+  isEnabled         Boolean                @default(false)
+  sources           Json?                  // ["MOCK_OPPORTUNITY_ADAPTER"]
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+
+  user              User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  records           OpportunityRecord[]
+  runs              OpportunitySearchRun[]
+
+  @@index([userId])
+  @@index([tenantId])
+  @@index([category])
+  @@index([isEnabled])
+}
+
+model OpportunityRecord {
+  id                    String              @id @default(uuid())
+  userId                Int
+  tenantId              String              @default("default")
+  profileId             String?
+  runId                 String?
+  category              OpportunityCategory
+  source                String              // e.g. "MOCK_OPPORTUNITY_ADAPTER", "HN_WHO_IS_HIRING"
+  externalId            String
+  sourceUrl             String              @db.Text
+  canonicalUrl          String              @db.Text
+  fingerprint           String
+  title                 String
+  description           String              @db.Text
+  organizationName      String?
+  authorName            String?
+  authorProfileUrl      String?             @db.Text
+  authorHeadline        String?
+  location              String?
+  remoteType            RemoteType          @default(UNKNOWN)
+  budgetOrSalary        String?
+  projectScope          String?             // e.g. "Fullstack Web App", "Storefront Rebuild"
+  
+  // Verified Email & Audit Evidence (Zero Guessing)
+  primaryEmail          String?
+  hasQualifyingEmail    Boolean             @default(false)
+  emailEvidence         Json?               // { rawEmail, snippet, sourceLocation, domain, mxStatus, ... }
+  
+  // Intent & Confidence Scoring
+  intentScore           Float               @default(1.0)
+  intentEvidence        Json?               // { score, matchedTriggers, matchedNegativeKeywords, detectedBudget, ... }
+  
+  // Outreach Draft (Phase 3)
+  outreachDraft         Json?               // { subject, body, targetEmail, generatedAt, status, tone }
+  
+  // Deduplication & Lifecycle
+  status                OpportunityStatus   @default(DISCOVERED)
+  exclusionReason       String?             @db.Text
+  publishedAt           DateTime?
+  dateConfidence        DateConfidence      @default(UNKNOWN)
+  firstSeenAt           DateTime            @default(now())
+  lastObservedAt        DateTime            @default(now())
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile               OpportunitySearchProfile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  run                   OpportunitySearchRun?     @relation(fields: [runId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, fingerprint])
+  @@index([userId])
+  @@index([tenantId])
+  @@index([category])
+  @@index([status])
+  @@index([hasQualifyingEmail])
+  @@index([publishedAt])
+  @@index([profileId])
+  @@index([runId])
+  @@index([fingerprint])
+}
+
+model OpportunitySearchRun {
+  id                            String              @id @default(uuid())
+  userId                        Int
+  tenantId                      String              @default("default")
+  profileId                     String
+  status                        String              @default("RUNNING") // PENDING, RUNNING, COMPLETED, PARTIAL, FAILED, CANCELLED
+  totalDiscovered               Int                 @default(0)
+  totalQualified                Int                 @default(0)
+  totalExcludedNoEmail          Int                 @default(0)
+  totalExcludedLowIntent        Int                 @default(0)
+  totalExcludedOutsideWindow    Int                 @default(0)
+  totalExcludedCategoryMismatch Int                 @default(0)
+  totalDuplicates               Int                 @default(0)
+  totalEnriched                 Int                 @default(0)
+  currentStep                   String?
+  errorMessage                  String?             @db.Text
+  startedAt                     DateTime            @default(now())
+  completedAt                   DateTime?
+  createdAt                     DateTime            @default(now())
+  updatedAt                     DateTime            @updatedAt
+
+  user                          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile                       OpportunitySearchProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  records                       OpportunityRecord[]
+
+  @@index([userId])
+  @@index([tenantId])
+  @@index([profileId])
+  @@index([status])
+}

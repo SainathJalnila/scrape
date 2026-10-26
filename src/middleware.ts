@@ -23,6 +23,7 @@ const protectedPagePrefixes = [
     "/settings",
     "/help",
     "/admin",
+    "/opportunities",
 ];
 
 export default async function middleware(req: NextRequest) {
@@ -44,7 +45,8 @@ export default async function middleware(req: NextRequest) {
     // Check if path is a protected API route
     const isProtectedApi =
         path.startsWith("/api/scrape") ||
-        path.startsWith("/api/business");
+        path.startsWith("/api/business") ||
+        path.startsWith("/api/v1/opportunities");
 
     const isProtectedRoute = isProtectedPage || isProtectedApi;
 

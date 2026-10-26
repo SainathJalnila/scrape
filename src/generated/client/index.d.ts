@@ -113,6 +113,21 @@ export type WhatsAppExecutionLog = $Result.DefaultSelection<Prisma.$WhatsAppExec
  * 
  */
 export type WhatsAppSecurityLog = $Result.DefaultSelection<Prisma.$WhatsAppSecurityLogPayload>
+/**
+ * Model OpportunitySearchProfile
+ * 
+ */
+export type OpportunitySearchProfile = $Result.DefaultSelection<Prisma.$OpportunitySearchProfilePayload>
+/**
+ * Model OpportunityRecord
+ * 
+ */
+export type OpportunityRecord = $Result.DefaultSelection<Prisma.$OpportunityRecordPayload>
+/**
+ * Model OpportunitySearchRun
+ * 
+ */
+export type OpportunitySearchRun = $Result.DefaultSelection<Prisma.$OpportunitySearchRunPayload>
 
 /**
  * Enums
@@ -208,6 +223,59 @@ export const ScheduleType: {
 
 export type ScheduleType = (typeof ScheduleType)[keyof typeof ScheduleType]
 
+
+export const OpportunityCategory: {
+  JOB_POSTING: 'JOB_POSTING',
+  PUBLIC_HIRING_POST: 'PUBLIC_HIRING_POST',
+  PROJECT_REQUEST: 'PROJECT_REQUEST'
+};
+
+export type OpportunityCategory = (typeof OpportunityCategory)[keyof typeof OpportunityCategory]
+
+
+export const OpportunityStatus: {
+  DISCOVERED: 'DISCOVERED',
+  QUALIFIED: 'QUALIFIED',
+  EXCLUDED_NO_QUALIFYING_EMAIL: 'EXCLUDED_NO_QUALIFYING_EMAIL',
+  EXCLUDED_LOW_INTENT: 'EXCLUDED_LOW_INTENT',
+  EXCLUDED_OUTSIDE_WINDOW: 'EXCLUDED_OUTSIDE_WINDOW',
+  EXCLUDED_CATEGORY_MISMATCH: 'EXCLUDED_CATEGORY_MISMATCH',
+  EXCLUDED_DUPLICATE: 'EXCLUDED_DUPLICATE',
+  EXCLUDED_BLOCKED: 'EXCLUDED_BLOCKED',
+  CONTACTED: 'CONTACTED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type OpportunityStatus = (typeof OpportunityStatus)[keyof typeof OpportunityStatus]
+
+
+export const RemoteType: {
+  REMOTE: 'REMOTE',
+  HYBRID: 'HYBRID',
+  ONSITE: 'ONSITE',
+  UNKNOWN: 'UNKNOWN'
+};
+
+export type RemoteType = (typeof RemoteType)[keyof typeof RemoteType]
+
+
+export const EmailRequirementPolicy: {
+  REQUIRE_ANY_VALID: 'REQUIRE_ANY_VALID',
+  REQUIRE_CORPORATE_ONLY: 'REQUIRE_CORPORATE_ONLY',
+  OPTIONAL: 'OPTIONAL'
+};
+
+export type EmailRequirementPolicy = (typeof EmailRequirementPolicy)[keyof typeof EmailRequirementPolicy]
+
+
+export const DateConfidence: {
+  CONFIRMED: 'CONFIRMED',
+  ESTIMATED: 'ESTIMATED',
+  UNKNOWN: 'UNKNOWN'
+};
+
+export type DateConfidence = (typeof DateConfidence)[keyof typeof DateConfidence]
+
 }
 
 export type UserRole = $Enums.UserRole
@@ -241,6 +309,26 @@ export const ScheduledActionStatus: typeof $Enums.ScheduledActionStatus
 export type ScheduleType = $Enums.ScheduleType
 
 export const ScheduleType: typeof $Enums.ScheduleType
+
+export type OpportunityCategory = $Enums.OpportunityCategory
+
+export const OpportunityCategory: typeof $Enums.OpportunityCategory
+
+export type OpportunityStatus = $Enums.OpportunityStatus
+
+export const OpportunityStatus: typeof $Enums.OpportunityStatus
+
+export type RemoteType = $Enums.RemoteType
+
+export const RemoteType: typeof $Enums.RemoteType
+
+export type EmailRequirementPolicy = $Enums.EmailRequirementPolicy
+
+export const EmailRequirementPolicy: typeof $Enums.EmailRequirementPolicy
+
+export type DateConfidence = $Enums.DateConfidence
+
+export const DateConfidence: typeof $Enums.DateConfidence
 
 /**
  * ##  Prisma Client ʲˢ
@@ -562,6 +650,36 @@ export class PrismaClient<
     * ```
     */
   get whatsAppSecurityLog(): Prisma.WhatsAppSecurityLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.opportunitySearchProfile`: Exposes CRUD operations for the **OpportunitySearchProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OpportunitySearchProfiles
+    * const opportunitySearchProfiles = await prisma.opportunitySearchProfile.findMany()
+    * ```
+    */
+  get opportunitySearchProfile(): Prisma.OpportunitySearchProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.opportunityRecord`: Exposes CRUD operations for the **OpportunityRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OpportunityRecords
+    * const opportunityRecords = await prisma.opportunityRecord.findMany()
+    * ```
+    */
+  get opportunityRecord(): Prisma.OpportunityRecordDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.opportunitySearchRun`: Exposes CRUD operations for the **OpportunitySearchRun** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OpportunitySearchRuns
+    * const opportunitySearchRuns = await prisma.opportunitySearchRun.findMany()
+    * ```
+    */
+  get opportunitySearchRun(): Prisma.OpportunitySearchRunDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1015,7 +1133,10 @@ export namespace Prisma {
     TaskNotification: 'TaskNotification',
     ConversationControl: 'ConversationControl',
     WhatsAppExecutionLog: 'WhatsAppExecutionLog',
-    WhatsAppSecurityLog: 'WhatsAppSecurityLog'
+    WhatsAppSecurityLog: 'WhatsAppSecurityLog',
+    OpportunitySearchProfile: 'OpportunitySearchProfile',
+    OpportunityRecord: 'OpportunityRecord',
+    OpportunitySearchRun: 'OpportunitySearchRun'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1031,7 +1152,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "business" | "businessReview" | "scrapeJob" | "user" | "timeline" | "autosenderConfig" | "autosenderLog" | "leadLifecycleEvent" | "dailyPipelineRun" | "dailyLeadSelection" | "conversationDecision" | "conversationResponse" | "responseValidation" | "scheduledAction" | "salesTask" | "salesHandoffActivity" | "taskNotification" | "conversationControl" | "whatsAppExecutionLog" | "whatsAppSecurityLog"
+      modelProps: "business" | "businessReview" | "scrapeJob" | "user" | "timeline" | "autosenderConfig" | "autosenderLog" | "leadLifecycleEvent" | "dailyPipelineRun" | "dailyLeadSelection" | "conversationDecision" | "conversationResponse" | "responseValidation" | "scheduledAction" | "salesTask" | "salesHandoffActivity" | "taskNotification" | "conversationControl" | "whatsAppExecutionLog" | "whatsAppSecurityLog" | "opportunitySearchProfile" | "opportunityRecord" | "opportunitySearchRun"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2355,6 +2476,204 @@ export namespace Prisma {
           }
         }
       }
+      OpportunitySearchProfile: {
+        payload: Prisma.$OpportunitySearchProfilePayload<ExtArgs>
+        fields: Prisma.OpportunitySearchProfileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OpportunitySearchProfileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OpportunitySearchProfileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>
+          }
+          findFirst: {
+            args: Prisma.OpportunitySearchProfileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OpportunitySearchProfileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>
+          }
+          findMany: {
+            args: Prisma.OpportunitySearchProfileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>[]
+          }
+          create: {
+            args: Prisma.OpportunitySearchProfileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>
+          }
+          createMany: {
+            args: Prisma.OpportunitySearchProfileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OpportunitySearchProfileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>
+          }
+          update: {
+            args: Prisma.OpportunitySearchProfileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>
+          }
+          deleteMany: {
+            args: Prisma.OpportunitySearchProfileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OpportunitySearchProfileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OpportunitySearchProfileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchProfilePayload>
+          }
+          aggregate: {
+            args: Prisma.OpportunitySearchProfileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOpportunitySearchProfile>
+          }
+          groupBy: {
+            args: Prisma.OpportunitySearchProfileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OpportunitySearchProfileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OpportunitySearchProfileCountArgs<ExtArgs>
+            result: $Utils.Optional<OpportunitySearchProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      OpportunityRecord: {
+        payload: Prisma.$OpportunityRecordPayload<ExtArgs>
+        fields: Prisma.OpportunityRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OpportunityRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OpportunityRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.OpportunityRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OpportunityRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>
+          }
+          findMany: {
+            args: Prisma.OpportunityRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>[]
+          }
+          create: {
+            args: Prisma.OpportunityRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>
+          }
+          createMany: {
+            args: Prisma.OpportunityRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OpportunityRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>
+          }
+          update: {
+            args: Prisma.OpportunityRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.OpportunityRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OpportunityRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OpportunityRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunityRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.OpportunityRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOpportunityRecord>
+          }
+          groupBy: {
+            args: Prisma.OpportunityRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OpportunityRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OpportunityRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<OpportunityRecordCountAggregateOutputType> | number
+          }
+        }
+      }
+      OpportunitySearchRun: {
+        payload: Prisma.$OpportunitySearchRunPayload<ExtArgs>
+        fields: Prisma.OpportunitySearchRunFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OpportunitySearchRunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OpportunitySearchRunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>
+          }
+          findFirst: {
+            args: Prisma.OpportunitySearchRunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OpportunitySearchRunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>
+          }
+          findMany: {
+            args: Prisma.OpportunitySearchRunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>[]
+          }
+          create: {
+            args: Prisma.OpportunitySearchRunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>
+          }
+          createMany: {
+            args: Prisma.OpportunitySearchRunCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OpportunitySearchRunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>
+          }
+          update: {
+            args: Prisma.OpportunitySearchRunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>
+          }
+          deleteMany: {
+            args: Prisma.OpportunitySearchRunDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OpportunitySearchRunUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OpportunitySearchRunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OpportunitySearchRunPayload>
+          }
+          aggregate: {
+            args: Prisma.OpportunitySearchRunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOpportunitySearchRun>
+          }
+          groupBy: {
+            args: Prisma.OpportunitySearchRunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OpportunitySearchRunGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OpportunitySearchRunCountArgs<ExtArgs>
+            result: $Utils.Optional<OpportunitySearchRunCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2483,6 +2802,9 @@ export namespace Prisma {
     conversationControl?: ConversationControlOmit
     whatsAppExecutionLog?: WhatsAppExecutionLogOmit
     whatsAppSecurityLog?: WhatsAppSecurityLogOmit
+    opportunitySearchProfile?: OpportunitySearchProfileOmit
+    opportunityRecord?: OpportunityRecordOmit
+    opportunitySearchRun?: OpportunitySearchRunOmit
   }
 
   /* Types for Logging */
@@ -2654,6 +2976,9 @@ export namespace Prisma {
     timelines: number
     autoLogs: number
     salesTasks: number
+    opportunityProfiles: number
+    opportunityRecords: number
+    opportunityRuns: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2663,6 +2988,9 @@ export namespace Prisma {
     timelines?: boolean | UserCountOutputTypeCountTimelinesArgs
     autoLogs?: boolean | UserCountOutputTypeCountAutoLogsArgs
     salesTasks?: boolean | UserCountOutputTypeCountSalesTasksArgs
+    opportunityProfiles?: boolean | UserCountOutputTypeCountOpportunityProfilesArgs
+    opportunityRecords?: boolean | UserCountOutputTypeCountOpportunityRecordsArgs
+    opportunityRuns?: boolean | UserCountOutputTypeCountOpportunityRunsArgs
   }
 
   // Custom InputTypes
@@ -2716,6 +3044,98 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountSalesTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesTaskWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountOpportunityProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunitySearchProfileWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountOpportunityRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunityRecordWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountOpportunityRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunitySearchRunWhereInput
+  }
+
+
+  /**
+   * Count Type OpportunitySearchProfileCountOutputType
+   */
+
+  export type OpportunitySearchProfileCountOutputType = {
+    records: number
+    runs: number
+  }
+
+  export type OpportunitySearchProfileCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    records?: boolean | OpportunitySearchProfileCountOutputTypeCountRecordsArgs
+    runs?: boolean | OpportunitySearchProfileCountOutputTypeCountRunsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OpportunitySearchProfileCountOutputType without action
+   */
+  export type OpportunitySearchProfileCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfileCountOutputType
+     */
+    select?: OpportunitySearchProfileCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OpportunitySearchProfileCountOutputType without action
+   */
+  export type OpportunitySearchProfileCountOutputTypeCountRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunityRecordWhereInput
+  }
+
+  /**
+   * OpportunitySearchProfileCountOutputType without action
+   */
+  export type OpportunitySearchProfileCountOutputTypeCountRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunitySearchRunWhereInput
+  }
+
+
+  /**
+   * Count Type OpportunitySearchRunCountOutputType
+   */
+
+  export type OpportunitySearchRunCountOutputType = {
+    records: number
+  }
+
+  export type OpportunitySearchRunCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    records?: boolean | OpportunitySearchRunCountOutputTypeCountRecordsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OpportunitySearchRunCountOutputType without action
+   */
+  export type OpportunitySearchRunCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRunCountOutputType
+     */
+    select?: OpportunitySearchRunCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OpportunitySearchRunCountOutputType without action
+   */
+  export type OpportunitySearchRunCountOutputTypeCountRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunityRecordWhereInput
   }
 
 
@@ -6839,6 +7259,9 @@ export namespace Prisma {
     autoLogs?: boolean | User$autoLogsArgs<ExtArgs>
     autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
     salesTasks?: boolean | User$salesTasksArgs<ExtArgs>
+    opportunityProfiles?: boolean | User$opportunityProfilesArgs<ExtArgs>
+    opportunityRecords?: boolean | User$opportunityRecordsArgs<ExtArgs>
+    opportunityRuns?: boolean | User$opportunityRunsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -6861,6 +7284,9 @@ export namespace Prisma {
     autoLogs?: boolean | User$autoLogsArgs<ExtArgs>
     autosenderConfig?: boolean | User$autosenderConfigArgs<ExtArgs>
     salesTasks?: boolean | User$salesTasksArgs<ExtArgs>
+    opportunityProfiles?: boolean | User$opportunityProfilesArgs<ExtArgs>
+    opportunityRecords?: boolean | User$opportunityRecordsArgs<ExtArgs>
+    opportunityRuns?: boolean | User$opportunityRunsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -6874,6 +7300,9 @@ export namespace Prisma {
       autoLogs: Prisma.$AutosenderLogPayload<ExtArgs>[]
       autosenderConfig: Prisma.$AutosenderConfigPayload<ExtArgs> | null
       salesTasks: Prisma.$SalesTaskPayload<ExtArgs>[]
+      opportunityProfiles: Prisma.$OpportunitySearchProfilePayload<ExtArgs>[]
+      opportunityRecords: Prisma.$OpportunityRecordPayload<ExtArgs>[]
+      opportunityRuns: Prisma.$OpportunitySearchRunPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -7228,6 +7657,9 @@ export namespace Prisma {
     autoLogs<T extends User$autoLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$autoLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AutosenderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     autosenderConfig<T extends User$autosenderConfigArgs<ExtArgs> = {}>(args?: Subset<T, User$autosenderConfigArgs<ExtArgs>>): Prisma__AutosenderConfigClient<$Result.GetResult<Prisma.$AutosenderConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     salesTasks<T extends User$salesTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$salesTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    opportunityProfiles<T extends User$opportunityProfilesArgs<ExtArgs> = {}>(args?: Subset<T, User$opportunityProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    opportunityRecords<T extends User$opportunityRecordsArgs<ExtArgs> = {}>(args?: Subset<T, User$opportunityRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    opportunityRuns<T extends User$opportunityRunsArgs<ExtArgs> = {}>(args?: Subset<T, User$opportunityRunsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7770,6 +8202,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesTaskScalarFieldEnum | SalesTaskScalarFieldEnum[]
+  }
+
+  /**
+   * User.opportunityProfiles
+   */
+  export type User$opportunityProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    where?: OpportunitySearchProfileWhereInput
+    orderBy?: OpportunitySearchProfileOrderByWithRelationInput | OpportunitySearchProfileOrderByWithRelationInput[]
+    cursor?: OpportunitySearchProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OpportunitySearchProfileScalarFieldEnum | OpportunitySearchProfileScalarFieldEnum[]
+  }
+
+  /**
+   * User.opportunityRecords
+   */
+  export type User$opportunityRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    where?: OpportunityRecordWhereInput
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    cursor?: OpportunityRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OpportunityRecordScalarFieldEnum | OpportunityRecordScalarFieldEnum[]
+  }
+
+  /**
+   * User.opportunityRuns
+   */
+  export type User$opportunityRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    where?: OpportunitySearchRunWhereInput
+    orderBy?: OpportunitySearchRunOrderByWithRelationInput | OpportunitySearchRunOrderByWithRelationInput[]
+    cursor?: OpportunitySearchRunWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OpportunitySearchRunScalarFieldEnum | OpportunitySearchRunScalarFieldEnum[]
   }
 
   /**
@@ -25605,6 +26109,3665 @@ export namespace Prisma {
 
 
   /**
+   * Model OpportunitySearchProfile
+   */
+
+  export type AggregateOpportunitySearchProfile = {
+    _count: OpportunitySearchProfileCountAggregateOutputType | null
+    _avg: OpportunitySearchProfileAvgAggregateOutputType | null
+    _sum: OpportunitySearchProfileSumAggregateOutputType | null
+    _min: OpportunitySearchProfileMinAggregateOutputType | null
+    _max: OpportunitySearchProfileMaxAggregateOutputType | null
+  }
+
+  export type OpportunitySearchProfileAvgAggregateOutputType = {
+    userId: number | null
+    resultLimit: number | null
+  }
+
+  export type OpportunitySearchProfileSumAggregateOutputType = {
+    userId: number | null
+    resultLimit: number | null
+  }
+
+  export type OpportunitySearchProfileMinAggregateOutputType = {
+    id: string | null
+    userId: number | null
+    tenantId: string | null
+    name: string | null
+    category: $Enums.OpportunityCategory | null
+    location: string | null
+    publicationWindow: string | null
+    emailPolicy: $Enums.EmailRequirementPolicy | null
+    resultLimit: number | null
+    isEnabled: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OpportunitySearchProfileMaxAggregateOutputType = {
+    id: string | null
+    userId: number | null
+    tenantId: string | null
+    name: string | null
+    category: $Enums.OpportunityCategory | null
+    location: string | null
+    publicationWindow: string | null
+    emailPolicy: $Enums.EmailRequirementPolicy | null
+    resultLimit: number | null
+    isEnabled: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OpportunitySearchProfileCountAggregateOutputType = {
+    id: number
+    userId: number
+    tenantId: number
+    name: number
+    category: number
+    keywords: number
+    negativeKeywords: number
+    location: number
+    publicationWindow: number
+    activeIntentRules: number
+    emailPolicy: number
+    resultLimit: number
+    isEnabled: number
+    sources: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OpportunitySearchProfileAvgAggregateInputType = {
+    userId?: true
+    resultLimit?: true
+  }
+
+  export type OpportunitySearchProfileSumAggregateInputType = {
+    userId?: true
+    resultLimit?: true
+  }
+
+  export type OpportunitySearchProfileMinAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    name?: true
+    category?: true
+    location?: true
+    publicationWindow?: true
+    emailPolicy?: true
+    resultLimit?: true
+    isEnabled?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OpportunitySearchProfileMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    name?: true
+    category?: true
+    location?: true
+    publicationWindow?: true
+    emailPolicy?: true
+    resultLimit?: true
+    isEnabled?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OpportunitySearchProfileCountAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    name?: true
+    category?: true
+    keywords?: true
+    negativeKeywords?: true
+    location?: true
+    publicationWindow?: true
+    activeIntentRules?: true
+    emailPolicy?: true
+    resultLimit?: true
+    isEnabled?: true
+    sources?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OpportunitySearchProfileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OpportunitySearchProfile to aggregate.
+     */
+    where?: OpportunitySearchProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchProfiles to fetch.
+     */
+    orderBy?: OpportunitySearchProfileOrderByWithRelationInput | OpportunitySearchProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OpportunitySearchProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OpportunitySearchProfiles
+    **/
+    _count?: true | OpportunitySearchProfileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OpportunitySearchProfileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OpportunitySearchProfileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OpportunitySearchProfileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OpportunitySearchProfileMaxAggregateInputType
+  }
+
+  export type GetOpportunitySearchProfileAggregateType<T extends OpportunitySearchProfileAggregateArgs> = {
+        [P in keyof T & keyof AggregateOpportunitySearchProfile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOpportunitySearchProfile[P]>
+      : GetScalarType<T[P], AggregateOpportunitySearchProfile[P]>
+  }
+
+
+
+
+  export type OpportunitySearchProfileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunitySearchProfileWhereInput
+    orderBy?: OpportunitySearchProfileOrderByWithAggregationInput | OpportunitySearchProfileOrderByWithAggregationInput[]
+    by: OpportunitySearchProfileScalarFieldEnum[] | OpportunitySearchProfileScalarFieldEnum
+    having?: OpportunitySearchProfileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OpportunitySearchProfileCountAggregateInputType | true
+    _avg?: OpportunitySearchProfileAvgAggregateInputType
+    _sum?: OpportunitySearchProfileSumAggregateInputType
+    _min?: OpportunitySearchProfileMinAggregateInputType
+    _max?: OpportunitySearchProfileMaxAggregateInputType
+  }
+
+  export type OpportunitySearchProfileGroupByOutputType = {
+    id: string
+    userId: number
+    tenantId: string
+    name: string
+    category: $Enums.OpportunityCategory
+    keywords: JsonValue
+    negativeKeywords: JsonValue | null
+    location: string | null
+    publicationWindow: string
+    activeIntentRules: JsonValue | null
+    emailPolicy: $Enums.EmailRequirementPolicy
+    resultLimit: number
+    isEnabled: boolean
+    sources: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: OpportunitySearchProfileCountAggregateOutputType | null
+    _avg: OpportunitySearchProfileAvgAggregateOutputType | null
+    _sum: OpportunitySearchProfileSumAggregateOutputType | null
+    _min: OpportunitySearchProfileMinAggregateOutputType | null
+    _max: OpportunitySearchProfileMaxAggregateOutputType | null
+  }
+
+  type GetOpportunitySearchProfileGroupByPayload<T extends OpportunitySearchProfileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OpportunitySearchProfileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OpportunitySearchProfileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OpportunitySearchProfileGroupByOutputType[P]>
+            : GetScalarType<T[P], OpportunitySearchProfileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OpportunitySearchProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    name?: boolean
+    category?: boolean
+    keywords?: boolean
+    negativeKeywords?: boolean
+    location?: boolean
+    publicationWindow?: boolean
+    activeIntentRules?: boolean
+    emailPolicy?: boolean
+    resultLimit?: boolean
+    isEnabled?: boolean
+    sources?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    records?: boolean | OpportunitySearchProfile$recordsArgs<ExtArgs>
+    runs?: boolean | OpportunitySearchProfile$runsArgs<ExtArgs>
+    _count?: boolean | OpportunitySearchProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["opportunitySearchProfile"]>
+
+
+
+  export type OpportunitySearchProfileSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    name?: boolean
+    category?: boolean
+    keywords?: boolean
+    negativeKeywords?: boolean
+    location?: boolean
+    publicationWindow?: boolean
+    activeIntentRules?: boolean
+    emailPolicy?: boolean
+    resultLimit?: boolean
+    isEnabled?: boolean
+    sources?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OpportunitySearchProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "tenantId" | "name" | "category" | "keywords" | "negativeKeywords" | "location" | "publicationWindow" | "activeIntentRules" | "emailPolicy" | "resultLimit" | "isEnabled" | "sources" | "createdAt" | "updatedAt", ExtArgs["result"]["opportunitySearchProfile"]>
+  export type OpportunitySearchProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    records?: boolean | OpportunitySearchProfile$recordsArgs<ExtArgs>
+    runs?: boolean | OpportunitySearchProfile$runsArgs<ExtArgs>
+    _count?: boolean | OpportunitySearchProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $OpportunitySearchProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OpportunitySearchProfile"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      records: Prisma.$OpportunityRecordPayload<ExtArgs>[]
+      runs: Prisma.$OpportunitySearchRunPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: number
+      tenantId: string
+      name: string
+      category: $Enums.OpportunityCategory
+      keywords: Prisma.JsonValue
+      negativeKeywords: Prisma.JsonValue | null
+      location: string | null
+      publicationWindow: string
+      activeIntentRules: Prisma.JsonValue | null
+      emailPolicy: $Enums.EmailRequirementPolicy
+      resultLimit: number
+      isEnabled: boolean
+      sources: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["opportunitySearchProfile"]>
+    composites: {}
+  }
+
+  type OpportunitySearchProfileGetPayload<S extends boolean | null | undefined | OpportunitySearchProfileDefaultArgs> = $Result.GetResult<Prisma.$OpportunitySearchProfilePayload, S>
+
+  type OpportunitySearchProfileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OpportunitySearchProfileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OpportunitySearchProfileCountAggregateInputType | true
+    }
+
+  export interface OpportunitySearchProfileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OpportunitySearchProfile'], meta: { name: 'OpportunitySearchProfile' } }
+    /**
+     * Find zero or one OpportunitySearchProfile that matches the filter.
+     * @param {OpportunitySearchProfileFindUniqueArgs} args - Arguments to find a OpportunitySearchProfile
+     * @example
+     * // Get one OpportunitySearchProfile
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OpportunitySearchProfileFindUniqueArgs>(args: SelectSubset<T, OpportunitySearchProfileFindUniqueArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OpportunitySearchProfile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OpportunitySearchProfileFindUniqueOrThrowArgs} args - Arguments to find a OpportunitySearchProfile
+     * @example
+     * // Get one OpportunitySearchProfile
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OpportunitySearchProfileFindUniqueOrThrowArgs>(args: SelectSubset<T, OpportunitySearchProfileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OpportunitySearchProfile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileFindFirstArgs} args - Arguments to find a OpportunitySearchProfile
+     * @example
+     * // Get one OpportunitySearchProfile
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OpportunitySearchProfileFindFirstArgs>(args?: SelectSubset<T, OpportunitySearchProfileFindFirstArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OpportunitySearchProfile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileFindFirstOrThrowArgs} args - Arguments to find a OpportunitySearchProfile
+     * @example
+     * // Get one OpportunitySearchProfile
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OpportunitySearchProfileFindFirstOrThrowArgs>(args?: SelectSubset<T, OpportunitySearchProfileFindFirstOrThrowArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OpportunitySearchProfiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OpportunitySearchProfiles
+     * const opportunitySearchProfiles = await prisma.opportunitySearchProfile.findMany()
+     * 
+     * // Get first 10 OpportunitySearchProfiles
+     * const opportunitySearchProfiles = await prisma.opportunitySearchProfile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const opportunitySearchProfileWithIdOnly = await prisma.opportunitySearchProfile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OpportunitySearchProfileFindManyArgs>(args?: SelectSubset<T, OpportunitySearchProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OpportunitySearchProfile.
+     * @param {OpportunitySearchProfileCreateArgs} args - Arguments to create a OpportunitySearchProfile.
+     * @example
+     * // Create one OpportunitySearchProfile
+     * const OpportunitySearchProfile = await prisma.opportunitySearchProfile.create({
+     *   data: {
+     *     // ... data to create a OpportunitySearchProfile
+     *   }
+     * })
+     * 
+     */
+    create<T extends OpportunitySearchProfileCreateArgs>(args: SelectSubset<T, OpportunitySearchProfileCreateArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OpportunitySearchProfiles.
+     * @param {OpportunitySearchProfileCreateManyArgs} args - Arguments to create many OpportunitySearchProfiles.
+     * @example
+     * // Create many OpportunitySearchProfiles
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OpportunitySearchProfileCreateManyArgs>(args?: SelectSubset<T, OpportunitySearchProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OpportunitySearchProfile.
+     * @param {OpportunitySearchProfileDeleteArgs} args - Arguments to delete one OpportunitySearchProfile.
+     * @example
+     * // Delete one OpportunitySearchProfile
+     * const OpportunitySearchProfile = await prisma.opportunitySearchProfile.delete({
+     *   where: {
+     *     // ... filter to delete one OpportunitySearchProfile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OpportunitySearchProfileDeleteArgs>(args: SelectSubset<T, OpportunitySearchProfileDeleteArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OpportunitySearchProfile.
+     * @param {OpportunitySearchProfileUpdateArgs} args - Arguments to update one OpportunitySearchProfile.
+     * @example
+     * // Update one OpportunitySearchProfile
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OpportunitySearchProfileUpdateArgs>(args: SelectSubset<T, OpportunitySearchProfileUpdateArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OpportunitySearchProfiles.
+     * @param {OpportunitySearchProfileDeleteManyArgs} args - Arguments to filter OpportunitySearchProfiles to delete.
+     * @example
+     * // Delete a few OpportunitySearchProfiles
+     * const { count } = await prisma.opportunitySearchProfile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OpportunitySearchProfileDeleteManyArgs>(args?: SelectSubset<T, OpportunitySearchProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OpportunitySearchProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OpportunitySearchProfiles
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OpportunitySearchProfileUpdateManyArgs>(args: SelectSubset<T, OpportunitySearchProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OpportunitySearchProfile.
+     * @param {OpportunitySearchProfileUpsertArgs} args - Arguments to update or create a OpportunitySearchProfile.
+     * @example
+     * // Update or create a OpportunitySearchProfile
+     * const opportunitySearchProfile = await prisma.opportunitySearchProfile.upsert({
+     *   create: {
+     *     // ... data to create a OpportunitySearchProfile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OpportunitySearchProfile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OpportunitySearchProfileUpsertArgs>(args: SelectSubset<T, OpportunitySearchProfileUpsertArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OpportunitySearchProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileCountArgs} args - Arguments to filter OpportunitySearchProfiles to count.
+     * @example
+     * // Count the number of OpportunitySearchProfiles
+     * const count = await prisma.opportunitySearchProfile.count({
+     *   where: {
+     *     // ... the filter for the OpportunitySearchProfiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends OpportunitySearchProfileCountArgs>(
+      args?: Subset<T, OpportunitySearchProfileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OpportunitySearchProfileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OpportunitySearchProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OpportunitySearchProfileAggregateArgs>(args: Subset<T, OpportunitySearchProfileAggregateArgs>): Prisma.PrismaPromise<GetOpportunitySearchProfileAggregateType<T>>
+
+    /**
+     * Group by OpportunitySearchProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchProfileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OpportunitySearchProfileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OpportunitySearchProfileGroupByArgs['orderBy'] }
+        : { orderBy?: OpportunitySearchProfileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OpportunitySearchProfileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOpportunitySearchProfileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OpportunitySearchProfile model
+   */
+  readonly fields: OpportunitySearchProfileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OpportunitySearchProfile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OpportunitySearchProfileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    records<T extends OpportunitySearchProfile$recordsArgs<ExtArgs> = {}>(args?: Subset<T, OpportunitySearchProfile$recordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    runs<T extends OpportunitySearchProfile$runsArgs<ExtArgs> = {}>(args?: Subset<T, OpportunitySearchProfile$runsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OpportunitySearchProfile model
+   */
+  interface OpportunitySearchProfileFieldRefs {
+    readonly id: FieldRef<"OpportunitySearchProfile", 'String'>
+    readonly userId: FieldRef<"OpportunitySearchProfile", 'Int'>
+    readonly tenantId: FieldRef<"OpportunitySearchProfile", 'String'>
+    readonly name: FieldRef<"OpportunitySearchProfile", 'String'>
+    readonly category: FieldRef<"OpportunitySearchProfile", 'OpportunityCategory'>
+    readonly keywords: FieldRef<"OpportunitySearchProfile", 'Json'>
+    readonly negativeKeywords: FieldRef<"OpportunitySearchProfile", 'Json'>
+    readonly location: FieldRef<"OpportunitySearchProfile", 'String'>
+    readonly publicationWindow: FieldRef<"OpportunitySearchProfile", 'String'>
+    readonly activeIntentRules: FieldRef<"OpportunitySearchProfile", 'Json'>
+    readonly emailPolicy: FieldRef<"OpportunitySearchProfile", 'EmailRequirementPolicy'>
+    readonly resultLimit: FieldRef<"OpportunitySearchProfile", 'Int'>
+    readonly isEnabled: FieldRef<"OpportunitySearchProfile", 'Boolean'>
+    readonly sources: FieldRef<"OpportunitySearchProfile", 'Json'>
+    readonly createdAt: FieldRef<"OpportunitySearchProfile", 'DateTime'>
+    readonly updatedAt: FieldRef<"OpportunitySearchProfile", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OpportunitySearchProfile findUnique
+   */
+  export type OpportunitySearchProfileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchProfile to fetch.
+     */
+    where: OpportunitySearchProfileWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchProfile findUniqueOrThrow
+   */
+  export type OpportunitySearchProfileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchProfile to fetch.
+     */
+    where: OpportunitySearchProfileWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchProfile findFirst
+   */
+  export type OpportunitySearchProfileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchProfile to fetch.
+     */
+    where?: OpportunitySearchProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchProfiles to fetch.
+     */
+    orderBy?: OpportunitySearchProfileOrderByWithRelationInput | OpportunitySearchProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OpportunitySearchProfiles.
+     */
+    cursor?: OpportunitySearchProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunitySearchProfiles.
+     */
+    distinct?: OpportunitySearchProfileScalarFieldEnum | OpportunitySearchProfileScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchProfile findFirstOrThrow
+   */
+  export type OpportunitySearchProfileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchProfile to fetch.
+     */
+    where?: OpportunitySearchProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchProfiles to fetch.
+     */
+    orderBy?: OpportunitySearchProfileOrderByWithRelationInput | OpportunitySearchProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OpportunitySearchProfiles.
+     */
+    cursor?: OpportunitySearchProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunitySearchProfiles.
+     */
+    distinct?: OpportunitySearchProfileScalarFieldEnum | OpportunitySearchProfileScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchProfile findMany
+   */
+  export type OpportunitySearchProfileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchProfiles to fetch.
+     */
+    where?: OpportunitySearchProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchProfiles to fetch.
+     */
+    orderBy?: OpportunitySearchProfileOrderByWithRelationInput | OpportunitySearchProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OpportunitySearchProfiles.
+     */
+    cursor?: OpportunitySearchProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunitySearchProfiles.
+     */
+    distinct?: OpportunitySearchProfileScalarFieldEnum | OpportunitySearchProfileScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchProfile create
+   */
+  export type OpportunitySearchProfileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OpportunitySearchProfile.
+     */
+    data: XOR<OpportunitySearchProfileCreateInput, OpportunitySearchProfileUncheckedCreateInput>
+  }
+
+  /**
+   * OpportunitySearchProfile createMany
+   */
+  export type OpportunitySearchProfileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OpportunitySearchProfiles.
+     */
+    data: OpportunitySearchProfileCreateManyInput | OpportunitySearchProfileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OpportunitySearchProfile update
+   */
+  export type OpportunitySearchProfileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OpportunitySearchProfile.
+     */
+    data: XOR<OpportunitySearchProfileUpdateInput, OpportunitySearchProfileUncheckedUpdateInput>
+    /**
+     * Choose, which OpportunitySearchProfile to update.
+     */
+    where: OpportunitySearchProfileWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchProfile updateMany
+   */
+  export type OpportunitySearchProfileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OpportunitySearchProfiles.
+     */
+    data: XOR<OpportunitySearchProfileUpdateManyMutationInput, OpportunitySearchProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which OpportunitySearchProfiles to update
+     */
+    where?: OpportunitySearchProfileWhereInput
+    /**
+     * Limit how many OpportunitySearchProfiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OpportunitySearchProfile upsert
+   */
+  export type OpportunitySearchProfileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OpportunitySearchProfile to update in case it exists.
+     */
+    where: OpportunitySearchProfileWhereUniqueInput
+    /**
+     * In case the OpportunitySearchProfile found by the `where` argument doesn't exist, create a new OpportunitySearchProfile with this data.
+     */
+    create: XOR<OpportunitySearchProfileCreateInput, OpportunitySearchProfileUncheckedCreateInput>
+    /**
+     * In case the OpportunitySearchProfile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OpportunitySearchProfileUpdateInput, OpportunitySearchProfileUncheckedUpdateInput>
+  }
+
+  /**
+   * OpportunitySearchProfile delete
+   */
+  export type OpportunitySearchProfileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    /**
+     * Filter which OpportunitySearchProfile to delete.
+     */
+    where: OpportunitySearchProfileWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchProfile deleteMany
+   */
+  export type OpportunitySearchProfileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OpportunitySearchProfiles to delete
+     */
+    where?: OpportunitySearchProfileWhereInput
+    /**
+     * Limit how many OpportunitySearchProfiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OpportunitySearchProfile.records
+   */
+  export type OpportunitySearchProfile$recordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    where?: OpportunityRecordWhereInput
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    cursor?: OpportunityRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OpportunityRecordScalarFieldEnum | OpportunityRecordScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchProfile.runs
+   */
+  export type OpportunitySearchProfile$runsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    where?: OpportunitySearchRunWhereInput
+    orderBy?: OpportunitySearchRunOrderByWithRelationInput | OpportunitySearchRunOrderByWithRelationInput[]
+    cursor?: OpportunitySearchRunWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OpportunitySearchRunScalarFieldEnum | OpportunitySearchRunScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchProfile without action
+   */
+  export type OpportunitySearchProfileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OpportunityRecord
+   */
+
+  export type AggregateOpportunityRecord = {
+    _count: OpportunityRecordCountAggregateOutputType | null
+    _avg: OpportunityRecordAvgAggregateOutputType | null
+    _sum: OpportunityRecordSumAggregateOutputType | null
+    _min: OpportunityRecordMinAggregateOutputType | null
+    _max: OpportunityRecordMaxAggregateOutputType | null
+  }
+
+  export type OpportunityRecordAvgAggregateOutputType = {
+    userId: number | null
+    intentScore: number | null
+  }
+
+  export type OpportunityRecordSumAggregateOutputType = {
+    userId: number | null
+    intentScore: number | null
+  }
+
+  export type OpportunityRecordMinAggregateOutputType = {
+    id: string | null
+    userId: number | null
+    tenantId: string | null
+    profileId: string | null
+    runId: string | null
+    category: $Enums.OpportunityCategory | null
+    source: string | null
+    externalId: string | null
+    sourceUrl: string | null
+    canonicalUrl: string | null
+    fingerprint: string | null
+    title: string | null
+    description: string | null
+    organizationName: string | null
+    authorName: string | null
+    authorProfileUrl: string | null
+    authorHeadline: string | null
+    location: string | null
+    remoteType: $Enums.RemoteType | null
+    budgetOrSalary: string | null
+    projectScope: string | null
+    primaryEmail: string | null
+    hasQualifyingEmail: boolean | null
+    intentScore: number | null
+    status: $Enums.OpportunityStatus | null
+    exclusionReason: string | null
+    publishedAt: Date | null
+    dateConfidence: $Enums.DateConfidence | null
+    firstSeenAt: Date | null
+    lastObservedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OpportunityRecordMaxAggregateOutputType = {
+    id: string | null
+    userId: number | null
+    tenantId: string | null
+    profileId: string | null
+    runId: string | null
+    category: $Enums.OpportunityCategory | null
+    source: string | null
+    externalId: string | null
+    sourceUrl: string | null
+    canonicalUrl: string | null
+    fingerprint: string | null
+    title: string | null
+    description: string | null
+    organizationName: string | null
+    authorName: string | null
+    authorProfileUrl: string | null
+    authorHeadline: string | null
+    location: string | null
+    remoteType: $Enums.RemoteType | null
+    budgetOrSalary: string | null
+    projectScope: string | null
+    primaryEmail: string | null
+    hasQualifyingEmail: boolean | null
+    intentScore: number | null
+    status: $Enums.OpportunityStatus | null
+    exclusionReason: string | null
+    publishedAt: Date | null
+    dateConfidence: $Enums.DateConfidence | null
+    firstSeenAt: Date | null
+    lastObservedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OpportunityRecordCountAggregateOutputType = {
+    id: number
+    userId: number
+    tenantId: number
+    profileId: number
+    runId: number
+    category: number
+    source: number
+    externalId: number
+    sourceUrl: number
+    canonicalUrl: number
+    fingerprint: number
+    title: number
+    description: number
+    organizationName: number
+    authorName: number
+    authorProfileUrl: number
+    authorHeadline: number
+    location: number
+    remoteType: number
+    budgetOrSalary: number
+    projectScope: number
+    primaryEmail: number
+    hasQualifyingEmail: number
+    emailEvidence: number
+    intentScore: number
+    intentEvidence: number
+    outreachDraft: number
+    status: number
+    exclusionReason: number
+    publishedAt: number
+    dateConfidence: number
+    firstSeenAt: number
+    lastObservedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OpportunityRecordAvgAggregateInputType = {
+    userId?: true
+    intentScore?: true
+  }
+
+  export type OpportunityRecordSumAggregateInputType = {
+    userId?: true
+    intentScore?: true
+  }
+
+  export type OpportunityRecordMinAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    profileId?: true
+    runId?: true
+    category?: true
+    source?: true
+    externalId?: true
+    sourceUrl?: true
+    canonicalUrl?: true
+    fingerprint?: true
+    title?: true
+    description?: true
+    organizationName?: true
+    authorName?: true
+    authorProfileUrl?: true
+    authorHeadline?: true
+    location?: true
+    remoteType?: true
+    budgetOrSalary?: true
+    projectScope?: true
+    primaryEmail?: true
+    hasQualifyingEmail?: true
+    intentScore?: true
+    status?: true
+    exclusionReason?: true
+    publishedAt?: true
+    dateConfidence?: true
+    firstSeenAt?: true
+    lastObservedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OpportunityRecordMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    profileId?: true
+    runId?: true
+    category?: true
+    source?: true
+    externalId?: true
+    sourceUrl?: true
+    canonicalUrl?: true
+    fingerprint?: true
+    title?: true
+    description?: true
+    organizationName?: true
+    authorName?: true
+    authorProfileUrl?: true
+    authorHeadline?: true
+    location?: true
+    remoteType?: true
+    budgetOrSalary?: true
+    projectScope?: true
+    primaryEmail?: true
+    hasQualifyingEmail?: true
+    intentScore?: true
+    status?: true
+    exclusionReason?: true
+    publishedAt?: true
+    dateConfidence?: true
+    firstSeenAt?: true
+    lastObservedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OpportunityRecordCountAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    profileId?: true
+    runId?: true
+    category?: true
+    source?: true
+    externalId?: true
+    sourceUrl?: true
+    canonicalUrl?: true
+    fingerprint?: true
+    title?: true
+    description?: true
+    organizationName?: true
+    authorName?: true
+    authorProfileUrl?: true
+    authorHeadline?: true
+    location?: true
+    remoteType?: true
+    budgetOrSalary?: true
+    projectScope?: true
+    primaryEmail?: true
+    hasQualifyingEmail?: true
+    emailEvidence?: true
+    intentScore?: true
+    intentEvidence?: true
+    outreachDraft?: true
+    status?: true
+    exclusionReason?: true
+    publishedAt?: true
+    dateConfidence?: true
+    firstSeenAt?: true
+    lastObservedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OpportunityRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OpportunityRecord to aggregate.
+     */
+    where?: OpportunityRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunityRecords to fetch.
+     */
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OpportunityRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunityRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunityRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OpportunityRecords
+    **/
+    _count?: true | OpportunityRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OpportunityRecordAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OpportunityRecordSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OpportunityRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OpportunityRecordMaxAggregateInputType
+  }
+
+  export type GetOpportunityRecordAggregateType<T extends OpportunityRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateOpportunityRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOpportunityRecord[P]>
+      : GetScalarType<T[P], AggregateOpportunityRecord[P]>
+  }
+
+
+
+
+  export type OpportunityRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunityRecordWhereInput
+    orderBy?: OpportunityRecordOrderByWithAggregationInput | OpportunityRecordOrderByWithAggregationInput[]
+    by: OpportunityRecordScalarFieldEnum[] | OpportunityRecordScalarFieldEnum
+    having?: OpportunityRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OpportunityRecordCountAggregateInputType | true
+    _avg?: OpportunityRecordAvgAggregateInputType
+    _sum?: OpportunityRecordSumAggregateInputType
+    _min?: OpportunityRecordMinAggregateInputType
+    _max?: OpportunityRecordMaxAggregateInputType
+  }
+
+  export type OpportunityRecordGroupByOutputType = {
+    id: string
+    userId: number
+    tenantId: string
+    profileId: string | null
+    runId: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName: string | null
+    authorName: string | null
+    authorProfileUrl: string | null
+    authorHeadline: string | null
+    location: string | null
+    remoteType: $Enums.RemoteType
+    budgetOrSalary: string | null
+    projectScope: string | null
+    primaryEmail: string | null
+    hasQualifyingEmail: boolean
+    emailEvidence: JsonValue | null
+    intentScore: number
+    intentEvidence: JsonValue | null
+    outreachDraft: JsonValue | null
+    status: $Enums.OpportunityStatus
+    exclusionReason: string | null
+    publishedAt: Date | null
+    dateConfidence: $Enums.DateConfidence
+    firstSeenAt: Date
+    lastObservedAt: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: OpportunityRecordCountAggregateOutputType | null
+    _avg: OpportunityRecordAvgAggregateOutputType | null
+    _sum: OpportunityRecordSumAggregateOutputType | null
+    _min: OpportunityRecordMinAggregateOutputType | null
+    _max: OpportunityRecordMaxAggregateOutputType | null
+  }
+
+  type GetOpportunityRecordGroupByPayload<T extends OpportunityRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OpportunityRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OpportunityRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OpportunityRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], OpportunityRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OpportunityRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    profileId?: boolean
+    runId?: boolean
+    category?: boolean
+    source?: boolean
+    externalId?: boolean
+    sourceUrl?: boolean
+    canonicalUrl?: boolean
+    fingerprint?: boolean
+    title?: boolean
+    description?: boolean
+    organizationName?: boolean
+    authorName?: boolean
+    authorProfileUrl?: boolean
+    authorHeadline?: boolean
+    location?: boolean
+    remoteType?: boolean
+    budgetOrSalary?: boolean
+    projectScope?: boolean
+    primaryEmail?: boolean
+    hasQualifyingEmail?: boolean
+    emailEvidence?: boolean
+    intentScore?: boolean
+    intentEvidence?: boolean
+    outreachDraft?: boolean
+    status?: boolean
+    exclusionReason?: boolean
+    publishedAt?: boolean
+    dateConfidence?: boolean
+    firstSeenAt?: boolean
+    lastObservedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    profile?: boolean | OpportunityRecord$profileArgs<ExtArgs>
+    run?: boolean | OpportunityRecord$runArgs<ExtArgs>
+  }, ExtArgs["result"]["opportunityRecord"]>
+
+
+
+  export type OpportunityRecordSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    profileId?: boolean
+    runId?: boolean
+    category?: boolean
+    source?: boolean
+    externalId?: boolean
+    sourceUrl?: boolean
+    canonicalUrl?: boolean
+    fingerprint?: boolean
+    title?: boolean
+    description?: boolean
+    organizationName?: boolean
+    authorName?: boolean
+    authorProfileUrl?: boolean
+    authorHeadline?: boolean
+    location?: boolean
+    remoteType?: boolean
+    budgetOrSalary?: boolean
+    projectScope?: boolean
+    primaryEmail?: boolean
+    hasQualifyingEmail?: boolean
+    emailEvidence?: boolean
+    intentScore?: boolean
+    intentEvidence?: boolean
+    outreachDraft?: boolean
+    status?: boolean
+    exclusionReason?: boolean
+    publishedAt?: boolean
+    dateConfidence?: boolean
+    firstSeenAt?: boolean
+    lastObservedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OpportunityRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "tenantId" | "profileId" | "runId" | "category" | "source" | "externalId" | "sourceUrl" | "canonicalUrl" | "fingerprint" | "title" | "description" | "organizationName" | "authorName" | "authorProfileUrl" | "authorHeadline" | "location" | "remoteType" | "budgetOrSalary" | "projectScope" | "primaryEmail" | "hasQualifyingEmail" | "emailEvidence" | "intentScore" | "intentEvidence" | "outreachDraft" | "status" | "exclusionReason" | "publishedAt" | "dateConfidence" | "firstSeenAt" | "lastObservedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["opportunityRecord"]>
+  export type OpportunityRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    profile?: boolean | OpportunityRecord$profileArgs<ExtArgs>
+    run?: boolean | OpportunityRecord$runArgs<ExtArgs>
+  }
+
+  export type $OpportunityRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OpportunityRecord"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      profile: Prisma.$OpportunitySearchProfilePayload<ExtArgs> | null
+      run: Prisma.$OpportunitySearchRunPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: number
+      tenantId: string
+      profileId: string | null
+      runId: string | null
+      category: $Enums.OpportunityCategory
+      source: string
+      externalId: string
+      sourceUrl: string
+      canonicalUrl: string
+      fingerprint: string
+      title: string
+      description: string
+      organizationName: string | null
+      authorName: string | null
+      authorProfileUrl: string | null
+      authorHeadline: string | null
+      location: string | null
+      remoteType: $Enums.RemoteType
+      budgetOrSalary: string | null
+      projectScope: string | null
+      primaryEmail: string | null
+      hasQualifyingEmail: boolean
+      emailEvidence: Prisma.JsonValue | null
+      intentScore: number
+      intentEvidence: Prisma.JsonValue | null
+      outreachDraft: Prisma.JsonValue | null
+      status: $Enums.OpportunityStatus
+      exclusionReason: string | null
+      publishedAt: Date | null
+      dateConfidence: $Enums.DateConfidence
+      firstSeenAt: Date
+      lastObservedAt: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["opportunityRecord"]>
+    composites: {}
+  }
+
+  type OpportunityRecordGetPayload<S extends boolean | null | undefined | OpportunityRecordDefaultArgs> = $Result.GetResult<Prisma.$OpportunityRecordPayload, S>
+
+  type OpportunityRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OpportunityRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OpportunityRecordCountAggregateInputType | true
+    }
+
+  export interface OpportunityRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OpportunityRecord'], meta: { name: 'OpportunityRecord' } }
+    /**
+     * Find zero or one OpportunityRecord that matches the filter.
+     * @param {OpportunityRecordFindUniqueArgs} args - Arguments to find a OpportunityRecord
+     * @example
+     * // Get one OpportunityRecord
+     * const opportunityRecord = await prisma.opportunityRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OpportunityRecordFindUniqueArgs>(args: SelectSubset<T, OpportunityRecordFindUniqueArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OpportunityRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OpportunityRecordFindUniqueOrThrowArgs} args - Arguments to find a OpportunityRecord
+     * @example
+     * // Get one OpportunityRecord
+     * const opportunityRecord = await prisma.opportunityRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OpportunityRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, OpportunityRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OpportunityRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordFindFirstArgs} args - Arguments to find a OpportunityRecord
+     * @example
+     * // Get one OpportunityRecord
+     * const opportunityRecord = await prisma.opportunityRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OpportunityRecordFindFirstArgs>(args?: SelectSubset<T, OpportunityRecordFindFirstArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OpportunityRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordFindFirstOrThrowArgs} args - Arguments to find a OpportunityRecord
+     * @example
+     * // Get one OpportunityRecord
+     * const opportunityRecord = await prisma.opportunityRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OpportunityRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, OpportunityRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OpportunityRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OpportunityRecords
+     * const opportunityRecords = await prisma.opportunityRecord.findMany()
+     * 
+     * // Get first 10 OpportunityRecords
+     * const opportunityRecords = await prisma.opportunityRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const opportunityRecordWithIdOnly = await prisma.opportunityRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OpportunityRecordFindManyArgs>(args?: SelectSubset<T, OpportunityRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OpportunityRecord.
+     * @param {OpportunityRecordCreateArgs} args - Arguments to create a OpportunityRecord.
+     * @example
+     * // Create one OpportunityRecord
+     * const OpportunityRecord = await prisma.opportunityRecord.create({
+     *   data: {
+     *     // ... data to create a OpportunityRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends OpportunityRecordCreateArgs>(args: SelectSubset<T, OpportunityRecordCreateArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OpportunityRecords.
+     * @param {OpportunityRecordCreateManyArgs} args - Arguments to create many OpportunityRecords.
+     * @example
+     * // Create many OpportunityRecords
+     * const opportunityRecord = await prisma.opportunityRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OpportunityRecordCreateManyArgs>(args?: SelectSubset<T, OpportunityRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OpportunityRecord.
+     * @param {OpportunityRecordDeleteArgs} args - Arguments to delete one OpportunityRecord.
+     * @example
+     * // Delete one OpportunityRecord
+     * const OpportunityRecord = await prisma.opportunityRecord.delete({
+     *   where: {
+     *     // ... filter to delete one OpportunityRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OpportunityRecordDeleteArgs>(args: SelectSubset<T, OpportunityRecordDeleteArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OpportunityRecord.
+     * @param {OpportunityRecordUpdateArgs} args - Arguments to update one OpportunityRecord.
+     * @example
+     * // Update one OpportunityRecord
+     * const opportunityRecord = await prisma.opportunityRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OpportunityRecordUpdateArgs>(args: SelectSubset<T, OpportunityRecordUpdateArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OpportunityRecords.
+     * @param {OpportunityRecordDeleteManyArgs} args - Arguments to filter OpportunityRecords to delete.
+     * @example
+     * // Delete a few OpportunityRecords
+     * const { count } = await prisma.opportunityRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OpportunityRecordDeleteManyArgs>(args?: SelectSubset<T, OpportunityRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OpportunityRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OpportunityRecords
+     * const opportunityRecord = await prisma.opportunityRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OpportunityRecordUpdateManyArgs>(args: SelectSubset<T, OpportunityRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OpportunityRecord.
+     * @param {OpportunityRecordUpsertArgs} args - Arguments to update or create a OpportunityRecord.
+     * @example
+     * // Update or create a OpportunityRecord
+     * const opportunityRecord = await prisma.opportunityRecord.upsert({
+     *   create: {
+     *     // ... data to create a OpportunityRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OpportunityRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OpportunityRecordUpsertArgs>(args: SelectSubset<T, OpportunityRecordUpsertArgs<ExtArgs>>): Prisma__OpportunityRecordClient<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OpportunityRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordCountArgs} args - Arguments to filter OpportunityRecords to count.
+     * @example
+     * // Count the number of OpportunityRecords
+     * const count = await prisma.opportunityRecord.count({
+     *   where: {
+     *     // ... the filter for the OpportunityRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends OpportunityRecordCountArgs>(
+      args?: Subset<T, OpportunityRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OpportunityRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OpportunityRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OpportunityRecordAggregateArgs>(args: Subset<T, OpportunityRecordAggregateArgs>): Prisma.PrismaPromise<GetOpportunityRecordAggregateType<T>>
+
+    /**
+     * Group by OpportunityRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunityRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OpportunityRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OpportunityRecordGroupByArgs['orderBy'] }
+        : { orderBy?: OpportunityRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OpportunityRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOpportunityRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OpportunityRecord model
+   */
+  readonly fields: OpportunityRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OpportunityRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OpportunityRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    profile<T extends OpportunityRecord$profileArgs<ExtArgs> = {}>(args?: Subset<T, OpportunityRecord$profileArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    run<T extends OpportunityRecord$runArgs<ExtArgs> = {}>(args?: Subset<T, OpportunityRecord$runArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OpportunityRecord model
+   */
+  interface OpportunityRecordFieldRefs {
+    readonly id: FieldRef<"OpportunityRecord", 'String'>
+    readonly userId: FieldRef<"OpportunityRecord", 'Int'>
+    readonly tenantId: FieldRef<"OpportunityRecord", 'String'>
+    readonly profileId: FieldRef<"OpportunityRecord", 'String'>
+    readonly runId: FieldRef<"OpportunityRecord", 'String'>
+    readonly category: FieldRef<"OpportunityRecord", 'OpportunityCategory'>
+    readonly source: FieldRef<"OpportunityRecord", 'String'>
+    readonly externalId: FieldRef<"OpportunityRecord", 'String'>
+    readonly sourceUrl: FieldRef<"OpportunityRecord", 'String'>
+    readonly canonicalUrl: FieldRef<"OpportunityRecord", 'String'>
+    readonly fingerprint: FieldRef<"OpportunityRecord", 'String'>
+    readonly title: FieldRef<"OpportunityRecord", 'String'>
+    readonly description: FieldRef<"OpportunityRecord", 'String'>
+    readonly organizationName: FieldRef<"OpportunityRecord", 'String'>
+    readonly authorName: FieldRef<"OpportunityRecord", 'String'>
+    readonly authorProfileUrl: FieldRef<"OpportunityRecord", 'String'>
+    readonly authorHeadline: FieldRef<"OpportunityRecord", 'String'>
+    readonly location: FieldRef<"OpportunityRecord", 'String'>
+    readonly remoteType: FieldRef<"OpportunityRecord", 'RemoteType'>
+    readonly budgetOrSalary: FieldRef<"OpportunityRecord", 'String'>
+    readonly projectScope: FieldRef<"OpportunityRecord", 'String'>
+    readonly primaryEmail: FieldRef<"OpportunityRecord", 'String'>
+    readonly hasQualifyingEmail: FieldRef<"OpportunityRecord", 'Boolean'>
+    readonly emailEvidence: FieldRef<"OpportunityRecord", 'Json'>
+    readonly intentScore: FieldRef<"OpportunityRecord", 'Float'>
+    readonly intentEvidence: FieldRef<"OpportunityRecord", 'Json'>
+    readonly outreachDraft: FieldRef<"OpportunityRecord", 'Json'>
+    readonly status: FieldRef<"OpportunityRecord", 'OpportunityStatus'>
+    readonly exclusionReason: FieldRef<"OpportunityRecord", 'String'>
+    readonly publishedAt: FieldRef<"OpportunityRecord", 'DateTime'>
+    readonly dateConfidence: FieldRef<"OpportunityRecord", 'DateConfidence'>
+    readonly firstSeenAt: FieldRef<"OpportunityRecord", 'DateTime'>
+    readonly lastObservedAt: FieldRef<"OpportunityRecord", 'DateTime'>
+    readonly createdAt: FieldRef<"OpportunityRecord", 'DateTime'>
+    readonly updatedAt: FieldRef<"OpportunityRecord", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OpportunityRecord findUnique
+   */
+  export type OpportunityRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunityRecord to fetch.
+     */
+    where: OpportunityRecordWhereUniqueInput
+  }
+
+  /**
+   * OpportunityRecord findUniqueOrThrow
+   */
+  export type OpportunityRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunityRecord to fetch.
+     */
+    where: OpportunityRecordWhereUniqueInput
+  }
+
+  /**
+   * OpportunityRecord findFirst
+   */
+  export type OpportunityRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunityRecord to fetch.
+     */
+    where?: OpportunityRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunityRecords to fetch.
+     */
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OpportunityRecords.
+     */
+    cursor?: OpportunityRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunityRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunityRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunityRecords.
+     */
+    distinct?: OpportunityRecordScalarFieldEnum | OpportunityRecordScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunityRecord findFirstOrThrow
+   */
+  export type OpportunityRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunityRecord to fetch.
+     */
+    where?: OpportunityRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunityRecords to fetch.
+     */
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OpportunityRecords.
+     */
+    cursor?: OpportunityRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunityRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunityRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunityRecords.
+     */
+    distinct?: OpportunityRecordScalarFieldEnum | OpportunityRecordScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunityRecord findMany
+   */
+  export type OpportunityRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunityRecords to fetch.
+     */
+    where?: OpportunityRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunityRecords to fetch.
+     */
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OpportunityRecords.
+     */
+    cursor?: OpportunityRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunityRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunityRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunityRecords.
+     */
+    distinct?: OpportunityRecordScalarFieldEnum | OpportunityRecordScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunityRecord create
+   */
+  export type OpportunityRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OpportunityRecord.
+     */
+    data: XOR<OpportunityRecordCreateInput, OpportunityRecordUncheckedCreateInput>
+  }
+
+  /**
+   * OpportunityRecord createMany
+   */
+  export type OpportunityRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OpportunityRecords.
+     */
+    data: OpportunityRecordCreateManyInput | OpportunityRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OpportunityRecord update
+   */
+  export type OpportunityRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OpportunityRecord.
+     */
+    data: XOR<OpportunityRecordUpdateInput, OpportunityRecordUncheckedUpdateInput>
+    /**
+     * Choose, which OpportunityRecord to update.
+     */
+    where: OpportunityRecordWhereUniqueInput
+  }
+
+  /**
+   * OpportunityRecord updateMany
+   */
+  export type OpportunityRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OpportunityRecords.
+     */
+    data: XOR<OpportunityRecordUpdateManyMutationInput, OpportunityRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which OpportunityRecords to update
+     */
+    where?: OpportunityRecordWhereInput
+    /**
+     * Limit how many OpportunityRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OpportunityRecord upsert
+   */
+  export type OpportunityRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OpportunityRecord to update in case it exists.
+     */
+    where: OpportunityRecordWhereUniqueInput
+    /**
+     * In case the OpportunityRecord found by the `where` argument doesn't exist, create a new OpportunityRecord with this data.
+     */
+    create: XOR<OpportunityRecordCreateInput, OpportunityRecordUncheckedCreateInput>
+    /**
+     * In case the OpportunityRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OpportunityRecordUpdateInput, OpportunityRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * OpportunityRecord delete
+   */
+  export type OpportunityRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    /**
+     * Filter which OpportunityRecord to delete.
+     */
+    where: OpportunityRecordWhereUniqueInput
+  }
+
+  /**
+   * OpportunityRecord deleteMany
+   */
+  export type OpportunityRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OpportunityRecords to delete
+     */
+    where?: OpportunityRecordWhereInput
+    /**
+     * Limit how many OpportunityRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OpportunityRecord.profile
+   */
+  export type OpportunityRecord$profileArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchProfile
+     */
+    select?: OpportunitySearchProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchProfile
+     */
+    omit?: OpportunitySearchProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchProfileInclude<ExtArgs> | null
+    where?: OpportunitySearchProfileWhereInput
+  }
+
+  /**
+   * OpportunityRecord.run
+   */
+  export type OpportunityRecord$runArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    where?: OpportunitySearchRunWhereInput
+  }
+
+  /**
+   * OpportunityRecord without action
+   */
+  export type OpportunityRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OpportunitySearchRun
+   */
+
+  export type AggregateOpportunitySearchRun = {
+    _count: OpportunitySearchRunCountAggregateOutputType | null
+    _avg: OpportunitySearchRunAvgAggregateOutputType | null
+    _sum: OpportunitySearchRunSumAggregateOutputType | null
+    _min: OpportunitySearchRunMinAggregateOutputType | null
+    _max: OpportunitySearchRunMaxAggregateOutputType | null
+  }
+
+  export type OpportunitySearchRunAvgAggregateOutputType = {
+    userId: number | null
+    totalDiscovered: number | null
+    totalQualified: number | null
+    totalExcludedNoEmail: number | null
+    totalExcludedLowIntent: number | null
+    totalExcludedOutsideWindow: number | null
+    totalExcludedCategoryMismatch: number | null
+    totalDuplicates: number | null
+    totalEnriched: number | null
+  }
+
+  export type OpportunitySearchRunSumAggregateOutputType = {
+    userId: number | null
+    totalDiscovered: number | null
+    totalQualified: number | null
+    totalExcludedNoEmail: number | null
+    totalExcludedLowIntent: number | null
+    totalExcludedOutsideWindow: number | null
+    totalExcludedCategoryMismatch: number | null
+    totalDuplicates: number | null
+    totalEnriched: number | null
+  }
+
+  export type OpportunitySearchRunMinAggregateOutputType = {
+    id: string | null
+    userId: number | null
+    tenantId: string | null
+    profileId: string | null
+    status: string | null
+    totalDiscovered: number | null
+    totalQualified: number | null
+    totalExcludedNoEmail: number | null
+    totalExcludedLowIntent: number | null
+    totalExcludedOutsideWindow: number | null
+    totalExcludedCategoryMismatch: number | null
+    totalDuplicates: number | null
+    totalEnriched: number | null
+    currentStep: string | null
+    errorMessage: string | null
+    startedAt: Date | null
+    completedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OpportunitySearchRunMaxAggregateOutputType = {
+    id: string | null
+    userId: number | null
+    tenantId: string | null
+    profileId: string | null
+    status: string | null
+    totalDiscovered: number | null
+    totalQualified: number | null
+    totalExcludedNoEmail: number | null
+    totalExcludedLowIntent: number | null
+    totalExcludedOutsideWindow: number | null
+    totalExcludedCategoryMismatch: number | null
+    totalDuplicates: number | null
+    totalEnriched: number | null
+    currentStep: string | null
+    errorMessage: string | null
+    startedAt: Date | null
+    completedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OpportunitySearchRunCountAggregateOutputType = {
+    id: number
+    userId: number
+    tenantId: number
+    profileId: number
+    status: number
+    totalDiscovered: number
+    totalQualified: number
+    totalExcludedNoEmail: number
+    totalExcludedLowIntent: number
+    totalExcludedOutsideWindow: number
+    totalExcludedCategoryMismatch: number
+    totalDuplicates: number
+    totalEnriched: number
+    currentStep: number
+    errorMessage: number
+    startedAt: number
+    completedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OpportunitySearchRunAvgAggregateInputType = {
+    userId?: true
+    totalDiscovered?: true
+    totalQualified?: true
+    totalExcludedNoEmail?: true
+    totalExcludedLowIntent?: true
+    totalExcludedOutsideWindow?: true
+    totalExcludedCategoryMismatch?: true
+    totalDuplicates?: true
+    totalEnriched?: true
+  }
+
+  export type OpportunitySearchRunSumAggregateInputType = {
+    userId?: true
+    totalDiscovered?: true
+    totalQualified?: true
+    totalExcludedNoEmail?: true
+    totalExcludedLowIntent?: true
+    totalExcludedOutsideWindow?: true
+    totalExcludedCategoryMismatch?: true
+    totalDuplicates?: true
+    totalEnriched?: true
+  }
+
+  export type OpportunitySearchRunMinAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    profileId?: true
+    status?: true
+    totalDiscovered?: true
+    totalQualified?: true
+    totalExcludedNoEmail?: true
+    totalExcludedLowIntent?: true
+    totalExcludedOutsideWindow?: true
+    totalExcludedCategoryMismatch?: true
+    totalDuplicates?: true
+    totalEnriched?: true
+    currentStep?: true
+    errorMessage?: true
+    startedAt?: true
+    completedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OpportunitySearchRunMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    profileId?: true
+    status?: true
+    totalDiscovered?: true
+    totalQualified?: true
+    totalExcludedNoEmail?: true
+    totalExcludedLowIntent?: true
+    totalExcludedOutsideWindow?: true
+    totalExcludedCategoryMismatch?: true
+    totalDuplicates?: true
+    totalEnriched?: true
+    currentStep?: true
+    errorMessage?: true
+    startedAt?: true
+    completedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OpportunitySearchRunCountAggregateInputType = {
+    id?: true
+    userId?: true
+    tenantId?: true
+    profileId?: true
+    status?: true
+    totalDiscovered?: true
+    totalQualified?: true
+    totalExcludedNoEmail?: true
+    totalExcludedLowIntent?: true
+    totalExcludedOutsideWindow?: true
+    totalExcludedCategoryMismatch?: true
+    totalDuplicates?: true
+    totalEnriched?: true
+    currentStep?: true
+    errorMessage?: true
+    startedAt?: true
+    completedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OpportunitySearchRunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OpportunitySearchRun to aggregate.
+     */
+    where?: OpportunitySearchRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchRuns to fetch.
+     */
+    orderBy?: OpportunitySearchRunOrderByWithRelationInput | OpportunitySearchRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OpportunitySearchRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OpportunitySearchRuns
+    **/
+    _count?: true | OpportunitySearchRunCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OpportunitySearchRunAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OpportunitySearchRunSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OpportunitySearchRunMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OpportunitySearchRunMaxAggregateInputType
+  }
+
+  export type GetOpportunitySearchRunAggregateType<T extends OpportunitySearchRunAggregateArgs> = {
+        [P in keyof T & keyof AggregateOpportunitySearchRun]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOpportunitySearchRun[P]>
+      : GetScalarType<T[P], AggregateOpportunitySearchRun[P]>
+  }
+
+
+
+
+  export type OpportunitySearchRunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OpportunitySearchRunWhereInput
+    orderBy?: OpportunitySearchRunOrderByWithAggregationInput | OpportunitySearchRunOrderByWithAggregationInput[]
+    by: OpportunitySearchRunScalarFieldEnum[] | OpportunitySearchRunScalarFieldEnum
+    having?: OpportunitySearchRunScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OpportunitySearchRunCountAggregateInputType | true
+    _avg?: OpportunitySearchRunAvgAggregateInputType
+    _sum?: OpportunitySearchRunSumAggregateInputType
+    _min?: OpportunitySearchRunMinAggregateInputType
+    _max?: OpportunitySearchRunMaxAggregateInputType
+  }
+
+  export type OpportunitySearchRunGroupByOutputType = {
+    id: string
+    userId: number
+    tenantId: string
+    profileId: string
+    status: string
+    totalDiscovered: number
+    totalQualified: number
+    totalExcludedNoEmail: number
+    totalExcludedLowIntent: number
+    totalExcludedOutsideWindow: number
+    totalExcludedCategoryMismatch: number
+    totalDuplicates: number
+    totalEnriched: number
+    currentStep: string | null
+    errorMessage: string | null
+    startedAt: Date
+    completedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: OpportunitySearchRunCountAggregateOutputType | null
+    _avg: OpportunitySearchRunAvgAggregateOutputType | null
+    _sum: OpportunitySearchRunSumAggregateOutputType | null
+    _min: OpportunitySearchRunMinAggregateOutputType | null
+    _max: OpportunitySearchRunMaxAggregateOutputType | null
+  }
+
+  type GetOpportunitySearchRunGroupByPayload<T extends OpportunitySearchRunGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OpportunitySearchRunGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OpportunitySearchRunGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OpportunitySearchRunGroupByOutputType[P]>
+            : GetScalarType<T[P], OpportunitySearchRunGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OpportunitySearchRunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    profileId?: boolean
+    status?: boolean
+    totalDiscovered?: boolean
+    totalQualified?: boolean
+    totalExcludedNoEmail?: boolean
+    totalExcludedLowIntent?: boolean
+    totalExcludedOutsideWindow?: boolean
+    totalExcludedCategoryMismatch?: boolean
+    totalDuplicates?: boolean
+    totalEnriched?: boolean
+    currentStep?: boolean
+    errorMessage?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    profile?: boolean | OpportunitySearchProfileDefaultArgs<ExtArgs>
+    records?: boolean | OpportunitySearchRun$recordsArgs<ExtArgs>
+    _count?: boolean | OpportunitySearchRunCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["opportunitySearchRun"]>
+
+
+
+  export type OpportunitySearchRunSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    profileId?: boolean
+    status?: boolean
+    totalDiscovered?: boolean
+    totalQualified?: boolean
+    totalExcludedNoEmail?: boolean
+    totalExcludedLowIntent?: boolean
+    totalExcludedOutsideWindow?: boolean
+    totalExcludedCategoryMismatch?: boolean
+    totalDuplicates?: boolean
+    totalEnriched?: boolean
+    currentStep?: boolean
+    errorMessage?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OpportunitySearchRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "tenantId" | "profileId" | "status" | "totalDiscovered" | "totalQualified" | "totalExcludedNoEmail" | "totalExcludedLowIntent" | "totalExcludedOutsideWindow" | "totalExcludedCategoryMismatch" | "totalDuplicates" | "totalEnriched" | "currentStep" | "errorMessage" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["opportunitySearchRun"]>
+  export type OpportunitySearchRunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    profile?: boolean | OpportunitySearchProfileDefaultArgs<ExtArgs>
+    records?: boolean | OpportunitySearchRun$recordsArgs<ExtArgs>
+    _count?: boolean | OpportunitySearchRunCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $OpportunitySearchRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OpportunitySearchRun"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      profile: Prisma.$OpportunitySearchProfilePayload<ExtArgs>
+      records: Prisma.$OpportunityRecordPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: number
+      tenantId: string
+      profileId: string
+      status: string
+      totalDiscovered: number
+      totalQualified: number
+      totalExcludedNoEmail: number
+      totalExcludedLowIntent: number
+      totalExcludedOutsideWindow: number
+      totalExcludedCategoryMismatch: number
+      totalDuplicates: number
+      totalEnriched: number
+      currentStep: string | null
+      errorMessage: string | null
+      startedAt: Date
+      completedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["opportunitySearchRun"]>
+    composites: {}
+  }
+
+  type OpportunitySearchRunGetPayload<S extends boolean | null | undefined | OpportunitySearchRunDefaultArgs> = $Result.GetResult<Prisma.$OpportunitySearchRunPayload, S>
+
+  type OpportunitySearchRunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OpportunitySearchRunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OpportunitySearchRunCountAggregateInputType | true
+    }
+
+  export interface OpportunitySearchRunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OpportunitySearchRun'], meta: { name: 'OpportunitySearchRun' } }
+    /**
+     * Find zero or one OpportunitySearchRun that matches the filter.
+     * @param {OpportunitySearchRunFindUniqueArgs} args - Arguments to find a OpportunitySearchRun
+     * @example
+     * // Get one OpportunitySearchRun
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OpportunitySearchRunFindUniqueArgs>(args: SelectSubset<T, OpportunitySearchRunFindUniqueArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OpportunitySearchRun that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OpportunitySearchRunFindUniqueOrThrowArgs} args - Arguments to find a OpportunitySearchRun
+     * @example
+     * // Get one OpportunitySearchRun
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OpportunitySearchRunFindUniqueOrThrowArgs>(args: SelectSubset<T, OpportunitySearchRunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OpportunitySearchRun that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunFindFirstArgs} args - Arguments to find a OpportunitySearchRun
+     * @example
+     * // Get one OpportunitySearchRun
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OpportunitySearchRunFindFirstArgs>(args?: SelectSubset<T, OpportunitySearchRunFindFirstArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OpportunitySearchRun that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunFindFirstOrThrowArgs} args - Arguments to find a OpportunitySearchRun
+     * @example
+     * // Get one OpportunitySearchRun
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OpportunitySearchRunFindFirstOrThrowArgs>(args?: SelectSubset<T, OpportunitySearchRunFindFirstOrThrowArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OpportunitySearchRuns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OpportunitySearchRuns
+     * const opportunitySearchRuns = await prisma.opportunitySearchRun.findMany()
+     * 
+     * // Get first 10 OpportunitySearchRuns
+     * const opportunitySearchRuns = await prisma.opportunitySearchRun.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const opportunitySearchRunWithIdOnly = await prisma.opportunitySearchRun.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OpportunitySearchRunFindManyArgs>(args?: SelectSubset<T, OpportunitySearchRunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OpportunitySearchRun.
+     * @param {OpportunitySearchRunCreateArgs} args - Arguments to create a OpportunitySearchRun.
+     * @example
+     * // Create one OpportunitySearchRun
+     * const OpportunitySearchRun = await prisma.opportunitySearchRun.create({
+     *   data: {
+     *     // ... data to create a OpportunitySearchRun
+     *   }
+     * })
+     * 
+     */
+    create<T extends OpportunitySearchRunCreateArgs>(args: SelectSubset<T, OpportunitySearchRunCreateArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OpportunitySearchRuns.
+     * @param {OpportunitySearchRunCreateManyArgs} args - Arguments to create many OpportunitySearchRuns.
+     * @example
+     * // Create many OpportunitySearchRuns
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OpportunitySearchRunCreateManyArgs>(args?: SelectSubset<T, OpportunitySearchRunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OpportunitySearchRun.
+     * @param {OpportunitySearchRunDeleteArgs} args - Arguments to delete one OpportunitySearchRun.
+     * @example
+     * // Delete one OpportunitySearchRun
+     * const OpportunitySearchRun = await prisma.opportunitySearchRun.delete({
+     *   where: {
+     *     // ... filter to delete one OpportunitySearchRun
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OpportunitySearchRunDeleteArgs>(args: SelectSubset<T, OpportunitySearchRunDeleteArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OpportunitySearchRun.
+     * @param {OpportunitySearchRunUpdateArgs} args - Arguments to update one OpportunitySearchRun.
+     * @example
+     * // Update one OpportunitySearchRun
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OpportunitySearchRunUpdateArgs>(args: SelectSubset<T, OpportunitySearchRunUpdateArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OpportunitySearchRuns.
+     * @param {OpportunitySearchRunDeleteManyArgs} args - Arguments to filter OpportunitySearchRuns to delete.
+     * @example
+     * // Delete a few OpportunitySearchRuns
+     * const { count } = await prisma.opportunitySearchRun.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OpportunitySearchRunDeleteManyArgs>(args?: SelectSubset<T, OpportunitySearchRunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OpportunitySearchRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OpportunitySearchRuns
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OpportunitySearchRunUpdateManyArgs>(args: SelectSubset<T, OpportunitySearchRunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OpportunitySearchRun.
+     * @param {OpportunitySearchRunUpsertArgs} args - Arguments to update or create a OpportunitySearchRun.
+     * @example
+     * // Update or create a OpportunitySearchRun
+     * const opportunitySearchRun = await prisma.opportunitySearchRun.upsert({
+     *   create: {
+     *     // ... data to create a OpportunitySearchRun
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OpportunitySearchRun we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OpportunitySearchRunUpsertArgs>(args: SelectSubset<T, OpportunitySearchRunUpsertArgs<ExtArgs>>): Prisma__OpportunitySearchRunClient<$Result.GetResult<Prisma.$OpportunitySearchRunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OpportunitySearchRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunCountArgs} args - Arguments to filter OpportunitySearchRuns to count.
+     * @example
+     * // Count the number of OpportunitySearchRuns
+     * const count = await prisma.opportunitySearchRun.count({
+     *   where: {
+     *     // ... the filter for the OpportunitySearchRuns we want to count
+     *   }
+     * })
+    **/
+    count<T extends OpportunitySearchRunCountArgs>(
+      args?: Subset<T, OpportunitySearchRunCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OpportunitySearchRunCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OpportunitySearchRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OpportunitySearchRunAggregateArgs>(args: Subset<T, OpportunitySearchRunAggregateArgs>): Prisma.PrismaPromise<GetOpportunitySearchRunAggregateType<T>>
+
+    /**
+     * Group by OpportunitySearchRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OpportunitySearchRunGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OpportunitySearchRunGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OpportunitySearchRunGroupByArgs['orderBy'] }
+        : { orderBy?: OpportunitySearchRunGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OpportunitySearchRunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOpportunitySearchRunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OpportunitySearchRun model
+   */
+  readonly fields: OpportunitySearchRunFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OpportunitySearchRun.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OpportunitySearchRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    profile<T extends OpportunitySearchProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OpportunitySearchProfileDefaultArgs<ExtArgs>>): Prisma__OpportunitySearchProfileClient<$Result.GetResult<Prisma.$OpportunitySearchProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    records<T extends OpportunitySearchRun$recordsArgs<ExtArgs> = {}>(args?: Subset<T, OpportunitySearchRun$recordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OpportunityRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OpportunitySearchRun model
+   */
+  interface OpportunitySearchRunFieldRefs {
+    readonly id: FieldRef<"OpportunitySearchRun", 'String'>
+    readonly userId: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly tenantId: FieldRef<"OpportunitySearchRun", 'String'>
+    readonly profileId: FieldRef<"OpportunitySearchRun", 'String'>
+    readonly status: FieldRef<"OpportunitySearchRun", 'String'>
+    readonly totalDiscovered: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalQualified: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalExcludedNoEmail: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalExcludedLowIntent: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalExcludedOutsideWindow: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalExcludedCategoryMismatch: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalDuplicates: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly totalEnriched: FieldRef<"OpportunitySearchRun", 'Int'>
+    readonly currentStep: FieldRef<"OpportunitySearchRun", 'String'>
+    readonly errorMessage: FieldRef<"OpportunitySearchRun", 'String'>
+    readonly startedAt: FieldRef<"OpportunitySearchRun", 'DateTime'>
+    readonly completedAt: FieldRef<"OpportunitySearchRun", 'DateTime'>
+    readonly createdAt: FieldRef<"OpportunitySearchRun", 'DateTime'>
+    readonly updatedAt: FieldRef<"OpportunitySearchRun", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OpportunitySearchRun findUnique
+   */
+  export type OpportunitySearchRunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchRun to fetch.
+     */
+    where: OpportunitySearchRunWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchRun findUniqueOrThrow
+   */
+  export type OpportunitySearchRunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchRun to fetch.
+     */
+    where: OpportunitySearchRunWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchRun findFirst
+   */
+  export type OpportunitySearchRunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchRun to fetch.
+     */
+    where?: OpportunitySearchRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchRuns to fetch.
+     */
+    orderBy?: OpportunitySearchRunOrderByWithRelationInput | OpportunitySearchRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OpportunitySearchRuns.
+     */
+    cursor?: OpportunitySearchRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunitySearchRuns.
+     */
+    distinct?: OpportunitySearchRunScalarFieldEnum | OpportunitySearchRunScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchRun findFirstOrThrow
+   */
+  export type OpportunitySearchRunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchRun to fetch.
+     */
+    where?: OpportunitySearchRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchRuns to fetch.
+     */
+    orderBy?: OpportunitySearchRunOrderByWithRelationInput | OpportunitySearchRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OpportunitySearchRuns.
+     */
+    cursor?: OpportunitySearchRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunitySearchRuns.
+     */
+    distinct?: OpportunitySearchRunScalarFieldEnum | OpportunitySearchRunScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchRun findMany
+   */
+  export type OpportunitySearchRunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * Filter, which OpportunitySearchRuns to fetch.
+     */
+    where?: OpportunitySearchRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OpportunitySearchRuns to fetch.
+     */
+    orderBy?: OpportunitySearchRunOrderByWithRelationInput | OpportunitySearchRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OpportunitySearchRuns.
+     */
+    cursor?: OpportunitySearchRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OpportunitySearchRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OpportunitySearchRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OpportunitySearchRuns.
+     */
+    distinct?: OpportunitySearchRunScalarFieldEnum | OpportunitySearchRunScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchRun create
+   */
+  export type OpportunitySearchRunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OpportunitySearchRun.
+     */
+    data: XOR<OpportunitySearchRunCreateInput, OpportunitySearchRunUncheckedCreateInput>
+  }
+
+  /**
+   * OpportunitySearchRun createMany
+   */
+  export type OpportunitySearchRunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OpportunitySearchRuns.
+     */
+    data: OpportunitySearchRunCreateManyInput | OpportunitySearchRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OpportunitySearchRun update
+   */
+  export type OpportunitySearchRunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OpportunitySearchRun.
+     */
+    data: XOR<OpportunitySearchRunUpdateInput, OpportunitySearchRunUncheckedUpdateInput>
+    /**
+     * Choose, which OpportunitySearchRun to update.
+     */
+    where: OpportunitySearchRunWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchRun updateMany
+   */
+  export type OpportunitySearchRunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OpportunitySearchRuns.
+     */
+    data: XOR<OpportunitySearchRunUpdateManyMutationInput, OpportunitySearchRunUncheckedUpdateManyInput>
+    /**
+     * Filter which OpportunitySearchRuns to update
+     */
+    where?: OpportunitySearchRunWhereInput
+    /**
+     * Limit how many OpportunitySearchRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OpportunitySearchRun upsert
+   */
+  export type OpportunitySearchRunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OpportunitySearchRun to update in case it exists.
+     */
+    where: OpportunitySearchRunWhereUniqueInput
+    /**
+     * In case the OpportunitySearchRun found by the `where` argument doesn't exist, create a new OpportunitySearchRun with this data.
+     */
+    create: XOR<OpportunitySearchRunCreateInput, OpportunitySearchRunUncheckedCreateInput>
+    /**
+     * In case the OpportunitySearchRun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OpportunitySearchRunUpdateInput, OpportunitySearchRunUncheckedUpdateInput>
+  }
+
+  /**
+   * OpportunitySearchRun delete
+   */
+  export type OpportunitySearchRunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+    /**
+     * Filter which OpportunitySearchRun to delete.
+     */
+    where: OpportunitySearchRunWhereUniqueInput
+  }
+
+  /**
+   * OpportunitySearchRun deleteMany
+   */
+  export type OpportunitySearchRunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OpportunitySearchRuns to delete
+     */
+    where?: OpportunitySearchRunWhereInput
+    /**
+     * Limit how many OpportunitySearchRuns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OpportunitySearchRun.records
+   */
+  export type OpportunitySearchRun$recordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunityRecord
+     */
+    select?: OpportunityRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunityRecord
+     */
+    omit?: OpportunityRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunityRecordInclude<ExtArgs> | null
+    where?: OpportunityRecordWhereInput
+    orderBy?: OpportunityRecordOrderByWithRelationInput | OpportunityRecordOrderByWithRelationInput[]
+    cursor?: OpportunityRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OpportunityRecordScalarFieldEnum | OpportunityRecordScalarFieldEnum[]
+  }
+
+  /**
+   * OpportunitySearchRun without action
+   */
+  export type OpportunitySearchRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OpportunitySearchRun
+     */
+    select?: OpportunitySearchRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OpportunitySearchRun
+     */
+    omit?: OpportunitySearchRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OpportunitySearchRunInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -26129,6 +30292,94 @@ export namespace Prisma {
   export type WhatsAppSecurityLogScalarFieldEnum = (typeof WhatsAppSecurityLogScalarFieldEnum)[keyof typeof WhatsAppSecurityLogScalarFieldEnum]
 
 
+  export const OpportunitySearchProfileScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    tenantId: 'tenantId',
+    name: 'name',
+    category: 'category',
+    keywords: 'keywords',
+    negativeKeywords: 'negativeKeywords',
+    location: 'location',
+    publicationWindow: 'publicationWindow',
+    activeIntentRules: 'activeIntentRules',
+    emailPolicy: 'emailPolicy',
+    resultLimit: 'resultLimit',
+    isEnabled: 'isEnabled',
+    sources: 'sources',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OpportunitySearchProfileScalarFieldEnum = (typeof OpportunitySearchProfileScalarFieldEnum)[keyof typeof OpportunitySearchProfileScalarFieldEnum]
+
+
+  export const OpportunityRecordScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    tenantId: 'tenantId',
+    profileId: 'profileId',
+    runId: 'runId',
+    category: 'category',
+    source: 'source',
+    externalId: 'externalId',
+    sourceUrl: 'sourceUrl',
+    canonicalUrl: 'canonicalUrl',
+    fingerprint: 'fingerprint',
+    title: 'title',
+    description: 'description',
+    organizationName: 'organizationName',
+    authorName: 'authorName',
+    authorProfileUrl: 'authorProfileUrl',
+    authorHeadline: 'authorHeadline',
+    location: 'location',
+    remoteType: 'remoteType',
+    budgetOrSalary: 'budgetOrSalary',
+    projectScope: 'projectScope',
+    primaryEmail: 'primaryEmail',
+    hasQualifyingEmail: 'hasQualifyingEmail',
+    emailEvidence: 'emailEvidence',
+    intentScore: 'intentScore',
+    intentEvidence: 'intentEvidence',
+    outreachDraft: 'outreachDraft',
+    status: 'status',
+    exclusionReason: 'exclusionReason',
+    publishedAt: 'publishedAt',
+    dateConfidence: 'dateConfidence',
+    firstSeenAt: 'firstSeenAt',
+    lastObservedAt: 'lastObservedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OpportunityRecordScalarFieldEnum = (typeof OpportunityRecordScalarFieldEnum)[keyof typeof OpportunityRecordScalarFieldEnum]
+
+
+  export const OpportunitySearchRunScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    tenantId: 'tenantId',
+    profileId: 'profileId',
+    status: 'status',
+    totalDiscovered: 'totalDiscovered',
+    totalQualified: 'totalQualified',
+    totalExcludedNoEmail: 'totalExcludedNoEmail',
+    totalExcludedLowIntent: 'totalExcludedLowIntent',
+    totalExcludedOutsideWindow: 'totalExcludedOutsideWindow',
+    totalExcludedCategoryMismatch: 'totalExcludedCategoryMismatch',
+    totalDuplicates: 'totalDuplicates',
+    totalEnriched: 'totalEnriched',
+    currentStep: 'currentStep',
+    errorMessage: 'errorMessage',
+    startedAt: 'startedAt',
+    completedAt: 'completedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OpportunitySearchRunScalarFieldEnum = (typeof OpportunitySearchRunScalarFieldEnum)[keyof typeof OpportunitySearchRunScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -26143,6 +30394,13 @@ export namespace Prisma {
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const JsonNullValueFilter: {
@@ -26468,6 +30726,55 @@ export namespace Prisma {
   export type WhatsAppSecurityLogOrderByRelevanceFieldEnum = (typeof WhatsAppSecurityLogOrderByRelevanceFieldEnum)[keyof typeof WhatsAppSecurityLogOrderByRelevanceFieldEnum]
 
 
+  export const OpportunitySearchProfileOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    location: 'location',
+    publicationWindow: 'publicationWindow'
+  };
+
+  export type OpportunitySearchProfileOrderByRelevanceFieldEnum = (typeof OpportunitySearchProfileOrderByRelevanceFieldEnum)[keyof typeof OpportunitySearchProfileOrderByRelevanceFieldEnum]
+
+
+  export const OpportunityRecordOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    profileId: 'profileId',
+    runId: 'runId',
+    source: 'source',
+    externalId: 'externalId',
+    sourceUrl: 'sourceUrl',
+    canonicalUrl: 'canonicalUrl',
+    fingerprint: 'fingerprint',
+    title: 'title',
+    description: 'description',
+    organizationName: 'organizationName',
+    authorName: 'authorName',
+    authorProfileUrl: 'authorProfileUrl',
+    authorHeadline: 'authorHeadline',
+    location: 'location',
+    budgetOrSalary: 'budgetOrSalary',
+    projectScope: 'projectScope',
+    primaryEmail: 'primaryEmail',
+    exclusionReason: 'exclusionReason'
+  };
+
+  export type OpportunityRecordOrderByRelevanceFieldEnum = (typeof OpportunityRecordOrderByRelevanceFieldEnum)[keyof typeof OpportunityRecordOrderByRelevanceFieldEnum]
+
+
+  export const OpportunitySearchRunOrderByRelevanceFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    profileId: 'profileId',
+    status: 'status',
+    currentStep: 'currentStep',
+    errorMessage: 'errorMessage'
+  };
+
+  export type OpportunitySearchRunOrderByRelevanceFieldEnum = (typeof OpportunitySearchRunOrderByRelevanceFieldEnum)[keyof typeof OpportunitySearchRunOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -26575,6 +30882,41 @@ export namespace Prisma {
    * Reference to a field of type 'ScheduledActionStatus'
    */
   export type EnumScheduledActionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduledActionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'OpportunityCategory'
+   */
+  export type EnumOpportunityCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OpportunityCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmailRequirementPolicy'
+   */
+  export type EnumEmailRequirementPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailRequirementPolicy'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemoteType'
+   */
+  export type EnumRemoteTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemoteType'>
+    
+
+
+  /**
+   * Reference to a field of type 'OpportunityStatus'
+   */
+  export type EnumOpportunityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OpportunityStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateConfidence'
+   */
+  export type EnumDateConfidenceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateConfidence'>
     
   /**
    * Deep Input Types
@@ -27128,6 +31470,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogListRelationFilter
     autosenderConfig?: XOR<AutosenderConfigNullableScalarRelationFilter, AutosenderConfigWhereInput> | null
     salesTasks?: SalesTaskListRelationFilter
+    opportunityProfiles?: OpportunitySearchProfileListRelationFilter
+    opportunityRecords?: OpportunityRecordListRelationFilter
+    opportunityRuns?: OpportunitySearchRunListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -27143,6 +31488,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogOrderByRelationAggregateInput
     autosenderConfig?: AutosenderConfigOrderByWithRelationInput
     salesTasks?: SalesTaskOrderByRelationAggregateInput
+    opportunityProfiles?: OpportunitySearchProfileOrderByRelationAggregateInput
+    opportunityRecords?: OpportunityRecordOrderByRelationAggregateInput
+    opportunityRuns?: OpportunitySearchRunOrderByRelationAggregateInput
     _relevance?: UserOrderByRelevanceInput
   }
 
@@ -27162,6 +31510,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogListRelationFilter
     autosenderConfig?: XOR<AutosenderConfigNullableScalarRelationFilter, AutosenderConfigWhereInput> | null
     salesTasks?: SalesTaskListRelationFilter
+    opportunityProfiles?: OpportunitySearchProfileListRelationFilter
+    opportunityRecords?: OpportunityRecordListRelationFilter
+    opportunityRuns?: OpportunitySearchRunListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -29225,6 +33576,474 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"WhatsAppSecurityLog"> | Date | string
   }
 
+  export type OpportunitySearchProfileWhereInput = {
+    AND?: OpportunitySearchProfileWhereInput | OpportunitySearchProfileWhereInput[]
+    OR?: OpportunitySearchProfileWhereInput[]
+    NOT?: OpportunitySearchProfileWhereInput | OpportunitySearchProfileWhereInput[]
+    id?: StringFilter<"OpportunitySearchProfile"> | string
+    userId?: IntFilter<"OpportunitySearchProfile"> | number
+    tenantId?: StringFilter<"OpportunitySearchProfile"> | string
+    name?: StringFilter<"OpportunitySearchProfile"> | string
+    category?: EnumOpportunityCategoryFilter<"OpportunitySearchProfile"> | $Enums.OpportunityCategory
+    keywords?: JsonFilter<"OpportunitySearchProfile">
+    negativeKeywords?: JsonNullableFilter<"OpportunitySearchProfile">
+    location?: StringNullableFilter<"OpportunitySearchProfile"> | string | null
+    publicationWindow?: StringFilter<"OpportunitySearchProfile"> | string
+    activeIntentRules?: JsonNullableFilter<"OpportunitySearchProfile">
+    emailPolicy?: EnumEmailRequirementPolicyFilter<"OpportunitySearchProfile"> | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFilter<"OpportunitySearchProfile"> | number
+    isEnabled?: BoolFilter<"OpportunitySearchProfile"> | boolean
+    sources?: JsonNullableFilter<"OpportunitySearchProfile">
+    createdAt?: DateTimeFilter<"OpportunitySearchProfile"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunitySearchProfile"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    records?: OpportunityRecordListRelationFilter
+    runs?: OpportunitySearchRunListRelationFilter
+  }
+
+  export type OpportunitySearchProfileOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    keywords?: SortOrder
+    negativeKeywords?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    publicationWindow?: SortOrder
+    activeIntentRules?: SortOrderInput | SortOrder
+    emailPolicy?: SortOrder
+    resultLimit?: SortOrder
+    isEnabled?: SortOrder
+    sources?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    records?: OpportunityRecordOrderByRelationAggregateInput
+    runs?: OpportunitySearchRunOrderByRelationAggregateInput
+    _relevance?: OpportunitySearchProfileOrderByRelevanceInput
+  }
+
+  export type OpportunitySearchProfileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OpportunitySearchProfileWhereInput | OpportunitySearchProfileWhereInput[]
+    OR?: OpportunitySearchProfileWhereInput[]
+    NOT?: OpportunitySearchProfileWhereInput | OpportunitySearchProfileWhereInput[]
+    userId?: IntFilter<"OpportunitySearchProfile"> | number
+    tenantId?: StringFilter<"OpportunitySearchProfile"> | string
+    name?: StringFilter<"OpportunitySearchProfile"> | string
+    category?: EnumOpportunityCategoryFilter<"OpportunitySearchProfile"> | $Enums.OpportunityCategory
+    keywords?: JsonFilter<"OpportunitySearchProfile">
+    negativeKeywords?: JsonNullableFilter<"OpportunitySearchProfile">
+    location?: StringNullableFilter<"OpportunitySearchProfile"> | string | null
+    publicationWindow?: StringFilter<"OpportunitySearchProfile"> | string
+    activeIntentRules?: JsonNullableFilter<"OpportunitySearchProfile">
+    emailPolicy?: EnumEmailRequirementPolicyFilter<"OpportunitySearchProfile"> | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFilter<"OpportunitySearchProfile"> | number
+    isEnabled?: BoolFilter<"OpportunitySearchProfile"> | boolean
+    sources?: JsonNullableFilter<"OpportunitySearchProfile">
+    createdAt?: DateTimeFilter<"OpportunitySearchProfile"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunitySearchProfile"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    records?: OpportunityRecordListRelationFilter
+    runs?: OpportunitySearchRunListRelationFilter
+  }, "id">
+
+  export type OpportunitySearchProfileOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    keywords?: SortOrder
+    negativeKeywords?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    publicationWindow?: SortOrder
+    activeIntentRules?: SortOrderInput | SortOrder
+    emailPolicy?: SortOrder
+    resultLimit?: SortOrder
+    isEnabled?: SortOrder
+    sources?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OpportunitySearchProfileCountOrderByAggregateInput
+    _avg?: OpportunitySearchProfileAvgOrderByAggregateInput
+    _max?: OpportunitySearchProfileMaxOrderByAggregateInput
+    _min?: OpportunitySearchProfileMinOrderByAggregateInput
+    _sum?: OpportunitySearchProfileSumOrderByAggregateInput
+  }
+
+  export type OpportunitySearchProfileScalarWhereWithAggregatesInput = {
+    AND?: OpportunitySearchProfileScalarWhereWithAggregatesInput | OpportunitySearchProfileScalarWhereWithAggregatesInput[]
+    OR?: OpportunitySearchProfileScalarWhereWithAggregatesInput[]
+    NOT?: OpportunitySearchProfileScalarWhereWithAggregatesInput | OpportunitySearchProfileScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OpportunitySearchProfile"> | string
+    userId?: IntWithAggregatesFilter<"OpportunitySearchProfile"> | number
+    tenantId?: StringWithAggregatesFilter<"OpportunitySearchProfile"> | string
+    name?: StringWithAggregatesFilter<"OpportunitySearchProfile"> | string
+    category?: EnumOpportunityCategoryWithAggregatesFilter<"OpportunitySearchProfile"> | $Enums.OpportunityCategory
+    keywords?: JsonWithAggregatesFilter<"OpportunitySearchProfile">
+    negativeKeywords?: JsonNullableWithAggregatesFilter<"OpportunitySearchProfile">
+    location?: StringNullableWithAggregatesFilter<"OpportunitySearchProfile"> | string | null
+    publicationWindow?: StringWithAggregatesFilter<"OpportunitySearchProfile"> | string
+    activeIntentRules?: JsonNullableWithAggregatesFilter<"OpportunitySearchProfile">
+    emailPolicy?: EnumEmailRequirementPolicyWithAggregatesFilter<"OpportunitySearchProfile"> | $Enums.EmailRequirementPolicy
+    resultLimit?: IntWithAggregatesFilter<"OpportunitySearchProfile"> | number
+    isEnabled?: BoolWithAggregatesFilter<"OpportunitySearchProfile"> | boolean
+    sources?: JsonNullableWithAggregatesFilter<"OpportunitySearchProfile">
+    createdAt?: DateTimeWithAggregatesFilter<"OpportunitySearchProfile"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OpportunitySearchProfile"> | Date | string
+  }
+
+  export type OpportunityRecordWhereInput = {
+    AND?: OpportunityRecordWhereInput | OpportunityRecordWhereInput[]
+    OR?: OpportunityRecordWhereInput[]
+    NOT?: OpportunityRecordWhereInput | OpportunityRecordWhereInput[]
+    id?: StringFilter<"OpportunityRecord"> | string
+    userId?: IntFilter<"OpportunityRecord"> | number
+    tenantId?: StringFilter<"OpportunityRecord"> | string
+    profileId?: StringNullableFilter<"OpportunityRecord"> | string | null
+    runId?: StringNullableFilter<"OpportunityRecord"> | string | null
+    category?: EnumOpportunityCategoryFilter<"OpportunityRecord"> | $Enums.OpportunityCategory
+    source?: StringFilter<"OpportunityRecord"> | string
+    externalId?: StringFilter<"OpportunityRecord"> | string
+    sourceUrl?: StringFilter<"OpportunityRecord"> | string
+    canonicalUrl?: StringFilter<"OpportunityRecord"> | string
+    fingerprint?: StringFilter<"OpportunityRecord"> | string
+    title?: StringFilter<"OpportunityRecord"> | string
+    description?: StringFilter<"OpportunityRecord"> | string
+    organizationName?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorName?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorProfileUrl?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorHeadline?: StringNullableFilter<"OpportunityRecord"> | string | null
+    location?: StringNullableFilter<"OpportunityRecord"> | string | null
+    remoteType?: EnumRemoteTypeFilter<"OpportunityRecord"> | $Enums.RemoteType
+    budgetOrSalary?: StringNullableFilter<"OpportunityRecord"> | string | null
+    projectScope?: StringNullableFilter<"OpportunityRecord"> | string | null
+    primaryEmail?: StringNullableFilter<"OpportunityRecord"> | string | null
+    hasQualifyingEmail?: BoolFilter<"OpportunityRecord"> | boolean
+    emailEvidence?: JsonNullableFilter<"OpportunityRecord">
+    intentScore?: FloatFilter<"OpportunityRecord"> | number
+    intentEvidence?: JsonNullableFilter<"OpportunityRecord">
+    outreachDraft?: JsonNullableFilter<"OpportunityRecord">
+    status?: EnumOpportunityStatusFilter<"OpportunityRecord"> | $Enums.OpportunityStatus
+    exclusionReason?: StringNullableFilter<"OpportunityRecord"> | string | null
+    publishedAt?: DateTimeNullableFilter<"OpportunityRecord"> | Date | string | null
+    dateConfidence?: EnumDateConfidenceFilter<"OpportunityRecord"> | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    lastObservedAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    createdAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    profile?: XOR<OpportunitySearchProfileNullableScalarRelationFilter, OpportunitySearchProfileWhereInput> | null
+    run?: XOR<OpportunitySearchRunNullableScalarRelationFilter, OpportunitySearchRunWhereInput> | null
+  }
+
+  export type OpportunityRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrderInput | SortOrder
+    runId?: SortOrderInput | SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    externalId?: SortOrder
+    sourceUrl?: SortOrder
+    canonicalUrl?: SortOrder
+    fingerprint?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    organizationName?: SortOrderInput | SortOrder
+    authorName?: SortOrderInput | SortOrder
+    authorProfileUrl?: SortOrderInput | SortOrder
+    authorHeadline?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    remoteType?: SortOrder
+    budgetOrSalary?: SortOrderInput | SortOrder
+    projectScope?: SortOrderInput | SortOrder
+    primaryEmail?: SortOrderInput | SortOrder
+    hasQualifyingEmail?: SortOrder
+    emailEvidence?: SortOrderInput | SortOrder
+    intentScore?: SortOrder
+    intentEvidence?: SortOrderInput | SortOrder
+    outreachDraft?: SortOrderInput | SortOrder
+    status?: SortOrder
+    exclusionReason?: SortOrderInput | SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    dateConfidence?: SortOrder
+    firstSeenAt?: SortOrder
+    lastObservedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    profile?: OpportunitySearchProfileOrderByWithRelationInput
+    run?: OpportunitySearchRunOrderByWithRelationInput
+    _relevance?: OpportunityRecordOrderByRelevanceInput
+  }
+
+  export type OpportunityRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_fingerprint?: OpportunityRecordUserIdFingerprintCompoundUniqueInput
+    AND?: OpportunityRecordWhereInput | OpportunityRecordWhereInput[]
+    OR?: OpportunityRecordWhereInput[]
+    NOT?: OpportunityRecordWhereInput | OpportunityRecordWhereInput[]
+    userId?: IntFilter<"OpportunityRecord"> | number
+    tenantId?: StringFilter<"OpportunityRecord"> | string
+    profileId?: StringNullableFilter<"OpportunityRecord"> | string | null
+    runId?: StringNullableFilter<"OpportunityRecord"> | string | null
+    category?: EnumOpportunityCategoryFilter<"OpportunityRecord"> | $Enums.OpportunityCategory
+    source?: StringFilter<"OpportunityRecord"> | string
+    externalId?: StringFilter<"OpportunityRecord"> | string
+    sourceUrl?: StringFilter<"OpportunityRecord"> | string
+    canonicalUrl?: StringFilter<"OpportunityRecord"> | string
+    fingerprint?: StringFilter<"OpportunityRecord"> | string
+    title?: StringFilter<"OpportunityRecord"> | string
+    description?: StringFilter<"OpportunityRecord"> | string
+    organizationName?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorName?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorProfileUrl?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorHeadline?: StringNullableFilter<"OpportunityRecord"> | string | null
+    location?: StringNullableFilter<"OpportunityRecord"> | string | null
+    remoteType?: EnumRemoteTypeFilter<"OpportunityRecord"> | $Enums.RemoteType
+    budgetOrSalary?: StringNullableFilter<"OpportunityRecord"> | string | null
+    projectScope?: StringNullableFilter<"OpportunityRecord"> | string | null
+    primaryEmail?: StringNullableFilter<"OpportunityRecord"> | string | null
+    hasQualifyingEmail?: BoolFilter<"OpportunityRecord"> | boolean
+    emailEvidence?: JsonNullableFilter<"OpportunityRecord">
+    intentScore?: FloatFilter<"OpportunityRecord"> | number
+    intentEvidence?: JsonNullableFilter<"OpportunityRecord">
+    outreachDraft?: JsonNullableFilter<"OpportunityRecord">
+    status?: EnumOpportunityStatusFilter<"OpportunityRecord"> | $Enums.OpportunityStatus
+    exclusionReason?: StringNullableFilter<"OpportunityRecord"> | string | null
+    publishedAt?: DateTimeNullableFilter<"OpportunityRecord"> | Date | string | null
+    dateConfidence?: EnumDateConfidenceFilter<"OpportunityRecord"> | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    lastObservedAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    createdAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    profile?: XOR<OpportunitySearchProfileNullableScalarRelationFilter, OpportunitySearchProfileWhereInput> | null
+    run?: XOR<OpportunitySearchRunNullableScalarRelationFilter, OpportunitySearchRunWhereInput> | null
+  }, "id" | "userId_fingerprint">
+
+  export type OpportunityRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrderInput | SortOrder
+    runId?: SortOrderInput | SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    externalId?: SortOrder
+    sourceUrl?: SortOrder
+    canonicalUrl?: SortOrder
+    fingerprint?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    organizationName?: SortOrderInput | SortOrder
+    authorName?: SortOrderInput | SortOrder
+    authorProfileUrl?: SortOrderInput | SortOrder
+    authorHeadline?: SortOrderInput | SortOrder
+    location?: SortOrderInput | SortOrder
+    remoteType?: SortOrder
+    budgetOrSalary?: SortOrderInput | SortOrder
+    projectScope?: SortOrderInput | SortOrder
+    primaryEmail?: SortOrderInput | SortOrder
+    hasQualifyingEmail?: SortOrder
+    emailEvidence?: SortOrderInput | SortOrder
+    intentScore?: SortOrder
+    intentEvidence?: SortOrderInput | SortOrder
+    outreachDraft?: SortOrderInput | SortOrder
+    status?: SortOrder
+    exclusionReason?: SortOrderInput | SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    dateConfidence?: SortOrder
+    firstSeenAt?: SortOrder
+    lastObservedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OpportunityRecordCountOrderByAggregateInput
+    _avg?: OpportunityRecordAvgOrderByAggregateInput
+    _max?: OpportunityRecordMaxOrderByAggregateInput
+    _min?: OpportunityRecordMinOrderByAggregateInput
+    _sum?: OpportunityRecordSumOrderByAggregateInput
+  }
+
+  export type OpportunityRecordScalarWhereWithAggregatesInput = {
+    AND?: OpportunityRecordScalarWhereWithAggregatesInput | OpportunityRecordScalarWhereWithAggregatesInput[]
+    OR?: OpportunityRecordScalarWhereWithAggregatesInput[]
+    NOT?: OpportunityRecordScalarWhereWithAggregatesInput | OpportunityRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    userId?: IntWithAggregatesFilter<"OpportunityRecord"> | number
+    tenantId?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    profileId?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    runId?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    category?: EnumOpportunityCategoryWithAggregatesFilter<"OpportunityRecord"> | $Enums.OpportunityCategory
+    source?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    externalId?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    sourceUrl?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    canonicalUrl?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    fingerprint?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    title?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    description?: StringWithAggregatesFilter<"OpportunityRecord"> | string
+    organizationName?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    authorName?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    authorProfileUrl?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    authorHeadline?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    location?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    remoteType?: EnumRemoteTypeWithAggregatesFilter<"OpportunityRecord"> | $Enums.RemoteType
+    budgetOrSalary?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    projectScope?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    primaryEmail?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    hasQualifyingEmail?: BoolWithAggregatesFilter<"OpportunityRecord"> | boolean
+    emailEvidence?: JsonNullableWithAggregatesFilter<"OpportunityRecord">
+    intentScore?: FloatWithAggregatesFilter<"OpportunityRecord"> | number
+    intentEvidence?: JsonNullableWithAggregatesFilter<"OpportunityRecord">
+    outreachDraft?: JsonNullableWithAggregatesFilter<"OpportunityRecord">
+    status?: EnumOpportunityStatusWithAggregatesFilter<"OpportunityRecord"> | $Enums.OpportunityStatus
+    exclusionReason?: StringNullableWithAggregatesFilter<"OpportunityRecord"> | string | null
+    publishedAt?: DateTimeNullableWithAggregatesFilter<"OpportunityRecord"> | Date | string | null
+    dateConfidence?: EnumDateConfidenceWithAggregatesFilter<"OpportunityRecord"> | $Enums.DateConfidence
+    firstSeenAt?: DateTimeWithAggregatesFilter<"OpportunityRecord"> | Date | string
+    lastObservedAt?: DateTimeWithAggregatesFilter<"OpportunityRecord"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"OpportunityRecord"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OpportunityRecord"> | Date | string
+  }
+
+  export type OpportunitySearchRunWhereInput = {
+    AND?: OpportunitySearchRunWhereInput | OpportunitySearchRunWhereInput[]
+    OR?: OpportunitySearchRunWhereInput[]
+    NOT?: OpportunitySearchRunWhereInput | OpportunitySearchRunWhereInput[]
+    id?: StringFilter<"OpportunitySearchRun"> | string
+    userId?: IntFilter<"OpportunitySearchRun"> | number
+    tenantId?: StringFilter<"OpportunitySearchRun"> | string
+    profileId?: StringFilter<"OpportunitySearchRun"> | string
+    status?: StringFilter<"OpportunitySearchRun"> | string
+    totalDiscovered?: IntFilter<"OpportunitySearchRun"> | number
+    totalQualified?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedNoEmail?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedLowIntent?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedOutsideWindow?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedCategoryMismatch?: IntFilter<"OpportunitySearchRun"> | number
+    totalDuplicates?: IntFilter<"OpportunitySearchRun"> | number
+    totalEnriched?: IntFilter<"OpportunitySearchRun"> | number
+    currentStep?: StringNullableFilter<"OpportunitySearchRun"> | string | null
+    errorMessage?: StringNullableFilter<"OpportunitySearchRun"> | string | null
+    startedAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    completedAt?: DateTimeNullableFilter<"OpportunitySearchRun"> | Date | string | null
+    createdAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    profile?: XOR<OpportunitySearchProfileScalarRelationFilter, OpportunitySearchProfileWhereInput>
+    records?: OpportunityRecordListRelationFilter
+  }
+
+  export type OpportunitySearchRunOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    status?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+    currentStep?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    profile?: OpportunitySearchProfileOrderByWithRelationInput
+    records?: OpportunityRecordOrderByRelationAggregateInput
+    _relevance?: OpportunitySearchRunOrderByRelevanceInput
+  }
+
+  export type OpportunitySearchRunWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OpportunitySearchRunWhereInput | OpportunitySearchRunWhereInput[]
+    OR?: OpportunitySearchRunWhereInput[]
+    NOT?: OpportunitySearchRunWhereInput | OpportunitySearchRunWhereInput[]
+    userId?: IntFilter<"OpportunitySearchRun"> | number
+    tenantId?: StringFilter<"OpportunitySearchRun"> | string
+    profileId?: StringFilter<"OpportunitySearchRun"> | string
+    status?: StringFilter<"OpportunitySearchRun"> | string
+    totalDiscovered?: IntFilter<"OpportunitySearchRun"> | number
+    totalQualified?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedNoEmail?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedLowIntent?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedOutsideWindow?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedCategoryMismatch?: IntFilter<"OpportunitySearchRun"> | number
+    totalDuplicates?: IntFilter<"OpportunitySearchRun"> | number
+    totalEnriched?: IntFilter<"OpportunitySearchRun"> | number
+    currentStep?: StringNullableFilter<"OpportunitySearchRun"> | string | null
+    errorMessage?: StringNullableFilter<"OpportunitySearchRun"> | string | null
+    startedAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    completedAt?: DateTimeNullableFilter<"OpportunitySearchRun"> | Date | string | null
+    createdAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    profile?: XOR<OpportunitySearchProfileScalarRelationFilter, OpportunitySearchProfileWhereInput>
+    records?: OpportunityRecordListRelationFilter
+  }, "id">
+
+  export type OpportunitySearchRunOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    status?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+    currentStep?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OpportunitySearchRunCountOrderByAggregateInput
+    _avg?: OpportunitySearchRunAvgOrderByAggregateInput
+    _max?: OpportunitySearchRunMaxOrderByAggregateInput
+    _min?: OpportunitySearchRunMinOrderByAggregateInput
+    _sum?: OpportunitySearchRunSumOrderByAggregateInput
+  }
+
+  export type OpportunitySearchRunScalarWhereWithAggregatesInput = {
+    AND?: OpportunitySearchRunScalarWhereWithAggregatesInput | OpportunitySearchRunScalarWhereWithAggregatesInput[]
+    OR?: OpportunitySearchRunScalarWhereWithAggregatesInput[]
+    NOT?: OpportunitySearchRunScalarWhereWithAggregatesInput | OpportunitySearchRunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OpportunitySearchRun"> | string
+    userId?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    tenantId?: StringWithAggregatesFilter<"OpportunitySearchRun"> | string
+    profileId?: StringWithAggregatesFilter<"OpportunitySearchRun"> | string
+    status?: StringWithAggregatesFilter<"OpportunitySearchRun"> | string
+    totalDiscovered?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalQualified?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalExcludedNoEmail?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalExcludedLowIntent?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalExcludedOutsideWindow?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalExcludedCategoryMismatch?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalDuplicates?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    totalEnriched?: IntWithAggregatesFilter<"OpportunitySearchRun"> | number
+    currentStep?: StringNullableWithAggregatesFilter<"OpportunitySearchRun"> | string | null
+    errorMessage?: StringNullableWithAggregatesFilter<"OpportunitySearchRun"> | string | null
+    startedAt?: DateTimeWithAggregatesFilter<"OpportunitySearchRun"> | Date | string
+    completedAt?: DateTimeNullableWithAggregatesFilter<"OpportunitySearchRun"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"OpportunitySearchRun"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OpportunitySearchRun"> | Date | string
+  }
+
   export type BusinessCreateInput = {
     jobId?: string | null
     name: string
@@ -29885,6 +34704,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -29900,6 +34722,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -29914,6 +34739,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -29929,6 +34757,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -32400,6 +37231,565 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OpportunitySearchProfileCreateInput = {
+    id?: string
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityProfilesInput
+    records?: OpportunityRecordCreateNestedManyWithoutProfileInput
+    runs?: OpportunitySearchRunCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileUncheckedCreateInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordUncheckedCreateNestedManyWithoutProfileInput
+    runs?: OpportunitySearchRunUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityProfilesNestedInput
+    records?: OpportunityRecordUpdateManyWithoutProfileNestedInput
+    runs?: OpportunitySearchRunUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUncheckedUpdateManyWithoutProfileNestedInput
+    runs?: OpportunitySearchRunUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchProfileCreateManyInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunitySearchProfileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordCreateInput = {
+    id?: string
+    tenantId?: string
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityRecordsInput
+    profile?: OpportunitySearchProfileCreateNestedOneWithoutRecordsInput
+    run?: OpportunitySearchRunCreateNestedOneWithoutRecordsInput
+  }
+
+  export type OpportunityRecordUncheckedCreateInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId?: string | null
+    runId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityRecordsNestedInput
+    profile?: OpportunitySearchProfileUpdateOneWithoutRecordsNestedInput
+    run?: OpportunitySearchRunUpdateOneWithoutRecordsNestedInput
+  }
+
+  export type OpportunityRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: NullableStringFieldUpdateOperationsInput | string | null
+    runId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordCreateManyInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId?: string | null
+    runId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: NullableStringFieldUpdateOperationsInput | string | null
+    runId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunitySearchRunCreateInput = {
+    id?: string
+    tenantId?: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityRunsInput
+    profile: OpportunitySearchProfileCreateNestedOneWithoutRunsInput
+    records?: OpportunityRecordCreateNestedManyWithoutRunInput
+  }
+
+  export type OpportunitySearchRunUncheckedCreateInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordUncheckedCreateNestedManyWithoutRunInput
+  }
+
+  export type OpportunitySearchRunUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityRunsNestedInput
+    profile?: OpportunitySearchProfileUpdateOneRequiredWithoutRunsNestedInput
+    records?: OpportunityRecordUpdateManyWithoutRunNestedInput
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUncheckedUpdateManyWithoutRunNestedInput
+  }
+
+  export type OpportunitySearchRunCreateManyInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunitySearchRunUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -33194,11 +38584,41 @@ export namespace Prisma {
     isNot?: AutosenderConfigWhereInput | null
   }
 
+  export type OpportunitySearchProfileListRelationFilter = {
+    every?: OpportunitySearchProfileWhereInput
+    some?: OpportunitySearchProfileWhereInput
+    none?: OpportunitySearchProfileWhereInput
+  }
+
+  export type OpportunityRecordListRelationFilter = {
+    every?: OpportunityRecordWhereInput
+    some?: OpportunityRecordWhereInput
+    none?: OpportunityRecordWhereInput
+  }
+
+  export type OpportunitySearchRunListRelationFilter = {
+    every?: OpportunitySearchRunWhereInput
+    some?: OpportunitySearchRunWhereInput
+    none?: OpportunitySearchRunWhereInput
+  }
+
   export type BusinessOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type ScrapeJobOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OpportunitySearchProfileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OpportunityRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OpportunitySearchRunOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -34745,6 +40165,445 @@ export namespace Prisma {
     leadId?: SortOrder
   }
 
+  export type EnumOpportunityCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityCategory | EnumOpportunityCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityCategory[]
+    notIn?: $Enums.OpportunityCategory[]
+    not?: NestedEnumOpportunityCategoryFilter<$PrismaModel> | $Enums.OpportunityCategory
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type EnumEmailRequirementPolicyFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailRequirementPolicy | EnumEmailRequirementPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailRequirementPolicy[]
+    notIn?: $Enums.EmailRequirementPolicy[]
+    not?: NestedEnumEmailRequirementPolicyFilter<$PrismaModel> | $Enums.EmailRequirementPolicy
+  }
+
+  export type OpportunitySearchProfileOrderByRelevanceInput = {
+    fields: OpportunitySearchProfileOrderByRelevanceFieldEnum | OpportunitySearchProfileOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OpportunitySearchProfileCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    keywords?: SortOrder
+    negativeKeywords?: SortOrder
+    location?: SortOrder
+    publicationWindow?: SortOrder
+    activeIntentRules?: SortOrder
+    emailPolicy?: SortOrder
+    resultLimit?: SortOrder
+    isEnabled?: SortOrder
+    sources?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunitySearchProfileAvgOrderByAggregateInput = {
+    userId?: SortOrder
+    resultLimit?: SortOrder
+  }
+
+  export type OpportunitySearchProfileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    location?: SortOrder
+    publicationWindow?: SortOrder
+    emailPolicy?: SortOrder
+    resultLimit?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunitySearchProfileMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    location?: SortOrder
+    publicationWindow?: SortOrder
+    emailPolicy?: SortOrder
+    resultLimit?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunitySearchProfileSumOrderByAggregateInput = {
+    userId?: SortOrder
+    resultLimit?: SortOrder
+  }
+
+  export type EnumOpportunityCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityCategory | EnumOpportunityCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityCategory[]
+    notIn?: $Enums.OpportunityCategory[]
+    not?: NestedEnumOpportunityCategoryWithAggregatesFilter<$PrismaModel> | $Enums.OpportunityCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOpportunityCategoryFilter<$PrismaModel>
+    _max?: NestedEnumOpportunityCategoryFilter<$PrismaModel>
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumEmailRequirementPolicyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailRequirementPolicy | EnumEmailRequirementPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailRequirementPolicy[]
+    notIn?: $Enums.EmailRequirementPolicy[]
+    not?: NestedEnumEmailRequirementPolicyWithAggregatesFilter<$PrismaModel> | $Enums.EmailRequirementPolicy
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailRequirementPolicyFilter<$PrismaModel>
+    _max?: NestedEnumEmailRequirementPolicyFilter<$PrismaModel>
+  }
+
+  export type EnumRemoteTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemoteType | EnumRemoteTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemoteType[]
+    notIn?: $Enums.RemoteType[]
+    not?: NestedEnumRemoteTypeFilter<$PrismaModel> | $Enums.RemoteType
+  }
+
+  export type EnumOpportunityStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityStatus | EnumOpportunityStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityStatus[]
+    notIn?: $Enums.OpportunityStatus[]
+    not?: NestedEnumOpportunityStatusFilter<$PrismaModel> | $Enums.OpportunityStatus
+  }
+
+  export type EnumDateConfidenceFilter<$PrismaModel = never> = {
+    equals?: $Enums.DateConfidence | EnumDateConfidenceFieldRefInput<$PrismaModel>
+    in?: $Enums.DateConfidence[]
+    notIn?: $Enums.DateConfidence[]
+    not?: NestedEnumDateConfidenceFilter<$PrismaModel> | $Enums.DateConfidence
+  }
+
+  export type OpportunitySearchProfileNullableScalarRelationFilter = {
+    is?: OpportunitySearchProfileWhereInput | null
+    isNot?: OpportunitySearchProfileWhereInput | null
+  }
+
+  export type OpportunitySearchRunNullableScalarRelationFilter = {
+    is?: OpportunitySearchRunWhereInput | null
+    isNot?: OpportunitySearchRunWhereInput | null
+  }
+
+  export type OpportunityRecordOrderByRelevanceInput = {
+    fields: OpportunityRecordOrderByRelevanceFieldEnum | OpportunityRecordOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OpportunityRecordUserIdFingerprintCompoundUniqueInput = {
+    userId: number
+    fingerprint: string
+  }
+
+  export type OpportunityRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    runId?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    externalId?: SortOrder
+    sourceUrl?: SortOrder
+    canonicalUrl?: SortOrder
+    fingerprint?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    organizationName?: SortOrder
+    authorName?: SortOrder
+    authorProfileUrl?: SortOrder
+    authorHeadline?: SortOrder
+    location?: SortOrder
+    remoteType?: SortOrder
+    budgetOrSalary?: SortOrder
+    projectScope?: SortOrder
+    primaryEmail?: SortOrder
+    hasQualifyingEmail?: SortOrder
+    emailEvidence?: SortOrder
+    intentScore?: SortOrder
+    intentEvidence?: SortOrder
+    outreachDraft?: SortOrder
+    status?: SortOrder
+    exclusionReason?: SortOrder
+    publishedAt?: SortOrder
+    dateConfidence?: SortOrder
+    firstSeenAt?: SortOrder
+    lastObservedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunityRecordAvgOrderByAggregateInput = {
+    userId?: SortOrder
+    intentScore?: SortOrder
+  }
+
+  export type OpportunityRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    runId?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    externalId?: SortOrder
+    sourceUrl?: SortOrder
+    canonicalUrl?: SortOrder
+    fingerprint?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    organizationName?: SortOrder
+    authorName?: SortOrder
+    authorProfileUrl?: SortOrder
+    authorHeadline?: SortOrder
+    location?: SortOrder
+    remoteType?: SortOrder
+    budgetOrSalary?: SortOrder
+    projectScope?: SortOrder
+    primaryEmail?: SortOrder
+    hasQualifyingEmail?: SortOrder
+    intentScore?: SortOrder
+    status?: SortOrder
+    exclusionReason?: SortOrder
+    publishedAt?: SortOrder
+    dateConfidence?: SortOrder
+    firstSeenAt?: SortOrder
+    lastObservedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunityRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    runId?: SortOrder
+    category?: SortOrder
+    source?: SortOrder
+    externalId?: SortOrder
+    sourceUrl?: SortOrder
+    canonicalUrl?: SortOrder
+    fingerprint?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    organizationName?: SortOrder
+    authorName?: SortOrder
+    authorProfileUrl?: SortOrder
+    authorHeadline?: SortOrder
+    location?: SortOrder
+    remoteType?: SortOrder
+    budgetOrSalary?: SortOrder
+    projectScope?: SortOrder
+    primaryEmail?: SortOrder
+    hasQualifyingEmail?: SortOrder
+    intentScore?: SortOrder
+    status?: SortOrder
+    exclusionReason?: SortOrder
+    publishedAt?: SortOrder
+    dateConfidence?: SortOrder
+    firstSeenAt?: SortOrder
+    lastObservedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunityRecordSumOrderByAggregateInput = {
+    userId?: SortOrder
+    intentScore?: SortOrder
+  }
+
+  export type EnumRemoteTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemoteType | EnumRemoteTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemoteType[]
+    notIn?: $Enums.RemoteType[]
+    not?: NestedEnumRemoteTypeWithAggregatesFilter<$PrismaModel> | $Enums.RemoteType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemoteTypeFilter<$PrismaModel>
+    _max?: NestedEnumRemoteTypeFilter<$PrismaModel>
+  }
+
+  export type EnumOpportunityStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityStatus | EnumOpportunityStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityStatus[]
+    notIn?: $Enums.OpportunityStatus[]
+    not?: NestedEnumOpportunityStatusWithAggregatesFilter<$PrismaModel> | $Enums.OpportunityStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOpportunityStatusFilter<$PrismaModel>
+    _max?: NestedEnumOpportunityStatusFilter<$PrismaModel>
+  }
+
+  export type EnumDateConfidenceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DateConfidence | EnumDateConfidenceFieldRefInput<$PrismaModel>
+    in?: $Enums.DateConfidence[]
+    notIn?: $Enums.DateConfidence[]
+    not?: NestedEnumDateConfidenceWithAggregatesFilter<$PrismaModel> | $Enums.DateConfidence
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDateConfidenceFilter<$PrismaModel>
+    _max?: NestedEnumDateConfidenceFilter<$PrismaModel>
+  }
+
+  export type OpportunitySearchProfileScalarRelationFilter = {
+    is?: OpportunitySearchProfileWhereInput
+    isNot?: OpportunitySearchProfileWhereInput
+  }
+
+  export type OpportunitySearchRunOrderByRelevanceInput = {
+    fields: OpportunitySearchRunOrderByRelevanceFieldEnum | OpportunitySearchRunOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OpportunitySearchRunCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    status?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+    currentStep?: SortOrder
+    errorMessage?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunitySearchRunAvgOrderByAggregateInput = {
+    userId?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+  }
+
+  export type OpportunitySearchRunMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    status?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+    currentStep?: SortOrder
+    errorMessage?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunitySearchRunMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    profileId?: SortOrder
+    status?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+    currentStep?: SortOrder
+    errorMessage?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OpportunitySearchRunSumOrderByAggregateInput = {
+    userId?: SortOrder
+    totalDiscovered?: SortOrder
+    totalQualified?: SortOrder
+    totalExcludedNoEmail?: SortOrder
+    totalExcludedLowIntent?: SortOrder
+    totalExcludedOutsideWindow?: SortOrder
+    totalExcludedCategoryMismatch?: SortOrder
+    totalDuplicates?: SortOrder
+    totalEnriched?: SortOrder
+  }
+
   export type BusinessReviewCreateNestedManyWithoutBusinessInput = {
     create?: XOR<BusinessReviewCreateWithoutBusinessInput, BusinessReviewUncheckedCreateWithoutBusinessInput> | BusinessReviewCreateWithoutBusinessInput[] | BusinessReviewUncheckedCreateWithoutBusinessInput[]
     connectOrCreate?: BusinessReviewCreateOrConnectWithoutBusinessInput | BusinessReviewCreateOrConnectWithoutBusinessInput[]
@@ -35205,6 +41064,27 @@ export namespace Prisma {
     connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
   }
 
+  export type OpportunitySearchProfileCreateNestedManyWithoutUserInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutUserInput, OpportunitySearchProfileUncheckedCreateWithoutUserInput> | OpportunitySearchProfileCreateWithoutUserInput[] | OpportunitySearchProfileUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutUserInput | OpportunitySearchProfileCreateOrConnectWithoutUserInput[]
+    createMany?: OpportunitySearchProfileCreateManyUserInputEnvelope
+    connect?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+  }
+
+  export type OpportunityRecordCreateNestedManyWithoutUserInput = {
+    create?: XOR<OpportunityRecordCreateWithoutUserInput, OpportunityRecordUncheckedCreateWithoutUserInput> | OpportunityRecordCreateWithoutUserInput[] | OpportunityRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutUserInput | OpportunityRecordCreateOrConnectWithoutUserInput[]
+    createMany?: OpportunityRecordCreateManyUserInputEnvelope
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+  }
+
+  export type OpportunitySearchRunCreateNestedManyWithoutUserInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutUserInput, OpportunitySearchRunUncheckedCreateWithoutUserInput> | OpportunitySearchRunCreateWithoutUserInput[] | OpportunitySearchRunUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutUserInput | OpportunitySearchRunCreateOrConnectWithoutUserInput[]
+    createMany?: OpportunitySearchRunCreateManyUserInputEnvelope
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+  }
+
   export type BusinessUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<BusinessCreateWithoutUserInput, BusinessUncheckedCreateWithoutUserInput> | BusinessCreateWithoutUserInput[] | BusinessUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BusinessCreateOrConnectWithoutUserInput | BusinessCreateOrConnectWithoutUserInput[]
@@ -35251,6 +41131,27 @@ export namespace Prisma {
     connectOrCreate?: SalesTaskCreateOrConnectWithoutAssignedUserInput | SalesTaskCreateOrConnectWithoutAssignedUserInput[]
     createMany?: SalesTaskCreateManyAssignedUserInputEnvelope
     connect?: SalesTaskWhereUniqueInput | SalesTaskWhereUniqueInput[]
+  }
+
+  export type OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutUserInput, OpportunitySearchProfileUncheckedCreateWithoutUserInput> | OpportunitySearchProfileCreateWithoutUserInput[] | OpportunitySearchProfileUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutUserInput | OpportunitySearchProfileCreateOrConnectWithoutUserInput[]
+    createMany?: OpportunitySearchProfileCreateManyUserInputEnvelope
+    connect?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+  }
+
+  export type OpportunityRecordUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<OpportunityRecordCreateWithoutUserInput, OpportunityRecordUncheckedCreateWithoutUserInput> | OpportunityRecordCreateWithoutUserInput[] | OpportunityRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutUserInput | OpportunityRecordCreateOrConnectWithoutUserInput[]
+    createMany?: OpportunityRecordCreateManyUserInputEnvelope
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+  }
+
+  export type OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutUserInput, OpportunitySearchRunUncheckedCreateWithoutUserInput> | OpportunitySearchRunCreateWithoutUserInput[] | OpportunitySearchRunUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutUserInput | OpportunitySearchRunCreateOrConnectWithoutUserInput[]
+    createMany?: OpportunitySearchRunCreateManyUserInputEnvelope
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -35351,6 +41252,48 @@ export namespace Prisma {
     deleteMany?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
   }
 
+  export type OpportunitySearchProfileUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutUserInput, OpportunitySearchProfileUncheckedCreateWithoutUserInput> | OpportunitySearchProfileCreateWithoutUserInput[] | OpportunitySearchProfileUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutUserInput | OpportunitySearchProfileCreateOrConnectWithoutUserInput[]
+    upsert?: OpportunitySearchProfileUpsertWithWhereUniqueWithoutUserInput | OpportunitySearchProfileUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OpportunitySearchProfileCreateManyUserInputEnvelope
+    set?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    disconnect?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    delete?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    connect?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    update?: OpportunitySearchProfileUpdateWithWhereUniqueWithoutUserInput | OpportunitySearchProfileUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OpportunitySearchProfileUpdateManyWithWhereWithoutUserInput | OpportunitySearchProfileUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OpportunitySearchProfileScalarWhereInput | OpportunitySearchProfileScalarWhereInput[]
+  }
+
+  export type OpportunityRecordUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OpportunityRecordCreateWithoutUserInput, OpportunityRecordUncheckedCreateWithoutUserInput> | OpportunityRecordCreateWithoutUserInput[] | OpportunityRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutUserInput | OpportunityRecordCreateOrConnectWithoutUserInput[]
+    upsert?: OpportunityRecordUpsertWithWhereUniqueWithoutUserInput | OpportunityRecordUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OpportunityRecordCreateManyUserInputEnvelope
+    set?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    disconnect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    delete?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    update?: OpportunityRecordUpdateWithWhereUniqueWithoutUserInput | OpportunityRecordUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OpportunityRecordUpdateManyWithWhereWithoutUserInput | OpportunityRecordUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+  }
+
+  export type OpportunitySearchRunUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutUserInput, OpportunitySearchRunUncheckedCreateWithoutUserInput> | OpportunitySearchRunCreateWithoutUserInput[] | OpportunitySearchRunUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutUserInput | OpportunitySearchRunCreateOrConnectWithoutUserInput[]
+    upsert?: OpportunitySearchRunUpsertWithWhereUniqueWithoutUserInput | OpportunitySearchRunUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OpportunitySearchRunCreateManyUserInputEnvelope
+    set?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    disconnect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    delete?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    update?: OpportunitySearchRunUpdateWithWhereUniqueWithoutUserInput | OpportunitySearchRunUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OpportunitySearchRunUpdateManyWithWhereWithoutUserInput | OpportunitySearchRunUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OpportunitySearchRunScalarWhereInput | OpportunitySearchRunScalarWhereInput[]
+  }
+
   export type BusinessUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<BusinessCreateWithoutUserInput, BusinessUncheckedCreateWithoutUserInput> | BusinessCreateWithoutUserInput[] | BusinessUncheckedCreateWithoutUserInput[]
     connectOrCreate?: BusinessCreateOrConnectWithoutUserInput | BusinessCreateOrConnectWithoutUserInput[]
@@ -35443,6 +41386,48 @@ export namespace Prisma {
     update?: SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput | SalesTaskUpdateWithWhereUniqueWithoutAssignedUserInput[]
     updateMany?: SalesTaskUpdateManyWithWhereWithoutAssignedUserInput | SalesTaskUpdateManyWithWhereWithoutAssignedUserInput[]
     deleteMany?: SalesTaskScalarWhereInput | SalesTaskScalarWhereInput[]
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutUserInput, OpportunitySearchProfileUncheckedCreateWithoutUserInput> | OpportunitySearchProfileCreateWithoutUserInput[] | OpportunitySearchProfileUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutUserInput | OpportunitySearchProfileCreateOrConnectWithoutUserInput[]
+    upsert?: OpportunitySearchProfileUpsertWithWhereUniqueWithoutUserInput | OpportunitySearchProfileUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OpportunitySearchProfileCreateManyUserInputEnvelope
+    set?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    disconnect?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    delete?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    connect?: OpportunitySearchProfileWhereUniqueInput | OpportunitySearchProfileWhereUniqueInput[]
+    update?: OpportunitySearchProfileUpdateWithWhereUniqueWithoutUserInput | OpportunitySearchProfileUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OpportunitySearchProfileUpdateManyWithWhereWithoutUserInput | OpportunitySearchProfileUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OpportunitySearchProfileScalarWhereInput | OpportunitySearchProfileScalarWhereInput[]
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OpportunityRecordCreateWithoutUserInput, OpportunityRecordUncheckedCreateWithoutUserInput> | OpportunityRecordCreateWithoutUserInput[] | OpportunityRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutUserInput | OpportunityRecordCreateOrConnectWithoutUserInput[]
+    upsert?: OpportunityRecordUpsertWithWhereUniqueWithoutUserInput | OpportunityRecordUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OpportunityRecordCreateManyUserInputEnvelope
+    set?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    disconnect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    delete?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    update?: OpportunityRecordUpdateWithWhereUniqueWithoutUserInput | OpportunityRecordUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OpportunityRecordUpdateManyWithWhereWithoutUserInput | OpportunityRecordUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutUserInput, OpportunitySearchRunUncheckedCreateWithoutUserInput> | OpportunitySearchRunCreateWithoutUserInput[] | OpportunitySearchRunUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutUserInput | OpportunitySearchRunCreateOrConnectWithoutUserInput[]
+    upsert?: OpportunitySearchRunUpsertWithWhereUniqueWithoutUserInput | OpportunitySearchRunUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: OpportunitySearchRunCreateManyUserInputEnvelope
+    set?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    disconnect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    delete?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    update?: OpportunitySearchRunUpdateWithWhereUniqueWithoutUserInput | OpportunitySearchRunUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: OpportunitySearchRunUpdateManyWithWhereWithoutUserInput | OpportunitySearchRunUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: OpportunitySearchRunScalarWhereInput | OpportunitySearchRunScalarWhereInput[]
   }
 
   export type BusinessCreateNestedOneWithoutTimelinesInput = {
@@ -35613,6 +41598,240 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSalesTasksInput, UserUpdateWithoutSalesTasksInput>, UserUncheckedUpdateWithoutSalesTasksInput>
+  }
+
+  export type UserCreateNestedOneWithoutOpportunityProfilesInput = {
+    create?: XOR<UserCreateWithoutOpportunityProfilesInput, UserUncheckedCreateWithoutOpportunityProfilesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOpportunityProfilesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type OpportunityRecordCreateNestedManyWithoutProfileInput = {
+    create?: XOR<OpportunityRecordCreateWithoutProfileInput, OpportunityRecordUncheckedCreateWithoutProfileInput> | OpportunityRecordCreateWithoutProfileInput[] | OpportunityRecordUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutProfileInput | OpportunityRecordCreateOrConnectWithoutProfileInput[]
+    createMany?: OpportunityRecordCreateManyProfileInputEnvelope
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+  }
+
+  export type OpportunitySearchRunCreateNestedManyWithoutProfileInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutProfileInput, OpportunitySearchRunUncheckedCreateWithoutProfileInput> | OpportunitySearchRunCreateWithoutProfileInput[] | OpportunitySearchRunUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutProfileInput | OpportunitySearchRunCreateOrConnectWithoutProfileInput[]
+    createMany?: OpportunitySearchRunCreateManyProfileInputEnvelope
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+  }
+
+  export type OpportunityRecordUncheckedCreateNestedManyWithoutProfileInput = {
+    create?: XOR<OpportunityRecordCreateWithoutProfileInput, OpportunityRecordUncheckedCreateWithoutProfileInput> | OpportunityRecordCreateWithoutProfileInput[] | OpportunityRecordUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutProfileInput | OpportunityRecordCreateOrConnectWithoutProfileInput[]
+    createMany?: OpportunityRecordCreateManyProfileInputEnvelope
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+  }
+
+  export type OpportunitySearchRunUncheckedCreateNestedManyWithoutProfileInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutProfileInput, OpportunitySearchRunUncheckedCreateWithoutProfileInput> | OpportunitySearchRunCreateWithoutProfileInput[] | OpportunitySearchRunUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutProfileInput | OpportunitySearchRunCreateOrConnectWithoutProfileInput[]
+    createMany?: OpportunitySearchRunCreateManyProfileInputEnvelope
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+  }
+
+  export type EnumOpportunityCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.OpportunityCategory
+  }
+
+  export type EnumEmailRequirementPolicyFieldUpdateOperationsInput = {
+    set?: $Enums.EmailRequirementPolicy
+  }
+
+  export type UserUpdateOneRequiredWithoutOpportunityProfilesNestedInput = {
+    create?: XOR<UserCreateWithoutOpportunityProfilesInput, UserUncheckedCreateWithoutOpportunityProfilesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOpportunityProfilesInput
+    upsert?: UserUpsertWithoutOpportunityProfilesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOpportunityProfilesInput, UserUpdateWithoutOpportunityProfilesInput>, UserUncheckedUpdateWithoutOpportunityProfilesInput>
+  }
+
+  export type OpportunityRecordUpdateManyWithoutProfileNestedInput = {
+    create?: XOR<OpportunityRecordCreateWithoutProfileInput, OpportunityRecordUncheckedCreateWithoutProfileInput> | OpportunityRecordCreateWithoutProfileInput[] | OpportunityRecordUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutProfileInput | OpportunityRecordCreateOrConnectWithoutProfileInput[]
+    upsert?: OpportunityRecordUpsertWithWhereUniqueWithoutProfileInput | OpportunityRecordUpsertWithWhereUniqueWithoutProfileInput[]
+    createMany?: OpportunityRecordCreateManyProfileInputEnvelope
+    set?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    disconnect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    delete?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    update?: OpportunityRecordUpdateWithWhereUniqueWithoutProfileInput | OpportunityRecordUpdateWithWhereUniqueWithoutProfileInput[]
+    updateMany?: OpportunityRecordUpdateManyWithWhereWithoutProfileInput | OpportunityRecordUpdateManyWithWhereWithoutProfileInput[]
+    deleteMany?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+  }
+
+  export type OpportunitySearchRunUpdateManyWithoutProfileNestedInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutProfileInput, OpportunitySearchRunUncheckedCreateWithoutProfileInput> | OpportunitySearchRunCreateWithoutProfileInput[] | OpportunitySearchRunUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutProfileInput | OpportunitySearchRunCreateOrConnectWithoutProfileInput[]
+    upsert?: OpportunitySearchRunUpsertWithWhereUniqueWithoutProfileInput | OpportunitySearchRunUpsertWithWhereUniqueWithoutProfileInput[]
+    createMany?: OpportunitySearchRunCreateManyProfileInputEnvelope
+    set?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    disconnect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    delete?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    update?: OpportunitySearchRunUpdateWithWhereUniqueWithoutProfileInput | OpportunitySearchRunUpdateWithWhereUniqueWithoutProfileInput[]
+    updateMany?: OpportunitySearchRunUpdateManyWithWhereWithoutProfileInput | OpportunitySearchRunUpdateManyWithWhereWithoutProfileInput[]
+    deleteMany?: OpportunitySearchRunScalarWhereInput | OpportunitySearchRunScalarWhereInput[]
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyWithoutProfileNestedInput = {
+    create?: XOR<OpportunityRecordCreateWithoutProfileInput, OpportunityRecordUncheckedCreateWithoutProfileInput> | OpportunityRecordCreateWithoutProfileInput[] | OpportunityRecordUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutProfileInput | OpportunityRecordCreateOrConnectWithoutProfileInput[]
+    upsert?: OpportunityRecordUpsertWithWhereUniqueWithoutProfileInput | OpportunityRecordUpsertWithWhereUniqueWithoutProfileInput[]
+    createMany?: OpportunityRecordCreateManyProfileInputEnvelope
+    set?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    disconnect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    delete?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    update?: OpportunityRecordUpdateWithWhereUniqueWithoutProfileInput | OpportunityRecordUpdateWithWhereUniqueWithoutProfileInput[]
+    updateMany?: OpportunityRecordUpdateManyWithWhereWithoutProfileInput | OpportunityRecordUpdateManyWithWhereWithoutProfileInput[]
+    deleteMany?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateManyWithoutProfileNestedInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutProfileInput, OpportunitySearchRunUncheckedCreateWithoutProfileInput> | OpportunitySearchRunCreateWithoutProfileInput[] | OpportunitySearchRunUncheckedCreateWithoutProfileInput[]
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutProfileInput | OpportunitySearchRunCreateOrConnectWithoutProfileInput[]
+    upsert?: OpportunitySearchRunUpsertWithWhereUniqueWithoutProfileInput | OpportunitySearchRunUpsertWithWhereUniqueWithoutProfileInput[]
+    createMany?: OpportunitySearchRunCreateManyProfileInputEnvelope
+    set?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    disconnect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    delete?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    connect?: OpportunitySearchRunWhereUniqueInput | OpportunitySearchRunWhereUniqueInput[]
+    update?: OpportunitySearchRunUpdateWithWhereUniqueWithoutProfileInput | OpportunitySearchRunUpdateWithWhereUniqueWithoutProfileInput[]
+    updateMany?: OpportunitySearchRunUpdateManyWithWhereWithoutProfileInput | OpportunitySearchRunUpdateManyWithWhereWithoutProfileInput[]
+    deleteMany?: OpportunitySearchRunScalarWhereInput | OpportunitySearchRunScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutOpportunityRecordsInput = {
+    create?: XOR<UserCreateWithoutOpportunityRecordsInput, UserUncheckedCreateWithoutOpportunityRecordsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOpportunityRecordsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type OpportunitySearchProfileCreateNestedOneWithoutRecordsInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutRecordsInput, OpportunitySearchProfileUncheckedCreateWithoutRecordsInput>
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutRecordsInput
+    connect?: OpportunitySearchProfileWhereUniqueInput
+  }
+
+  export type OpportunitySearchRunCreateNestedOneWithoutRecordsInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutRecordsInput, OpportunitySearchRunUncheckedCreateWithoutRecordsInput>
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutRecordsInput
+    connect?: OpportunitySearchRunWhereUniqueInput
+  }
+
+  export type EnumRemoteTypeFieldUpdateOperationsInput = {
+    set?: $Enums.RemoteType
+  }
+
+  export type EnumOpportunityStatusFieldUpdateOperationsInput = {
+    set?: $Enums.OpportunityStatus
+  }
+
+  export type EnumDateConfidenceFieldUpdateOperationsInput = {
+    set?: $Enums.DateConfidence
+  }
+
+  export type UserUpdateOneRequiredWithoutOpportunityRecordsNestedInput = {
+    create?: XOR<UserCreateWithoutOpportunityRecordsInput, UserUncheckedCreateWithoutOpportunityRecordsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOpportunityRecordsInput
+    upsert?: UserUpsertWithoutOpportunityRecordsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOpportunityRecordsInput, UserUpdateWithoutOpportunityRecordsInput>, UserUncheckedUpdateWithoutOpportunityRecordsInput>
+  }
+
+  export type OpportunitySearchProfileUpdateOneWithoutRecordsNestedInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutRecordsInput, OpportunitySearchProfileUncheckedCreateWithoutRecordsInput>
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutRecordsInput
+    upsert?: OpportunitySearchProfileUpsertWithoutRecordsInput
+    disconnect?: OpportunitySearchProfileWhereInput | boolean
+    delete?: OpportunitySearchProfileWhereInput | boolean
+    connect?: OpportunitySearchProfileWhereUniqueInput
+    update?: XOR<XOR<OpportunitySearchProfileUpdateToOneWithWhereWithoutRecordsInput, OpportunitySearchProfileUpdateWithoutRecordsInput>, OpportunitySearchProfileUncheckedUpdateWithoutRecordsInput>
+  }
+
+  export type OpportunitySearchRunUpdateOneWithoutRecordsNestedInput = {
+    create?: XOR<OpportunitySearchRunCreateWithoutRecordsInput, OpportunitySearchRunUncheckedCreateWithoutRecordsInput>
+    connectOrCreate?: OpportunitySearchRunCreateOrConnectWithoutRecordsInput
+    upsert?: OpportunitySearchRunUpsertWithoutRecordsInput
+    disconnect?: OpportunitySearchRunWhereInput | boolean
+    delete?: OpportunitySearchRunWhereInput | boolean
+    connect?: OpportunitySearchRunWhereUniqueInput
+    update?: XOR<XOR<OpportunitySearchRunUpdateToOneWithWhereWithoutRecordsInput, OpportunitySearchRunUpdateWithoutRecordsInput>, OpportunitySearchRunUncheckedUpdateWithoutRecordsInput>
+  }
+
+  export type UserCreateNestedOneWithoutOpportunityRunsInput = {
+    create?: XOR<UserCreateWithoutOpportunityRunsInput, UserUncheckedCreateWithoutOpportunityRunsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOpportunityRunsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type OpportunitySearchProfileCreateNestedOneWithoutRunsInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutRunsInput, OpportunitySearchProfileUncheckedCreateWithoutRunsInput>
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutRunsInput
+    connect?: OpportunitySearchProfileWhereUniqueInput
+  }
+
+  export type OpportunityRecordCreateNestedManyWithoutRunInput = {
+    create?: XOR<OpportunityRecordCreateWithoutRunInput, OpportunityRecordUncheckedCreateWithoutRunInput> | OpportunityRecordCreateWithoutRunInput[] | OpportunityRecordUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutRunInput | OpportunityRecordCreateOrConnectWithoutRunInput[]
+    createMany?: OpportunityRecordCreateManyRunInputEnvelope
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+  }
+
+  export type OpportunityRecordUncheckedCreateNestedManyWithoutRunInput = {
+    create?: XOR<OpportunityRecordCreateWithoutRunInput, OpportunityRecordUncheckedCreateWithoutRunInput> | OpportunityRecordCreateWithoutRunInput[] | OpportunityRecordUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutRunInput | OpportunityRecordCreateOrConnectWithoutRunInput[]
+    createMany?: OpportunityRecordCreateManyRunInputEnvelope
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutOpportunityRunsNestedInput = {
+    create?: XOR<UserCreateWithoutOpportunityRunsInput, UserUncheckedCreateWithoutOpportunityRunsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOpportunityRunsInput
+    upsert?: UserUpsertWithoutOpportunityRunsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOpportunityRunsInput, UserUpdateWithoutOpportunityRunsInput>, UserUncheckedUpdateWithoutOpportunityRunsInput>
+  }
+
+  export type OpportunitySearchProfileUpdateOneRequiredWithoutRunsNestedInput = {
+    create?: XOR<OpportunitySearchProfileCreateWithoutRunsInput, OpportunitySearchProfileUncheckedCreateWithoutRunsInput>
+    connectOrCreate?: OpportunitySearchProfileCreateOrConnectWithoutRunsInput
+    upsert?: OpportunitySearchProfileUpsertWithoutRunsInput
+    connect?: OpportunitySearchProfileWhereUniqueInput
+    update?: XOR<XOR<OpportunitySearchProfileUpdateToOneWithWhereWithoutRunsInput, OpportunitySearchProfileUpdateWithoutRunsInput>, OpportunitySearchProfileUncheckedUpdateWithoutRunsInput>
+  }
+
+  export type OpportunityRecordUpdateManyWithoutRunNestedInput = {
+    create?: XOR<OpportunityRecordCreateWithoutRunInput, OpportunityRecordUncheckedCreateWithoutRunInput> | OpportunityRecordCreateWithoutRunInput[] | OpportunityRecordUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutRunInput | OpportunityRecordCreateOrConnectWithoutRunInput[]
+    upsert?: OpportunityRecordUpsertWithWhereUniqueWithoutRunInput | OpportunityRecordUpsertWithWhereUniqueWithoutRunInput[]
+    createMany?: OpportunityRecordCreateManyRunInputEnvelope
+    set?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    disconnect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    delete?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    update?: OpportunityRecordUpdateWithWhereUniqueWithoutRunInput | OpportunityRecordUpdateWithWhereUniqueWithoutRunInput[]
+    updateMany?: OpportunityRecordUpdateManyWithWhereWithoutRunInput | OpportunityRecordUpdateManyWithWhereWithoutRunInput[]
+    deleteMany?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyWithoutRunNestedInput = {
+    create?: XOR<OpportunityRecordCreateWithoutRunInput, OpportunityRecordUncheckedCreateWithoutRunInput> | OpportunityRecordCreateWithoutRunInput[] | OpportunityRecordUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: OpportunityRecordCreateOrConnectWithoutRunInput | OpportunityRecordCreateOrConnectWithoutRunInput[]
+    upsert?: OpportunityRecordUpsertWithWhereUniqueWithoutRunInput | OpportunityRecordUpsertWithWhereUniqueWithoutRunInput[]
+    createMany?: OpportunityRecordCreateManyRunInputEnvelope
+    set?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    disconnect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    delete?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    connect?: OpportunityRecordWhereUniqueInput | OpportunityRecordWhereUniqueInput[]
+    update?: OpportunityRecordUpdateWithWhereUniqueWithoutRunInput | OpportunityRecordUpdateWithWhereUniqueWithoutRunInput[]
+    updateMany?: OpportunityRecordUpdateManyWithWhereWithoutRunInput | OpportunityRecordUpdateManyWithWhereWithoutRunInput[]
+    deleteMany?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -36024,6 +42243,114 @@ export namespace Prisma {
     _max?: NestedEnumScheduledActionStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumOpportunityCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityCategory | EnumOpportunityCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityCategory[]
+    notIn?: $Enums.OpportunityCategory[]
+    not?: NestedEnumOpportunityCategoryFilter<$PrismaModel> | $Enums.OpportunityCategory
+  }
+
+  export type NestedEnumEmailRequirementPolicyFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailRequirementPolicy | EnumEmailRequirementPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailRequirementPolicy[]
+    notIn?: $Enums.EmailRequirementPolicy[]
+    not?: NestedEnumEmailRequirementPolicyFilter<$PrismaModel> | $Enums.EmailRequirementPolicy
+  }
+
+  export type NestedEnumOpportunityCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityCategory | EnumOpportunityCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityCategory[]
+    notIn?: $Enums.OpportunityCategory[]
+    not?: NestedEnumOpportunityCategoryWithAggregatesFilter<$PrismaModel> | $Enums.OpportunityCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOpportunityCategoryFilter<$PrismaModel>
+    _max?: NestedEnumOpportunityCategoryFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumEmailRequirementPolicyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailRequirementPolicy | EnumEmailRequirementPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailRequirementPolicy[]
+    notIn?: $Enums.EmailRequirementPolicy[]
+    not?: NestedEnumEmailRequirementPolicyWithAggregatesFilter<$PrismaModel> | $Enums.EmailRequirementPolicy
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailRequirementPolicyFilter<$PrismaModel>
+    _max?: NestedEnumEmailRequirementPolicyFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRemoteTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemoteType | EnumRemoteTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemoteType[]
+    notIn?: $Enums.RemoteType[]
+    not?: NestedEnumRemoteTypeFilter<$PrismaModel> | $Enums.RemoteType
+  }
+
+  export type NestedEnumOpportunityStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityStatus | EnumOpportunityStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityStatus[]
+    notIn?: $Enums.OpportunityStatus[]
+    not?: NestedEnumOpportunityStatusFilter<$PrismaModel> | $Enums.OpportunityStatus
+  }
+
+  export type NestedEnumDateConfidenceFilter<$PrismaModel = never> = {
+    equals?: $Enums.DateConfidence | EnumDateConfidenceFieldRefInput<$PrismaModel>
+    in?: $Enums.DateConfidence[]
+    notIn?: $Enums.DateConfidence[]
+    not?: NestedEnumDateConfidenceFilter<$PrismaModel> | $Enums.DateConfidence
+  }
+
+  export type NestedEnumRemoteTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemoteType | EnumRemoteTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemoteType[]
+    notIn?: $Enums.RemoteType[]
+    not?: NestedEnumRemoteTypeWithAggregatesFilter<$PrismaModel> | $Enums.RemoteType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemoteTypeFilter<$PrismaModel>
+    _max?: NestedEnumRemoteTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumOpportunityStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OpportunityStatus | EnumOpportunityStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OpportunityStatus[]
+    notIn?: $Enums.OpportunityStatus[]
+    not?: NestedEnumOpportunityStatusWithAggregatesFilter<$PrismaModel> | $Enums.OpportunityStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOpportunityStatusFilter<$PrismaModel>
+    _max?: NestedEnumOpportunityStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumDateConfidenceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DateConfidence | EnumDateConfidenceFieldRefInput<$PrismaModel>
+    in?: $Enums.DateConfidence[]
+    notIn?: $Enums.DateConfidence[]
+    not?: NestedEnumDateConfidenceWithAggregatesFilter<$PrismaModel> | $Enums.DateConfidence
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDateConfidenceFilter<$PrismaModel>
+    _max?: NestedEnumDateConfidenceFilter<$PrismaModel>
+  }
+
   export type BusinessReviewCreateWithoutBusinessInput = {
     reviewerName?: string | null
     reviewerImage?: string | null
@@ -36101,6 +42428,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutBusinessesInput = {
@@ -36115,6 +42445,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutBusinessesInput = {
@@ -36435,6 +42768,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBusinessesInput = {
@@ -36449,6 +42785,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AutosenderLogUpsertWithWhereUniqueWithoutBusinessInput = {
@@ -36792,6 +43131,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -36806,6 +43148,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -36981,6 +43326,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -36995,6 +43343,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutJobsInput = {
@@ -37008,6 +43359,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutJobsInput = {
@@ -37022,6 +43376,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutJobsInput = {
@@ -37051,6 +43408,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJobsInput = {
@@ -37065,6 +43425,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BusinessCreateWithoutUserInput = {
@@ -37501,6 +43864,194 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OpportunitySearchProfileCreateWithoutUserInput = {
+    id?: string
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordCreateNestedManyWithoutProfileInput
+    runs?: OpportunitySearchRunCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileUncheckedCreateWithoutUserInput = {
+    id?: string
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordUncheckedCreateNestedManyWithoutProfileInput
+    runs?: OpportunitySearchRunUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileCreateOrConnectWithoutUserInput = {
+    where: OpportunitySearchProfileWhereUniqueInput
+    create: XOR<OpportunitySearchProfileCreateWithoutUserInput, OpportunitySearchProfileUncheckedCreateWithoutUserInput>
+  }
+
+  export type OpportunitySearchProfileCreateManyUserInputEnvelope = {
+    data: OpportunitySearchProfileCreateManyUserInput | OpportunitySearchProfileCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OpportunityRecordCreateWithoutUserInput = {
+    id?: string
+    tenantId?: string
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: OpportunitySearchProfileCreateNestedOneWithoutRecordsInput
+    run?: OpportunitySearchRunCreateNestedOneWithoutRecordsInput
+  }
+
+  export type OpportunityRecordUncheckedCreateWithoutUserInput = {
+    id?: string
+    tenantId?: string
+    profileId?: string | null
+    runId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordCreateOrConnectWithoutUserInput = {
+    where: OpportunityRecordWhereUniqueInput
+    create: XOR<OpportunityRecordCreateWithoutUserInput, OpportunityRecordUncheckedCreateWithoutUserInput>
+  }
+
+  export type OpportunityRecordCreateManyUserInputEnvelope = {
+    data: OpportunityRecordCreateManyUserInput | OpportunityRecordCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OpportunitySearchRunCreateWithoutUserInput = {
+    id?: string
+    tenantId?: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile: OpportunitySearchProfileCreateNestedOneWithoutRunsInput
+    records?: OpportunityRecordCreateNestedManyWithoutRunInput
+  }
+
+  export type OpportunitySearchRunUncheckedCreateWithoutUserInput = {
+    id?: string
+    tenantId?: string
+    profileId: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordUncheckedCreateNestedManyWithoutRunInput
+  }
+
+  export type OpportunitySearchRunCreateOrConnectWithoutUserInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    create: XOR<OpportunitySearchRunCreateWithoutUserInput, OpportunitySearchRunUncheckedCreateWithoutUserInput>
+  }
+
+  export type OpportunitySearchRunCreateManyUserInputEnvelope = {
+    data: OpportunitySearchRunCreateManyUserInput | OpportunitySearchRunCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BusinessUpsertWithWhereUniqueWithoutUserInput = {
     where: BusinessWhereUniqueInput
     update: XOR<BusinessUpdateWithoutUserInput, BusinessUncheckedUpdateWithoutUserInput>
@@ -37788,6 +44339,142 @@ export namespace Prisma {
     data: XOR<SalesTaskUpdateManyMutationInput, SalesTaskUncheckedUpdateManyWithoutAssignedUserInput>
   }
 
+  export type OpportunitySearchProfileUpsertWithWhereUniqueWithoutUserInput = {
+    where: OpportunitySearchProfileWhereUniqueInput
+    update: XOR<OpportunitySearchProfileUpdateWithoutUserInput, OpportunitySearchProfileUncheckedUpdateWithoutUserInput>
+    create: XOR<OpportunitySearchProfileCreateWithoutUserInput, OpportunitySearchProfileUncheckedCreateWithoutUserInput>
+  }
+
+  export type OpportunitySearchProfileUpdateWithWhereUniqueWithoutUserInput = {
+    where: OpportunitySearchProfileWhereUniqueInput
+    data: XOR<OpportunitySearchProfileUpdateWithoutUserInput, OpportunitySearchProfileUncheckedUpdateWithoutUserInput>
+  }
+
+  export type OpportunitySearchProfileUpdateManyWithWhereWithoutUserInput = {
+    where: OpportunitySearchProfileScalarWhereInput
+    data: XOR<OpportunitySearchProfileUpdateManyMutationInput, OpportunitySearchProfileUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type OpportunitySearchProfileScalarWhereInput = {
+    AND?: OpportunitySearchProfileScalarWhereInput | OpportunitySearchProfileScalarWhereInput[]
+    OR?: OpportunitySearchProfileScalarWhereInput[]
+    NOT?: OpportunitySearchProfileScalarWhereInput | OpportunitySearchProfileScalarWhereInput[]
+    id?: StringFilter<"OpportunitySearchProfile"> | string
+    userId?: IntFilter<"OpportunitySearchProfile"> | number
+    tenantId?: StringFilter<"OpportunitySearchProfile"> | string
+    name?: StringFilter<"OpportunitySearchProfile"> | string
+    category?: EnumOpportunityCategoryFilter<"OpportunitySearchProfile"> | $Enums.OpportunityCategory
+    keywords?: JsonFilter<"OpportunitySearchProfile">
+    negativeKeywords?: JsonNullableFilter<"OpportunitySearchProfile">
+    location?: StringNullableFilter<"OpportunitySearchProfile"> | string | null
+    publicationWindow?: StringFilter<"OpportunitySearchProfile"> | string
+    activeIntentRules?: JsonNullableFilter<"OpportunitySearchProfile">
+    emailPolicy?: EnumEmailRequirementPolicyFilter<"OpportunitySearchProfile"> | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFilter<"OpportunitySearchProfile"> | number
+    isEnabled?: BoolFilter<"OpportunitySearchProfile"> | boolean
+    sources?: JsonNullableFilter<"OpportunitySearchProfile">
+    createdAt?: DateTimeFilter<"OpportunitySearchProfile"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunitySearchProfile"> | Date | string
+  }
+
+  export type OpportunityRecordUpsertWithWhereUniqueWithoutUserInput = {
+    where: OpportunityRecordWhereUniqueInput
+    update: XOR<OpportunityRecordUpdateWithoutUserInput, OpportunityRecordUncheckedUpdateWithoutUserInput>
+    create: XOR<OpportunityRecordCreateWithoutUserInput, OpportunityRecordUncheckedCreateWithoutUserInput>
+  }
+
+  export type OpportunityRecordUpdateWithWhereUniqueWithoutUserInput = {
+    where: OpportunityRecordWhereUniqueInput
+    data: XOR<OpportunityRecordUpdateWithoutUserInput, OpportunityRecordUncheckedUpdateWithoutUserInput>
+  }
+
+  export type OpportunityRecordUpdateManyWithWhereWithoutUserInput = {
+    where: OpportunityRecordScalarWhereInput
+    data: XOR<OpportunityRecordUpdateManyMutationInput, OpportunityRecordUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type OpportunityRecordScalarWhereInput = {
+    AND?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+    OR?: OpportunityRecordScalarWhereInput[]
+    NOT?: OpportunityRecordScalarWhereInput | OpportunityRecordScalarWhereInput[]
+    id?: StringFilter<"OpportunityRecord"> | string
+    userId?: IntFilter<"OpportunityRecord"> | number
+    tenantId?: StringFilter<"OpportunityRecord"> | string
+    profileId?: StringNullableFilter<"OpportunityRecord"> | string | null
+    runId?: StringNullableFilter<"OpportunityRecord"> | string | null
+    category?: EnumOpportunityCategoryFilter<"OpportunityRecord"> | $Enums.OpportunityCategory
+    source?: StringFilter<"OpportunityRecord"> | string
+    externalId?: StringFilter<"OpportunityRecord"> | string
+    sourceUrl?: StringFilter<"OpportunityRecord"> | string
+    canonicalUrl?: StringFilter<"OpportunityRecord"> | string
+    fingerprint?: StringFilter<"OpportunityRecord"> | string
+    title?: StringFilter<"OpportunityRecord"> | string
+    description?: StringFilter<"OpportunityRecord"> | string
+    organizationName?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorName?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorProfileUrl?: StringNullableFilter<"OpportunityRecord"> | string | null
+    authorHeadline?: StringNullableFilter<"OpportunityRecord"> | string | null
+    location?: StringNullableFilter<"OpportunityRecord"> | string | null
+    remoteType?: EnumRemoteTypeFilter<"OpportunityRecord"> | $Enums.RemoteType
+    budgetOrSalary?: StringNullableFilter<"OpportunityRecord"> | string | null
+    projectScope?: StringNullableFilter<"OpportunityRecord"> | string | null
+    primaryEmail?: StringNullableFilter<"OpportunityRecord"> | string | null
+    hasQualifyingEmail?: BoolFilter<"OpportunityRecord"> | boolean
+    emailEvidence?: JsonNullableFilter<"OpportunityRecord">
+    intentScore?: FloatFilter<"OpportunityRecord"> | number
+    intentEvidence?: JsonNullableFilter<"OpportunityRecord">
+    outreachDraft?: JsonNullableFilter<"OpportunityRecord">
+    status?: EnumOpportunityStatusFilter<"OpportunityRecord"> | $Enums.OpportunityStatus
+    exclusionReason?: StringNullableFilter<"OpportunityRecord"> | string | null
+    publishedAt?: DateTimeNullableFilter<"OpportunityRecord"> | Date | string | null
+    dateConfidence?: EnumDateConfidenceFilter<"OpportunityRecord"> | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    lastObservedAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    createdAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunityRecord"> | Date | string
+  }
+
+  export type OpportunitySearchRunUpsertWithWhereUniqueWithoutUserInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    update: XOR<OpportunitySearchRunUpdateWithoutUserInput, OpportunitySearchRunUncheckedUpdateWithoutUserInput>
+    create: XOR<OpportunitySearchRunCreateWithoutUserInput, OpportunitySearchRunUncheckedCreateWithoutUserInput>
+  }
+
+  export type OpportunitySearchRunUpdateWithWhereUniqueWithoutUserInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    data: XOR<OpportunitySearchRunUpdateWithoutUserInput, OpportunitySearchRunUncheckedUpdateWithoutUserInput>
+  }
+
+  export type OpportunitySearchRunUpdateManyWithWhereWithoutUserInput = {
+    where: OpportunitySearchRunScalarWhereInput
+    data: XOR<OpportunitySearchRunUpdateManyMutationInput, OpportunitySearchRunUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type OpportunitySearchRunScalarWhereInput = {
+    AND?: OpportunitySearchRunScalarWhereInput | OpportunitySearchRunScalarWhereInput[]
+    OR?: OpportunitySearchRunScalarWhereInput[]
+    NOT?: OpportunitySearchRunScalarWhereInput | OpportunitySearchRunScalarWhereInput[]
+    id?: StringFilter<"OpportunitySearchRun"> | string
+    userId?: IntFilter<"OpportunitySearchRun"> | number
+    tenantId?: StringFilter<"OpportunitySearchRun"> | string
+    profileId?: StringFilter<"OpportunitySearchRun"> | string
+    status?: StringFilter<"OpportunitySearchRun"> | string
+    totalDiscovered?: IntFilter<"OpportunitySearchRun"> | number
+    totalQualified?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedNoEmail?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedLowIntent?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedOutsideWindow?: IntFilter<"OpportunitySearchRun"> | number
+    totalExcludedCategoryMismatch?: IntFilter<"OpportunitySearchRun"> | number
+    totalDuplicates?: IntFilter<"OpportunitySearchRun"> | number
+    totalEnriched?: IntFilter<"OpportunitySearchRun"> | number
+    currentStep?: StringNullableFilter<"OpportunitySearchRun"> | string | null
+    errorMessage?: StringNullableFilter<"OpportunitySearchRun"> | string | null
+    startedAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    completedAt?: DateTimeNullableFilter<"OpportunitySearchRun"> | Date | string | null
+    createdAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+    updatedAt?: DateTimeFilter<"OpportunitySearchRun"> | Date | string
+  }
+
   export type BusinessCreateWithoutTimelinesInput = {
     jobId?: string | null
     name: string
@@ -37939,6 +44626,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTimelinesInput = {
@@ -37953,6 +44643,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTimelinesInput = {
@@ -38128,6 +44821,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTimelinesInput = {
@@ -38142,6 +44838,9 @@ export namespace Prisma {
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAutosenderConfigInput = {
@@ -38155,6 +44854,9 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAutosenderConfigInput = {
@@ -38169,6 +44871,9 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAutosenderConfigInput = {
@@ -38198,6 +44903,9 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAutosenderConfigInput = {
@@ -38212,6 +44920,9 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BusinessCreateWithoutAutoLogsInput = {
@@ -38365,6 +45076,9 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAutoLogsInput = {
@@ -38379,6 +45093,9 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
     salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAutoLogsInput = {
@@ -38554,6 +45271,9 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAutoLogsInput = {
@@ -38568,6 +45288,9 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
     salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BusinessCreateWithoutLifecycleEventsInput = {
@@ -39579,6 +46302,9 @@ export namespace Prisma {
     timelines?: TimelineCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSalesTasksInput = {
@@ -39593,6 +46319,9 @@ export namespace Prisma {
     timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
     autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
     autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSalesTasksInput = {
@@ -39768,6 +46497,9 @@ export namespace Prisma {
     timelines?: TimelineUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSalesTasksInput = {
@@ -39782,6 +46514,821 @@ export namespace Prisma {
     timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
     autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
     autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutOpportunityProfilesInput = {
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutOpportunityProfilesInput = {
+    id?: number
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutOpportunityProfilesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutOpportunityProfilesInput, UserUncheckedCreateWithoutOpportunityProfilesInput>
+  }
+
+  export type OpportunityRecordCreateWithoutProfileInput = {
+    id?: string
+    tenantId?: string
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityRecordsInput
+    run?: OpportunitySearchRunCreateNestedOneWithoutRecordsInput
+  }
+
+  export type OpportunityRecordUncheckedCreateWithoutProfileInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    runId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordCreateOrConnectWithoutProfileInput = {
+    where: OpportunityRecordWhereUniqueInput
+    create: XOR<OpportunityRecordCreateWithoutProfileInput, OpportunityRecordUncheckedCreateWithoutProfileInput>
+  }
+
+  export type OpportunityRecordCreateManyProfileInputEnvelope = {
+    data: OpportunityRecordCreateManyProfileInput | OpportunityRecordCreateManyProfileInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OpportunitySearchRunCreateWithoutProfileInput = {
+    id?: string
+    tenantId?: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityRunsInput
+    records?: OpportunityRecordCreateNestedManyWithoutRunInput
+  }
+
+  export type OpportunitySearchRunUncheckedCreateWithoutProfileInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordUncheckedCreateNestedManyWithoutRunInput
+  }
+
+  export type OpportunitySearchRunCreateOrConnectWithoutProfileInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    create: XOR<OpportunitySearchRunCreateWithoutProfileInput, OpportunitySearchRunUncheckedCreateWithoutProfileInput>
+  }
+
+  export type OpportunitySearchRunCreateManyProfileInputEnvelope = {
+    data: OpportunitySearchRunCreateManyProfileInput | OpportunitySearchRunCreateManyProfileInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutOpportunityProfilesInput = {
+    update: XOR<UserUpdateWithoutOpportunityProfilesInput, UserUncheckedUpdateWithoutOpportunityProfilesInput>
+    create: XOR<UserCreateWithoutOpportunityProfilesInput, UserUncheckedCreateWithoutOpportunityProfilesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutOpportunityProfilesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutOpportunityProfilesInput, UserUncheckedUpdateWithoutOpportunityProfilesInput>
+  }
+
+  export type UserUpdateWithoutOpportunityProfilesInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutOpportunityProfilesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type OpportunityRecordUpsertWithWhereUniqueWithoutProfileInput = {
+    where: OpportunityRecordWhereUniqueInput
+    update: XOR<OpportunityRecordUpdateWithoutProfileInput, OpportunityRecordUncheckedUpdateWithoutProfileInput>
+    create: XOR<OpportunityRecordCreateWithoutProfileInput, OpportunityRecordUncheckedCreateWithoutProfileInput>
+  }
+
+  export type OpportunityRecordUpdateWithWhereUniqueWithoutProfileInput = {
+    where: OpportunityRecordWhereUniqueInput
+    data: XOR<OpportunityRecordUpdateWithoutProfileInput, OpportunityRecordUncheckedUpdateWithoutProfileInput>
+  }
+
+  export type OpportunityRecordUpdateManyWithWhereWithoutProfileInput = {
+    where: OpportunityRecordScalarWhereInput
+    data: XOR<OpportunityRecordUpdateManyMutationInput, OpportunityRecordUncheckedUpdateManyWithoutProfileInput>
+  }
+
+  export type OpportunitySearchRunUpsertWithWhereUniqueWithoutProfileInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    update: XOR<OpportunitySearchRunUpdateWithoutProfileInput, OpportunitySearchRunUncheckedUpdateWithoutProfileInput>
+    create: XOR<OpportunitySearchRunCreateWithoutProfileInput, OpportunitySearchRunUncheckedCreateWithoutProfileInput>
+  }
+
+  export type OpportunitySearchRunUpdateWithWhereUniqueWithoutProfileInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    data: XOR<OpportunitySearchRunUpdateWithoutProfileInput, OpportunitySearchRunUncheckedUpdateWithoutProfileInput>
+  }
+
+  export type OpportunitySearchRunUpdateManyWithWhereWithoutProfileInput = {
+    where: OpportunitySearchRunScalarWhereInput
+    data: XOR<OpportunitySearchRunUpdateManyMutationInput, OpportunitySearchRunUncheckedUpdateManyWithoutProfileInput>
+  }
+
+  export type UserCreateWithoutOpportunityRecordsInput = {
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutOpportunityRecordsInput = {
+    id?: number
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRuns?: OpportunitySearchRunUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutOpportunityRecordsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutOpportunityRecordsInput, UserUncheckedCreateWithoutOpportunityRecordsInput>
+  }
+
+  export type OpportunitySearchProfileCreateWithoutRecordsInput = {
+    id?: string
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityProfilesInput
+    runs?: OpportunitySearchRunCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileUncheckedCreateWithoutRecordsInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    runs?: OpportunitySearchRunUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileCreateOrConnectWithoutRecordsInput = {
+    where: OpportunitySearchProfileWhereUniqueInput
+    create: XOR<OpportunitySearchProfileCreateWithoutRecordsInput, OpportunitySearchProfileUncheckedCreateWithoutRecordsInput>
+  }
+
+  export type OpportunitySearchRunCreateWithoutRecordsInput = {
+    id?: string
+    tenantId?: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityRunsInput
+    profile: OpportunitySearchProfileCreateNestedOneWithoutRunsInput
+  }
+
+  export type OpportunitySearchRunUncheckedCreateWithoutRecordsInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunitySearchRunCreateOrConnectWithoutRecordsInput = {
+    where: OpportunitySearchRunWhereUniqueInput
+    create: XOR<OpportunitySearchRunCreateWithoutRecordsInput, OpportunitySearchRunUncheckedCreateWithoutRecordsInput>
+  }
+
+  export type UserUpsertWithoutOpportunityRecordsInput = {
+    update: XOR<UserUpdateWithoutOpportunityRecordsInput, UserUncheckedUpdateWithoutOpportunityRecordsInput>
+    create: XOR<UserCreateWithoutOpportunityRecordsInput, UserUncheckedCreateWithoutOpportunityRecordsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutOpportunityRecordsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutOpportunityRecordsInput, UserUncheckedUpdateWithoutOpportunityRecordsInput>
+  }
+
+  export type UserUpdateWithoutOpportunityRecordsInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutOpportunityRecordsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRuns?: OpportunitySearchRunUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type OpportunitySearchProfileUpsertWithoutRecordsInput = {
+    update: XOR<OpportunitySearchProfileUpdateWithoutRecordsInput, OpportunitySearchProfileUncheckedUpdateWithoutRecordsInput>
+    create: XOR<OpportunitySearchProfileCreateWithoutRecordsInput, OpportunitySearchProfileUncheckedCreateWithoutRecordsInput>
+    where?: OpportunitySearchProfileWhereInput
+  }
+
+  export type OpportunitySearchProfileUpdateToOneWithWhereWithoutRecordsInput = {
+    where?: OpportunitySearchProfileWhereInput
+    data: XOR<OpportunitySearchProfileUpdateWithoutRecordsInput, OpportunitySearchProfileUncheckedUpdateWithoutRecordsInput>
+  }
+
+  export type OpportunitySearchProfileUpdateWithoutRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityProfilesNestedInput
+    runs?: OpportunitySearchRunUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateWithoutRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    runs?: OpportunitySearchRunUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchRunUpsertWithoutRecordsInput = {
+    update: XOR<OpportunitySearchRunUpdateWithoutRecordsInput, OpportunitySearchRunUncheckedUpdateWithoutRecordsInput>
+    create: XOR<OpportunitySearchRunCreateWithoutRecordsInput, OpportunitySearchRunUncheckedCreateWithoutRecordsInput>
+    where?: OpportunitySearchRunWhereInput
+  }
+
+  export type OpportunitySearchRunUpdateToOneWithWhereWithoutRecordsInput = {
+    where?: OpportunitySearchRunWhereInput
+    data: XOR<OpportunitySearchRunUpdateWithoutRecordsInput, OpportunitySearchRunUncheckedUpdateWithoutRecordsInput>
+  }
+
+  export type OpportunitySearchRunUpdateWithoutRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityRunsNestedInput
+    profile?: OpportunitySearchProfileUpdateOneRequiredWithoutRunsNestedInput
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateWithoutRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutOpportunityRunsInput = {
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewCreateNestedManyWithoutUserInput
+    timelines?: TimelineCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutOpportunityRunsInput = {
+    id?: number
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    businesses?: BusinessUncheckedCreateNestedManyWithoutUserInput
+    jobs?: ScrapeJobUncheckedCreateNestedManyWithoutUserInput
+    reviews?: BusinessReviewUncheckedCreateNestedManyWithoutUserInput
+    timelines?: TimelineUncheckedCreateNestedManyWithoutUserInput
+    autoLogs?: AutosenderLogUncheckedCreateNestedManyWithoutUserInput
+    autosenderConfig?: AutosenderConfigUncheckedCreateNestedOneWithoutUserInput
+    salesTasks?: SalesTaskUncheckedCreateNestedManyWithoutAssignedUserInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedCreateNestedManyWithoutUserInput
+    opportunityRecords?: OpportunityRecordUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutOpportunityRunsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutOpportunityRunsInput, UserUncheckedCreateWithoutOpportunityRunsInput>
+  }
+
+  export type OpportunitySearchProfileCreateWithoutRunsInput = {
+    id?: string
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityProfilesInput
+    records?: OpportunityRecordCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileUncheckedCreateWithoutRunsInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    records?: OpportunityRecordUncheckedCreateNestedManyWithoutProfileInput
+  }
+
+  export type OpportunitySearchProfileCreateOrConnectWithoutRunsInput = {
+    where: OpportunitySearchProfileWhereUniqueInput
+    create: XOR<OpportunitySearchProfileCreateWithoutRunsInput, OpportunitySearchProfileUncheckedCreateWithoutRunsInput>
+  }
+
+  export type OpportunityRecordCreateWithoutRunInput = {
+    id?: string
+    tenantId?: string
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutOpportunityRecordsInput
+    profile?: OpportunitySearchProfileCreateNestedOneWithoutRecordsInput
+  }
+
+  export type OpportunityRecordUncheckedCreateWithoutRunInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordCreateOrConnectWithoutRunInput = {
+    where: OpportunityRecordWhereUniqueInput
+    create: XOR<OpportunityRecordCreateWithoutRunInput, OpportunityRecordUncheckedCreateWithoutRunInput>
+  }
+
+  export type OpportunityRecordCreateManyRunInputEnvelope = {
+    data: OpportunityRecordCreateManyRunInput | OpportunityRecordCreateManyRunInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutOpportunityRunsInput = {
+    update: XOR<UserUpdateWithoutOpportunityRunsInput, UserUncheckedUpdateWithoutOpportunityRunsInput>
+    create: XOR<UserCreateWithoutOpportunityRunsInput, UserUncheckedCreateWithoutOpportunityRunsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutOpportunityRunsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutOpportunityRunsInput, UserUncheckedUpdateWithoutOpportunityRunsInput>
+  }
+
+  export type UserUpdateWithoutOpportunityRunsInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutOpportunityRunsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    businesses?: BusinessUncheckedUpdateManyWithoutUserNestedInput
+    jobs?: ScrapeJobUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: BusinessReviewUncheckedUpdateManyWithoutUserNestedInput
+    timelines?: TimelineUncheckedUpdateManyWithoutUserNestedInput
+    autoLogs?: AutosenderLogUncheckedUpdateManyWithoutUserNestedInput
+    autosenderConfig?: AutosenderConfigUncheckedUpdateOneWithoutUserNestedInput
+    salesTasks?: SalesTaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+    opportunityProfiles?: OpportunitySearchProfileUncheckedUpdateManyWithoutUserNestedInput
+    opportunityRecords?: OpportunityRecordUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type OpportunitySearchProfileUpsertWithoutRunsInput = {
+    update: XOR<OpportunitySearchProfileUpdateWithoutRunsInput, OpportunitySearchProfileUncheckedUpdateWithoutRunsInput>
+    create: XOR<OpportunitySearchProfileCreateWithoutRunsInput, OpportunitySearchProfileUncheckedCreateWithoutRunsInput>
+    where?: OpportunitySearchProfileWhereInput
+  }
+
+  export type OpportunitySearchProfileUpdateToOneWithWhereWithoutRunsInput = {
+    where?: OpportunitySearchProfileWhereInput
+    data: XOR<OpportunitySearchProfileUpdateWithoutRunsInput, OpportunitySearchProfileUncheckedUpdateWithoutRunsInput>
+  }
+
+  export type OpportunitySearchProfileUpdateWithoutRunsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityProfilesNestedInput
+    records?: OpportunityRecordUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateWithoutRunsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunityRecordUpsertWithWhereUniqueWithoutRunInput = {
+    where: OpportunityRecordWhereUniqueInput
+    update: XOR<OpportunityRecordUpdateWithoutRunInput, OpportunityRecordUncheckedUpdateWithoutRunInput>
+    create: XOR<OpportunityRecordCreateWithoutRunInput, OpportunityRecordUncheckedCreateWithoutRunInput>
+  }
+
+  export type OpportunityRecordUpdateWithWhereUniqueWithoutRunInput = {
+    where: OpportunityRecordWhereUniqueInput
+    data: XOR<OpportunityRecordUpdateWithoutRunInput, OpportunityRecordUncheckedUpdateWithoutRunInput>
+  }
+
+  export type OpportunityRecordUpdateManyWithWhereWithoutRunInput = {
+    where: OpportunityRecordScalarWhereInput
+    data: XOR<OpportunityRecordUpdateManyMutationInput, OpportunityRecordUncheckedUpdateManyWithoutRunInput>
   }
 
   export type BusinessReviewCreateManyBusinessInput = {
@@ -40365,6 +47912,82 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type OpportunitySearchProfileCreateManyUserInput = {
+    id?: string
+    tenantId?: string
+    name: string
+    category?: $Enums.OpportunityCategory
+    keywords: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: string | null
+    publicationWindow?: string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: $Enums.EmailRequirementPolicy
+    resultLimit?: number
+    isEnabled?: boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordCreateManyUserInput = {
+    id?: string
+    tenantId?: string
+    profileId?: string | null
+    runId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunitySearchRunCreateManyUserInput = {
+    id?: string
+    tenantId?: string
+    profileId: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type BusinessUpdateWithoutUserInput = {
     jobId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
@@ -40761,6 +48384,622 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedBy?: NullableIntFieldUpdateOperationsInput | number | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunitySearchProfileUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUpdateManyWithoutProfileNestedInput
+    runs?: OpportunitySearchRunUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUncheckedUpdateManyWithoutProfileNestedInput
+    runs?: OpportunitySearchRunUncheckedUpdateManyWithoutProfileNestedInput
+  }
+
+  export type OpportunitySearchProfileUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    keywords?: JsonNullValueInput | InputJsonValue
+    negativeKeywords?: NullableJsonNullValueInput | InputJsonValue
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    publicationWindow?: StringFieldUpdateOperationsInput | string
+    activeIntentRules?: NullableJsonNullValueInput | InputJsonValue
+    emailPolicy?: EnumEmailRequirementPolicyFieldUpdateOperationsInput | $Enums.EmailRequirementPolicy
+    resultLimit?: IntFieldUpdateOperationsInput | number
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    sources?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: OpportunitySearchProfileUpdateOneWithoutRecordsNestedInput
+    run?: OpportunitySearchRunUpdateOneWithoutRecordsNestedInput
+  }
+
+  export type OpportunityRecordUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: NullableStringFieldUpdateOperationsInput | string | null
+    runId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: NullableStringFieldUpdateOperationsInput | string | null
+    runId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunitySearchRunUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: OpportunitySearchProfileUpdateOneRequiredWithoutRunsNestedInput
+    records?: OpportunityRecordUpdateManyWithoutRunNestedInput
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUncheckedUpdateManyWithoutRunNestedInput
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordCreateManyProfileInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    runId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunitySearchRunCreateManyProfileInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    status?: string
+    totalDiscovered?: number
+    totalQualified?: number
+    totalExcludedNoEmail?: number
+    totalExcludedLowIntent?: number
+    totalExcludedOutsideWindow?: number
+    totalExcludedCategoryMismatch?: number
+    totalDuplicates?: number
+    totalEnriched?: number
+    currentStep?: string | null
+    errorMessage?: string | null
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordUpdateWithoutProfileInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityRecordsNestedInput
+    run?: OpportunitySearchRunUpdateOneWithoutRecordsNestedInput
+  }
+
+  export type OpportunityRecordUncheckedUpdateWithoutProfileInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    runId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyWithoutProfileInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    runId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunitySearchRunUpdateWithoutProfileInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityRunsNestedInput
+    records?: OpportunityRecordUpdateManyWithoutRunNestedInput
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateWithoutProfileInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    records?: OpportunityRecordUncheckedUpdateManyWithoutRunNestedInput
+  }
+
+  export type OpportunitySearchRunUncheckedUpdateManyWithoutProfileInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    totalDiscovered?: IntFieldUpdateOperationsInput | number
+    totalQualified?: IntFieldUpdateOperationsInput | number
+    totalExcludedNoEmail?: IntFieldUpdateOperationsInput | number
+    totalExcludedLowIntent?: IntFieldUpdateOperationsInput | number
+    totalExcludedOutsideWindow?: IntFieldUpdateOperationsInput | number
+    totalExcludedCategoryMismatch?: IntFieldUpdateOperationsInput | number
+    totalDuplicates?: IntFieldUpdateOperationsInput | number
+    totalEnriched?: IntFieldUpdateOperationsInput | number
+    currentStep?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordCreateManyRunInput = {
+    id?: string
+    userId: number
+    tenantId?: string
+    profileId?: string | null
+    category: $Enums.OpportunityCategory
+    source: string
+    externalId: string
+    sourceUrl: string
+    canonicalUrl: string
+    fingerprint: string
+    title: string
+    description: string
+    organizationName?: string | null
+    authorName?: string | null
+    authorProfileUrl?: string | null
+    authorHeadline?: string | null
+    location?: string | null
+    remoteType?: $Enums.RemoteType
+    budgetOrSalary?: string | null
+    projectScope?: string | null
+    primaryEmail?: string | null
+    hasQualifyingEmail?: boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OpportunityStatus
+    exclusionReason?: string | null
+    publishedAt?: Date | string | null
+    dateConfidence?: $Enums.DateConfidence
+    firstSeenAt?: Date | string
+    lastObservedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OpportunityRecordUpdateWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutOpportunityRecordsNestedInput
+    profile?: OpportunitySearchProfileUpdateOneWithoutRecordsNestedInput
+  }
+
+  export type OpportunityRecordUncheckedUpdateWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OpportunityRecordUncheckedUpdateManyWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    tenantId?: StringFieldUpdateOperationsInput | string
+    profileId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumOpportunityCategoryFieldUpdateOperationsInput | $Enums.OpportunityCategory
+    source?: StringFieldUpdateOperationsInput | string
+    externalId?: StringFieldUpdateOperationsInput | string
+    sourceUrl?: StringFieldUpdateOperationsInput | string
+    canonicalUrl?: StringFieldUpdateOperationsInput | string
+    fingerprint?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    organizationName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    authorProfileUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    authorHeadline?: NullableStringFieldUpdateOperationsInput | string | null
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    remoteType?: EnumRemoteTypeFieldUpdateOperationsInput | $Enums.RemoteType
+    budgetOrSalary?: NullableStringFieldUpdateOperationsInput | string | null
+    projectScope?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    hasQualifyingEmail?: BoolFieldUpdateOperationsInput | boolean
+    emailEvidence?: NullableJsonNullValueInput | InputJsonValue
+    intentScore?: FloatFieldUpdateOperationsInput | number
+    intentEvidence?: NullableJsonNullValueInput | InputJsonValue
+    outreachDraft?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
+    exclusionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateConfidence?: EnumDateConfidenceFieldUpdateOperationsInput | $Enums.DateConfidence
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastObservedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
