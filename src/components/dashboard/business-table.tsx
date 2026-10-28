@@ -16,7 +16,9 @@ import {
   Layout,
   MoreVertical,
   Zap,
-  Phone
+  Phone,
+  Sparkles,
+  Bot
 } from 'lucide-react';
 import { 
   useReactTable, 
@@ -34,6 +36,7 @@ import * as XLSX from 'xlsx';
 import { format } from 'date-fns';
 import { Modal } from '@/components/ui/modal';
 import { DirectWhatsAppModal } from '@/components/dashboard/direct-whatsapp-modal';
+import { AICheckMessageModal } from '@/components/dashboard/ai-check-message-modal';
 import { BusinessTimeline } from './business-timeline';
 import { useBusinessTable } from '@/context/business-table-context';
 import { BusinessContactActions } from './business-actions';
@@ -67,6 +70,10 @@ interface Business {
   whatsappStatus?: string | null;
   whatsappCheckedAt?: string | null;
   whatsappCheckError?: string | null;
+  businessScore?: number | null;
+  opportunity?: string | null;
+  message?: string | null;
+  isHotLead?: boolean | null;
   images?: string[];
   createdAt: string;
 }
@@ -197,6 +204,8 @@ export function BusinessTable() {
   const [users, setUsers] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [outreachingSelected, setOutreachingSelected] = useState(false);
+  const [bulkAiChecking, setBulkAiChecking] = useState(false);
+  const [aiCheckModalBusiness, setAiCheckModalBusiness] = useState<{ id: number; name: string; phone?: string | null } | null>(null);
   const [timelineBusinessId, setTimelineBusinessId] = useState<number | null>(null);
   const [whatsAppModalData, setWhatsAppModalData] = useState<{ id: number; name: string; phone: string; city?: string; category?: string } | null>(null);
   const observerTarget = useRef(null);
@@ -417,6 +426,35 @@ export function BusinessTable() {
     }
   };
 
+  const handleBulkAICheck = async () => {
+    if (selectedIds.size === 0) return;
+    if (!confirm(`Run AI Check & Generate Messages for ${selectedIds.size} selected business(es)?`)) return;
+
+    setBulkAiChecking(true);
+    try {
+      const res = await fetch('/api/business/ai-check-and-message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          businessIds: Array.from(selectedIds),
+          force: true,
+          useAI: true,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message || `AI check and message generation completed for ${data.data?.processedCount || selectedIds.size} businesses!`);
+        fetchData(true);
+      } else {
+        alert(`Failed: ${data.error || 'Unknown error'}`);
+      }
+    } catch (err: any) {
+      alert(`Error running AI check: ${err?.message || err}`);
+    } finally {
+      setBulkAiChecking(false);
+    }
+  };
+
   const logActivity = async (businessId: number, type: string, source: string, content?: string) => {
     try {
       await fetch('/api/timeline', {
@@ -496,6 +534,11 @@ export function BusinessTable() {
           {row.original.rating && (
             <div className="flex items-center gap-1 text-[9px] font-semibold text-amber-500 italic">
               ★ {row.original.rating.toFixed(1)}
+            </div>
+          )}
+          {row.original.opportunity && (
+            <div className="text-[8px] font-black text-indigo-500 uppercase tracking-tight truncate max-w-[190px]">
+              ⚡ {row.original.opportunity}
             </div>
           )}
         </div>
@@ -670,6 +713,17 @@ export function BusinessTable() {
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem 
+              className="flex items-center gap-2 text-xs font-bold cursor-pointer rounded-lg p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50"
+              onClick={() => setAiCheckModalBusiness({
+                id: row.original.id,
+                name: row.original.name,
+                phone: row.original.phone,
+              })}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
+              AI Check & Message
+            </DropdownMenuItem>
+            <DropdownMenuItem 
               className="flex items-center gap-2 text-xs font-bold cursor-pointer rounded-lg p-2"
               onClick={() => setTimelineBusinessId(row.original.id)}
             >
@@ -730,6 +784,21 @@ export function BusinessTable() {
                    <span className="text-[9px] font-black uppercase tracking-widest text-primary italic">Connecting...</span>
                 </div>
               )}
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleBulkAICheck}
+                disabled={selectedIds.size === 0 || bulkAiChecking}
+                className="h-10 px-5 border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white text-[10px] font-black uppercase tracking-widest flex items-center gap-2 rounded-xl transition-all shadow-lg active:scale-95 disabled:opacity-20"
+                title="Run AI audit, tech check and generate personalized message for selected leads"
+              >
+                {bulkAiChecking ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Sparkles className="h-3.5 w-3.5" />
+                )}
+                {bulkAiChecking ? 'AI Auditing...' : `AI Check & Message (${selectedIds.size})`}
+              </Button>
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -981,6 +1050,17 @@ export function BusinessTable() {
           category={whatsAppModalData.category}
         />
       )}
+
+      <AICheckMessageModal
+        isOpen={Boolean(aiCheckModalBusiness)}
+        onClose={() => setAiCheckModalBusiness(null)}
+        businessId={aiCheckModalBusiness?.id ?? null}
+        businessName={aiCheckModalBusiness?.name}
+        phone={aiCheckModalBusiness?.phone}
+        onUpdated={(updated) => {
+          setBusinesses(prev => prev.map(b => b.id === updated.id || b.id === updated.businessId ? { ...b, ...updated } : b));
+        }}
+      />
     </div>
   );
 }
