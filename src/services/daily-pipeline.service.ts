@@ -289,10 +289,16 @@ export class DailyPipelineService {
       where: { userId },
     });
 
+    const hasExplicitLeads = Array.isArray(options.leadIds) && options.leadIds.length > 0;
+    if (hasExplicitLeads) {
+      options.skipScraping = true;
+    }
+
     // P5.13 Configurable Target & Safety Limits: explicit option > db config > default
     const dailyQualifiedTarget =
       options.dailyQualifiedLeadTarget ??
       options.dailyLeadTarget ??
+      (hasExplicitLeads ? options.leadIds!.length : undefined) ??
       autosenderConfig?.dailyQualifiedLeadTarget ??
       autosenderConfig?.dailyOutreachTarget ??
       DEFAULT_DAILY_LEAD_TARGET;
@@ -324,11 +330,13 @@ export class DailyPipelineService {
 
     const allowPartialOutreach =
       options.allowPartialOutreach ??
+      (options.skipScraping ? true : undefined) ??
       autosenderConfig?.allowPartialOutreach ??
       DEFAULT_ALLOW_PARTIAL_OUTREACH;
 
     const dailySendLimit =
       options.dailySendLimit ??
+      (hasExplicitLeads ? options.leadIds!.length : undefined) ??
       autosenderConfig?.dailySendLimit ??
       autosenderConfig?.dailyOutreachTarget ??
       dailyQualifiedTarget;
@@ -558,15 +566,16 @@ export class DailyPipelineService {
         tenantId,
         channel: 'ACQUISITION',
         minimumScore: minimumQualificationScore,
+        candidateQualifiedBusinessIds: hasExplicitLeads ? options.leadIds : undefined,
         requireValidPhone: false,
-        category,
-        businessType,
-        location,
-        minRating: options.minRating,
-        maxRating: options.maxRating,
-        minReviews: options.minReviews,
-        onlyWithWebsite: requireWebsite,
-        onlyHotLeads: options.onlyHotLeads,
+        category: hasExplicitLeads ? undefined : category,
+        businessType: hasExplicitLeads ? undefined : businessType,
+        location: hasExplicitLeads ? undefined : location,
+        minRating: hasExplicitLeads ? undefined : options.minRating,
+        maxRating: hasExplicitLeads ? undefined : options.maxRating,
+        minReviews: hasExplicitLeads ? undefined : options.minReviews,
+        onlyWithWebsite: hasExplicitLeads ? false : requireWebsite,
+        onlyHotLeads: hasExplicitLeads ? false : options.onlyHotLeads,
         excludeDuplicates: options.excludeDuplicates ?? autosenderConfig?.excludeDuplicates ?? true,
         excludeRecentlyContacted: options.excludeRecentlyContacted ?? autosenderConfig?.excludeRecentlyContacted ?? true,
         excludeBlocked: options.excludeBlocked ?? autosenderConfig?.excludeBlocked ?? true,
@@ -1402,14 +1411,14 @@ export class DailyPipelineService {
         userId,
         campaignId,
         candidateQualifiedBusinessIds: poolForSelection,
-        category,
-        businessType,
-        location,
-        minRating: options.minRating,
-        maxRating: options.maxRating,
-        minReviews: options.minReviews,
-        onlyWithWebsite: requireWebsite,
-        onlyHotLeads: options.onlyHotLeads,
+        category: hasExplicitLeads ? undefined : category,
+        businessType: hasExplicitLeads ? undefined : businessType,
+        location: hasExplicitLeads ? undefined : location,
+        minRating: hasExplicitLeads ? undefined : options.minRating,
+        maxRating: hasExplicitLeads ? undefined : options.maxRating,
+        minReviews: hasExplicitLeads ? undefined : options.minReviews,
+        onlyWithWebsite: hasExplicitLeads ? false : requireWebsite,
+        onlyHotLeads: hasExplicitLeads ? false : options.onlyHotLeads,
       });
 
       metrics.selected = selectionHandoff.selectedCount;

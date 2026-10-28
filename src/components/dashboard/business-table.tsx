@@ -196,6 +196,7 @@ export function BusinessTable() {
   const [session, setSession] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [outreachingSelected, setOutreachingSelected] = useState(false);
   const [timelineBusinessId, setTimelineBusinessId] = useState<number | null>(null);
   const [whatsAppModalData, setWhatsAppModalData] = useState<{ id: number; name: string; phone: string; city?: string; category?: string } | null>(null);
   const observerTarget = useRef(null);
@@ -384,6 +385,35 @@ export function BusinessTable() {
       fetchData(true);
     } catch (e) {
       console.error('Delete failed:', e);
+    }
+  };
+
+  const handleOutreachSelected = async () => {
+    if (selectedIds.size === 0) return;
+    if (!confirm(`Trigger automated outreach pipeline on ${selectedIds.size} selected lead(s)?`)) return;
+
+    setOutreachingSelected(true);
+    try {
+      const res = await fetch('/api/pipeline/daily/outreach-pending', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          leadIds: Array.from(selectedIds),
+          force: true,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message || `Outreach successfully initiated for ${selectedIds.size} lead(s)!`);
+        setSelectedIds(new Set());
+        fetchData(true);
+      } else {
+        alert(`Failed to start outreach: ${data.error || 'Unknown error'}`);
+      }
+    } catch (err: any) {
+      alert(`Error starting outreach: ${err?.message || err}`);
+    } finally {
+      setOutreachingSelected(false);
     }
   };
 
@@ -700,6 +730,20 @@ export function BusinessTable() {
                    <span className="text-[9px] font-black uppercase tracking-widest text-primary italic">Connecting...</span>
                 </div>
               )}
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleOutreachSelected}
+                disabled={selectedIds.size === 0 || outreachingSelected}
+                className="h-10 px-6 border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white text-[10px] font-black uppercase tracking-widest flex items-center gap-2 rounded-xl transition-all shadow-lg active:scale-95 disabled:opacity-20"
+              >
+                {outreachingSelected ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Zap className="h-3.5 w-3.5 fill-current" />
+                )}
+                {outreachingSelected ? 'Dispatching...' : `Outreach (${selectedIds.size})`}
+              </Button>
               <Button 
                 variant="outline" 
                 size="sm" 

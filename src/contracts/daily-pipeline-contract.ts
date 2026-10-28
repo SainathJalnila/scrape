@@ -290,6 +290,7 @@ export interface PipelineExecutionOptions {
   testMode?: boolean;
   dryRun?: boolean;
   skipScraping?: boolean;
+  leadIds?: number[];        // Specific business IDs to target for outreach
   force?: boolean;           // Bypass concurrent active lock if stuck
   resumeFromCheckpoint?: PipelineCheckpoint;
   apiUrl?: string;

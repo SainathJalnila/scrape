@@ -52,6 +52,13 @@ export async function POST(req: NextRequest) {
       campaignId,
       eventId,
       staleThresholdMinutes,
+      skipScraping,
+      leadIds,
+      onlyHotLeads,
+      minReviews,
+      minRating,
+      maxRating,
+      requireWebsite,
     } = body;
 
     const resolvedTenantId = tenantId || session?.tenantId || process.env.SANDESH_TENANT_ID || 'c8ebf977-60ed-48ed-b1bc-d4bbf4965db7';
@@ -93,6 +100,13 @@ export async function POST(req: NextRequest) {
       campaignId,
       eventId,
       staleThresholdMinutes: staleThresholdMinutes ? Number(staleThresholdMinutes) : undefined,
+      skipScraping: skipScraping !== undefined ? Boolean(skipScraping) : undefined,
+      leadIds: Array.isArray(leadIds) ? leadIds : undefined,
+      onlyHotLeads: onlyHotLeads !== undefined ? Boolean(onlyHotLeads) : undefined,
+      minReviews: minReviews !== undefined ? (minReviews === null ? null : Number(minReviews)) : undefined,
+      minRating: minRating !== undefined ? (minRating === null ? null : Number(minRating)) : undefined,
+      maxRating: maxRating !== undefined ? (maxRating === null ? null : Number(maxRating)) : undefined,
+      requireWebsite: requireWebsite !== undefined ? Boolean(requireWebsite) : undefined,
     });
 
     if (body.sync === true) {

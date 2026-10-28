@@ -24,6 +24,7 @@ import {
   Globe,
   Star,
   Flame,
+  Zap,
 } from 'lucide-react';
 import { DirectWhatsAppModal } from '@/components/dashboard/direct-whatsapp-modal';
 import { normalizePhoneNumberSync, formatPhoneDisplay } from '@/lib/phone-normalizer';
@@ -214,6 +215,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [triggering, setTriggering] = useState(false);
+  const [outreachingPending, setOutreachingPending] = useState(false);
   const [stopping, setStopping] = useState(false);
   const [sendingNow, setSendingNow] = useState(false);
 
@@ -454,6 +456,52 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
       alert(`Error starting pipeline: ${msg}`);
     } finally {
       setTriggering(false);
+    }
+  };
+
+  const handleOutreachPendingLeads = async () => {
+    if (!canRun) {
+      alert('Permission Denied: Missing pipeline.run permission.');
+      return;
+    }
+    const count = targetStatus?.existingQualified || 0;
+    if (!confirm(`Start automated outreach on ${count} pending qualified lead(s) (scraping bypassed)?`)) {
+      return;
+    }
+
+    setOutreachingPending(true);
+    try {
+      const res = await fetch('/api/pipeline/daily/outreach-pending', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          force: true,
+          limit: config.dailySendLimit || 10,
+        }),
+      });
+
+      const rawText = await res.text();
+      let data: any = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        if (!res.ok) {
+          throw new Error(`Server returned status ${res.status}`);
+        }
+      }
+
+      if (data.success) {
+        await fetchTargetStatus();
+        await fetchHistoryRuns();
+        alert(data.message || 'Outreach on pending qualified leads successfully started!');
+      } else {
+        alert(`Failed to start outreach: ${data.error?.message || data.error || data.message || 'Unknown error'}`);
+      }
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      alert(`Error starting outreach on pending leads: ${msg}`);
+    } finally {
+      setOutreachingPending(false);
     }
   };
 
@@ -733,15 +781,39 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
               {stopping ? 'Stopping...' : 'Stop Pipeline'}
             </button>
           ) : (
-            <button
-              onClick={() => setShowRunConfirmModal(true)}
-              disabled={triggering || !canRun}
-              className="as-btn as-btn-primary text-xs"
-              style={{ background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none', padding: '8px 18px', borderRadius: 10, display: 'inline-flex', alignItems: 'center', gap: 6 }}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              {triggering ? 'Starting...' : 'Run Daily Pipeline'}
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              {(targetStatus?.existingQualified || 0) > 0 && (
+                <button
+                  onClick={handleOutreachPendingLeads}
+                  disabled={triggering || outreachingPending || !canRun}
+                  className="as-btn as-btn-primary text-xs"
+                  style={{
+                    background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
+                    border: 'none',
+                    padding: '8px 18px',
+                    borderRadius: 10,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    color: '#ffffff',
+                    fontWeight: 600,
+                  }}
+                  title="Directly outreach to existing qualified leads without scraping"
+                >
+                  <Zap className="w-3.5 h-3.5 fill-current" />
+                  {outreachingPending ? 'Starting Outreach...' : `Outreach Pending (${targetStatus?.existingQualified})`}
+                </button>
+              )}
+              <button
+                onClick={() => setShowRunConfirmModal(true)}
+                disabled={triggering || outreachingPending || !canRun}
+                className="as-btn as-btn-primary text-xs"
+                style={{ background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none', padding: '8px 18px', borderRadius: 10, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                {triggering ? 'Starting...' : 'Run Daily Pipeline'}
+              </button>
+            </div>
           )}
         </div>
       </div>
