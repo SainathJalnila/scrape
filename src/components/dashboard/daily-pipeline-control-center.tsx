@@ -170,7 +170,7 @@ export function DailyPipelineControlCenter({ initialTab = 'overview' }: { initia
     demoUrl: 'https://extractly.ai/demo',
     messageTemplate: DEFAULT_TEMPLATE,
     channelId: '48303',
-    apiToken: '76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e',
+    apiToken: '',
     outreachSelectLeads: true,
     outreachGenerateMessages: true,
     outreachQueueWhatsApp: true,

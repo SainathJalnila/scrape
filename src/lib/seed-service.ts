@@ -247,10 +247,10 @@ export async function seedAllDatabase(options: SeedDatabaseOptions = {}): Promis
     data: {
       userId,
       channelId: '48303',
-      apiToken: '76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e',
+      apiToken: '',
       messageTemplate:
         'Hi {{name}}, we noticed your business in {{city}} and would love to help you grow with AI automated outreach.',
-      isActive: true,
+      isActive: false,
       dailySendLimit: 10,
       dailyQualifiedLeadTarget: 10,
       minimumQualificationScore: 40,

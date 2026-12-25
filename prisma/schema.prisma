@@ -220,7 +220,7 @@ model AutosenderConfig {
   id              Int      @id @default(autoincrement())
   userId          Int      @unique
   channelId       String   @default("48303")
-  apiToken        String   @default("76857ba01d2fb1c921a7f324d4083be454d2abb3b2913f6e7e")
+  apiToken        String   @default("")
   messageTemplate String?  @db.Text
   businessType    String?
   location        String?  @default("Pune")
