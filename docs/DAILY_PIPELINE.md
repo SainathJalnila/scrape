@@ -350,16 +350,20 @@ Accessible at `/daily-pipeline`:
 
 ### 1. Verify WhatsApp Connection
 Ensure your Sandesh WhatsApp session is connected:
+
+```bash
+: "${SANDESH_API_KEY:?Set SANDESH_API_KEY before running these examples}"
+```
 ```bash
 curl -s 'http://localhost:5001/api/v1/connections' \
-  -H 'Authorization: Bearer snd_live_4a823bab4a09b14219b0ba2270786c72cf23d54bdbce503a'
+  -H "Authorization: Bearer ${SANDESH_API_KEY}"
 ```
 *If disconnected, visit `http://localhost:3000/dashboard/connections` and scan the QR code.*
 
 ### 2. Verify Phone Number Presence
 ```bash
 curl -X POST 'http://localhost:5001/api/v1/contacts/verify' \
-  -H 'Authorization: Bearer snd_live_4a823bab4a09b14219b0ba2270786c72cf23d54bdbce503a' \
+  -H "Authorization: Bearer ${SANDESH_API_KEY}" \
   -H 'Content-Type: application/json' \
   -d '{"phoneNumber": "+917057393983"}'
 ```

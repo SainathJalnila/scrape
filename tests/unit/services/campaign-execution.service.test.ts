@@ -10,7 +10,7 @@ describe('P4.4: Extractly WhatsApp Campaign Execution Service Tests', () => {
   const originalFetch = global.fetch;
   const originalEnv = { ...process.env };
   const mockTenantId = 'c493c7df-3a48-4f49-943a-08788e26dd39';
-  const mockApiKey = 'snd_live_4a823bab4a09b14219b0ba2270786c72cf23d54bdbce503a';
+  const mockApiKey = 'test-sandesh-api-key-placeholder';
   const mockApiUrl = 'http://localhost:5001/api/v1';
 
   beforeEach(() => {

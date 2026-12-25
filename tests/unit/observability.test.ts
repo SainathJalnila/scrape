@@ -45,8 +45,8 @@ describe('Unit: Observability & Monitoring Subsystem', () => {
       jobId: 'job-123',
       userId: 42,
       password: 'supersecretpassword123',
-      apiKey: 'sk-abcdef1234567890',
-      apiToken: 'tok_live_xyz987',
+      apiKey: 'test-api-key-placeholder',
+      apiToken: 'test-api-token-placeholder',
       cookies: 'session_id=abc; auth=xyz',
       jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.t-IDcSemACt8x4iTMC6Y5nV3iMWqJWihKZrPxFeaGTo',
       nested: {
