@@ -108,7 +108,7 @@ scrape/
   * Automatically extracts name, formatted address, clean phone numbers (stripping private-use Unicode icons like `\ue0b0`), website URLs, star ratings, review counts, and up to 15 high-resolution gallery images.
 * **Yelp Scraper (`yelp.com`):**
   * Parses search listings via SERP card selectors.
-  * Bypasses bot verification protocols using human-like mouse movements and rotating browser contexts.
+  * Uses browser automation for public pages only where access is permitted. Respect each source's terms, robots directives, rate limits, privacy requirements, and applicable law; prefer official APIs or licensed data providers where available.
   * Gathers address, direct contact number, external website redirects, and image galleries.
 * **YellowPages Scraper (`yellowpages.com` / `yellowpages.in`):**
   * Supports category ID expansions (e.g., restaurants, hotels, hospitals, dentists, beauty salons).
@@ -222,8 +222,7 @@ OPENROUTER_MODEL="google/gemma-4-31b-it:free"
 # -------------------------------------------------------------
 # CRON AUTOMATION
 # -------------------------------------------------------------
-CRON_SECRET="cron_secret_extractly_2026"
-NEXT_PUBLIC_CRON_SECRET="cron_secret_extractly_2026"
+CRON_SECRET="<generate-a-long-random-server-only-secret>"
 
 # -------------------------------------------------------------
 # SUPABASE S3 STORAGE (OPTIONAL SCREENSHOT CLOUD BACKUP)
@@ -277,12 +276,9 @@ Open **[http://localhost:3001](http://localhost:3001)** (or configured port) in 
 
 ---
 
-## 🔑 Default Credentials
+## 🔑 Authentication & Demo Accounts
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **System Admin** | `admin@gmail.com` | `password123` *(or legacy `123456`)* |
-| **Demo User** | `test@example.com` | `password123` |
+No shared default credentials are published. Create the first administrator using the deployment-specific secure setup process. Never reuse demo passwords in production; configure unique credentials and rotate any credentials that may have been exposed in previous versions.
 
 ---
 
@@ -346,5 +342,8 @@ COMPLETE
 ---
 
 ## 🛡️ License & Operational Compliance
+
+This project is licensed under the [Apache License 2.0](./LICENSE). See the LICENSE file for the full terms.
+
 * Built for authorized B2B prospecting, digital agency outreach, and technical site auditing.
 * Ensure all WhatsApp outreach strictly complies with Meta Business policies and local privacy regulations.
