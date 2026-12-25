@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,41 +8,44 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Next.js / build
 /.next/
 /out/
-
-# production
 /build
+/vercel
 
-# misc
-.DS_Store
+# Testing / coverage
+/coverage
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
 *.pem
 
-# debug
+# Debug logs and local artifacts
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+/connection_test.txt
+/migrate_result*.txt
+/prisma_output.txt
+/sync*.txt
+/tailwindcss-*.log
+/test*.txt
+/test_*.ts
+/verify*.ts
+/verify_result*.txt
+/prisma.config.ts.bak
+/yp_debug.png
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# OS / editor
+.DS_Store
 *.tsbuildinfo
 next-env.d.ts
 
 /src/generated/prisma
-
-.vercel
-.env*.local
-
-# analysis screenshots
 /public/analysis-screenshots/*.png
 !/public/analysis-screenshots/.gitkeep
